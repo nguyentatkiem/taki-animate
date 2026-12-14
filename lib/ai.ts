@@ -99,7 +99,7 @@ ${Object.entries(CACH_KE).map(([k, v]) => `  ${k} = ${v.ten}: ${v.mo}. Nhịp c�
   Viết phim mới hoặc được nhờ áp cách kể thì giữ độ dài cảnh trong nhịp và chỉ dùng máy quay của cách kể đang chọn.
 
 ÂM THANH
-- Giọng của một diễn viên: dat dienVien.N.giong bằng một mã (${ds(TEN_GIONG)}). Hai người cùng nói trong một cảnh không được chung giọng. Người dẫn chuyện nên dùng ke hoặc namtram.
+- Giọng của một diễn viên: dat dienVien.N.giong bằng một mã (${ds(TEN_GIONG)}). Hai người cùng nói trong một cảnh không được chung giọng. Người dẫn chuyện dùng dan (giọng kể chính); chỉ khi người dẫn là nữ mới dùng ke.
 - Tốc độ nói của cả phim: dat tocNoi (0.8 chậm đến 1.5 nhanh, mặc định 1.15).
 - Nhạc nền: dat nhac (${ds(TEN_NHAC)}); bỏ nhạc: xoa nhac. Độ to của nhạc: dat amNhac (0 đến 1, mặc định 0.5). Nhạc tự hạ nhỏ khi có lời.
 - Lồng tiếng: việc "longTieng" đọc mọi cảnh còn thiếu tiếng rồi tự đặt lại độ dài cảnh theo tiếng thật. Đổi lời, đổi giọng hay đổi tốc độ thì tiếng cũ của cảnh đó hết hạn và phải lồng lại.

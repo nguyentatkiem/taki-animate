@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chuanHoa, docSo, doKhop } from '../lib/may-chu/nghe-lai';
-import { GIONG, giongDoc, khoaCua, tachGiong, VIENEU, VIENEU_MAC_DINH } from '../lib/tieng';
+import { GIONG, giongCua, giongDoc, khoaCua, tachGiong, VIENEU, VIENEU_MAC_DINH } from '../lib/tieng';
 import { Phim } from '../lib/schema';
 import type { TPhim } from '../lib/schema';
 
@@ -10,6 +10,7 @@ describe('VieNeu', () => {
   it('mỗi vai giọng có giọng VieNeu mặc định, ưu tiên giọng Bắc', () => {
     for (const g of Object.keys(GIONG)) { const ten = VIENEU_MAC_DINH[g]; expect(VIENEU[ten], g).toBeTruthy(); expect(VIENEU[ten].vung).toBe('Bắc'); }
     expect(Object.keys(VIENEU).length).toBe(24);
+    expect(VIENEU_MAC_DINH.dan).toBe('Hải Đăng'); expect(new Set(Object.values(VIENEU_MAC_DINH)).size).toBe(Object.keys(GIONG).length); // không hai vai chung giọng
   });
   it('mã giọng gửi động cơ đổi theo giọng VieNeu chọn cho vai, nên tiếng cũ tự hết hạn', () => {
     const d = phim().dienVien[0];
@@ -26,6 +27,15 @@ describe('VieNeu', () => {
     expect(vai.safeParse({ namtram: 'Giọng Lạ' }).success).toBe(false);
     expect(vai.safeParse({ vaiLa: 'Thiện Minh' }).success).toBe(false);
   });
+});
+
+it('người dẫn chuyện mặc định dùng giọng kể chính, nữ dẫn chuyện giữ giọng nữ', () => {
+  const dv = (x: object) => ({ id: 'a', ten: 'A', ...x }) as unknown as TPhim['dienVien'][number];
+  expect(giongCua(dv({ vai: 'Người dẫn chuyện', giong: 'Nam trầm ấm' }))).toBe('dan');
+  expect(giongCua(dv({ vai: 'Người dẫn chuyện' }))).toBe('dan');
+  expect(giongCua(dv({ vai: 'Người dẫn chuyện', giong: 'Nữ điềm đạm' }))).toBe('ke');
+  expect(giongCua(dv({ vai: 'Người dẫn chuyện', giong: 'namtram' }))).toBe('namtram'); // mã giọng đặt tay thì giữ nguyên
+  expect(giongCua(dv({ vai: 'Chủ shop', giong: 'Nam trẻ' }))).toBe('namtre');
 });
 
 describe('Soát lời bằng nhận dạng giọng', () => {

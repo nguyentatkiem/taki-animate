@@ -12,6 +12,8 @@ export const GIONG: Record<string, HoSoGiong> = {
   namtram: { ten: 'Nam trầm ấm', mo: 'anh, chú, người dẫn chuyện nam', gioi: 'nam', cao: -6, toc: 0.97 },
   namgia: { ten: 'Nam lớn tuổi', mo: 'ông, cố vấn', gioi: 'nam', cao: -7, toc: 0.88 },
   trecon: { ten: 'Trẻ con', mo: 'bé trai, bé gái', gioi: 'tre', cao: 5, toc: 1.06 },
+  // Giọng kể chính của phim (Sếp chốt 15/12/2026: VieNeu Hải Đăng). Để cuối bảng để khi tách giọng trùng không ai bị đẩy sang vai này.
+  dan: { ten: 'Người dẫn chuyện', mo: 'giọng kể chính của phim', gioi: 'nam', cao: -5, toc: 1 },
 };
 export const TEN_GIONG: Record<string, string> = Object.fromEntries(Object.entries(GIONG).map(([k, v]) => [k, v.ten]));
 export const TEN_DONG_CO: Record<string, string> = { vieneu: 'VieNeu trên máy (giọng người, miễn phí)', may: 'Giọng của máy Mac (nghe thử)', http: 'Máy chủ giọng riêng', elevenlabs: 'ElevenLabs (trả phí)' };
@@ -43,7 +45,7 @@ export const VIENEU: Record<string, { mo: string; gioi: 'nam' | 'nu'; vung: stri
   'Quốc Tuấn': { mo: 'Nam · Bắc · Phong cách tự nhiên', gioi: 'nam', vung: 'Bắc' },
 };
 /** Giọng VieNeu mặc định cho từng vai giọng: ưu tiên giọng Bắc. Trẻ con dùng giọng nữ rồi nâng cao độ. */
-export const VIENEU_MAC_DINH: Record<string, string> = { ke: 'Ngọc Linh', nutre: 'Trúc Ly', nugia: 'Ngọc Huyền', namtre: 'Hải Đăng', namtram: 'Thiện Minh', namgia: 'Thanh Bình', trecon: 'Quỳnh Anh' };
+export const VIENEU_MAC_DINH: Record<string, string> = { dan: 'Hải Đăng', ke: 'Ngọc Linh', nutre: 'Trúc Ly', nugia: 'Ngọc Huyền', namtre: 'Quốc Tuấn', namtram: 'Thiện Minh', namgia: 'Thanh Bình', trecon: 'Quỳnh Anh' };
 /** Mã giọng thật đưa cho động cơ: VieNeu là "vai:tên giọng" để đổi giọng gán cho vai thì tiếng cũ tự hết hạn. */
 export const giongDoc = (p: TPhim, d: TDienVien) => { const g = giongCua(d); return dongCoCua(p) === 'vieneu' ? `${g}:${p.vieneu?.[g] ?? VIENEU_MAC_DINH[g]}` : g; };
 /** Tách mã giọng thành vai giọng và tên giọng của động cơ. */
@@ -64,6 +66,8 @@ const khongDau = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').repla
 export function giongCua(d: TDienVien): string {
   const g = d.giong ?? ''; if (g in GIONG) return g;
   const s = khongDau(g + ' '), tre = (d.cao ?? 1) < 0.8;
+  // Người dẫn chuyện (ghi ở lời tả giọng hoặc ở vai) dùng giọng kể chính, trừ khi lời tả nói rõ là giọng nữ hay trẻ con.
+  if (/(dan chuyen|ke chuyen|nguoi dan)/.test(s + ' ' + khongDau(d.vai ?? '')) && !/\b(nu|tre con|be)\b/.test(s)) return 'dan';
   if (/tre con|be trai|be gai|thieu nhi/.test(s) || (!g && tre)) return 'trecon';
   const gia = /\b(lon tuoi|gia|cu|ong|ba)\b/.test(s);
   if (/\bnam\b/.test(s)) return gia ? 'namgia' : /\b(tram|cham|am)\b/.test(s) ? 'namtram' : 'namtre';
