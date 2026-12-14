@@ -1,0 +1,719 @@
+{
+ "phienBan": 1,
+ "ten": "Vì sao bán 100 đơn mỗi ngày vẫn không có lãi",
+ "kho": "16:9",
+ "goi": "vien",
+ "dienVien": [
+  {
+   "id": "mai",
+   "ten": "Chị Mai",
+   "vai": "Chủ shop online",
+   "nhom": "Cửa hàng",
+   "ao": "#F97316",
+   "kieu": "ngang",
+   "pk": "kinh",
+   "diem": 8,
+   "giong": "Nữ ấm"
+  },
+  {
+   "id": "hung",
+   "ten": "Anh Hùng",
+   "vai": "Người dẫn chuyện",
+   "nhom": "Văn phòng",
+   "ao": "#1E40AF",
+   "kieu": "ngan",
+   "toc": "#1f2937",
+   "pk": "cavat",
+   "diem": 9,
+   "giong": "Nam trầm ấm"
+  },
+  {
+   "id": "linh",
+   "ten": "Bạn Linh",
+   "vai": "Nhân viên sale",
+   "nhom": "Cửa hàng",
+   "ao": "#16A34A",
+   "kieu": "bui",
+   "pk": "tai",
+   "toc": "#5b3a1e",
+   "diem": 7,
+   "giong": "Nữ trẻ sáng"
+  },
+  {
+   "id": "na",
+   "ten": "Chị Na",
+   "vai": "Kế toán",
+   "nhom": "Văn phòng",
+   "ao": "#DB2777",
+   "kieu": "dai",
+   "toc": "#111827",
+   "diem": 8,
+   "giong": "Nữ điềm đạm"
+  },
+  {
+   "id": "dung",
+   "ten": "Anh Dũng",
+   "vai": "Thủ kho",
+   "nhom": "Cửa hàng",
+   "ao": "#64748B",
+   "kieu": "dung",
+   "pk": "tapde",
+   "dang": 1.12,
+   "diem": 7,
+   "giong": "Nam khỏe"
+  },
+  {
+   "id": "minh",
+   "ten": "Bạn Minh",
+   "vai": "Chạy quảng cáo",
+   "nhom": "Văn phòng",
+   "ao": "#7C3AED",
+   "kieu": "xoan",
+   "pk": "kinh",
+   "toc": "#3f2a14",
+   "diem": 8,
+   "giong": "Nam trẻ"
+  },
+  {
+   "id": "tam",
+   "ten": "Chú Tâm",
+   "vai": "Khách quen",
+   "nhom": "Khách",
+   "ao": "#0D9488",
+   "kieu": "hoi",
+   "toc": "#9ca3af",
+   "da": "#EDB88B",
+   "rau": 1,
+   "diem": 7,
+   "giong": "Nam lớn tuổi"
+  },
+  {
+   "id": "hoa",
+   "ten": "Cô Hoa",
+   "vai": "Khách mua sỉ",
+   "nhom": "Khách",
+   "ao": "#B45309",
+   "kieu": "bui",
+   "pk": "non",
+   "toc": "#44403c",
+   "da": "#EDB88B",
+   "diem": 6,
+   "giong": "Nữ lớn tuổi"
+  },
+  {
+   "id": "sau",
+   "ten": "Anh Sáu",
+   "vai": "Shipper",
+   "nhom": "Khách",
+   "ao": "#EA580C",
+   "kieu": "ngan",
+   "pk": "mu",
+   "diem": 8,
+   "giong": "Nam nhanh"
+  },
+  {
+   "id": "thao",
+   "ten": "Bạn Thảo",
+   "vai": "Chăm sóc khách",
+   "nhom": "Cửa hàng",
+   "ao": "#0EA5E9",
+   "kieu": "ngang",
+   "pk": "tai",
+   "toc": "#7c2d12",
+   "diem": 7,
+   "giong": "Nữ nhẹ"
+  },
+  {
+   "id": "phuc",
+   "ten": "Ông Phúc",
+   "vai": "Cố vấn",
+   "nhom": "Văn phòng",
+   "ao": "#334155",
+   "kieu": "hoi",
+   "toc": "#e5e7eb",
+   "pk": "cavat",
+   "rau": 1,
+   "da": "#F0C6A0",
+   "diem": 9,
+   "giong": "Nam trầm chậm"
+  },
+  {
+   "id": "bi",
+   "ten": "Bé Bi",
+   "vai": "Con chị Mai",
+   "nhom": "Khách",
+   "ao": "#FACC15",
+   "kieu": "dung",
+   "cao": 0.72,
+   "diem": 6,
+   "giong": "Trẻ em"
+  }
+ ],
+ "canh": [
+  {
+   "ten": "Câu móc",
+   "dai": 4.6,
+   "bc": "studio",
+   "mau": "Câu hỏi mở đầu",
+   "chu": [
+    {
+     "k": "td",
+     "t": "100 ĐƠN, 0 ĐỒNG LÃI?"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "ngac",
+     "tay": "gio",
+     "h": 1,
+     "dt": "nhay"
+    }
+   ],
+   "dv": [
+    {
+     "id": "tien",
+     "x": 0.2,
+     "y": 0.5,
+     "s": 1.1
+    },
+    {
+     "id": "gio",
+     "x": 0.82,
+     "y": 0.52,
+     "s": 1.1
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "ngạc nhiên",
+     "Bán một trăm đơn mỗi ngày mà vẫn *không có lãi*?"
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Chị Mai và cửa hàng",
+   "dai": 5.2,
+   "bc": "shop",
+   "mau": "Hai người đối thoại",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Cửa hàng chị Mai"
+    }
+   ],
+   "nv": [
+    {
+     "id": "mai",
+     "x": 0.36,
+     "mat": "vui",
+     "tay": "hong",
+     "h": 1
+    },
+    {
+     "id": "linh",
+     "x": 0.62,
+     "mat": "vui",
+     "tay": "so",
+     "h": -1,
+     "vao": "phai"
+    }
+   ],
+   "dv": [
+    {
+     "id": "hop",
+     "x": 0.84,
+     "y": 0.74,
+     "s": 0.9
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "điềm đạm",
+     "Chị Mai chốt đều *một trăm đơn* mỗi ngày."
+    ],
+    [
+     "linh",
+     "vui",
+     "Hôm nay lại kín đơn rồi chị ơi!"
+    ]
+   ],
+   "cam": "Lia ngang phải"
+  },
+  {
+   "ten": "Mở sổ cuối tháng",
+   "dai": 5.4,
+   "bc": "shop",
+   "mau": "Ảnh thật dán kẹp",
+   "chu": [
+    {
+     "k": "td",
+     "t": "CUỐI THÁNG"
+    }
+   ],
+   "nv": [
+    {
+     "id": "mai",
+     "x": 0.24,
+     "mat": "lo",
+     "tay": "so",
+     "h": 1
+    },
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1,
+     "vao": "phai",
+     "dt": "gat"
+    }
+   ],
+   "dv": [
+    {
+     "id": "bieudo",
+     "x": 0.39,
+     "y": 0.52,
+     "s": 1
+    }
+   ],
+   "anh": {
+    "chu": "Sổ thu chi viết tay",
+    "gp": "CC BY-SA"
+   },
+   "loi": [
+    [
+     "hung",
+     "điềm đạm",
+     "Cuối tháng chị mở sổ ra xem."
+    ],
+    [
+     "mai",
+     "lo lắng",
+     "Đơn thì nhiều, mà *lãi* không thấy đâu."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Khoản một: phí sàn",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Số liệu lớn",
+   "chu": [
+    {
+     "k": "td",
+     "t": "KHOẢN 1 · PHÍ SÀN"
+    }
+   ],
+   "nv": [
+    {
+     "id": "na",
+     "x": 0.7,
+     "mat": "noi",
+     "tay": "chi",
+     "h": -1,
+     "vao": "phai"
+    }
+   ],
+   "dv": [
+    {
+     "id": "tag",
+     "x": 0.28,
+     "y": 0.5,
+     "s": 1.4
+    },
+    {
+     "id": "mt",
+     "x": 0.46,
+     "y": 0.56,
+     "s": 1
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "na",
+     "rõ ràng",
+     "Mỗi đơn đều bị trừ *phí sàn* trước khi tiền về."
+    ]
+   ],
+   "cam": "Lùi ra chậm"
+  },
+  {
+   "ten": "Khoản hai: hoàn hàng",
+   "dai": 5.6,
+   "bc": "kho",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "td",
+     "t": "KHOẢN 2 · HOÀN HÀNG"
+    }
+   ],
+   "nv": [
+    {
+     "id": "dung",
+     "x": 0.5,
+     "mat": "buon",
+     "tay": "hong",
+     "h": 1
+    }
+   ],
+   "dv": [
+    {
+     "id": "hop",
+     "x": 0.22,
+     "y": 0.76,
+     "s": 1
+    },
+    {
+     "id": "hop",
+     "x": 0.32,
+     "y": 0.8,
+     "s": 0.8
+    },
+    {
+     "id": "xe",
+     "x": 0.8,
+     "y": 0.74,
+     "s": 1.3
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "điềm đạm",
+     "Đơn hoàn về thì mất *phí ship hai chiều* và cả công đóng gói."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Khoản ba: quảng cáo",
+   "dai": 5.4,
+   "bc": "vanphong",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "td",
+     "t": "KHOẢN 3 · QUẢNG CÁO"
+    }
+   ],
+   "nv": [
+    {
+     "id": "minh",
+     "x": 0.4,
+     "mat": "ngac",
+     "tay": "buong",
+     "h": 1,
+     "vao": "trai"
+    }
+   ],
+   "dv": [
+    {
+     "id": "loa",
+     "x": 0.16,
+     "y": 0.5,
+     "s": 1.1
+    },
+    {
+     "id": "xu",
+     "x": 0.58,
+     "y": 0.4,
+     "s": 0.7
+    },
+    {
+     "id": "xu",
+     "x": 0.64,
+     "y": 0.52,
+     "s": 0.6
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "minh",
+     "ngạc nhiên",
+     "Tiền quảng cáo phải chia lên *từng đơn* mới thấy thật."
+    ]
+   ],
+   "cam": "Zoom nhanh vào mặt"
+  },
+  {
+   "ten": "Cộng lại",
+   "dai": 5.2,
+   "bc": "studio",
+   "mau": "Sơ đồ dòng chảy",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Doanh thu trừ ba khoản"
+    }
+   ],
+   "nv": [
+    {
+     "id": "mai",
+     "x": 0.22,
+     "mat": "ngac",
+     "tay": "buong",
+     "h": 1
+    },
+    {
+     "id": "na",
+     "x": 0.78,
+     "mat": "noi",
+     "tay": "chi",
+     "h": -1,
+     "dt": "gat"
+    }
+   ],
+   "dv": [
+    {
+     "id": "pheu",
+     "x": 0.5,
+     "y": 0.46,
+     "s": 1.6
+    },
+    {
+     "id": "tien",
+     "x": 0.5,
+     "y": 0.74,
+     "s": 0.8
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "na",
+     "rõ ràng",
+     "Cộng ba khoản lại, *lãi thật* mỏng hơn chị nghĩ."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Cách tính lãi một đơn",
+   "dai": 6,
+   "bc": "studio",
+   "mau": "Bảng lãi lỗ",
+   "chu": [
+    {
+     "k": "td",
+     "t": "LÃI MỘT ĐƠN = ?"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.76,
+     "mat": "noi",
+     "tay": "chi",
+     "h": -1
+    }
+   ],
+   "dv": [
+    {
+     "id": "mt",
+     "x": 0.2,
+     "y": 0.54,
+     "s": 1.3
+    },
+    {
+     "id": "so",
+     "x": 0.4,
+     "y": 0.56,
+     "s": 1.2
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "điềm đạm",
+     "Lấy giá bán trừ giá vốn, phí sàn, phí ship, quảng cáo và *hoàn hàng*."
+    ]
+   ],
+   "cam": "Đứng yên"
+  },
+  {
+   "ten": "Lập bảng tính",
+   "dai": 5.4,
+   "bc": "vanphong",
+   "mau": "Ảnh thật dán kẹp",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Bảng tính lãi từng món"
+    }
+   ],
+   "nv": [
+    {
+     "id": "na",
+     "x": 0.3,
+     "mat": "vui",
+     "tay": "so",
+     "h": 1
+    }
+   ],
+   "dv": [
+    {
+     "id": "laptop",
+     "x": 0.52,
+     "y": 0.62,
+     "s": 1.2
+    }
+   ],
+   "anh": {
+    "chu": "Bảng tính mẫu",
+    "gp": "tự chụp"
+   },
+   "loi": [
+    [
+     "hung",
+     "điềm đạm",
+     "Chị Mai lập bảng tính lãi cho *từng sản phẩm*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Sửa từng món",
+   "dai": 5.4,
+   "bc": "shop",
+   "mau": "Hai người đối thoại",
+   "chu": [],
+   "nv": [
+    {
+     "id": "mai",
+     "x": 0.34,
+     "mat": "nghi",
+     "tay": "khoanh",
+     "h": 1
+    },
+    {
+     "id": "linh",
+     "x": 0.62,
+     "mat": "noi",
+     "tay": "gio",
+     "h": -1,
+     "dt": "gat"
+    }
+   ],
+   "dv": [
+    {
+     "id": "tag",
+     "x": 0.84,
+     "y": 0.5,
+     "s": 1
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "mai",
+     "quyết đoán",
+     "Món nào lỗ thì *sửa giá* hoặc ngừng chạy quảng cáo."
+    ],
+    [
+     "linh",
+     "nhanh nhẹn",
+     "Em sửa ngay ba món đầu tiên."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Bài học",
+   "dai": 5.6,
+   "bc": "pho",
+   "mau": "Thẻ tiêu đề",
+   "chu": [
+    {
+     "k": "td",
+     "t": "TỈNH TRƯỚC, TIỀN SAU"
+    }
+   ],
+   "nv": [
+    {
+     "id": "mai",
+     "x": 0.34,
+     "mat": "cuoi",
+     "tay": "gio",
+     "h": 1,
+     "dt": "nhay"
+    },
+    {
+     "id": "hung",
+     "x": 0.64,
+     "mat": "vui",
+     "tay": "hong",
+     "h": -1
+    }
+   ],
+   "dv": [
+    {
+     "id": "den",
+     "x": 0.5,
+     "y": 0.3,
+     "s": 0.9
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "chắc chắn",
+     "Tính lãi trên từng đơn *trước khi* tăng số đơn."
+    ]
+   ],
+   "cam": "Nghiêng theo nhân vật"
+  },
+  {
+   "ten": "Kết",
+   "dai": 4.4,
+   "bc": "studio",
+   "mau": "Cảnh kết",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Nguồn: xem phần mô tả"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "vui",
+     "tay": "gio",
+     "h": 1,
+     "dt": "vay"
+    }
+   ],
+   "dv": [
+    {
+     "id": "loa",
+     "x": 0.22,
+     "y": 0.5,
+     "s": 1.1
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "thân thiện",
+     "Theo dõi kênh để xem *bài học tiếp theo*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  }
+ ]
+}

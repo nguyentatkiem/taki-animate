@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.local
+next-env.d.ts
+du-lieu/phim/ban-lam-viec.json
+tsconfig.tsbuildinfo
+# Sản phẩm sinh ra khi chạy, không đưa vào lịch sử mã
+du-lieu/tieng/
+du-lieu/xuat/
+du-lieu/day-chuyen/
+du-lieu/phong-cach/

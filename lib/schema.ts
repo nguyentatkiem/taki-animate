@@ -1,0 +1,79 @@
+// Cấu trúc tệp phim. Mọi thứ đi vào phim (người sửa, AI sửa, tệp nạp) đều phải qua kiemPhim().
+import { z } from 'zod';
+import { KHO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
+import { NHAC, TEN_DONG_CO } from './tieng';
+import { CACH_KE, HO_FONT, TEN_BONG, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
+
+const mau = z.string().regex(/^#[0-9a-fA-F]{3,8}$/, 'màu phải dạng #RRGGBB');
+const ma = z.string().regex(/^[a-z0-9_-]{1,32}$/, 'mã chỉ gồm chữ thường, số, gạch');
+const trong = (tap: Record<string, unknown>, ten: string) => z.string().refine(v => v in tap, { error: i => `${ten} "${i.input}" không có trong kho` });
+
+const mau6 = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'màu phải dạng #RRGGBB');
+/** Tùy biến đè lên gói phong cách. Trường nào bỏ trống thì lấy theo gói. */
+export const TuyBien = z.object({
+  day: z.number().min(0).max(5), rung: z.number().min(0).max(1), to: trong(TEN_TO, 'kiểu tô'), giay: trong(TEN_GIAY, 'nền giấy'), bong: trong(TEN_BONG, 'kiểu bóng'), net: mau6,
+  t1: mau6, t2: mau6, dat: mau6, go: mau6, n1: mau6, n2: mau6, sang: mau6,
+  xam: z.number().min(0).max(1), nau: z.number().min(0).max(1), baoHoa: z.number().min(0).max(2), doSang: z.number().min(0.5).max(1.5),
+  chu1: mau6, chu2: mau6, nhan: mau6, font: trong(HO_FONT, 'font chữ'), kieuTD: trong(TEN_KIEU_TD, 'kiểu tiêu đề'), phuDe: trong(TEN_PHU_DE, 'kiểu phụ đề'),
+}).partial().strict();
+export const DienVien = z.object({
+  id: ma, ten: z.string().min(1).max(40), vai: z.string().max(80).default(''), nhom: z.string().default('Cửa hàng'),
+  ao: mau, quan: mau.optional(), toc: mau.optional(), da: mau.optional(),
+  kieu: trong(KHO.toc, 'kiểu tóc').optional(), pk: trong(KHO.tenPhuKien, 'phụ kiện').optional(),
+  rau: z.union([z.number(), z.boolean()]).optional(), dang: z.number().min(0.7).max(1.4).optional(), cao: z.number().min(0.5).max(1.3).optional(),
+  diem: z.number().optional(), giong: z.string().optional(),
+  phuc: trong(TEN_PHUC, 'trang phục').optional(), mauPk: mau.optional(), mo: z.string().max(200).optional(), dauHieu: z.array(z.string().min(1).max(40)).max(3).optional(),
+  bang: z.object({ giong: z.number().min(0).max(4), dauHieu: z.number().min(0).max(2), hinh: z.number().min(0).max(2), ro: z.number().min(0).max(2), nhanXet: z.string().max(300).default(''), nguon: z.string().max(40).default('') }).optional(),
+});
+export const VaiTrongCanh = z.object({
+  id: ma, x: z.number().min(-0.2).max(1.2), mat: trong(KHO.netMat, 'nét mặt').default('vui'), tay: trong(KHO.tenTay, 'tư thế tay').default('buong'),
+  h: z.union([z.literal(1), z.literal(-1)]).default(1), vao: trong(TEN_VAO, 'động tác vào').optional(), dt: trong(TEN_DT, 'động tác').optional(), cam: trong(KHO.doVat, 'đồ vật cầm tay').optional(),
+});
+export const DoVatTrongCanh = z.object({ id: trong(KHO.doVat, 'đồ vật'), x: z.number().min(0).max(1), y: z.number().min(0).max(1), s: z.number().min(0.3).max(2.5).default(1) });
+export const Chu = z.object({ k: z.enum(['td', 'nh']), t: z.string().min(1).max(60) });
+/** Một câu đã lồng tiếng: khóa của tệp tiếng, giây bắt đầu trong cảnh, độ dài, đường bao âm lượng (mỗi chữ số là một nấc 0 đến 9, 20 nấc mỗi giây). */
+export const Tieng = z.object({ k: z.string().regex(/^[0-9a-f]{16}$/), bd: z.number().min(0).max(40), dai: z.number().min(0.05).max(40), bien: z.string().regex(/^[0-9]*$/).max(900) });
+export const TEN_HINH: Record<string, string> = { the: 'Thẻ chữ lớn', so: 'Số liệu lớn', ds: 'Bảng xếp hạng', liet: 'Danh sách', lai: 'Bảng lãi lỗ', moc: 'Dòng thời gian', buoc: 'Sơ đồ các bước', pheu: 'Phễu', trich: 'Trích dẫn', sosanh: 'Trước và sau', chuthich: 'Chú thích đánh số', thao: 'Tháo rời bộ phận', lup: 'Phóng to chi tiết', bando: 'Bản đồ có đường đi', anhto: 'Ảnh thật toàn màn', dong: 'Đám đông' };
+/** Hình thông tin của cảnh. muc: các mục (t = chữ, v = số hoặc mốc). vat: đồ vật được chú thích. dong: đám đông vẽ theo diễn viên nv. */
+export const Hinh = z.object({ k: trong(TEN_HINH, 'kiểu hình'), td: z.string().max(40).optional(), muc: z.array(z.object({ t: z.string().min(1).max(70), v: z.string().max(18).optional() })).max(6).default([]), vat: trong(KHO.doVat, 'đồ vật').optional(), nv: ma.optional() });
+export const Loi = z.tuple([ma, z.string().max(30), z.string().min(1).max(200)]);
+export const Canh = z.object({
+  ten: z.string().min(1).max(60), dai: z.number().min(1.5).max(40), bc: trong(KHO.boiCanh, 'bối cảnh'), mau: z.string().default('Một người dẫn chuyện'),
+  chu: z.array(Chu).max(2).default([]), nv: z.array(VaiTrongCanh).max(3), dv: z.array(DoVatTrongCanh).max(6).default([]),
+  anh: z.object({ chu: z.string().max(60), gp: z.string().max(30) }).nullable().default(null),
+  loi: z.array(Loi).max(4), cam: z.string().default('Đẩy vào chậm'),
+  gio: trong(TEN_GIO, 'giờ trong cảnh').optional(), chuyen: z.string().refine(v => KHO.chuyenCanh.includes(v), { error: 'kiểu chuyển cảnh không có trong kho' }).optional(),
+  tieng: z.array(Tieng).max(4).optional(), hinh: Hinh.optional(),
+});
+export const Phim = z.object({
+  phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
+  goi: z.string().refine(v => KHO.goi.some(g => g.k === v), { error: 'gói phong cách không có trong kho' }).default('vien'),
+  kieuNV: trong(TEN_KIEU_NV, 'kiểu vẽ nhân vật').default('chibi'), tuy: TuyBien.optional(), cachKe: trong(CACH_KE, 'cách kể').default('kinhdoanh'),
+  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(),
+  dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(60),
+}).superRefine((p, ctx) => {
+  const co = new Set(p.dienVien.map(d => d.id));
+  if (co.size !== p.dienVien.length) ctx.addIssue({ code: 'custom', path: ['dienVien'], message: 'hai diễn viên trùng mã' });
+  p.canh.forEach((c, i) => {
+    c.nv.forEach((n, j) => { if (!co.has(n.id)) ctx.addIssue({ code: 'custom', path: ['canh', i, 'nv', j, 'id'], message: `vai "${n.id}" không có trong đoàn diễn viên` }); });
+    c.loi.forEach((l, j) => { if (!co.has(l[0])) ctx.addIssue({ code: 'custom', path: ['canh', i, 'loi', j, 0], message: `người nói "${l[0]}" không có trong đoàn diễn viên` }); });
+  });
+});
+export type TPhim = z.infer<typeof Phim>;
+export type TCanh = z.infer<typeof Canh>;
+export type TDienVien = z.infer<typeof DienVien>;
+export type TVai = z.infer<typeof VaiTrongCanh>;
+
+export type KetQuaKiem = { ok: true; phim: TPhim } | { ok: false; loi: string[] };
+export function kiemPhim(duLieu: unknown): KetQuaKiem {
+  const r = Phim.safeParse(duLieu);
+  if (r.success) return { ok: true, phim: r.data };
+  return { ok: false, loi: r.error.issues.slice(0, 12).map(i => `${i.path.join('.') || 'phim'}: ${i.message}`) };
+}
+export const tongGiay = (p: TPhim) => p.canh.reduce((a, c) => a + c.dai, 0);
+export const batDau = (p: TPhim, i: number) => p.canh.slice(0, i).reduce((a, c) => a + c.dai, 0);
+export const demTieng = (s: string) => s.replace(/\*/g, '').trim().split(/\s+/).filter(Boolean).length;
+
+/** Gói phong cách người dùng tự lưu: gói gốc + tùy biến + cách kể + kiểu vẽ nhân vật, đặt tên để áp lại cho phim khác. */
+export const GoiRieng = z.object({ ten: z.string().min(1).max(40), goi: Phim.shape.goi, tuy: TuyBien.optional(), cachKe: Phim.shape.cachKe, kieuNV: Phim.shape.kieuNV });
+export type TGoiRieng = z.infer<typeof GoiRieng>;

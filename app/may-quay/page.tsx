@@ -1,0 +1,42 @@
+'use client';
+// Trang máy quay của dây chuyền: trình duyệt không giao diện mở trang này để chụp ảnh từng cảnh và xuất MP4
+// bằng đúng bộ vẽ của khung xem trước. Người không cần mở trang này.
+import { useEffect, useState } from 'react';
+import { veKhung } from '@/lib/engine/khung';
+import { HO_FONT } from '@/lib/phongcach';
+import { batDau, type TPhim } from '@/lib/schema';
+import { chupKhung, coXuat, xuatMP4 } from '@/lib/xuat-khach';
+
+type CuaSo = Window & { SAN_SANG?: boolean; LOI?: string; quay?: () => Promise<unknown> };
+const tien = (k: number, chu: string) => console.log(`TIEN ${k.toFixed(3)} ${chu}`);
+
+export default function MayQuay() {
+  const [chu, datChu] = useState('Đang nạp phim');
+  useEffect(() => {
+    const w = window as CuaSo, id = new URLSearchParams(location.search).get('viec') ?? '';
+    (async () => {
+      const r = await fetch(`/api/day-chuyen?id=${id}&tep=phim.json`); if (!r.ok) throw new Error('Không nạp được phim của việc ' + id);
+      const p = (await r.json()) as TPhim;
+      await Promise.all(Object.values(HO_FONT).flatMap(f => [400, 700, 800].map(d => document.fonts.load(`${d} 20px ${f}`, 'Tiếng Việt ắ').catch(() => null)))); await document.fonts.ready;
+      const gui = (ten: string, b: Blob) => fetch(`/api/day-chuyen?viec=anh&id=${id}&ten=${ten}`, { method: 'POST', body: b }).then(r => { if (!r.ok) throw new Error('Gửi ảnh lỗi'); });
+      w.quay = async () => {
+        const [W, H] = coXuat(p, 720), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')!;
+        const cot = p.kho === '9:16' ? 6 : p.kho === '1:1' ? 5 : 4, o = 400, oh = Math.round(o * H / W), hang = Math.ceil(p.canh.length / cot);
+        const b = document.createElement('canvas'); b.width = cot * o; b.height = hang * oh; const bx = b.getContext('2d')!; bx.fillStyle = '#111'; bx.fillRect(0, 0, b.width, b.height);
+        for (let i = 0; i < p.canh.length; i++) {
+          veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.7, W, H, { dong: true, phuDe: true });
+          await gui(`canh-${String(i + 1).padStart(2, '0')}.png`, chupKhung(c, 'image/png'));
+          const cx = (i % cot) * o, cy = Math.floor(i / cot) * oh; bx.drawImage(c, cx, cy, o, oh);
+          bx.fillStyle = 'rgba(0,0,0,.75)'; bx.fillRect(cx, cy, 92, 28); bx.fillStyle = '#fff'; bx.font = '700 18px Montserrat'; bx.fillText(`Cảnh ${i + 1}`, cx + 8, cy + 20);
+          bx.strokeStyle = '#111'; bx.lineWidth = 2; bx.strokeRect(cx, cy, o, oh);
+          tien(0.15 * (i + 1) / p.canh.length, `Chụp ảnh cảnh ${i + 1} trên ${p.canh.length}`);
+        }
+        await gui('bang.jpg', chupKhung(b, 'image/jpeg', 0.85));
+        const mp4 = await xuatMP4(p, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(0.15 + k * 0.85, chu); datChu(chu); } });
+        return { soAnh: p.canh.length, mp4 };
+      };
+      datChu(`Sẵn sàng quay "${p.ten}"`); w.SAN_SANG = true;
+    })().catch(e => { w.LOI = (e as Error).message; datChu('Lỗi: ' + w.LOI); });
+  }, []);
+  return <main style={{ padding: 24, fontFamily: 'Montserrat' }}>Máy quay dây chuyền · {chu}</main>;
+}

@@ -1,0 +1,75 @@
+// Khung xương 14 khớp và diễn xuất. Tư thế là một bảng góc khớp; động tác là hàm (giây) -> tư thế.
+// Vì mọi kiểu vẽ đều "mặc da" lên cùng bộ khớp này, một động tác viết một lần dùng cho mọi kiểu vẽ.
+export interface TuThe {
+  dx: number; dy: number; nghieng: number; xoay: number; // gốc: dời ngang, nhấc lên, ngả cả người (độ), lật ngang (1 đến -1)
+  than: number; dau: number; dauY: number;                // nghiêng thân, nghiêng đầu (độ), hạ đầu
+  vaiT: number; khuyuT: number; vaiP: number; khuyuP: number; // tay trái, tay phải trên màn hình (độ, 0 là buông thẳng xuống)
+  hangT: number; goiT: number; hangP: number; goiP: number;   // chân trái, chân phải
+}
+export interface TiLe { dauR: number; vaiY: number; hongY: number; vaiRong: number; hongRong: number; coDai: number; tay: [number, number]; chan: [number, number] }
+export type Diem = [number, number];
+export interface Khop { dau: Diem; co: Diem; than: Diem; hong: Diem; vaiT: Diem; vaiP: Diem; khuyuT: Diem; khuyuP: Diem; coTayT: Diem; coTayP: Diem; hangT: Diem; hangP: Diem; goiT: Diem; goiP: Diem; coChanT: Diem; coChanP: Diem }
+export const TEN_KHOP = ['dau', 'co', 'than', 'hong', 'vaiT', 'vaiP', 'khuyuT', 'khuyuP', 'coTayT', 'coTayP', 'goiT', 'goiP', 'coChanT', 'coChanP'] as const;
+export const DAT = 150; // mặt đất trong hệ toạ độ nhân vật 100 x 160
+
+export const DUNG: TuThe = { dx: 0, dy: 0, nghieng: 0, xoay: 1, than: 0, dau: 0, dauY: 0, vaiT: -12, khuyuT: 6, vaiP: 12, khuyuP: -6, hangT: 0, goiT: 0, hangP: 0, goiP: 0 };
+/** 7 tư thế tay. */
+export const TAY: Record<string, Partial<TuThe>> = {
+  buong: {}, hong: { vaiT: -52, khuyuT: 112, vaiP: 52, khuyuP: -112 }, chi: { vaiP: 100, khuyuP: -8 }, gio: { vaiP: 155, khuyuP: 12 },
+  so: { vaiT: -24, khuyuT: 96, vaiP: 24, khuyuP: -96 }, khoanh: { vaiT: -18, khuyuT: 112, vaiP: 18, khuyuP: -112 }, vay: { vaiP: 150, khuyuP: 20 },
+};
+const KHOA = Object.keys(DUNG) as (keyof TuThe)[];
+export const tron = (a: TuThe, b: TuThe, k: number): TuThe => { const r = {} as TuThe, q = Math.max(0, Math.min(1, k)); for (const x of KHOA) r[x] = a[x] + (b[x] - a[x]) * q; return r; };
+const sin = Math.sin, abs = Math.abs;
+/** 12 động tác. Nhận tư thế nền (đã gồm tư thế tay) và giây, trả tư thế tại giây đó. */
+export const DONG_TAC: Record<string, (n: TuThe, t: number) => TuThe> = {
+  tho: (n, t) => ({ ...n, dy: sin(t * 3) * 0.7 }),
+  di: (n, t) => { const s = sin(t * 9); return { ...n, hangT: 24 * s, hangP: -24 * s, goiT: -20 * Math.max(0, s), goiP: 20 * Math.max(0, -s), vaiT: n.vaiT - 14 * s, vaiP: n.vaiP - 14 * s, dy: -abs(s) * 1.6 }; },
+  chay: (n, t) => { const s = sin(t * 14); return { ...n, than: 7, hangT: 38 * s, hangP: -38 * s, goiT: -45 * Math.max(0, s), goiP: 45 * Math.max(0, -s), vaiT: -28 - 34 * s, khuyuT: 78, vaiP: 28 - 34 * s, khuyuP: -78, dy: -abs(s) * 3.2 }; },
+  noi: (n, t) => ({ ...n, dau: sin(t * 2.3) * 2.2, dauY: sin(t * 5) * 0.5, dy: sin(t * 3) * 0.6, vaiP: n.vaiP + (n.vaiP < 30 ? 7 + sin(t * 3.1) * 7 : 0), khuyuP: n.khuyuP + (n.vaiP < 30 ? -18 - sin(t * 3.1) * 14 : 0) }),
+  gat: (n, t) => ({ ...n, dauY: (sin(t * 7) + 1) * 1.9, dau: sin(t * 3.5) * 1.5 }),
+  lac: (n, t) => ({ ...n, dau: sin(t * 8) * 9 }),
+  quay: (n, t) => ({ ...n, xoay: Math.cos(t * 2.4) }),
+  ngoi: n => ({ ...n, hangT: -66, goiT: 66, hangP: 66, goiP: -66 }),
+  cui: (n, t) => { const p = (sin(t * 2.6 - 1.57) + 1) / 2; return { ...n, than: 16 * p, dau: 12 * p, dauY: 6 * p }; },
+  nga: (n, t) => { const k = Math.min(1, t / 0.55), e = k * k; return { ...n, nghieng: 84 * e, vaiT: n.vaiT - 120 * e, vaiP: n.vaiP + 120 * e, hangT: -14 * e, hangP: 14 * e }; },
+  nhay: (n, t) => { const s = abs(sin(t * 6)), d = 1 - s; return { ...n, dy: -s * 15, vaiT: n.vaiT - 118 * s, vaiP: n.vaiP + 118 * s, hangT: -12 * d, goiT: 24 * d, hangP: 12 * d, goiP: -24 * d }; },
+  vay: (n, t) => ({ ...n, vaiP: 150, khuyuP: 18 + sin(t * 11) * 28, dy: sin(t * 3) * 0.6 }),
+};
+const rad = (d: number) => d * Math.PI / 180, huong = (d: number, l: number): Diem => [sin(rad(d)) * l, Math.cos(rad(d)) * l], cong = (a: Diem, b: Diem): Diem => [a[0] + b[0], a[1] + b[1]];
+/** Tính vị trí 14 khớp (và hai ổ háng) từ tư thế. Chân thấp nhất luôn chạm đất; nhảy và ngả người do lớp vẽ áp sau. */
+export function tinhKhop(p: TuThe, tl: TiLe): Khop {
+  const U: Diem = [sin(rad(p.than)), -Math.cos(rad(p.than))], R: Diem = [Math.cos(rad(p.than)), sin(rad(p.than))], nhan = (v: Diem, k: number): Diem => [v[0] * k, v[1] * k];
+  const hong: Diem = [50, tl.hongY], than = cong(hong, nhan(U, tl.hongY - tl.vaiY)), co = cong(than, nhan(U, tl.coDai)), dau = cong(cong(co, nhan(U, tl.dauR * 0.85)), [0, p.dauY]);
+  const vaiT = cong(than, nhan(R, -tl.vaiRong)), vaiP = cong(than, nhan(R, tl.vaiRong)), hangT: Diem = [50 - tl.hongRong, tl.hongY], hangP: Diem = [50 + tl.hongRong, tl.hongY];
+  const khuyuT = cong(vaiT, huong(p.vaiT, tl.tay[0])), khuyuP = cong(vaiP, huong(p.vaiP, tl.tay[0])), coTayT = cong(khuyuT, huong(p.vaiT + p.khuyuT, tl.tay[1])), coTayP = cong(khuyuP, huong(p.vaiP + p.khuyuP, tl.tay[1]));
+  const goiT = cong(hangT, huong(p.hangT, tl.chan[0])), goiP = cong(hangP, huong(p.hangP, tl.chan[0])), coChanT = cong(goiT, huong(p.hangT + p.goiT, tl.chan[1])), coChanP = cong(goiP, huong(p.hangP + p.goiP, tl.chan[1]));
+  const k: Khop = { dau, co, than, hong, vaiT, vaiP, khuyuT, khuyuP, coTayT, coTayP, hangT, hangP, goiT, goiP, coChanT, coChanP };
+  const ha = DAT - Math.max(coChanT[1], coChanP[1]);
+  for (const x of Object.values(k) as Diem[]) x[1] += ha;
+  return k;
+}
+/** 6 khẩu hình. Đã lồng tiếng (có mo = độ to của tiếng lúc này, 0 đến 1): tiếng nhỏ thì ngậm miệng, tiếng to thì mở theo nguyên âm của tiếng đang đọc.
+ * Chưa lồng tiếng: khớp theo nguyên âm của từng tiếng trong câu, chia đều theo thời lượng câu. */
+export type KhauHinh = 'A' | 'E' | 'O' | 'U' | 'M' | 'nghi';
+export function khauHinh(cau: string, tiLe: number, mo?: number): KhauHinh {
+  const tieng = cau.replace(/\*/g, '').trim().split(/\s+/).filter(Boolean); if (!tieng.length) return 'nghi';
+  const buoc = Math.floor(Math.max(0, Math.min(0.999, tiLe)) * tieng.length * 2);
+  if (mo !== undefined) { if (mo < 0.24) return 'M'; } else if (buoc % 2) return 'M';
+  const s = tieng[buoc >> 1].normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+  const h: KhauHinh = /a/.test(s) ? 'A' : /o/.test(s) ? 'O' : /u/.test(s) ? 'U' : /[eiy]/.test(s) ? 'E' : 'M';
+  return mo !== undefined && mo < 0.5 && h === 'A' ? 'E' : h; // tiếng vừa phải thì miệng mở hẹp hơn
+}
+export const chopMat = (t: number, hat: number) => (t + hat * 1.37) % 3.3 < 0.12;
+
+export interface VaiDien { x: number; mat: string; tay: string; vao?: string; dt?: string }
+export interface KetQuaDien { tuThe: TuThe; mat: string; mieng: KhauHinh; nham: boolean; x: number }
+/** Diễn xuất của một vai tại giây lt của cảnh. lt = null là tư thế tĩnh lúc dựng. Đi vào xong tự trộn sang động tác chính trong 0,2 giây. */
+export function dienXuat(n: VaiDien, lt: number | null, o: { noi?: { cau: string; tiLe: number; mo?: number } | null; hat?: number } = {}): KetQuaDien {
+  const nen: TuThe = { ...DUNG, ...(TAY[n.tay] ?? {}) };
+  if (lt === null) return { tuThe: nen, mat: n.mat, mieng: 'nghi', nham: false, x: n.x };
+  const chinh = (DONG_TAC[n.dt ?? (o.noi ? 'noi' : 'tho')] ?? DONG_TAC.tho)(nen, lt), vao = n.vao ?? 'san';
+  let tuThe = chinh, x = n.x;
+  if (vao !== 'san' && lt < 1.1) { const tu = vao === 'trai' ? -0.15 : 1.15; x = lt < 0.9 ? tu + (n.x - tu) * (lt / 0.9) : n.x; tuThe = tron(DONG_TAC.di(nen, lt), chinh, (lt - 0.9) / 0.2); }
+  return { tuThe, mat: n.mat, mieng: o.noi ? khauHinh(o.noi.cau, o.noi.tiLe, o.noi.mo) : 'nghi', nham: chopMat(lt, o.hat ?? 0), x };
+}

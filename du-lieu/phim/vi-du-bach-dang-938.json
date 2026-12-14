@@ -1,0 +1,1013 @@
+{
+ "phienBan": 1,
+ "ten": "Bạch Đằng 938: Cọc gỗ nhấn chìm quân Nam Hán",
+ "kho": "16:9",
+ "goi": "giaydo",
+ "kieuNV": "chibi",
+ "cachKe": "taihien",
+ "nhac": "kinhdoanh",
+ "dienVien": [
+  {
+   "id": "mai",
+   "ten": "Chị Mai",
+   "vai": "Chủ shop online",
+   "nhom": "Cửa hàng",
+   "ao": "#F97316",
+   "kieu": "ngang",
+   "pk": "kinh",
+   "diem": 8,
+   "giong": "Nữ ấm"
+  },
+  {
+   "id": "hung",
+   "ten": "Anh Hùng",
+   "vai": "Người dẫn chuyện",
+   "nhom": "Văn phòng",
+   "ao": "#1E40AF",
+   "toc": "#1f2937",
+   "kieu": "ngan",
+   "pk": "cavat",
+   "diem": 9,
+   "giong": "Nam trầm ấm"
+  },
+  {
+   "id": "linh",
+   "ten": "Bạn Linh",
+   "vai": "Nhân viên sale",
+   "nhom": "Cửa hàng",
+   "ao": "#16A34A",
+   "toc": "#5b3a1e",
+   "kieu": "bui",
+   "pk": "tai",
+   "diem": 7,
+   "giong": "Nữ trẻ sáng"
+  },
+  {
+   "id": "na",
+   "ten": "Chị Na",
+   "vai": "Kế toán",
+   "nhom": "Văn phòng",
+   "ao": "#DB2777",
+   "toc": "#111827",
+   "kieu": "dai",
+   "diem": 8,
+   "giong": "nugia"
+  },
+  {
+   "id": "dung",
+   "ten": "Anh Dũng",
+   "vai": "Thủ kho",
+   "nhom": "Cửa hàng",
+   "ao": "#64748B",
+   "kieu": "dung",
+   "pk": "tapde",
+   "dang": 1.12,
+   "diem": 7,
+   "giong": "namgia"
+  },
+  {
+   "id": "minh",
+   "ten": "Bạn Minh",
+   "vai": "Chạy quảng cáo",
+   "nhom": "Văn phòng",
+   "ao": "#7C3AED",
+   "toc": "#3f2a14",
+   "kieu": "xoan",
+   "pk": "kinh",
+   "diem": 8,
+   "giong": "Nam trẻ"
+  },
+  {
+   "id": "tam",
+   "ten": "Chú Tâm",
+   "vai": "Khách quen",
+   "nhom": "Khách",
+   "ao": "#0D9488",
+   "toc": "#9ca3af",
+   "da": "#EDB88B",
+   "kieu": "hoi",
+   "rau": 1,
+   "diem": 7,
+   "giong": "Nam lớn tuổi"
+  },
+  {
+   "id": "hoa",
+   "ten": "Cô Hoa",
+   "vai": "Khách mua sỉ",
+   "nhom": "Khách",
+   "ao": "#B45309",
+   "toc": "#44403c",
+   "da": "#EDB88B",
+   "kieu": "bui",
+   "pk": "non",
+   "diem": 6,
+   "giong": "Nữ lớn tuổi"
+  },
+  {
+   "id": "sau",
+   "ten": "Anh Sáu",
+   "vai": "Shipper",
+   "nhom": "Khách",
+   "ao": "#EA580C",
+   "kieu": "ngan",
+   "pk": "mu",
+   "diem": 8,
+   "giong": "Nam nhanh"
+  },
+  {
+   "id": "thao",
+   "ten": "Bạn Thảo",
+   "vai": "Chăm sóc khách",
+   "nhom": "Cửa hàng",
+   "ao": "#0EA5E9",
+   "toc": "#7c2d12",
+   "kieu": "ngang",
+   "pk": "tai",
+   "diem": 7,
+   "giong": "Nữ nhẹ"
+  },
+  {
+   "id": "phuc",
+   "ten": "Ông Phúc",
+   "vai": "Cố vấn",
+   "nhom": "Văn phòng",
+   "ao": "#334155",
+   "toc": "#e5e7eb",
+   "da": "#F0C6A0",
+   "kieu": "hoi",
+   "pk": "cavat",
+   "rau": 1,
+   "diem": 9,
+   "giong": "namgia"
+  },
+  {
+   "id": "bi",
+   "ten": "Bé Bi",
+   "vai": "Con chị Mai",
+   "nhom": "Khách",
+   "ao": "#FACC15",
+   "kieu": "dung",
+   "cao": 0.72,
+   "diem": 6,
+   "giong": "trecon"
+  },
+  {
+   "id": "ngoquyen",
+   "ten": "Ngô Quyền",
+   "vai": "Tướng quân",
+   "nhom": "lichsu",
+   "ao": "#8B1A1A",
+   "quan": "#3E2A1E",
+   "toc": "#1A1A1A",
+   "da": "#D9A878",
+   "kieu": "butoc",
+   "pk": "khong",
+   "rau": 1,
+   "dang": 1.2,
+   "cao": 1.2,
+   "phuc": "giap",
+   "mauPk": "#3E2A1E",
+   "mo": "Tướng quân người Việt, dáng vững, mặc giáp sắt, áo choàng đỏ sẫm.",
+   "dauHieu": [
+    "Giáp sắt",
+    "Áo choàng đỏ sẫm",
+    "Ria mép"
+   ]
+  },
+  {
+   "id": "hoangtao",
+   "ten": "Hoằng Tháo",
+   "vai": "Tướng Nam Hán",
+   "nhom": "lichsu",
+   "ao": "#2F4F6F",
+   "quan": "#2A2A2A",
+   "toc": "#2A2A2A",
+   "da": "#E0B48A",
+   "kieu": "ngan",
+   "pk": "mutru",
+   "rau": 2,
+   "dang": 1.1,
+   "cao": 1.1,
+   "phuc": "giap",
+   "mauPk": "#6B6B6B",
+   "mo": "Tướng quân Nam Hán, đội mũ trụ sắt, râu dài, giáp xanh thẫm.",
+   "dauHieu": [
+    "Mũ trụ sắt",
+    "Râu dài",
+    "Giáp xanh thẫm"
+   ]
+  },
+  {
+   "id": "linhviet",
+   "ten": "Quân Việt",
+   "vai": "Binh lính",
+   "nhom": "lichsu",
+   "ao": "#A0522D",
+   "quan": "#4A3B2A",
+   "toc": "#1A1A1A",
+   "da": "#D2A074",
+   "kieu": "butoc",
+   "pk": "khanvan",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "phuc": "thuong",
+   "mauPk": "#8B2E2E",
+   "mo": "Lính thuyền người Việt, áo nâu, khăn vấn đỏ sẫm trên đầu.",
+   "dauHieu": [
+    "Áo nâu",
+    "Khăn vấn đỏ sẫm",
+    "Tóc búi tó"
+   ]
+  }
+ ],
+ "canh": [
+  {
+   "ten": "Kết quả sốc",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Số liệu lớn",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "ngac",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "ngạc nhiên",
+     "Một con sông nuốt trọn cả đạo *thuyền* giặc."
+    ],
+    [
+     "hung",
+     "nghiêm",
+     "Chỉ nhờ những cây cọc gỗ."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "hinh": {
+    "k": "so",
+    "muc": [
+     {
+      "t": "Năm đại thắng trên sông Bạch Đằng",
+      "v": "938"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Tên trận đánh",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Thẻ tiêu đề",
+   "chu": [],
+   "nv": [],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "vui",
+     "Hôm nay kể về trận *Bạch Đằng* năm 938."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "hinh": {
+    "k": "the",
+    "muc": [
+     {
+      "t": "Trận Bạch Đằng",
+      "v": "Năm 938"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Trước trận đánh",
+   "dai": 5.1,
+   "bc": "studio",
+   "mau": "Dòng thời gian",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Nước ta bị phương Bắc đô hộ hơn *nghìn* năm."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Năm 931, Dương Đình Nghệ đuổi quân Nam Hán."
+    ]
+   ],
+   "cam": "Lia ngang phải",
+   "hinh": {
+    "k": "moc",
+    "muc": [
+     {
+      "t": "Bị phương Bắc đô hộ",
+      "v": "Trước 938"
+     },
+     {
+      "t": "Dương Đình Nghệ giành quyền tự chủ",
+      "v": "931"
+     },
+     {
+      "t": "Kiều Công Tiễn giết Dương Đình Nghệ",
+      "v": "937"
+     },
+     {
+      "t": "Ngô Quyền ra quân",
+      "v": "938"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Kiều Công Tiễn cầu viện",
+   "dai": 5.1,
+   "bc": "que",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Giặc kéo sang"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [
+    {
+     "id": "than",
+     "x": 0.26,
+     "y": 0.4,
+     "s": 1.2
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Kiều Công Tiễn giết chủ, rồi *cầu* cứu Nam Hán."
+    ],
+    [
+     "hung",
+     "lo",
+     "Vua Nam Hán liền sai quân sang xâm lược."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Ngô Quyền tiến quân",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Bản đồ có đường đi",
+   "chu": [],
+   "nv": [],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Ngô Quyền từ Ái Châu kéo quân ra *Đại La*."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Ông diệt Công Tiễn, rồi lo chặn giặc."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "hinh": {
+    "k": "bando",
+    "muc": [
+     {
+      "t": "Ái Châu",
+      "v": "Quê nhà"
+     },
+     {
+      "t": "Đại La",
+      "v": "Diệt Công Tiễn"
+     },
+     {
+      "t": "Sông Bạch Đằng",
+      "v": "Chặn giặc"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Hai vị tướng",
+   "dai": 5.1,
+   "bc": "studio",
+   "mau": "Hai người đối thoại",
+   "chu": [],
+   "nv": [
+    {
+     "id": "ngoquyen",
+     "x": 0.28,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    },
+    {
+     "id": "hoangtao",
+     "x": 0.72,
+     "mat": "noi",
+     "tay": "hong",
+     "h": -1,
+     "vao": "phai"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Bên này là *Ngô Quyền*, tướng giỏi của người Việt."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Bên kia là Hoằng Tháo, con vua Nam Hán."
+    ]
+   ],
+   "cam": "Đứng yên"
+  },
+  {
+   "ten": "Thế mạnh hai bên",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Trước và sau",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Giặc đông, thuyền *lớn*, đi đường biển."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Quân ta ít hơn, nhưng quen sông nước."
+    ]
+   ],
+   "cam": "Đứng yên",
+   "hinh": {
+    "k": "sosanh",
+    "muc": [
+     {
+      "t": "Nam Hán: thuyền lớn, quân đông",
+      "v": "Mạnh"
+     },
+     {
+      "t": "Quân Việt: quen sông nước",
+      "v": "Hiểm"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Quân Việt chuẩn bị",
+   "dai": 5,
+   "bc": "que",
+   "mau": "Đám đông",
+   "chu": [],
+   "nv": [
+    {
+     "id": "ngoquyen",
+     "x": 0.28,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    },
+    {
+     "id": "hung",
+     "x": 0.72,
+     "mat": "noi",
+     "tay": "hong",
+     "h": -1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Ngô Quyền cho quân đẵn *gỗ* làm cọc nhọn."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Đầu cọc bịt sắt, cắm xuống lòng sông."
+    ]
+   ],
+   "cam": "Lia ngang phải",
+   "hinh": {
+    "k": "dong",
+    "muc": [
+     {
+      "t": "Quân Việt",
+      "v": "20"
+     }
+    ],
+    "nv": "linhviet"
+   }
+  },
+  {
+   "ten": "Kế hoạch",
+   "dai": 5.1,
+   "bc": "studio",
+   "mau": "Dòng thời gian",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Ông tính đến *thủy triều* lên xuống ở sông."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Nước lên thì che cọc, nước rút thì lộ cọc."
+    ]
+   ],
+   "cam": "Lia ngang phải",
+   "hinh": {
+    "k": "moc",
+    "muc": [
+     {
+      "t": "Cọc chìm dưới nước",
+      "v": "Nước lên"
+     },
+     {
+      "t": "Cọc nhô lên",
+      "v": "Nước rút"
+     },
+     {
+      "t": "Nhử giặc vào bãi cọc",
+      "v": "Kế hoạch"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Giặc vào cửa sông",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Bản đồ có đường đi",
+   "chu": [],
+   "nv": [],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Thuyền Nam Hán tiến vào cửa sông *Bạch Đằng*."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Chúng không biết có bãi cọc ngầm."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "hinh": {
+    "k": "bando",
+    "muc": [
+     {
+      "t": "Cửa biển",
+      "v": "Giặc tiến vào"
+     },
+     {
+      "t": "Bãi cọc ngầm",
+      "v": "Nước đang lên"
+     },
+     {
+      "t": "Sông Bạch Đằng",
+      "v": "Giặc sa bẫy"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Nhử địch",
+   "dai": 5,
+   "bc": "que",
+   "mau": "Đám đông",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Quân ta cho thuyền nhỏ ra *nhử* giặc."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Giặc hăng máu đuổi theo qua bãi cọc."
+    ]
+   ],
+   "cam": "Lia ngang phải",
+   "hinh": {
+    "k": "dong",
+    "muc": [
+     {
+      "t": "Thuyền nhỏ nhử giặc",
+      "v": "15"
+     }
+    ],
+    "nv": "linhviet"
+   }
+  },
+  {
+   "ten": "Nước rút",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Nước rút"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [
+    {
+     "id": "dongho",
+     "x": 0.26,
+     "y": 0.4,
+     "s": 1.2
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "hồi hộp",
+     "Nước bắt đầu *rút* nhanh."
+    ],
+    [
+     "hung",
+     "hồi hộp",
+     "Quân ta quay lại đánh ráo riết."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Giặc hoảng loạn",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Cận mặt phản ứng",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hoangtao",
+     "x": 0.5,
+     "mat": "lo",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hoangtao",
+     "sợ",
+     "Cọc nhô lên rồi! *Lui* mau!"
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Thuyền giặc vỡ",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Cận mặt phản ứng",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "nghiêm",
+     "Thuyền lớn đâm vào cọc, *thủng* và đắm."
+    ],
+    [
+     "hung",
+     "nghiêm",
+     "Quân giặc rối loạn, chết rất nhiều."
+    ]
+   ],
+   "cam": "Lia ngang trái"
+  },
+  {
+   "ten": "Hoằng Tháo tử trận",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Trích dẫn",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "nghiêm",
+     "Hoằng Tháo bị *giết* ngay trên sông."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "hinh": {
+    "k": "trich",
+    "muc": [
+     {
+      "t": "Hoằng Tháo tử trận trên sông Bạch Đằng",
+      "v": "Theo sử sách"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Vua Nam Hán rút quân",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Giặc rút"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [
+    {
+     "id": "co",
+     "x": 0.26,
+     "y": 0.4,
+     "s": 1.2
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Vua Nam Hán nghe tin liền *rút* quân về."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Cuộc xâm lược thất bại hoàn toàn."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Năm chiến thắng",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Số liệu lớn",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "vui",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "vui",
+     "Năm *939*, Ngô Quyền xưng vương."
+    ],
+    [
+     "hung",
+     "vui",
+     "Ông đóng đô ở Cổ Loa."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "hinh": {
+    "k": "so",
+    "muc": [
+     {
+      "t": "Ngô Quyền xưng vương, đóng đô Cổ Loa",
+      "v": "939"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Ý nghĩa",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Mở đầu độc lập"
+    }
+   ],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.5,
+     "mat": "noi",
+     "tay": "chi",
+     "h": 1
+    }
+   ],
+   "dv": [
+    {
+     "id": "cup",
+     "x": 0.26,
+     "y": 0.4,
+     "s": 1.2
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Trận này chấm dứt *nghìn* năm Bắc thuộc."
+    ],
+    [
+     "hung",
+     "bình thường",
+     "Mở ra thời kỳ độc lập lâu dài."
+    ]
+   ],
+   "cam": "Đẩy vào chậm"
+  },
+  {
+   "ten": "Câu hỏi cho bạn",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Cảnh kết",
+   "chu": [],
+   "nv": [
+    {
+     "id": "hung",
+     "x": 0.19,
+     "mat": "vui",
+     "tay": "gio",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "vui",
+     "Theo bạn, mưu *cọc* ngầm hay ở chỗ nào?"
+    ]
+   ],
+   "cam": "Lia ngang phải",
+   "hinh": {
+    "k": "the",
+    "muc": [
+     {
+      "t": "Mưu hay hơn sức mạnh?",
+      "v": "Theo dõi để xem"
+     }
+    ]
+   }
+  },
+  {
+   "ten": "Nguồn tham khảo",
+   "dai": 5,
+   "bc": "studio",
+   "mau": "Thẻ nguồn",
+   "chu": [],
+   "nv": [],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "hung",
+     "bình thường",
+     "Nguồn ở ngay dưới đây."
+    ]
+   ],
+   "cam": "Đứng yên",
+   "hinh": {
+    "k": "liet",
+    "muc": [
+     {
+      "t": "Sách giáo khoa Lịch sử lớp 7"
+     },
+     {
+      "t": "Sách giáo khoa Lịch sử lớp 10"
+     }
+    ]
+   }
+  }
+ ]
+}
