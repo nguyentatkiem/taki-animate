@@ -4,6 +4,8 @@ import { goiAI, heThongCT, loiNhacCT, nguonAI, rutJson } from '../ai';
 import { BanTho, CONG_THUC, dungPhim, nanBanTho } from '../mau-canh';
 import { soat } from '../soat';
 import { tongGiay, type TPhim } from '../schema';
+import { napCongThucRieng } from './sao-chep';
+napCongThucRieng(); // công thức sao chép từ video mẫu nằm trên đĩa, nạp khi máy chủ mở
 
 export interface KetQuaCT { phim?: TPhim; loi?: string[]; lech: string[]; lan: number; giay: number; nguon: string; soCanh?: number; dai?: number; themDV?: string[]; lyDoVietLai?: string[] }
 export async function dungTuDeTai(phim: TPhim, ma: string, deTai: string): Promise<KetQuaCT> {

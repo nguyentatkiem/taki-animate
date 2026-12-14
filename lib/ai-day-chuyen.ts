@@ -50,7 +50,17 @@ LUẬT DÙNG BẢNG
 - Nhân vật trong bài báo nguồn (người thật) không nêu tên: gọi chung, ví dụ "một chủ quán ở Hà Nội". Tỷ lệ trong nguồn tính trên nhóm nào thì lời nói đúng nhóm đó.
 - Giữ một nhân vật chính có đường cong cảm xúc từ đầu tới cuối (lo, vỡ lẽ, làm được), không để nhân vật biến mất giữa phim.
 - Cảnh kết: một câu bài học ngắn, rồi một câu hỏi cụ thể mời người xem bình luận.
-- Cảnh "Thẻ nguồn" ghi các mục là tên miền trang nguồn ở dòng NGUỒN phía trên. Luật này thay cho luật ghi nguồn tham khảo ở phần trên.`;
+
+LỖI GIÁM KHẢO HAY TRỪ ĐIỂM (rút từ các lần chấm thật, tránh ngay từ bản đầu)
+- Câu móc: một câu đủ ý trong 3 giây đầu, nêu một nghịch lý cụ thể nhìn thấy được (ví dụ két đầy tiền mà vẫn lỗ), câu hỏi chính nằm trong LỜI chứ không chỉ trên hình.
+- Chi tiết đắt nhất của bảng sự kiện (con số gây sốc, giá cả kẹt giữa, kết cục buồn) phải có trong phim, đặt sớm.
+- Mỗi cảnh đúng một ý. Có câu chuyển nối phần chuyện sang phần nguyên nhân, ví dụ "Quán không vắng khách, vậy tiền đi đâu?".
+- Hai người nói qua lại thì xưng hô thống nhất từ đầu tới cuối; người hỏi và người đáp đúng vai, không để nhân vật tự hỏi mình.
+- Giữ nguyên chữ chỉ mức độ của nguồn ("gần", "khoảng", "hơn"); không thêm nguyên nhân hay tính chất mà bảng không nói.
+- Lời không dùng ngoặc đơn, dấu gạch chéo hay ký hiệu, vì giọng đọc không đọc được.
+- Nhân vật chính có khoảnh khắc vỡ lẽ ở nửa sau và tự tay làm cách sửa ở cảnh cuối.
+- Cảnh "Thẻ nguồn" ghi các mục là tên miền trang nguồn ở dòng NGUỒN phía trên. Luật này thay cho luật ghi nguồn tham khảo ở phần trên.
+- Đồ vật (vat): kho chưa có vật thật sự cần cho chuyện (ví dụ ly trà sữa, cọc gỗ) thì ghi "vat":"moi:<tên vật tiếng Việt>", trạm Tuyển vai sẽ vẽ mới. Tối đa 2 vật mới mỗi phim; vật kho có gần đúng thì dùng mã kho.`;
 }
 
 export function heThongChamKB(ma: string): string {
@@ -79,7 +89,7 @@ Kịch bản ghi mỗi câu dạng "c<số cảnh>.<số câu>". Phải trả đ
 ${CHUNG}
 {"cau":[{"ma":"c1.1","kieu":"nguon","suKien":[3],"ghi":"lý do ngắn, với câu thieu hoặc sai thì nói cần sửa thế nào"}]}`;
 
-export const HE_THONG_SOAT_HINH = `Bạn là agent soát hình của phần mềm làm phim hoạt hình. Ảnh là bảng ảnh chụp giữa mỗi cảnh, đánh số "Cảnh N" ở góc trên trái mỗi ô.
+export const HE_THONG_SOAT_HINH = `Bạn là agent soát hình của phần mềm làm phim hoạt hình. Ảnh là bảng ảnh chụp giữa mỗi cảnh, đánh số "Cảnh N" ở dải tối phía trên mỗi ô (nhãn này không thuộc phim, không tính là lỗi).
 Tìm lỗi nhìn thấy được: chữ tràn ra ngoài khung hoặc bị cắt, chữ đè lên mặt nhân vật, nhân vật đè lên nhau, hình thông tin che người, cảnh trống trơn không có gì để xem, chữ quá nhỏ không đọc được, màu chữ chìm vào nền.
 Chỉ báo lỗi bạn thấy rõ, không đoán. Không có lỗi thì trả danh sách rỗng.
 Chỉ trả một đối tượng JSON, không rào mã: {"loi":[{"canh":1,"moTa":"lỗi cụ thể, nằm ở đâu"}],"nhanXet":"một câu"}`;
@@ -97,3 +107,15 @@ Trừ nặng: giật tít sai nội dung, số liệu không có trong phim, câ
 Chỉ trả một đối tượng JSON, không rào mã: {"hook":0,"camXuc":0,"giaTri":0,"deHieu":0,"cta":0,"sua":["..."]}`;
 
 export const dongSoatThanhChu = (ds: DongSoat[]) => ds.filter(d => d.kieu === 'thieu' || d.kieu === 'sai').map(d => `cảnh ${d.canh}: "${d.chu}" bị đánh ${d.kieu === 'sai' ? 'SAI' : 'THIẾU NGUỒN'} (${d.ghi})`);
+
+/** Trạm 7: đặt cụm tìm ảnh thật. Tiếng Anh vì kho Wikimedia phần lớn đặt tên tiếng Anh. */
+export const HE_THONG_TIM_ANH = `Bạn là Agent Ảnh thật của xưởng phim hoạt hình. Mỗi ảnh cần tìm, đặt 2 hoặc 3 cụm tìm ngắn để tra kho ảnh Wikimedia Commons.
+- Cụm đầu bằng tiếng Anh, 2 đến 5 từ, gọi đúng tên riêng (trận đánh, hiện vật, địa danh, cỗ máy), không dùng từ chung chung như "image", "photo".
+- Có thể thêm một cụm tiếng Việt có dấu nếu là tên riêng Việt Nam.
+- Không tìm ảnh người còn sống, người nổi tiếng, logo thương hiệu, nhân vật có bản quyền.
+Chỉ trả JSON: {"o":[{"i":số thứ tự ảnh,"tim":["cụm 1","cụm 2"]}]}`;
+/** Trạm 7: chọn ảnh khớp nhất trong danh sách ứng viên (đã lọc giấy phép). */
+export const HE_THONG_CHON_ANH = `Bạn là Agent Ảnh thật. Mỗi ảnh cần chọn có một danh sách ứng viên: tên tệp, tác giả, giấy phép (đều đã được phép dùng lại).
+Chọn ứng viên khớp chú thích và đề tài nhất: đúng sự kiện, đúng hiện vật, đúng thời kỳ. Ưu tiên tranh, ảnh hiện vật, bản đồ, ảnh di tích; tránh ảnh chụp người đang sống nhìn rõ mặt, ảnh có chữ quảng cáo, ảnh mờ.
+Không ứng viên nào khớp thì chọn 0, đừng chọn đại.
+Chỉ trả JSON: {"o":[{"i":số thứ tự ảnh,"chon":số thứ tự ứng viên hoặc 0}]}`;

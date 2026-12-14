@@ -44,7 +44,7 @@ export const chuDoc = (cau: string) => cau.replace(/\*/g, '').replace(/\s+/g, ' 
 function bam(s: string, hat: number): string { let h = hat >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); }
 /** Khóa của một câu đã lồng tiếng: đổi động cơ, giọng, tốc độ hoặc lời là ra khóa khác, nên tiếng cũ tự bị coi là hết hạn. */
 export const khoaTieng = (dongCo: string, giong: string, toc: number, cau: string) => { const s = `${dongCo}|${giong}|${toc.toFixed(2)}|${chuDoc(cau)}`; return bam(s, 2166136261) + bam(s, 374761393); };
-export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(dongCoCua(p), giongCua(d), tocCua(p), c.loi[j][2]); };
+export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongCua(d), tocCua(p), c.loi[j][2]); };
 
 export type TrangTieng = 'khong' | 'chua' | 'cu' | 'du';
 const nhoTrang = new WeakMap<TPhim, TrangTieng[]>();

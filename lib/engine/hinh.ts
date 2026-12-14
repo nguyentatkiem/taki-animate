@@ -6,6 +6,7 @@ import { HO_FONT, type PhongCach } from '../phongcach';
 import type { TCanh } from '../schema';
 import type { O4 } from './bocuc';
 import { veManh, type KieuVe } from './svg';
+import { layAnh, veAnhPhu } from './anh';
 
 type Ctx = CanvasRenderingContext2D;
 type THinh = NonNullable<TCanh['hinh']>;
@@ -97,9 +98,11 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
     m.forEach((e, i) => { ctx.globalAlpha = lt === null ? 1 : Math.max(0, Math.min(1, tien - i + 1)); const [cx, cy] = P[i]; ctx.fillStyle = '#B91C1C'; ctx.strokeStyle = GIAY; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 7); ctx.fill(); ctx.stroke();
       font(700, co); const rong = Math.min(w / Math.max(1.6, n) * 1.15, w * 0.5), d = ngat(e.t, rong - 4, 2), rw = Math.max(...d.map(s => ctx.measureText(s).width)) + 5, hh = d.length * co * 1.18 + 3 + (e.v ? co * 1.1 : 0), tx = Math.max(x, Math.min(x + w - rw, cx - rw / 2)), ty = i % 2 ? cy + 5 : cy - 5 - hh;
       the(tx, ty, rw, hh, GIAY, net, 2); viet(e.t, tx + rw / 2, ty + co * 1.05, rw - 4, co, { dam: 700, can: 'center' }); if (e.v) viet(e.v, tx + rw / 2, ty + hh - 2.5, rw - 4, co * 0.9, { dam: 800, mau: '#B91C1C', can: 'center', dong: 1 }); });
-  } else if (h.k === 'anhto') { // ảnh thật toàn màn: lô này mới có khung, ảnh thật đến ở lô sau
-    const kh = cao - u * 2.6; ctx.fillStyle = '#94A3B8'; ctx.fillRect(x, y, w, kh); ctx.fillStyle = '#64748B'; ctx.beginPath(); ctx.moveTo(x, y + kh); ctx.lineTo(x + w * 0.28, y + kh * 0.4); ctx.lineTo(x + w * 0.5, y + kh * 0.72); ctx.lineTo(x + w * 0.7, y + kh * 0.48); ctx.lineTo(x + w, y + kh); ctx.fill(); ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(x + w * 0.8, y + kh * 0.24, kh * 0.1, 0, 7); ctx.fill();
-    viet(m[0]?.t ?? '', x, y + kh + u * 1.4, w * 0.7, u * 1.1, { dam: 700, dong: 1 }); viet(`Ảnh thật · ${m[0]?.v ?? 'chưa có giấy phép'}`, x + w, y + kh + u * 1.4, w * 0.3, u * 0.85, { dam: 500, mau: MO, can: 'right', dong: 1 });
+  } else if (h.k === 'anhto') { // ảnh thật toàn màn: có tệp ảnh thì vẽ ảnh, chưa có thì vẽ khung giữ chỗ
+    const kh = cao - u * 2.6, that = layAnh(h.tep);
+    if (that) { veAnhPhu(ctx, that, x, y, w, kh, lt); ctx.strokeStyle = net; ctx.lineWidth = Math.max(1, pc.day * 0.6); ctx.strokeRect(x, y, w, kh); }
+    else { ctx.fillStyle = '#94A3B8'; ctx.fillRect(x, y, w, kh); ctx.fillStyle = '#64748B'; ctx.beginPath(); ctx.moveTo(x, y + kh); ctx.lineTo(x + w * 0.28, y + kh * 0.4); ctx.lineTo(x + w * 0.5, y + kh * 0.72); ctx.lineTo(x + w * 0.7, y + kh * 0.48); ctx.lineTo(x + w, y + kh); ctx.fill(); ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(x + w * 0.8, y + kh * 0.24, kh * 0.1, 0, 7); ctx.fill(); }
+    viet(m[0]?.t ?? '', x, y + kh + u * 1.4, w * 0.7, u * 1.1, { dam: 700, dong: 1 }); viet(h.tep ? (m[0]?.v ?? '') : `Ảnh thật · ${m[0]?.v ?? 'chưa có giấy phép'}`, x + w, y + kh + u * 1.4, w * 0.3, u * 0.85, { dam: 500, mau: MO, can: 'right', dong: 1 });
   }
   ctx.restore();
 }

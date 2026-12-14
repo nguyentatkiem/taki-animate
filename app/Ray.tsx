@@ -1,0 +1,23 @@
+'use client';
+// Thanh menu trái: mỗi mục là một phòng của xưởng. Số cam ở góc là việc đang chờ bạn.
+export type Man = 'day' | 'kenh' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
+  { k: 'day', ten: 'Điều phối AI', mo: 'Chạy cả dây chuyền 10 trạm, duyệt ở điểm dừng', ve: 'M4 12a2 2 0 104 0 2 2 0 10-4 0M16 6a2 2 0 104 0 2 2 0 10-4 0M16 18a2 2 0 104 0 2 2 0 10-4 0M8 11l8-4M8 13l8 4' },
+  { k: 'kenh', ten: 'Kênh', mo: 'Template kênh: chọn kênh, đưa đề tài, agent làm phần còn lại', ve: 'M4 6h16v12H4ZM9 10l5 2-5 2ZM8 21h8' },
+  { k: 'kb', ten: 'Kịch bản', mo: 'Lời từng cảnh, người nói, chữ trên hình, tốc độ đọc', ve: 'M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7' },
+  { k: 'dung', ten: 'Phòng dựng', mo: 'Xem phim, sửa từng cảnh, timeline', ve: 'M3 5h18v14H3ZM10 9l5 3-5 3Z' },
+  { k: 'pc', ten: 'Phong cách', mo: '20 gói phong cách, bộ nét, màu, chữ, chiều sâu 2.5D', ve: 'M12 3a9 9 0 100 18c2 0 2-2 1-3s0-3 2-3h3a3 3 0 003-3c0-5-4-9-9-9ZM7.5 11h.01M10 7h.01M15 7h.01' },
+  { k: 'dv', ten: 'Diễn viên', mo: 'Đoàn diễn viên, tạo từ mô tả, từ ảnh, từ kịch bản', ve: 'M12 4a4 4 0 100 8 4 4 0 000-8ZM4 21c0-4 4-6 8-6s8 2 8 6' },
+  { k: 'kho', ten: 'Kho hình', mo: 'Đồ vật AI vẽ, bối cảnh, ảnh thật có giấy phép', ve: 'M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z' },
+  { k: 'mau', ten: 'Công thức', mo: 'Mẫu cảnh, công thức phim, sao chép từ video mẫu', ve: 'M12 3l9 5-9 5-9-5ZM3 13l9 5 9-5M3 17l9 5 9-5' },
+  { k: 'at', ten: 'Phòng thu', mo: 'Phân vai giọng, lồng tiếng, nhạc, xuất MP4', ve: 'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3ZM5 11a7 7 0 0014 0M12 18v3' },
+  { k: 'nao', ten: 'Bộ não AI', mo: 'Model theo vai, nhật ký gọi AI, tay nghề', ve: 'M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
+  { k: 'xuat', ten: 'Xuất, đăng', mo: 'Video đã xuất, bản Shorts, gói đăng bài, phim đa ngôn ngữ', ve: 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5' },
+];
+export function Ray({ man, chon, dem }: { man: Man; chon: (m: Man) => void; dem: Partial<Record<Man, number>> }) {
+  return <nav className="ray" aria-label="Các phòng của xưởng">
+    <div className="dauray" title="TAKI Animate">T</div>
+    {MUC.map(m => <button key={m.k} className={'muc' + (man === m.k ? ' chon' : '')} title={m.mo} onClick={() => chon(m.k)} aria-current={man === m.k ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.ve} /></svg>{m.ten}{dem[m.k] ? <em>{dem[m.k]}</em> : null}</button>)}
+  </nav>;
+}

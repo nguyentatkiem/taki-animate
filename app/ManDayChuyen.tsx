@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { kiemPhim, type TPhim } from '@/lib/schema';
-import { CONG_THUC } from '@/lib/mau-canh';
+import { KENH } from '@/lib/kenh';
+import { CONG_THUC, dangKyCongThuc, type CongThuc } from '@/lib/mau-canh';
 import { CHE_DO, phanTram, TEN_KIEU_CAU, TEN_TRANG_VIEC, TIEU_CHI, TRAM, TRAN_MAC_DINH, tramDo, type CheDo, type DongSoat, type Viec } from '@/lib/day-chuyen';
 import { Chon, O, type Tin } from './ui';
 
@@ -11,7 +12,7 @@ interface SanPham {
   suKien: { suKien: { so: number; t: string; nguon: number[] }[]; loai: { t: string; lyDo: string }[]; mauThuan: string[] } | null;
   kichBan: { tho: { ten: string; canh: { nhip?: string; mau: string; ten: string; loi: [string, string, string][]; nguon?: number[] }[] }; tong: number; diem?: Record<string, number>; lan: { lan: number; tong: number; sua: string[]; lech: string[] }[] } | null;
   soatSuThat: DongSoat[] | null; soatHinh: { boCuc: string[]; mat: { canh: number; moTa: string }[]; nhanXet: string } | null;
-  goi: { tieuDe: string; moTa: string; hashtag: string[]; chuAnhBia: string; tong: number; diem?: Record<string, number> } | null; anhCanh: string[];
+  goi: { tieuDe: string; moTa: string; hashtag: string[]; chuAnhBia: string; tong: number; diem?: Record<string, number>; anhThat?: { canh: number; tieuDe: string; tacGia: string; giayPhep: string; trang: string }[] } | null; anhCanh: string[];
 }
 const TAB = [['nk', 'Nhật ký'], ['ng', 'Nguồn và sự kiện'], ['kb', 'Kịch bản'], ['st', 'Soát sự thật'], ['hv', 'Hình và video'], ['goi', 'Gói đăng bài']] as const;
 const giay = (a?: number, b?: number) => (a && b ? `${Math.max(0, Math.round((b - a) / 1000))} giây` : '');
@@ -24,7 +25,9 @@ export default function ManDayChuyen({ phim, layPhim, nhan, baoLoi, noi, chonId,
   phim: TPhim; layPhim: () => TPhim; nhan: (p: TPhim) => void; baoLoi: (s: string) => void; noi: (t: Tin) => void; chonId: string; datChonId: (id: string) => void;
 }) {
   const [ds, datDs] = useState<Viec[]>([]), [v, datV] = useState<Viec | null>(null), [sp, datSp] = useState<SanPham | null>(null), [tab, datTab] = useState<string>('nk');
-  const [deTai, datDeTai] = useState(''), [goiY, datGoiY] = useState(''), [ma, datMa] = useState('kinhdoanh60'), [kho, datKho] = useState<string>(phim.kho), [cheDo, datCheDo] = useState<CheDo>('b'), [tran, datTran] = useState(TRAN_MAC_DINH), [gui, datGui] = useState(false), [lai, datLai] = useState(0);
+  const [, datBanCT] = useState(0); // công thức riêng (sao chép từ video mẫu) nạp từ máy chủ
+  useEffect(() => { fetch('/api/cong-thuc').then(r => r.json()).then((d: { ds?: { ma: string; ct: CongThuc }[] }) => { d.ds?.forEach(x => dangKyCongThuc(x.ma, x.ct)); datBanCT(k => k + 1); }).catch(() => {}); }, []);
+  const [deTai, datDeTai] = useState(''), [goiY, datGoiY] = useState(''), [ma, datMa] = useState('kinhdoanh60'), [kenh, datKenh] = useState(''), [kho, datKho] = useState<string>(phim.kho), [cheDo, datCheDo] = useState<CheDo>('b'), [tran, datTran] = useState(TRAN_MAC_DINH), [gui, datGui] = useState(false), [lai, datLai] = useState(0);
   const tai = useCallback(async () => {
     try { const d = await fetch('/api/day-chuyen').then(r => r.json()); datDs(d.ds ?? []);
       const id = chonId || d.ds?.[0]?.id; if (!id) return; if (!chonId) datChonId(id);
@@ -35,7 +38,7 @@ export default function ManDayChuyen({ phim, layPhim, nhan, baoLoi, noi, chonId,
   useEffect(() => { if (v) datLai(Math.max(0, tramDo(v))); }, [v?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const them = async () => { if (gui) return; datGui(true);
-    try { const r = await fetch('/api/day-chuyen', { method: 'POST', body: JSON.stringify({ viec: 'them', deTai, goiY, ma, kho, cheDo, tran, phim: layPhim() }) }), d = await r.json();
+    try { const r = await fetch('/api/day-chuyen', { method: 'POST', body: JSON.stringify({ viec: 'them', deTai, goiY, ma, kenh: kenh || undefined, kho: kenh ? undefined : kho, cheDo, tran, phim: layPhim() }) }), d = await r.json();
       if (!r.ok) baoLoi((d.loi ?? ['Không thêm được']).join('; ')); else { datChonId(d.viec.id); datDeTai(''); noi({ chu: `Đã đưa vào hàng chờ: ${deTai.trim() || 'agent tự săn đề tài'}. Chế độ: ${CHE_DO[cheDo]}. Dây chuyền chạy cả khi bạn đóng trang, miễn máy chủ còn bật.` }); tai(); } }
     catch { baoLoi('Không nối được máy chủ'); } datGui(false); };
   const lenh = async (viec: string, them: object = {}) => { if (!v) return; const r = await fetch('/api/day-chuyen', { method: 'POST', body: JSON.stringify({ viec, id: v.id, ...them }) }), d = await r.json(); if (!r.ok) baoLoi((d.loi ?? ['Lỗi']).join('; ')); else tai(); };
@@ -48,7 +51,8 @@ export default function ManDayChuyen({ phim, layPhim, nhan, baoLoi, noi, chonId,
       <textarea rows={3} value={deTai} placeholder="Đề tài phim. Để trống thì agent tự săn 10 đề tài và chọn cái tốt nhất" onChange={e => datDeTai(e.target.value)} />
       {!deTai.trim() && <input type="text" style={{ marginTop: 6 }} value={goiY} placeholder="Hướng kênh để agent săn, ví dụ: bài học cho chủ shop mỹ phẩm" onChange={e => datGoiY(e.target.value)} />}
       <div style={{ marginTop: 8 }}>
-        <O nhan="Công thức"><Chon gt={ma} ds={Object.entries(CONG_THUC).map(([k, x]) => [k, x.ten])} doi={datMa} /></O>
+        <O nhan="Kênh"><Chon gt={kenh} ds={[['', 'Không theo kênh'], ...Object.entries(KENH).map(([k, x]) => [k, x.ten] as [string, string])]} doi={v => { datKenh(v); if (v) datMa(KENH[v].congThuc); }} /></O>
+        <O nhan="Công thức"><Chon gt={ma} ds={Object.entries(CONG_THUC).map(([k, x]) => [k, x.ten])} doi={v => { datMa(v); datKenh(''); }} /></O>
         <O nhan="Khổ"><Chon gt={kho} ds={[['16:9', '16:9 ngang'], ['9:16', '9:16 dọc'], ['1:1', '1:1 vuông']]} doi={datKho} /></O>
         <O nhan="Chế độ"><Chon gt={cheDo} ds={Object.entries(CHE_DO) as [string, string][]} doi={x => datCheDo(x as CheDo)} /></O>
         <O nhan={`Trần ${tran} lần gọi AI`}><input type="range" min={10} max={60} value={tran} onChange={e => datTran(Number(e.target.value))} /></O>
@@ -97,13 +101,15 @@ export default function ManDayChuyen({ phim, layPhim, nhan, baoLoi, noi, chonId,
       {tab === 'hv' && <div>
         {v.kq.mp4 ? <video className="viddc" src={`/api/xuat?tep=${v.kq.mp4}`} controls preload="metadata" /> : <p className="mo">Chưa xuất MP4.</p>}
         {v.kq.mp4 && <a className="nut" href={`/api/xuat?tep=${v.kq.mp4}&tai=1`} download={v.kq.mp4}>Tải MP4 về máy</a>}
+        {v.kq.mp4Doc && <><h4>Bản Shorts 9:16</h4><video className="viddc doc" src={`/api/xuat?tep=${v.kq.mp4Doc}`} controls preload="metadata" /><a className="nut" href={`/api/xuat?tep=${v.kq.mp4Doc}&tai=1`} download={v.kq.mp4Doc}>Tải bản Shorts về máy</a></>}
         {sp?.soatHinh && <><h4>Model nhìn ảnh soát {sp.soatHinh.mat.length ? <span className="tem cam">{sp.soatHinh.mat.length} chỗ</span> : <span className="tem xanh">sạch</span>}</h4>{sp.soatHinh.mat.map((m, i) => <p key={i} className="nhoti">Cảnh {m.canh}: {m.moTa}</p>)}<p className="mo nhoti">{sp.soatHinh.nhanXet}</p></>}
         <div className="anhdc">{sp?.anhCanh.map(a => <figure key={a}><img src={`/api/day-chuyen?id=${v.id}&anh=${a}&t=${v.tram[8].kt ?? 0}`} alt={a} /><figcaption>Cảnh {Number(a.slice(5, 7))}</figcaption></figure>)}</div>
       </div>}
       {tab === 'goi' && (sp?.goi ? <div className="goidc">
         <div className="hang"><span className={'tem' + (sp.goi.tong >= 70 ? ' xanh' : ' cam')}>{sp.goi.tong}/100 thang TAKI</span>{sp.goi.diem && Object.entries(TIEU_CHI).map(([k, t]) => <span key={k} className="tem">{t} {sp.goi!.diem![k]}</span>)}</div>
-        <img src={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png`} alt="Ảnh bìa" />
+        <img src={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png&t=${v.tram[9].kt ?? 0}`} alt="Ảnh bìa" />
         <h4>Tiêu đề</h4><p><b>{sp.goi.tieuDe}</b></p><h4>Mô tả</h4><p style={{ whiteSpace: 'pre-wrap' }}>{sp.goi.moTa}</p><h4>Hashtag</h4><p>{sp.goi.hashtag.join(' ')}</p>
+        {!!sp.goi.anhThat?.length && <><h4>Ảnh thật, ghi công khi đăng</h4>{sp.goi.anhThat.map(a => <p key={a.canh} className="nhoti">Cảnh {a.canh}: {a.tieuDe}, {a.tacGia}, {a.giayPhep}, <a href={a.trang} target="_blank" rel="noreferrer">trang gốc</a></p>)}</>}
         <button className="nut" onClick={() => navigator.clipboard.writeText(`${sp.goi!.tieuDe}\n\n${sp.goi!.moTa}\n\n${sp.goi!.hashtag.join(' ')}`).then(() => noi({ chu: 'Đã chép gói đăng bài. Phần mềm không tự đăng, bạn dán vào nền tảng và tự bấm đăng.' }))}>Chép tiêu đề, mô tả, hashtag</button>
       </div> : <p className="mo">Chưa tới trạm Đóng gói.</p>)}
     </div>}

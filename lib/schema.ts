@@ -35,12 +35,14 @@ export const Chu = z.object({ k: z.enum(['td', 'nh']), t: z.string().min(1).max(
 export const Tieng = z.object({ k: z.string().regex(/^[0-9a-f]{16}$/), bd: z.number().min(0).max(40), dai: z.number().min(0.05).max(40), bien: z.string().regex(/^[0-9]*$/).max(900) });
 export const TEN_HINH: Record<string, string> = { the: 'Thẻ chữ lớn', so: 'Số liệu lớn', ds: 'Bảng xếp hạng', liet: 'Danh sách', lai: 'Bảng lãi lỗ', moc: 'Dòng thời gian', buoc: 'Sơ đồ các bước', pheu: 'Phễu', trich: 'Trích dẫn', sosanh: 'Trước và sau', chuthich: 'Chú thích đánh số', thao: 'Tháo rời bộ phận', lup: 'Phóng to chi tiết', bando: 'Bản đồ có đường đi', anhto: 'Ảnh thật toàn màn', dong: 'Đám đông' };
 /** Hình thông tin của cảnh. muc: các mục (t = chữ, v = số hoặc mốc). vat: đồ vật được chú thích. dong: đám đông vẽ theo diễn viên nv. */
-export const Hinh = z.object({ k: trong(TEN_HINH, 'kiểu hình'), td: z.string().max(40).optional(), muc: z.array(z.object({ t: z.string().min(1).max(70), v: z.string().max(18).optional() })).max(6).default([]), vat: trong(KHO.doVat, 'đồ vật').optional(), nv: ma.optional() });
+/** Ảnh thật đã tải về: tên tệp trong du-lieu/anh, trang gốc để ghi công, cụm tìm (tiếng Anh tìm Wikimedia tốt hơn). */
+const ANH_THAT = { tep: z.string().regex(/^[0-9a-f]{16}\.(jpg|png)$/).optional(), trang: z.string().max(400).optional(), tim: z.string().max(80).optional() };
+export const Hinh = z.object({ ...ANH_THAT, k: trong(TEN_HINH, 'kiểu hình'), td: z.string().max(40).optional(), muc: z.array(z.object({ t: z.string().min(1).max(70), v: z.string().max(18).optional() })).max(6).default([]), vat: trong(KHO.doVat, 'đồ vật').optional(), nv: ma.optional() });
 export const Loi = z.tuple([ma, z.string().max(30), z.string().min(1).max(200)]);
 export const Canh = z.object({
   ten: z.string().min(1).max(60), dai: z.number().min(1.5).max(40), bc: trong(KHO.boiCanh, 'bối cảnh'), mau: z.string().default('Một người dẫn chuyện'),
   chu: z.array(Chu).max(2).default([]), nv: z.array(VaiTrongCanh).max(3), dv: z.array(DoVatTrongCanh).max(6).default([]),
-  anh: z.object({ chu: z.string().max(60), gp: z.string().max(30) }).nullable().default(null),
+  anh: z.object({ chu: z.string().max(60), gp: z.string().max(30), ...ANH_THAT }).nullable().default(null),
   loi: z.array(Loi).max(4), cam: z.string().default('Đẩy vào chậm'),
   gio: trong(TEN_GIO, 'giờ trong cảnh').optional(), chuyen: z.string().refine(v => KHO.chuyenCanh.includes(v), { error: 'kiểu chuyển cảnh không có trong kho' }).optional(),
   tieng: z.array(Tieng).max(4).optional(), hinh: Hinh.optional(),
@@ -49,7 +51,7 @@ export const Phim = z.object({
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
   goi: z.string().refine(v => KHO.goi.some(g => g.k === v), { error: 'gói phong cách không có trong kho' }).default('vien'),
   kieuNV: trong(TEN_KIEU_NV, 'kiểu vẽ nhân vật').default('chibi'), tuy: TuyBien.optional(), cachKe: trong(CACH_KE, 'cách kể').default('kinhdoanh'),
-  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(),
+  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(),
   dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(60),
 }).superRefine((p, ctx) => {
   const co = new Set(p.dienVien.map(d => d.id));
@@ -59,6 +61,8 @@ export const Phim = z.object({
     c.loi.forEach((l, j) => { if (!co.has(l[0])) ctx.addIssue({ code: 'custom', path: ['canh', i, 'loi', j, 0], message: `người nói "${l[0]}" không có trong đoàn diễn viên` }); });
   });
 });
+/** Ngôn ngữ phim: lời, chữ trên hình và giọng đọc. Bỏ trống là tiếng Việt. */
+export const TEN_NGON: Record<string, string> = { vi: 'Tiếng Việt', en: 'Tiếng Anh', ja: 'Tiếng Nhật', es: 'Tiếng Tây Ban Nha', fr: 'Tiếng Pháp', ko: 'Tiếng Hàn', zh: 'Tiếng Trung' };
 export type TPhim = z.infer<typeof Phim>;
 export type TCanh = z.infer<typeof Canh>;
 export type TDienVien = z.infer<typeof DienVien>;

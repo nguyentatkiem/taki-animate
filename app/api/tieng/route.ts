@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
 import { docCau, dsDongCo, longTieng, THU_MUC_NHAC, THU_MUC_TIENG, tronTieng } from '@/lib/may-chu/giong';
-import { kiemPhim } from '@/lib/schema';
+import { kiemPhim, TEN_NGON } from '@/lib/schema';
 import { GIONG, NHAC, TEN_DONG_CO } from '@/lib/tieng';
 
 export const maxDuration = 300;
@@ -23,7 +23,8 @@ export async function POST(req: Request) {
     if (viec === 'thu') {
       const giong = typeof than.giong === 'string' && than.giong in GIONG ? than.giong : 'ke', cau = String(than.cau ?? '').slice(0, 200).trim(), toc = Math.max(0.8, Math.min(1.5, Number(than.toc) || 1.15)), dc = typeof than.dongCo === 'string' && than.dongCo in TEN_DONG_CO ? than.dongCo : 'may';
       if (!cau) return NextResponse.json({ loi: ['Thiếu câu đọc thử'] }, { status: 400 });
-      const r = await docCau(dc, giong, toc, cau); return NextResponse.json({ tep: r.k + '.wav', dai: r.dai });
+      const ngon = typeof than.ngon === 'string' && than.ngon in TEN_NGON ? than.ngon : 'vi';
+      const r = await docCau(dc, giong, toc, cau, ngon); return NextResponse.json({ tep: r.k + '.wav', dai: r.dai });
     }
     const k = kiemPhim(than?.phim); if (!k.ok) return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 });
     if (viec === 'long') { const chi = Array.isArray(than.chi) ? than.chi.filter((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < k.phim.canh.length) as number[] : undefined, t0 = Date.now(); const r = await longTieng(k.phim, chi); return NextResponse.json({ ...r, giay: Math.round((Date.now() - t0) / 100) / 10 }); }

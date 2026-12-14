@@ -5,6 +5,7 @@ import { AM_NHAC_MAC_DINH, giongCua, TEN_GIONG, TEN_NHAC, tocCua, trangTieng } f
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import { KHO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
 import type { TPhim } from './schema';
+import { ghiLanGoi, modelCua } from './may-chu/cau-hinh';
 import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
 
 export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy');
@@ -17,12 +18,16 @@ export function tachAnh(u: unknown): AnhGui | null {
 export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = [], model?: string): Promise<string> {
   // Có ảnh thì gửi theo dạng luồng tin nhắn, mỗi ảnh là một khối hình đứng trước phần chữ.
   async function* tinCoAnh() { yield { type: 'user' as const, parent_tool_use_id: null, session_id: '', message: { role: 'user' as const, content: [...anh.map(a => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: a.loai as 'image/png', data: a.duLieu } })), { type: 'text' as const, text: loiNhac }] } }; }
-  const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: model || process.env.TAKI_ANIMATE_MODEL || 'sonnet', settingSources: [], allowedTools: [], maxTurns: 1, persistSession: false } });
+  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90);
   let kq = '';
-  for await (const m of q) {
-    if (m.type === 'result') { if (m.subtype !== 'success') throw new Error('AI không trả kết quả: ' + m.subtype); kq = m.result; }
-  }
-  if (!kq) throw new Error('AI trả về rỗng');
+  try {
+    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], allowedTools: [], maxTurns: 1, persistSession: false } });
+    for await (const m of q) {
+      if (m.type === 'result') { if (m.subtype !== 'success') throw new Error('AI không trả kết quả: ' + m.subtype); kq = m.result; }
+    }
+    if (!kq) throw new Error('AI trả về rỗng');
+  } catch (e) { ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length }); throw e; }
+  ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length });
   return kq;
 }
 /** Lấy đối tượng JSON đầu tiên trong câu trả lời, kể cả khi AI viết thêm chữ hay một đối tượng nữa ở phía sau. */
@@ -112,7 +117,9 @@ Chỉ hỏi hoặc việc ngoài khả năng: {"tra":"câu trả lời thật th
 Lồng tiếng hoặc xuất video: thêm "viec" vào câu trả lời, ví dụ {"tra":"...","buoc":[...],"lenh":[...],"viec":["longTieng","xuat"]}. Phần mềm tự chạy các việc đó sau khi áp lệnh.
 Dây chuyền 10 trạm (săn đề tài, tra cứu nguồn, biên kịch, soát sự thật, đạo diễn, tuyển vai, ảnh thật, lồng tiếng, dựng MP4, đóng gói) chạy nền tới MP4 nháp và gói đăng bài: {"tra":"...","buoc":[],"hangCho":{"ma":"<mã công thức>","deTai":"đề tài viết rõ, để rỗng nếu người dùng muốn agent tự săn","goiY":"hướng kênh khi tự săn","cheDo":"a"}}. cheDo: a = tự động hết (chạy đêm), b = dừng duyệt sau kịch bản và trước khi xuất (mặc định), c = từng trạm. Dùng khi người dùng nói đưa vào hàng chờ, chạy đêm, làm từ A đến Z, làm nhiều phim (mỗi phim một lần trả lời chỉ đưa được một đề tài, nói rõ điều đó). Dây chuyền không bao giờ tự đăng.
 Ở màn Dây chuyền, lệnh cho việc đang chọn: {"tra":"...","buoc":[],"lenhDC":{"lenh":"duyet"}} (duyệt điểm dừng hoặc cho qua cổng kiểm), "huy", hoặc "chayLai" kèm "tram": số trạm 1 đến 10.
-Hiện phần mềm chưa có: tìm ảnh thật, vẽ đồ vật mới, tiếng động, giọng nhân bản từ người thật. Được nhờ các việc đó thì nói thẳng là chưa có.`;
+Vẽ đồ vật mới vào kho khi kho chưa có (Agent Vẽ đồ vật vẽ, giám khảo chấm, từ 7 điểm vào kho): {"tra":"...","buoc":[],"veVat":{"ten":"tên vật","moTa":"màu, hình dáng"}}. Vẽ xong mới dùng mã đó ở lượt sau.
+Ảnh thật có giấy phép mở: người dùng chọn cảnh có mẫu ảnh thật rồi bấm Tìm ở bảng chỉnh cảnh; dây chuyền tự tìm ở trạm 7.
+Hiện phần mềm chưa có: tiếng động, giọng nhân bản từ người thật. Được nhờ các việc đó thì nói thẳng là chưa có.`;
 export const HE_THONG = HE_THONG_GOC.replace('${HO_SO}', HO_SO);
 
 export function loiNhac(phim: TPhim, canh: number, loiNhan: string, loiTruoc?: string[], man?: { ten: string; dienVien?: number; dc?: string }): string {

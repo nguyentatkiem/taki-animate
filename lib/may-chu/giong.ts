@@ -22,12 +22,20 @@ export function chay(lenh: string, ts: string[], vao?: Buffer): Promise<{ ra: Bu
 }
 const ffmpeg = (ts: string[]) => chay('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...ts]);
 
-interface DongCo { sanSang(): Promise<string | null>; doc(loi: string, tepRa: string): Promise<void> }
+interface DongCo { sanSang(): Promise<string | null>; doc(loi: string, tepRa: string, ngon?: string): Promise<void> }
+/** Giọng máy Mac theo ngôn ngữ phim: lấy giọng đầu tiên có trong danh sách ưu tiên, bỏ các giọng đùa (Bells, Bubbles...). */
+const UU_TIEN: Record<string, [string, string[]]> = { vi: ['vi_VN', ['Linh']], en: ['en_US', ['Samantha', 'Alex', 'Daniel', 'Flo', 'Eddy']], ja: ['ja_JP', ['Kyoko', 'Flo', 'Eddy']], es: ['es_ES', ['Monica', 'Flo', 'Eddy']], fr: ['fr_FR', ['Thomas', 'Amelie', 'Flo', 'Eddy']], ko: ['ko_KR', ['Yuna', 'Flo', 'Eddy']], zh: ['zh_CN', ['Tingting', 'Flo', 'Eddy']] };
+export function chonGiongMac(dsSay: string, ngon = 'vi'): string | null {
+  const [vung, uu] = UU_TIEN[ngon] ?? UU_TIEN.vi;
+  const co = dsSay.split('\n').map(d => d.match(/^(.*?)\s+([a-z]{2}_[A-Z]{2})\s+#/)).filter((m): m is RegExpMatchArray => !!m && m[2] === vung).map(m => m[1].trim());
+  for (const t of uu) { const g = co.find(c => c === t || c.startsWith(t + ' (')); if (g) return g; }
+  return co[0] ?? null;
+}
 const DONG_CO: Record<string, DongCo> = {
   // Giọng Linh có sẵn trong macOS. Chạy ngay không cần cài, dùng để nghe thử và căn hình.
   may: {
     async sanSang() { if (process.platform !== 'darwin') return 'chỉ chạy trên máy Mac'; try { const r = await chay('say', ['-v', '?']); return /vi_VN/.test(r.ra.toString()) ? null : 'máy chưa cài giọng tiếng Việt (Cài đặt hệ thống, Trợ năng, Nội dung được đọc)'; } catch { return 'không gọi được lệnh say'; } },
-    async doc(loi, tepRa) { const ten = (await chay('say', ['-v', '?'])).ra.toString().split('\n').find(d => /vi_VN/.test(d))?.split(/\s{2,}/)[0].trim() ?? 'Linh'; await chay('say', ['-v', ten, '-o', tepRa, loi]); },
+    async doc(loi, tepRa, ngon = 'vi') { const ten = chonGiongMac((await chay('say', ['-v', '?'])).ra.toString(), ngon); if (!ten) throw new Error(`Máy chưa cài giọng cho ngôn ngữ ${ngon}`); await chay('say', ['-v', ten, '-o', tepRa, loi]); },
   },
   // Máy chủ giọng chạy riêng (VieNeu, OmniVoice, Piper...): nhận POST {text}, trả về tệp tiếng. Địa chỉ đặt ở TAKI_GIONG_URL trong .env.
   http: {
@@ -64,8 +72,8 @@ function duongBao(m: Int16Array): string {
 export interface CauTieng { k: string; dai: number; bien: string; moi: boolean }
 const dangLam = new Map<string, Promise<CauTieng>>();
 /** Lồng tiếng một câu. Câu đã lồng rồi (cùng động cơ, giọng, tốc độ, lời) thì lấy lại tệp cũ, không gọi động cơ nữa. */
-export function docCau(dongCo: string, giong: string, toc: number, cau: string): Promise<CauTieng> {
-  const k = khoaTieng(dongCo, giong, toc, cau), co = dangLam.get(k); if (co) return co;
+export function docCau(dongCo: string, giong: string, toc: number, cau: string, ngon = 'vi'): Promise<CauTieng> {
+  const k = khoaTieng(ngon === 'vi' ? dongCo : `${dongCo}:${ngon}`, giong, toc, cau), co = dangLam.get(k); if (co) return co;
   const viec = (async (): Promise<CauTieng> => {
     const wav = path.join(THU_MUC_TIENG, k + '.wav'), ghi = path.join(THU_MUC_TIENG, k + '.json');
     try { const d = JSON.parse(await fs.readFile(ghi, 'utf8')); await fs.access(wav); return { k, dai: d.dai, bien: d.bien, moi: false }; } catch { /* chưa có, lồng mới */ }
@@ -74,7 +82,7 @@ export function docCau(dongCo: string, giong: string, toc: number, cau: string):
     await fs.mkdir(THU_MUC_TIENG, { recursive: true });
     const tho = path.join(os.tmpdir(), `taki-${k}-${Date.now()}.aiff`);
     try {
-      await dc.doc(chuDoc(cau), tho);
+      await dc.doc(chuDoc(cau), tho, ngon);
       // Đổi cao độ bằng cách phát lại ở tần số khác rồi bù tốc độ, nên giọng cao lên hay trầm xuống mà không nhanh chậm theo.
       const heSo = Math.pow(2, hs.cao / 12), nhanh = Math.max(0.5, Math.min(2, (toc * hs.toc) / heSo)), im = 'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02';
       await ffmpeg(['-i', tho, '-af', `aresample=${TAN_SO},asetrate=${Math.round(TAN_SO * heSo)},aresample=${TAN_SO},atempo=${nhanh.toFixed(4)},${im},areverse,${im},areverse,loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:d=0.01`, '-ar', String(TAN_SO), '-ac', '1', '-c:a', 'pcm_s16le', wav]);
@@ -93,7 +101,7 @@ export async function longTieng(p: TPhim, chi?: number[]): Promise<{ lenh: TLenh
   const dc = dongCoCua(p), toc = tocCua(p), lenh: TLenh[] = []; let soCau = 0, soMoi = 0;
   for (const i of ds) {
     const c = p.canh[i], kq: CauTieng[] = [];
-    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongCua(d), toc, l[2])); }
+    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongCua(d), toc, l[2], p.ngon ?? 'vi')); }
     const { bd, daiCanh } = xepCau(kq.map(x => x.dai));
     lenh.push({ op: 'dat', duong: `canh.${i}.tieng`, giaTri: kq.map((x, j) => ({ k: x.k, bd: bd[j], dai: x.dai, bien: x.bien })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: Math.min(40, daiCanh) });
     soCau += kq.length; soMoi += kq.filter(x => x.moi).length;

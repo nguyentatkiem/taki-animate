@@ -85,7 +85,8 @@ export function apMau(p: TPhim, i: number, mau: string): KetQuaKiem {
 
 // ---- Công thức phim ----
 export interface Nhip { ten: string; viec: string; mau: string[]; so: [number, number] }
-export interface CongThuc { ten: string; mo: string; cachKe: string; giay: [number, number]; bc: string; nhac: string; goi?: string; doan: string; nhip: Nhip[] }
+/** goc: công thức gốc gần nhất (dùng cụm tra cứu và luật soát của nó); rieng: công thức người dùng tạo, ví dụ sao chép từ video mẫu. */
+export interface CongThuc { ten: string; mo: string; cachKe: string; giay: [number, number]; bc: string; nhac: string; goi?: string; doan: string; nhip: Nhip[]; goc?: string; rieng?: { tuVideo: string; tao: number; soCat: number; giayMau: number } }
 export const CONG_THUC: Record<string, CongThuc> = {
   kinhdoanh60: { ten: 'Bài học kinh doanh 60 giây', mo: 'một chủ shop gặp chuyện thật, người dẫn bóc bằng số, kết bằng cách làm', cachKe: 'kinhdoanh', giay: [50, 75], bc: 'shop', nhac: 'kinhdoanh', doan: 'người dẫn chuyện, một chủ shop, một nhân viên',
     nhip: [
@@ -116,6 +117,9 @@ export const CONG_THUC: Record<string, CongThuc> = {
       { ten: 'Kết', viec: 'điều rút ra và lời kêu gọi', mau: ['Cảnh kết'], so: [1, 1] },
     ] },
 };
+/** Nạp công thức riêng (sao chép từ video mẫu) vào bảng chung, để mọi màn và dây chuyền dùng như công thức có sẵn. */
+export function dangKyCongThuc(ma: string, ct: CongThuc) { if (!/^rieng-[a-z0-9-]{1,40}$/.test(ma)) return false; CONG_THUC[ma] = ct; return true; }
+export const boCongThuc = (ma: string) => { if (ma.startsWith('rieng-')) delete CONG_THUC[ma]; };
 export const TEN_CONG_THUC: Record<string, string> = Object.fromEntries(Object.entries(CONG_THUC).map(([k, v]) => [k, v.ten]));
 export const soCanhCua = (ct: CongThuc): [number, number] => [ct.nhip.reduce((a, n) => a + n.so[0], 0), ct.nhip.reduce((a, n) => a + n.so[1], 0)];
 

@@ -1,0 +1,65 @@
+'use client';
+// Màn Xuất, đăng: mọi phim dây chuyền đã làm xong (video, bản Shorts, ảnh bìa, gói đăng bài), mọi tệp MP4 đã xuất,
+// và việc cho phim đang mở: xuất MP4, dịch sang ngôn ngữ khác. Phần mềm không tự đăng lên đâu cả.
+import { useEffect, useState } from 'react';
+import { TEN_NGON, kiemPhim, type TPhim } from '@/lib/schema';
+import type { Viec } from '@/lib/day-chuyen';
+import type { Tin } from './ui';
+
+interface Goi { tieuDe: string; moTa: string; hashtag: string[]; chuBia?: string; tong?: number; anhThat?: { canh: number; tieuDe: string; tacGia: string; giayPhep: string }[] }
+interface Tep { tep: string; mb: number; luc: number }
+
+function TheViec({ v }: { v: Viec }) {
+  const [goi, datGoi] = useState<Goi | null>(null), [chep, datChep] = useState('');
+  useEffect(() => { fetch(`/api/day-chuyen?id=${v.id}&tep=goi.json`).then(r => (r.ok ? r.json() : null)).then(datGoi).catch(() => {}); }, [v.id]);
+  const chu = goi ? `${goi.tieuDe}\n\n${goi.moTa}\n\n${goi.hashtag.join(' ')}` : '';
+  const chepChu = async () => { try { await navigator.clipboard.writeText(chu); datChep('Đã chép'); } catch { datChep('Trình duyệt chặn chép, bôi đen để chép tay'); } setTimeout(() => datChep(''), 2500); };
+  return <article className="thexuat">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="bia" src={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png`} alt="Ảnh bìa" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+    <div className="noidung">
+      <b>{goi?.tieuDe ?? v.kq.ten ?? v.deTai}</b>
+      <small className="mo">{v.deTai} · {v.kq.dai ? Math.round(v.kq.dai) + ' giây' : ''} · kịch bản {v.kq.diemKB ?? '?'} điểm · gói đăng {v.kq.diemGoi ?? '?'} điểm</small>
+      <div className="vid">
+        {v.kq.mp4 && <video controls muted preload="none" src={`/api/xuat?tep=${v.kq.mp4}`} poster={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png`} />}
+        {v.kq.mp4Doc && <video className="doc" controls muted preload="none" src={`/api/xuat?tep=${v.kq.mp4Doc}`} poster={`/api/day-chuyen?id=${v.id}&anh=anh-bia-doc.png`} />}
+      </div>
+      {goi && <><p className="motaxuat">{goi.moTa}</p><p className="mo">{goi.hashtag.join(' ')}</p>
+        {goi.anhThat?.length ? <p className="mo nhoti">Ảnh thật: {goi.anhThat.map(a => `cảnh ${a.canh + 1} ${a.tieuDe}, ${a.tacGia}, ${a.giayPhep}`).join('; ')}</p> : null}</>}
+      <div className="hang">
+        {v.kq.mp4 && <a className="nut chinh nho" href={`/api/xuat?tep=${v.kq.mp4}&tai=1`}>Tải video 16:9</a>}
+        {v.kq.mp4Doc && <a className="nut nho" href={`/api/xuat?tep=${v.kq.mp4Doc}&tai=1`}>Tải bản Shorts 9:16</a>}
+        <a className="nut nho" href={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png`} download={`anh-bia-${v.id}.png`}>Tải ảnh bìa</a>
+        {goi && <button className="nut nho" onClick={chepChu}>{chep || 'Chép tiêu đề, mô tả, hashtag'}</button>}
+      </div>
+    </div>
+  </article>;
+}
+
+export default function ManXuat({ phim, nhan, moXuat, noi, baoLoi }: { phim: TPhim; nhan: (p: TPhim) => void; moXuat: () => void; noi: (t: Tin) => void; baoLoi: (s: string) => void }) {
+  const [ds, datDs] = useState<Viec[]>([]), [tep, datTep] = useState<Tep[]>([]), [ngon, datNgon] = useState('en'), [dich, datDich] = useState(false);
+  useEffect(() => {
+    fetch('/api/day-chuyen').then(r => r.json()).then(d => datDs((d.ds ?? []).filter((v: Viec) => v.tt === 'xong' && v.kq.mp4))).catch(() => {});
+    fetch('/api/xuat').then(r => r.json()).then(d => datTep(d.ds ?? [])).catch(() => {});
+  }, []);
+  const dichPhim = async () => { if (dich) return; datDich(true); noi({ toi: true, chu: `Dịch phim "${phim.ten}" sang ${TEN_NGON[ngon]}` });
+    try { const r = await fetch('/api/dich', { method: 'POST', body: JSON.stringify({ phim, ngon }) }), d = await r.json();
+      if (!r.ok) baoLoi((d.loi ?? ['Dịch lỗi']).join('; ')); else { const k = kiemPhim(d.phim); if (k.ok) { nhan(k.phim); noi({ chu: `Đã dịch ${d.soDong} dòng sang ${TEN_NGON[ngon]}. Tiếng cũ đã bỏ: vào Phòng thu bấm Lồng tiếng để đọc bằng giọng ${TEN_NGON[ngon].toLowerCase()}, rồi Xuất MP4. Hoàn tác bằng Ctrl Z nếu muốn quay lại bản gốc.` }); } }
+    } catch { baoLoi('Không nối được máy chủ'); } datDich(false); };
+  const viecTep = new Set(ds.flatMap(v => [v.kq.mp4, v.kq.mp4Doc]));
+  return <section className="mxuat">
+    <div className="khung xuatdau">
+      <div><b>Phim đang mở: {phim.ten}</b><small className="mo"> · {phim.kho} · {TEN_NGON[phim.ngon ?? 'vi']}</small></div>
+      <div className="hang">
+        <button className="nut chinh" onClick={moXuat}>Xuất MP4 phim đang mở</button>
+        <span className="mo">Dịch sang</span><select value={ngon} onChange={e => datNgon(e.target.value)}>{Object.entries(TEN_NGON).filter(([k]) => k !== (phim.ngon ?? 'vi')).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
+        <button className="nut" onClick={dichPhim} disabled={dich}>{dich ? 'Đang dịch…' : 'Dịch phim'}</button>
+      </div>
+      <p className="mo nhoti">Phần mềm không đăng lên đâu cả. Bạn tải video và chép gói đăng bài rồi tự đăng.</p>
+    </div>
+    <h4>Phim dây chuyền đã xong <span className="tem">{ds.length}</span></h4>
+    <div className="dsxuat">{ds.length ? ds.map(v => <TheViec key={v.id} v={v} />) : <p className="mo">Chưa có phim nào chạy xong dây chuyền.</p>}</div>
+    <h4>Tệp MP4 khác đã xuất</h4>
+    <div className="dstep">{tep.filter(t => !viecTep.has(t.tep)).map(t => <div key={t.tep}><span>{t.tep}</span><small className="mo">{t.mb} MB · {new Date(t.luc).toLocaleString('vi-VN')}</small><a className="nut nho" href={`/api/xuat?tep=${t.tep}&tai=1`}>Tải</a></div>)}</div>
+  </section>;
+}

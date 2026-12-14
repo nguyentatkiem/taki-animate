@@ -1,6 +1,7 @@
 // Dây chuyền 10 trạm: phần dùng chung cho máy chủ và giao diện (kiểu dữ liệu, tên trạm, các phép kiểm thuần).
 // Không đụng tệp, không gọi AI, nên kiểm thử được trọn.
 
+import { CONG_THUC } from './mau-canh';
 export interface Tram { ten: string; agent: string; ra: string; cong: string }
 export const TRAM: Tram[] = [
   { ten: 'Săn đề tài', agent: 'Agent Săn đề tài', ra: '10 đề tài có điểm', cong: 'không trùng phim cũ' },
@@ -8,7 +9,7 @@ export const TRAM: Tram[] = [
   { ten: 'Biên kịch', agent: 'Agent Biên kịch', ra: 'kịch bản theo nhịp công thức', cong: 'chấm thang 100, dưới 85 viết lại' },
   { ten: 'Soát sự thật', agent: 'Agent Soát sự thật', ra: 'bảng từng câu: có nguồn, thiếu nguồn, sai', cong: '0 câu thiếu nguồn với phim lịch sử, khoa học' },
   { ten: 'Đạo diễn', agent: 'Agent Đạo diễn', ra: 'tệp phim: cảnh, bố cục, máy quay, chữ', cong: 'hợp lệ, không lỗi bố cục' },
-  { ten: 'Tuyển vai và đạo cụ', agent: 'Agent Tuyển vai', ra: 'nhân vật, bối cảnh, đồ vật lấy từ kho', cong: 'mọi thứ trong phim có trong kho' },
+  { ten: 'Tuyển vai và đạo cụ', agent: 'Agent Tuyển vai', ra: 'nhân vật, bối cảnh, đồ vật; vật kho chưa có thì agent vẽ mới', cong: 'mọi thứ trong phim có trong kho, vật vẽ mới từ 7 điểm' },
   { ten: 'Ảnh thật', agent: 'Agent Ảnh thật', ra: 'ảnh có tác giả và giấy phép', cong: 'chỉ nhận CC0, PD, CC BY, CC BY-SA' },
   { ten: 'Lồng tiếng', agent: 'Agent Âm thanh', ra: 'tệp tiếng từng câu và mốc thời gian', cong: 'đo độ dài từng câu, bắt câu đọc bất thường' },
   { ten: 'Dựng và soát hình', agent: 'Agent Dựng hình', ra: 'MP4 nháp và một ảnh mỗi cảnh', cong: 'không lỗi bố cục, model nhìn ảnh soát' },
@@ -22,9 +23,9 @@ export const TEN_TRANG_VIEC: Record<TrangThaiViec, string> = { cho: 'Đang xếp
 export interface TramTT { tt: TrangThaiTram; bd?: number; kt?: number; soAI: number; tom?: string; cong?: { dat: boolean; chu: string } }
 export interface DongNhatKy { luc: number; tram: number; chu: string; loai?: 'loi' | 'cong' | 'canh' }
 export interface Viec {
-  id: string; tao: number; deTai: string; tuSan: boolean; goiY?: string; ma: string; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
+  id: string; tao: number; deTai: string; tuSan: boolean; goiY?: string; ma: string; kenh?: string; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
   soLanAI: number; tt: TrangThaiViec; choDuyet?: 'kb' | 'xuat' | 'buoc' | 'cong' | 'tran'; daDuyet: string[]; lyDo?: string;
-  tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; dai?: number; diemKB?: number; diemGoi?: number };
+  tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; mp4Doc?: string; dai?: number; diemKB?: number; diemGoi?: number };
 }
 export const TRAN_MAC_DINH = 30;
 /** Hai điểm dừng duyệt của chế độ b: sau trạm Soát sự thật (xem kịch bản) và trước trạm Dựng (xem trước khi xuất). */
@@ -77,7 +78,7 @@ export type KieuCau = 'nguon' | 'vidu' | 'ke' | 'thieu' | 'sai';
 export const TEN_KIEU_CAU: Record<KieuCau, string> = { nguon: 'có nguồn', vidu: 'số ví dụ', ke: 'lời kể, không nêu sự kiện', thieu: 'thiếu nguồn', sai: 'sai so với nguồn' };
 export interface DongSoat { canh: number; cau: number; chu: string; kieu: KieuCau; suKien: number[]; ghi: string }
 /** Phim lịch sử và giải mã cỗ máy là phim kiến thức: không được câu nào thiếu nguồn. Phim kinh doanh dùng số ví dụ nên chỉ chặn câu sai. */
-export const LA_KIEN_THUC = (ma: string) => ma === 'trandanh' || ma === 'giaima';
+export const LA_KIEN_THUC = (ma: string) => { const g = CONG_THUC[ma]?.goc ?? ma; return g === 'trandanh' || g === 'giaima'; };
 export function congSoat(ma: string, ds: DongSoat[]): { dat: boolean; chu: string; xau: DongSoat[] } {
   const sai = ds.filter(d => d.kieu === 'sai'), thieu = ds.filter(d => d.kieu === 'thieu'), xau = LA_KIEN_THUC(ma) ? [...sai, ...thieu] : sai;
   return { dat: !xau.length, xau, chu: `${ds.length} câu: ${ds.filter(d => d.kieu === 'nguon').length} có nguồn, ${ds.filter(d => d.kieu === 'vidu').length} số ví dụ, ${ds.filter(d => d.kieu === 'ke').length} lời kể, ${thieu.length} thiếu nguồn, ${sai.length} sai` };

@@ -79,12 +79,12 @@ describe('dây chuyền chạy thật với AI giả lập', () => {
     const p = kiemPhim(await dc.doc(v.id, 'phim.json')); expect(p.ok).toBe(true); if (p.ok) expect(p.phim.canh.every(c => c.tieng?.length === c.loi.length)).toBe(true);
     expect(x.soLanAI).toBe(4);
   });
-  it('cổng Biên kịch: dưới 85 điểm thì viết lại tối đa 3 lần rồi dừng chờ người; bấm cho qua thì đi tiếp', async () => {
+  it('cổng Biên kịch: dưới 85 điểm thì viết lại tối đa 5 lần rồi dừng chờ người; bấm cho qua thì đi tiếp', async () => {
     goi.length = 0; diemKB = 70;
     const v = await dc.themViec({ deTai: 'Tiệm bánh mì cuối tháng không dư tiền', ma: 'kinhdoanh60', cheDo: 'b', phim: mau });
     const x = await choDen(v.id, y => y.tt === 'dung');
-    expect(x.choDuyet).toBe('cong'); expect(x.lyDo).toContain('70/100'); expect(goi.filter(g => g === 'bienkich')).toHaveLength(3);
-    const kb = await dc.doc<{ lan: unknown[] }>(v.id, 'kich-ban.json'); expect(kb?.lan).toHaveLength(3);
+    expect(x.choDuyet).toBe('cong'); expect(x.lyDo).toContain('70/100'); expect(goi.filter(g => g === 'bienkich')).toHaveLength(5);
+    const kb = await dc.doc<{ lan: unknown[] }>(v.id, 'kich-ban.json'); expect(kb?.lan).toHaveLength(5);
     diemKB = 90; await dc.lenhViec(v.id, 'duyet');
     const y = await choDen(v.id, z => z.tram[3].tt === 'xong'); expect(y.tram[2].cong?.dat).toBe(false); expect(y.nhatKy.some(n => n.chu.includes('cho qua'))).toBe(true);
     await dc.lenhViec(v.id, 'huy');

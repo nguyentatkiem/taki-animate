@@ -1,6 +1,7 @@
 // Xuất MP4 phía trình duyệt: vẽ từng khung bằng đúng veKhung của khung xem trước, gửi lô ảnh JPEG lên máy chủ nén.
 // Màn Tiếng và xuất dùng hàm này khi người bấm, dây chuyền dùng nó trong trình duyệt không giao diện khi chạy đêm.
 import { coGoc, veKhung } from './engine/khung';
+import { napAnh } from './engine/anh';
 import { tongGiay, type TPhim } from './schema';
 import type { KetQuaXuat } from './may-chu/xuat';
 
@@ -10,6 +11,7 @@ export function chupKhung(c: HTMLCanvasElement, loai = 'image/jpeg', chat = 0.95
 export const coXuat = (p: TPhim, co: number) => { const [lw, lh] = coGoc(p.kho), s = co / Math.min(lw, lh); return [chan(lw * s), chan(lh * s)] as const; };
 
 export async function xuatMP4(p: TPhim, o: { co: number; fps: number; phuDe: boolean; huy?: () => boolean; tienDo?: (k: number, chu: string) => void }): Promise<KetQuaXuat> {
+  await napAnh(p); // ảnh thật phải nạp xong trước khung đầu, nếu không khung đầu ra khung giữ chỗ
   const [W, H] = coXuat(p, o.co), dai = tongGiay(p), n = Math.max(1, Math.round(dai * o.fps)); let id = '';
   try {
     const mo = await fetch(`/api/xuat?viec=mo&rong=${W}&cao=${H}&fps=${o.fps}`, { method: 'POST' }).then(r => r.json()); if (!mo.id) throw new Error((mo.loi ?? ['Không mở được bộ nén']).join('; ')); id = mo.id;

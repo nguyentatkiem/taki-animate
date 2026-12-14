@@ -4,7 +4,9 @@
 import { promises as fs, existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { goiAI, heThongCT, loiNhacCT, rutJson, type AnhGui } from '../ai';
-import { bangSuKien, CAU_TIM, dongSoatThanhChu, HE_THONG_CHAM_GOI, HE_THONG_SOAT, HE_THONG_SOAT_HINH, HE_THONG_SU_KIEN, heThongChamKB, heThongGoi, heThongSan, loiNhacChamKB, loiNhacSan, loiNhacSuKien, themBienKich } from '../ai-day-chuyen';
+import { bangSuKien, CAU_TIM, dongSoatThanhChu, HE_THONG_CHAM_GOI, HE_THONG_CHON_ANH, HE_THONG_SOAT, HE_THONG_TIM_ANH, HE_THONG_SOAT_HINH, HE_THONG_SU_KIEN, heThongChamKB, heThongGoi, heThongSan, loiNhacChamKB, loiNhacSan, loiNhacSuKien, themBienKich } from '../ai-day-chuyen';
+import { apKenh, danKenh, KENH } from '../kenh';
+import { modelCua } from './cau-hinh';
 import { cauBatThuong, chuanHashtag, congSoat, DIEM_DUYET, LA_KIEN_THUC, locSuKien, NGUONG_GOI, NGUONG_KB, tongDiem, tramDo, trungVoi, tuCam, TRAM, TRAN_MAC_DINH, type CheDo, type Diem, type DongSoat, type KieuCau, type Nguon, type SuKien, type Viec } from '../day-chuyen';
 import { KHO } from '../kho';
 import { BanTho, CONG_THUC, dungPhim, nanBanTho, type TBanTho } from '../mau-canh';
@@ -13,6 +15,13 @@ import { soat } from '../soat';
 import { demTieng, kiemPhim, tongGiay, type TPhim } from '../schema';
 import { longTieng } from './giong';
 import { traCuu } from './tra-cuu';
+import { taiAnh, timAnh, type UngVien } from './anh-that';
+import { ghiCong } from '../anh-that';
+import { napCongThucRieng } from './sao-chep';
+import { timChrome } from './chrome';
+import { veDoVat } from './ve-do-vat';
+import { vatMoi } from '../kho-ve';
+napCongThucRieng(); // công thức sao chép từ video mẫu nằm trên đĩa, nạp khi máy chủ mở
 
 export const THU_MUC_DC = path.join(process.cwd(), 'du-lieu', 'day-chuyen');
 interface KhoDC { viec: Map<string, Viec>; dangChay: boolean; nap: boolean; hen?: ReturnType<typeof setTimeout> }
@@ -37,12 +46,14 @@ export async function doc<T>(id: string, ten: string): Promise<T | null> { try {
 export function dsViec(): Viec[] { napHet(); return [...G.viec.values()].sort((a, b) => b.tao - a.tao); }
 export function layViec(id: string): Viec | undefined { napHet(); return G.viec.get(id); }
 
-export interface YeuCau { deTai?: string; goiY?: string; ma: string; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
+export interface YeuCau { deTai?: string; goiY?: string; ma: string; kenh?: string; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
 export async function themViec(y: YeuCau): Promise<Viec> {
   napHet();
+  if (y.kenh && !KENH[y.kenh]) throw new Error('Không có kênh này');
+  if (y.kenh) { y = { ...y, ma: KENH[y.kenh].congThuc, kho: y.kho ?? KENH[y.kenh].kho, phim: apKenh(y.phim, y.kenh) }; }
   if (!CONG_THUC[y.ma]) throw new Error('Không có công thức này');
   const deTai = (y.deTai ?? '').trim().slice(0, 300), id = new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8);
-  const v: Viec = { id, tao: Date.now(), deTai, tuSan: !deTai, goiY: y.goiY?.trim().slice(0, 200) || undefined, ma: y.ma, kho: y.kho ?? y.phim.kho, cheDo: y.cheDo ?? 'b', tran: Math.max(6, Math.min(80, y.tran ?? TRAN_MAC_DINH)),
+  const v: Viec = { id, tao: Date.now(), deTai, tuSan: !deTai, goiY: y.goiY?.trim().slice(0, 200) || undefined, ma: y.ma, kenh: y.kenh, kho: y.kho ?? y.phim.kho, cheDo: y.cheDo ?? 'b', tran: Math.max(6, Math.min(80, y.tran ?? TRAN_MAC_DINH)),
     soLanAI: 0, tt: 'cho', daDuyet: [], tram: TRAM.map(() => ({ tt: 'chua', soAI: 0 })), nhatKy: [{ luc: Date.now(), tram: -1, chu: deTai ? `Nhận đề tài: ${deTai}` : `Nhận việc tự săn đề tài${y.goiY ? ` theo hướng: ${y.goiY}` : ''}` }], kq: {} };
   // Phim gốc: lấy đoàn diễn viên, phong cách, giọng của phim đang mở; bỏ cảnh và tiếng.
   const goc = { ...y.phim, kho: v.kho, canh: [{ ...y.phim.canh[0], tieng: undefined }] };
@@ -53,13 +64,15 @@ export async function lenhViec(id: string, lenh: string, o: { tram?: number; tra
   const v = layViec(id); if (!v) throw new Error('Không thấy việc này');
   const ghi = (chu: string) => v.nhatKy.push({ luc: Date.now(), tram: tramDo(v), chu });
   if (lenh === 'duyet') { if (v.tt !== 'dung' || !v.choDuyet) throw new Error('Việc này không chờ duyệt'); const i = tramDo(v);
-    if (v.choDuyet === 'cong') { v.tram[i].tt = 'xong'; v.tram[i].kt = Date.now(); ghi(`Bạn cho qua cổng kiểm trạm ${i + 1} dù chưa đạt`); }
+    if (v.choDuyet === 'cong') { v.tram[i].tt = 'xong'; v.tram[i].kt = Date.now(); ghi(`Bạn cho qua cổng kiểm trạm ${i + 1} dù chưa đạt`); if (o.tran) v.tran = Math.max(v.soLanAI + 4, Math.min(80, o.tran)); }
     else if (v.choDuyet === 'tran') { v.tran = Math.max(v.soLanAI + 4, Math.min(80, o.tran ?? v.tran + 8)); ghi(`Bạn nâng trần lên ${v.tran} lần gọi AI`); }
     else { v.daDuyet.push(v.choDuyet === 'buoc' ? `t${i}` : v.choDuyet); ghi(v.choDuyet === 'kb' ? 'Bạn duyệt kịch bản' : v.choDuyet === 'xuat' ? 'Bạn duyệt cho xuất' : `Bạn cho chạy trạm ${i + 1}`); }
     v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; }
   else if (lenh === 'huy') { if (v.tt === 'xong') throw new Error('Việc đã xong'); v.tt = 'huy'; ghi('Bạn hủy việc'); }
   else if (lenh === 'chayLai') { if (v.tt === 'chay') throw new Error('Việc đang chạy: chờ nó dừng ở điểm duyệt hoặc hủy trước'); const k = Math.max(0, Math.min(9, o.tram ?? tramDo(v))); for (let i = k; i < 10; i++) v.tram[i] = { tt: 'chua', soAI: 0 };
-    v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined }; ghi(`Bạn cho chạy lại từ trạm ${k + 1}`); }
+    v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined };
+    // Chạy lại vẫn tính vào trần của phim; còn ít hơn 12 lần gọi thì tự nới trần để trạm chạy lại có đủ lượt.
+    v.tran = Math.min(80, Math.max(o.tran ?? v.tran, v.soLanAI + 12)); ghi(`Bạn cho chạy lại từ trạm ${k + 1} (trần ${v.tran} lần gọi AI)`); }
   else throw new Error('Không rõ lệnh');
   await luu(v); kichHang(); return v;
 }
@@ -76,9 +89,11 @@ class VuotTran extends Error {}
 class DaHuy extends Error {}
 interface Ctx { v: Viec; i: number; ai: (heThong: string, loi: string, anh?: AnhGui[], model?: string) => Promise<string>; ghi: (chu: string, loai?: 'loi' | 'cong' | 'canh') => void; tien: (k: number, chu: string) => void }
 interface KetTram { tom: string; cong: { dat: boolean; chu: string }; bo?: boolean }
-const MO_HINH_CHAM = process.env.TAKI_MODEL_CHAM || 'opus';
+const moHinhCham = () => modelCua('cham');
 /** Kịch bản quyết định chất lượng nên dùng model lớn (đặc tả mục 4.3); việc lặp lại dùng model mặc định. */
-const MO_HINH_VIET = process.env.TAKI_MODEL_VIET || 'opus';
+const moHinhViet = () => modelCua('viet');
+/** Số lần viết tối đa ở trạm Biên kịch; mỗi lần sửa trên bản điểm cao nhất theo góp ý giám khảo. */
+const SO_LAN_VIET = 5;
 
 async function chayViec(v: Viec) {
   v.tt = 'chay'; await luu(v);
@@ -133,7 +148,7 @@ async function tram1San(c: Ctx): Promise<KetTram> {
 
 async function tram2TraCuu(c: Ctx): Promise<KetTram> {
   c.tien(0.1, 'Đang tìm nguồn trên mạng');
-  const { nguon, ghi } = await traCuu((CAU_TIM[c.v.ma] ?? (d => [d]))(c.v.deTai)); ghi.forEach(g => c.ghi(g));
+  const { nguon, ghi } = await traCuu((CAU_TIM[c.v.ma] ?? CAU_TIM[CONG_THUC[c.v.ma]?.goc ?? ''] ?? ((d: string) => [d]))(c.v.deTai)); ghi.forEach(g => c.ghi(g));
   await viet(c.v.id, 'nguon.json', nguon);
   if (nguon.length < 2) return { tom: `Chỉ tìm được ${nguon.length} trang nguồn`, cong: { dat: false, chu: 'Cần ít nhất 2 trang nguồn. Kiểm tra máy tìm SearXNG (cổng 8890) có đang chạy không' } };
   c.tien(0.5, `Agent đang đọc ${nguon.length} trang nguồn`);
@@ -153,16 +168,16 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   const he = heThongCT(c.v.ma) + themBienKich(sk, nguon), bang = bangSuKien(sk, nguon), cu = gopY ? await doc<KichBan>(c.v.id, 'kich-ban.json') : null;
   let loiTruoc: string[] | undefined = gopY ? [`Bản trước bị agent Soát sự thật trả lại: ${gopY.join('; ')}. Sửa đúng các câu đó theo bảng sự kiện, giữ phần còn lại.`] : undefined;
   const lan: LanViet[] = cu?.lan ?? []; let tot: KichBan | null = null, truoc: TBanTho | null = cu?.tho ?? null;
-  for (let n = 0; n < 3; n++) {
-    c.tien(0.1 + n * 0.3, `Agent Biên kịch viết bản ${lan.length + 1}`);
+  for (let n = 0; n < SO_LAN_VIET; n++) {
+    c.tien(0.1 + n * 0.18, `Agent Biên kịch viết bản ${lan.length + 1}`);
     // Viết lại thì đưa bản trước kèm góp ý của giám khảo: agent sửa trên bản đó, không viết lại từ đầu, nên điểm tăng dần.
     const loiNhac = loiNhacCT(goc, c.v.deTai, loiTruoc) + (truoc && loiTruoc ? `\n\nBẢN TRƯỚC CỦA BẠN (sửa trên bản này, giữ chỗ tốt, làm đúng từng góp ý):\n${kichBanChu(truoc)}` : '');
     let tho: TBanTho;
-    try { const r = BanTho.safeParse(nanBanTho(json(await c.ai(he, loiNhac, [], MO_HINH_VIET)))); if (!r.success) { loiTruoc = r.error.issues.slice(0, 8).map(x => `${x.path.join('.')}: ${x.message}`); lan.push({ lan: lan.length + 1, tong: 0, sua: loiTruoc, lech: [] }); continue; } tho = r.data; }
+    try { const r = BanTho.safeParse(nanBanTho(json(await c.ai(he, loiNhac, [], moHinhViet())))); if (!r.success) { loiTruoc = r.error.issues.slice(0, 8).map(x => `${x.path.join('.')}: ${x.message}`); lan.push({ lan: lan.length + 1, tong: 0, sua: loiTruoc, lech: [] }); continue; } tho = r.data; }
     catch (e) { if (e instanceof VuotTran || e instanceof DaHuy) throw e; loiTruoc = [(e as Error).message]; lan.push({ lan: lan.length + 1, tong: 0, sua: loiTruoc, lech: [] }); continue; }
     const { kq, lech } = dungPhim(goc, c.v.ma, tho), loiDung = kq.ok ? [] : kq.loi.slice(0, 6);
-    c.tien(0.25 + n * 0.3, `Giám khảo chấm bản ${lan.length + 1}`);
-    const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(heThongChamKB(c.v.ma), loiNhacChamKB(kichBanChu(tho), bang), [], MO_HINH_CHAM));
+    c.tien(0.18 + n * 0.18, `Giám khảo chấm bản ${lan.length + 1}`);
+    const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(heThongChamKB(c.v.ma), loiNhacChamKB(kichBanChu(tho), bang), [], moHinhCham()));
     const diem = { hook: Number(d.hook) || 0, camXuc: Number(d.camXuc) || 0, giaTri: Number(d.giaTri) || 0, deHieu: Number(d.deHieu) || 0, cta: Number(d.cta) || 0 }, tong = tongDiem(diem), sua = (d.sua ?? []).map(String).slice(0, 8);
     lan.push({ lan: lan.length + 1, diem, tong, sua, lech: [...lech, ...loiDung] }); c.ghi(`Bản ${lan.length}: ${tong}/100${lech.length + loiDung.length ? `, lệch công thức ${lech.length + loiDung.length} chỗ` : ''}`);
     const dat = tong >= NGUONG_KB && !lech.length && !loiDung.length;
@@ -180,7 +195,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
 async function soatMotLan(c: Ctx, k: number): Promise<{ ds: DongSoat[]; cong: ReturnType<typeof congSoat> }> {
   const kb = (await doc<KichBan>(c.v.id, 'kich-ban.json'))!, sk = (await doc<{ suKien: SuKien[] }>(c.v.id, 'su-kien.json'))?.suKien ?? [], nguon = (await doc<Nguon[]>(c.v.id, 'nguon.json')) ?? [];
   c.tien(k, 'Agent Soát sự thật đọc từng câu');
-  const r = json<{ cau?: { ma?: string; kieu?: string; suKien?: unknown[]; ghi?: string }[] }>(await c.ai(HE_THONG_SOAT, `BẢNG SỰ KIỆN:\n${bangSuKien(sk, nguon)}\n\nKỊCH BẢN:\n${kichBanChu(kb.tho)}`, [], MO_HINH_CHAM));
+  const r = json<{ cau?: { ma?: string; kieu?: string; suKien?: unknown[]; ghi?: string }[] }>(await c.ai(HE_THONG_SOAT, `BẢNG SỰ KIỆN:\n${bangSuKien(sk, nguon)}\n\nKỊCH BẢN:\n${kichBanChu(kb.tho)}`, [], moHinhCham()));
   const theo = new Map((r.cau ?? []).map(x => [String(x.ma ?? '').trim(), x])), KIEU = ['nguon', 'vidu', 'ke', 'thieu', 'sai'];
   const ds: DongSoat[] = kb.tho.canh.flatMap((x, i) => x.loi.map((l, j) => { const m = theo.get(`c${i + 1}.${j + 1}`), kieu = (m && KIEU.includes(String(m.kieu)) ? m.kieu : 'thieu') as KieuCau;
     return { canh: i + 1, cau: j + 1, chu: l[2], kieu, suKien: (m?.suKien ?? []).map(Number).filter(n => sk.some(s => s.so === n)), ghi: m ? String(m.ghi ?? '').slice(0, 200) : 'agent soát bỏ sót câu này, tính là thiếu nguồn' }; }));
@@ -208,16 +223,65 @@ async function tram5DaoDien(c: Ctx): Promise<KetTram> {
   return { tom: `Dựng ${phim.canh.length} cảnh, ${c.v.kq.dai} giây, khổ ${phim.kho}; agent soát tự sửa ${so} chỗ${lech.length ? `; lệch công thức: ${lech.join('; ')}` : ''}`, cong: bc.length ? { dat: false, chu: bc.map(d => d.moTa).join('; ') } : { dat: true, chu: 'Tệp phim hợp lệ, không lỗi bố cục' } };
 }
 async function tram6TuyenVai(c: Ctx): Promise<KetTram> {
-  const goc = (await doc<TPhim>(c.v.id, 'goc.json'))!, kb = (await doc<KichBan>(c.v.id, 'kich-ban.json'))!, p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
-  const thieuVat = [...new Set(kb.tho.canh.map(x => x.vat).filter((x): x is string => !!x && !KHO.doVat[x]))], thieuBc = [...new Set(kb.tho.canh.map(x => x.bc).filter((x): x is string => !!x && !KHO.boiCanh[x]))];
+  const goc = (await doc<TPhim>(c.v.id, 'goc.json'))!, kb = (await doc<KichBan>(c.v.id, 'kich-ban.json'))!;
+  let p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
+  // Đồ vật kho chưa có: biên kịch ghi "moi:<tên>" (hoặc đặt một mã lạ). Agent Vẽ đồ vật vẽ tối đa 2 vật, đạt từ 7 điểm thì vào kho rồi dựng lại phim.
+  const can = [...new Set(kb.tho.canh.map(x => x.vat).filter((x): x is string => !!x && !KHO.doVat[x]))].slice(0, 4);
+  const thieuBc = [...new Set(kb.tho.canh.map(x => x.bc).filter((x): x is string => !!x && !KHO.boiCanh[x]))], doiMa: Record<string, string> = {}, khongVe: string[] = [];
+  for (const [k, v] of can.entries()) {
+    const ten = vatMoi(v) ?? v.replace(/[-_]+/g, ' ').trim();
+    if (k >= 2) { khongVe.push(ten); continue; }
+    c.tien(0.1 + k * 0.4, `Agent Vẽ đồ vật đang vẽ "${ten}"`);
+    const r = await veDoVat(ten, `Đồ vật trong phim "${kb.tho.ten}"`, { goiAi: c.ai, toiDaLan: 2, du: 8 });
+    r.ghi.forEach(g => c.ghi(`Vẽ "${ten}": ${g}`));
+    if (r.ma) { doiMa[v] = r.ma; c.ghi(`Đã vẽ "${ten}" vào kho, ${r.diem}/10, mã ${r.ma}`); } else { khongVe.push(ten); c.ghi(`Vẽ "${ten}" chưa đạt 7 điểm, dùng đồ có sẵn thay`, 'canh'); }
+  }
+  if (Object.keys(doiMa).length) { // dựng lại phim với đồ vật mới, giữ nguyên mọi thứ khác của trạm Đạo diễn
+    kb.tho.canh.forEach(x => { if (x.vat && doiMa[x.vat]) x.vat = doiMa[x.vat]; }); await viet(c.v.id, 'kich-ban.json', kb);
+    const { kq } = dungPhim(goc, c.v.ma, kb.tho); if (kq.ok) { p = tuSua(kq.phim).phim; await viet(c.v.id, 'phim.json', p); }
+  }
+  thieuBc.forEach(x => c.ghi(`Kho chưa có bối cảnh "${x}": đã dùng bối cảnh có sẵn thay`, 'canh'));
   const moi = p.dienVien.filter(d => !goc.dienVien.some(x => x.id === d.id)).map(d => d.ten), vat = new Set(p.canh.flatMap(x => [...x.dv.map(d => d.id), ...(x.hinh?.vat ? [x.hinh.vat] : [])])), bc = new Set(p.canh.map(x => x.bc));
-  [...thieuVat.map(x => `đồ vật "${x}"`), ...thieuBc.map(x => `bối cảnh "${x}"`)].forEach(x => c.ghi(`Kho chưa có ${x}: đã dùng thứ có sẵn thay. Vẽ mới bằng AI làm ở Lô 7`, 'canh'));
-  const k = kiemPhim(p);
-  return { tom: `Đoàn ${p.dienVien.length} diễn viên${moi.length ? ` (thêm ${moi.join(', ')})` : ''}, ${bc.size} bối cảnh, ${vat.size} đồ vật, tất cả lấy từ kho${thieuVat.length + thieuBc.length ? `; ${thieuVat.length + thieuBc.length} thứ kho chưa có đã thay bằng thứ có sẵn` : ''}`, cong: k.ok ? { dat: true, chu: 'Mọi nhân vật, bối cảnh, đồ vật trong phim đều có trong kho' } : { dat: false, chu: k.loi.slice(0, 3).join('; ') } };
+  const k = kiemPhim(p), soMoi = Object.keys(doiMa).length;
+  return { tom: `Đoàn ${p.dienVien.length} diễn viên${moi.length ? ` (thêm ${moi.join(', ')})` : ''}, ${bc.size} bối cảnh, ${vat.size} đồ vật${soMoi ? `, trong đó ${soMoi} đồ vật agent mới vẽ` : ''}${khongVe.length + thieuBc.length ? `; ${khongVe.length + thieuBc.length} thứ chưa có đã thay bằng đồ có sẵn` : ''}`,
+    cong: k.ok ? { dat: true, chu: 'Mọi nhân vật, bối cảnh, đồ vật trong phim đều có trong kho' } : { dat: false, chu: k.loi.slice(0, 3).join('; ') } };
 }
+/** Trạm 7: mỗi cảnh ảnh thật được agent đặt cụm tìm, tìm trên Wikimedia (Openverse dự phòng), agent chọn ảnh khớp nhất, tải về kèm ghi công. */
 async function tram7AnhThat(c: Ctx): Promise<KetTram> {
-  const p = (await doc<TPhim>(c.v.id, 'phim.json'))!, n = p.canh.filter(x => x.anh).length;
-  return { bo: true, tom: n ? `${n} cảnh dùng ảnh thật đang để khung giữ chỗ` : 'Phim không có cảnh ảnh thật', cong: { dat: true, chu: 'Bỏ qua: tìm ảnh Wikimedia kèm giấy phép làm ở Lô 8' } };
+  const p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
+  const o = p.canh.flatMap((x, i): { i: number; loai: 'anh' | 'hinh'; chu: string }[] => x.anh ? [{ i, loai: 'anh', chu: x.anh.chu }] : x.hinh?.k === 'anhto' ? [{ i, loai: 'hinh', chu: x.hinh.muc[0]?.t ?? x.ten }] : []);
+  if (!o.length) return { bo: true, tom: 'Phim không có cảnh ảnh thật', cong: { dat: true, chu: 'Không cần ảnh thật' } };
+  const deTai = c.v.deTai ?? p.ten, loiCanh = (i: number) => p.canh[i].loi.map(l => l[2].replace(/\*/g, '')).join(' ');
+  c.tien(0.1, `Agent đặt cụm tìm cho ${o.length} ảnh`);
+  const tim = json<{ o?: { i?: number; tim?: unknown[] }[] }>(await c.ai(HE_THONG_TIM_ANH, `ĐỀ TÀI: ${deTai}\n${o.map((x, k) => `${k + 1}. Cảnh ${x.i + 1}, chú thích ảnh: "${x.chu}". Lời: ${loiCanh(x.i)}`).join('\n')}`));
+  const ung: { k: number; ds: UngVien[] }[] = [];
+  for (const [k, x] of o.entries()) {
+    c.tien(0.2 + 0.4 * k / o.length, `Tìm ảnh cảnh ${x.i + 1}`);
+    const cum = [...(tim.o?.find(t => Number(t.i) === k + 1)?.tim ?? []).map(String).filter(Boolean).slice(0, 3), x.chu]; let ds: UngVien[] = [];
+    for (const q of cum) { const r = await timAnh(q, 8); r.ghi.filter(g => /bận|busy|lỗi|Loại/i.test(g)).forEach(g => c.ghi(`Cảnh ${x.i + 1}, "${q}": ${g}`)); ds = [...ds, ...r.ds.filter(d => !ds.some(e => e.url === d.url))]; if (ds.length >= 6) break; }
+    ung.push({ k, ds: ds.slice(0, 8) });
+  }
+  const coUng = ung.filter(u => u.ds.length);
+  let chon: { o?: { i?: number; chon?: number }[] } = {};
+  if (coUng.length) { c.tien(0.65, 'Agent chọn ảnh khớp nhất'); chon = json(await c.ai(HE_THONG_CHON_ANH, `ĐỀ TÀI: ${deTai}\n${coUng.map(u => `ẢNH ${u.k + 1} (cảnh ${o[u.k].i + 1}, chú thích "${o[u.k].chu}"):\n${u.ds.map((d, j) => `  ${j + 1}. ${d.tieuDe} | ${d.tacGia} | ${d.giayPhep}`).join('\n')}`).join('\n')}`)); }
+  const daDung = new Set<string>(), ghiCongDs: { canh: number; tieuDe: string; tacGia: string; giayPhep: string; trang: string; tep: string }[] = [], thieu: number[] = [];
+  for (const u of ung) {
+    const x = o[u.k], j = Number(chon.o?.find(t => Number(t.i) === u.k + 1)?.chon), thu = [...(j >= 1 && j <= u.ds.length ? [u.ds[j - 1]] : []), ...u.ds].filter(d => !daDung.has(d.url));
+    if (Number(chon.o?.find(t => Number(t.i) === u.k + 1)?.chon) === 0) { thieu.push(x.i + 1); c.ghi(`Cảnh ${x.i + 1}: agent thấy không ảnh nào khớp, để khung giữ chỗ`, 'canh'); continue; }
+    let xong = false;
+    for (const d of thu.slice(0, 3)) {
+      try {
+        const tep = await taiAnh(d); daDung.add(d.url); xong = true; ghiCongDs.push({ canh: x.i + 1, tieuDe: d.tieuDe, tacGia: d.tacGia, giayPhep: d.giayPhep, trang: d.trang, tep });
+        const cc = p.canh[x.i];
+        if (x.loai === 'anh') cc.anh = { ...cc.anh!, tep, trang: d.trang, tim: d.tieuDe.slice(0, 80), gp: ghiCong(d.tacGia, d.giayPhep) };
+        else cc.hinh = { ...cc.hinh!, tep, trang: d.trang, muc: [{ t: cc.hinh!.muc[0]?.t ?? d.tieuDe.slice(0, 70), v: ghiCong(d.tacGia, d.giayPhep, 18) }, ...cc.hinh!.muc.slice(1)] };
+        c.ghi(`Cảnh ${x.i + 1}: ${d.tieuDe} · ${d.tacGia} · ${d.giayPhep}`); break;
+      } catch (e) { c.ghi(`Cảnh ${x.i + 1}: tải "${d.tieuDe}" lỗi: ${(e as Error).message}`, 'loi'); }
+    }
+    if (!xong) { thieu.push(x.i + 1); if (!u.ds.length) c.ghi(`Cảnh ${x.i + 1}: không tìm được ảnh giấy phép mở`, 'canh'); }
+  }
+  await viet(c.v.id, 'phim.json', p); await viet(c.v.id, 'anh-that.json', ghiCongDs);
+  return { tom: `${ghiCongDs.length}/${o.length} ảnh thật (${[...new Set(ghiCongDs.map(g => g.giayPhep))].join(', ') || 'chưa có'})`, cong: thieu.length ? { dat: false, chu: `Cảnh ${thieu.join(', ')} chưa có ảnh thật giấy phép mở. Bạn tự tìm trong Studio hoặc cho qua để giữ khung giữ chỗ` } : { dat: true, chu: `Đủ ${o.length} ảnh, giấy phép đều thuộc CC0, PD, CC BY, CC BY-SA, ghi công dưới từng ảnh` } };
 }
 async function tram8LongTieng(c: Ctx): Promise<KetTram> {
   let p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
@@ -230,29 +294,35 @@ async function tram8LongTieng(c: Ctx): Promise<KetTram> {
   return { tom: `Lồng ${r.soCau} câu (${r.soMoi} câu đọc mới, còn lại dùng lại tiếng đã có), phim dài ${c.v.kq.dai} giây${s.so ? `, chỉnh ${s.so} cảnh cho khớp giọng` : ''}. Chưa đọc lại bằng nhận dạng giọng: máy chưa có model Whisper`, cong: la.length ? { dat: false, chu: `${la.length} câu đọc nhanh hoặc chậm bất thường` } : { dat: true, chu: `${cau.length} câu, tốc độ đọc câu nào cũng trong khoảng 1,6 đến 7,5 tiếng mỗi giây` } };
 }
 
-function timChrome(): string | undefined {
-  if (process.env.TAKI_CHROME && existsSync(process.env.TAKI_CHROME)) return process.env.TAKI_CHROME;
-  const goc = path.join(process.env.HOME ?? '', 'Library', 'Caches', 'ms-playwright');
-  try { for (const d of readdirSync(goc).filter(x => x.startsWith('chromium_headless_shell')).sort().reverse()) { for (const s of ['chrome-headless-shell-mac-arm64', 'chrome-headless-shell-mac-x64']) { const f = path.join(goc, d, s, 'chrome-headless-shell'); if (existsSync(f)) return f; } } } catch { /* không có */ }
-  return undefined;
-}
-async function tram9Dung(c: Ctx): Promise<KetTram> {
-  const p = (await doc<TPhim>(c.v.id, 'phim.json'))!, exe = timChrome();
+/** Mở trang máy quay bằng trình duyệt không giao diện rồi chạy một việc trên trang (quay, quay bản dọc, làm ảnh bìa). */
+async function moMayQuay<T>(c: Ctx, viec: (t: import('playwright-core').Page) => Promise<T>, tuK = 0.05, denK = 0.85): Promise<T> {
+  const exe = timChrome();
   if (!exe) throw new Error('Không tìm thấy trình duyệt không giao diện để dựng hình (chrome-headless-shell). Cài bằng: npx playwright install chromium-headless-shell');
   await fs.mkdir(path.join(thuMuc(c.v.id), 'anh'), { recursive: true });
   const { chromium } = await import('playwright-core');
-  c.tien(0.02, 'Mở trình duyệt không giao diện');
   const tr = await chromium.launch({ executablePath: exe, headless: true, args: ['--mute-audio', '--hide-scrollbars'] });
-  let kqQuay: { soAnh: number; mp4: { tep: string; dai: number; mb: number; rong: number; cao: number; lufs: number | null; coGiong: boolean } };
   try {
     const trang = await tr.newPage({ viewport: { width: 800, height: 600 } });
-    trang.on('console', m => { const t = m.text(); const g = /^TIEN (\S+) (.*)$/.exec(t); if (g) c.tien(0.05 + Number(g[1]) * 0.8, g[2]); else if (m.type() === 'error' && !t.includes('_next/hmr')) c.ghi(`Trình duyệt báo lỗi: ${t.slice(0, 200)}`, 'canh'); });
+    trang.on('console', m => { const t = m.text(); const g = /^TIEN (\S+) (.*)$/.exec(t); if (g) c.tien(tuK + Number(g[1]) * (denK - tuK), g[2]); else if (m.type() === 'error' && !t.includes('_next/hmr')) c.ghi(`Trình duyệt báo lỗi: ${t.slice(0, 200)}`, 'canh'); });
     // Dùng localhost, không dùng 127.0.0.1: bản dev của Next chặn nạp mã trang từ địa chỉ lạ nên trang không chạy.
     await trang.goto(`http://localhost:${process.env.PORT || 4200}/may-quay?viec=${c.v.id}`, { timeout: 180000 });
     await trang.waitForFunction('window.SAN_SANG || window.LOI', null, { timeout: 180000 });
     const loi = await trang.evaluate('window.LOI'); if (loi) throw new Error(String(loi));
-    kqQuay = await trang.evaluate('window.quay()', undefined) as typeof kqQuay;
+    return await viec(trang);
   } finally { await tr.close().catch(() => {}); }
+}
+async function tram9Dung(c: Ctx): Promise<KetTram> {
+  const p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
+  type KqMp4 = { tep: string; dai: number; mb: number; rong: number; cao: number; lufs: number | null; coGiong: boolean };
+  c.tien(0.02, 'Mở trình duyệt không giao diện');
+  const doc916 = p.kho === '16:9', kqQuay = await moMayQuay(c, t => t.evaluate('window.quay()') as Promise<{ soAnh: number; mp4: KqMp4 }>, 0.05, doc916 ? 0.6 : 0.85);
+  // Bản Shorts 9:16 cho phim ngang: bộ vẽ tự xếp lại bố cục; soát bố cục khổ dọc trước khi quay.
+  let ghiDoc = '';
+  if (doc916) {
+    const loiDoc = soat({ ...p, kho: '9:16' }).filter(d => d.loai === 'bc');
+    if (loiDoc.length) { ghiDoc = `; bản Shorts 9:16 bỏ qua vì ${loiDoc.length} lỗi bố cục khổ dọc`; loiDoc.slice(0, 3).forEach(d => c.ghi(`Khổ dọc: ${d.moTa}`, 'canh')); }
+    else { c.tien(0.6, 'Quay bản Shorts 9:16'); const d = await moMayQuay(c, t => t.evaluate('window.quayDoc()') as Promise<KqMp4>, 0.6, 0.86); c.v.kq.mp4Doc = d.tep; ghiDoc = `; bản Shorts 9:16 ${d.rong}x${d.cao}, ${d.mb} MB`; c.ghi(`Bản Shorts 9:16: ${d.tep}`); }
+  }
   c.v.kq.mp4 = kqQuay.mp4.tep; c.v.kq.dai = Math.round(kqQuay.mp4.dai * 10) / 10;
   c.tien(0.88, 'Model nhìn bảng ảnh các cảnh để soát');
   const bc = soat(p).filter(d => d.loai === 'bc').map(d => d.moTa);
@@ -264,7 +334,7 @@ async function tram9Dung(c: Ctx): Promise<KetTram> {
   mat.forEach(x => c.ghi(`Soát hình cảnh ${x.canh}: ${x.moTa}`, 'canh'));
   await viet(c.v.id, 'soat-hinh.json', { boCuc: bc, mat, nhanXet });
   const m = kqQuay.mp4;
-  return { tom: `MP4 ${m.rong}x${m.cao}, ${m.dai.toFixed(1)} giây, ${m.mb} MB${m.lufs !== null ? `, âm lượng ${m.lufs} LUFS` : ''}; ${kqQuay.soAnh} ảnh cảnh. Model nhìn ảnh báo ${mat.length} chỗ cần xem${nhanXet ? `: ${nhanXet}` : ''}`, cong: bc.length ? { dat: false, chu: bc.join('; ') } : m.dai < tongGiay(p) - 0.5 ? { dat: false, chu: 'Video ngắn hơn phim' } : { dat: true, chu: `Không lỗi bố cục${mat.length ? `; ${mat.length} chỗ model nhìn ảnh nêu đã ghi vào nhật ký để bạn xem` : ''}` } };
+  return { tom: `MP4 ${m.rong}x${m.cao}, ${m.dai.toFixed(1)} giây, ${m.mb} MB${m.lufs !== null ? `, âm lượng ${m.lufs} LUFS` : ''}${ghiDoc}; ${kqQuay.soAnh} ảnh cảnh. Model nhìn ảnh báo ${mat.length} chỗ cần xem${nhanXet ? `: ${nhanXet}` : ''}`, cong: bc.length ? { dat: false, chu: bc.join('; ') } : m.dai < tongGiay(p) - 0.5 ? { dat: false, chu: 'Video ngắn hơn phim' } : { dat: true, chu: `Không lỗi bố cục${mat.length ? `; ${mat.length} chỗ model nhìn ảnh nêu đã ghi vào nhật ký để bạn xem` : ''}` } };
 }
 async function tram10DongGoi(c: Ctx): Promise<KetTram> {
   const p = (await doc<TPhim>(c.v.id, 'phim.json'))!, nguon = (await doc<Nguon[]>(c.v.id, 'nguon.json')) ?? [];
@@ -272,19 +342,24 @@ async function tram10DongGoi(c: Ctx): Promise<KetTram> {
   let goi: { tieuDe: string; moTa: string; hashtag: string[]; chuAnhBia: string } | null = null, tong = 0, diem: Diem | undefined, sua: string[] = [];
   for (let n = 0; n < 2; n++) {
     c.tien(0.1 + n * 0.45, n ? 'Agent viết lại gói đăng bài' : 'Agent viết tiêu đề, mô tả, hashtag');
-    const r = json<{ tieuDe?: string; moTa?: string; hashtag?: unknown[]; chuAnhBia?: string }>(await c.ai(heThongGoi(c.v.ma), tom + (n ? `\n\nBẢN TRƯỚC BỊ CHẤM ${tong}/100, CẦN SỬA: ${sua.join('; ')}` : '')));
-    const g = { tieuDe: String(r.tieuDe ?? p.ten).slice(0, 100), moTa: String(r.moTa ?? '').slice(0, 1500), hashtag: chuanHashtag(r.hashtag), chuAnhBia: String(r.chuAnhBia ?? '').slice(0, 60) };
+    const r = json<{ tieuDe?: string; moTa?: string; hashtag?: unknown[]; chuAnhBia?: string }>(await c.ai(heThongGoi(c.v.ma) + danKenh(c.v.kenh), tom + (n ? `\n\nBẢN TRƯỚC BỊ CHẤM ${tong}/100, CẦN SỬA: ${sua.join('; ')}` : '')));
+    const g = { tieuDe: String(r.tieuDe ?? p.ten).slice(0, 100), moTa: String(r.moTa ?? '').slice(0, 1500), hashtag: chuanHashtag([...(c.v.kenh ? KENH[c.v.kenh]?.hashtag ?? [] : []), ...(Array.isArray(r.hashtag) ? r.hashtag : [])]), chuAnhBia: String(r.chuAnhBia ?? '').slice(0, 60) };
     c.tien(0.3 + n * 0.45, 'Giám khảo chấm gói đăng bài');
-    const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(HE_THONG_CHAM_GOI, `${tom}\n\nGÓI ĐĂNG BÀI:\nTiêu đề: ${g.tieuDe}\nMô tả: ${g.moTa}\nHashtag: ${g.hashtag.join(' ')}`, [], MO_HINH_CHAM));
+    const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(HE_THONG_CHAM_GOI, `${tom}\n\nGÓI ĐĂNG BÀI:\nTiêu đề: ${g.tieuDe}\nMô tả: ${g.moTa}\nHashtag: ${g.hashtag.join(' ')}`, [], moHinhCham()));
     const dd = { hook: Number(d.hook) || 0, camXuc: Number(d.camXuc) || 0, giaTri: Number(d.giaTri) || 0, deHieu: Number(d.deHieu) || 0, cta: Number(d.cta) || 0 }, t = tongDiem(dd);
     if (!goi || t > tong) { goi = g; tong = t; diem = dd; } sua = (d.sua ?? []).map(String).slice(0, 6);
     if (t >= NGUONG_GOI && !tuCam(g.tieuDe + ' ' + g.moTa).length) break;
   }
   const cam = tuCam(goi!.tieuDe + ' ' + goi!.moTa);
-  try { await fs.copyFile(path.join(thuMuc(c.v.id), 'anh', 'canh-01.png'), path.join(thuMuc(c.v.id), 'anh-bia.png')); } catch { /* chưa có ảnh cảnh */ }
-  await viet(c.v.id, 'goi.json', { ...goi, tong, diem, mp4: c.v.kq.mp4, nguon: nguon.map(n => ({ ten: n.ten, url: n.url })) });
-  await viet(c.v.id, 'goi-dang-bai.txt', `${goi!.tieuDe}\n\n${goi!.moTa}\n\n${goi!.hashtag.join(' ')}\n\nVideo: du-lieu/xuat/${c.v.kq.mp4 ?? '(chưa xuất)'}\nẢnh bìa: du-lieu/day-chuyen/${c.v.id}/anh-bia.png\nĐiểm gói đăng bài: ${tong}/100\nNguồn:\n${nguon.map(n => `- ${n.ten}: ${n.url}`).join('\n')}\n`);
+  // Ảnh bìa: cảnh có nhân vật sớm nhất trong 3 cảnh đầu, chữ bìa do agent viết (ngắn, in hoa). Lỗi thì lấy ảnh cảnh 1.
+  const canhBia = Math.max(0, p.canh.slice(0, 3).findIndex(x => x.nv.length > 0)), chuBia = (goi!.chuAnhBia || goi!.tieuDe).slice(0, 48);
+  let biaChu = false;
+  try { c.tien(0.9, 'Làm ảnh bìa có chữ'); await moMayQuay(c, t => t.evaluate(([a, b]) => (window as unknown as { bia: (x: string, y: number) => Promise<unknown> }).bia(a, b), [chuBia, canhBia] as [string, number]), 0.9, 0.98); biaChu = true; }
+  catch (e) { c.ghi(`Không làm được ảnh bìa có chữ: ${(e as Error).message}. Dùng ảnh cảnh 1`, 'canh'); try { await fs.copyFile(path.join(thuMuc(c.v.id), 'anh', 'canh-01.png'), path.join(thuMuc(c.v.id), 'anh', 'anh-bia.png')); } catch { /* chưa có ảnh cảnh */ } }
+  const anhThat = (await doc<{ canh: number; tieuDe: string; tacGia: string; giayPhep: string; trang: string }[]>(c.v.id, 'anh-that.json')) ?? [];
+  await viet(c.v.id, 'goi.json', { ...goi, tong, diem, mp4: c.v.kq.mp4, mp4Doc: c.v.kq.mp4Doc, chuBia, nguon: nguon.map(n => ({ ten: n.ten, url: n.url })), anhThat });
+  await viet(c.v.id, 'goi-dang-bai.txt', `${goi!.tieuDe}\n\n${goi!.moTa}\n\n${goi!.hashtag.join(' ')}\n\nVideo: du-lieu/xuat/${c.v.kq.mp4 ?? '(chưa xuất)'}${c.v.kq.mp4Doc ? `\nBản Shorts 9:16: du-lieu/xuat/${c.v.kq.mp4Doc}` : ''}\nẢnh bìa: du-lieu/day-chuyen/${c.v.id}/anh/anh-bia.png${c.v.kq.mp4Doc ? ` (bản dọc: anh-bia-doc.png)` : ''}\nChữ bìa: ${chuBia}\nĐiểm gói đăng bài: ${tong}/100\nNguồn:\n${nguon.map(n => `- ${n.ten}: ${n.url}`).join('\n')}\n${anhThat.length ? `Ảnh thật (ghi công khi đăng):\n${anhThat.map(a => `- Cảnh ${a.canh}: ${a.tieuDe}, ${a.tacGia}, ${a.giayPhep}, ${a.trang}`).join('\n')}\n` : ''}`);
   c.v.kq.diemGoi = tong;
-  return { tom: `Gói đăng bài: "${goi!.tieuDe}", ${goi!.hashtag.length} hashtag, ảnh bìa từ cảnh 1. Không đăng lên đâu cả`, cong: cam.length ? { dat: false, chu: `Có cụm cấm: ${cam.join(', ')}` } : tong >= NGUONG_GOI ? { dat: true, chu: `${tong}/100 thang TAKI, từ ${NGUONG_GOI} là đạt` } : { dat: false, chu: `${tong}/100 thang TAKI, cần từ ${NGUONG_GOI}` } };
+  return { tom: `Gói đăng bài: "${goi!.tieuDe}", ${goi!.hashtag.length} hashtag, ${biaChu ? `ảnh bìa có chữ "${chuBia}"` : 'ảnh bìa từ cảnh 1'}${c.v.kq.mp4Doc ? ', có bản Shorts 9:16' : ''}. Không đăng lên đâu cả`, cong: cam.length ? { dat: false, chu: `Có cụm cấm: ${cam.join(', ')}` } : tong >= NGUONG_GOI ? { dat: true, chu: `${tong}/100 thang TAKI, từ ${NGUONG_GOI} là đạt` } : { dat: false, chu: `${tong}/100 thang TAKI, cần từ ${NGUONG_GOI}` } };
 }
 const CAC_TRAM: ((c: Ctx) => Promise<KetTram>)[] = [tram1San, tram2TraCuu, c => vietKichBan(c), tram4Soat, tram5DaoDien, tram6TuyenVai, tram7AnhThat, tram8LongTieng, tram9Dung, tram10DongGoi];

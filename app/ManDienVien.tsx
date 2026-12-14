@@ -12,6 +12,7 @@ import { KIEU_NV, MAU_PK } from '@/lib/engine/da';
 import { dauHieuCua, hinhVai, kieuTheoMa, netNhanVat, soatDoan } from '@/lib/engine/nhanvat';
 import { TEN_KHOP } from '@/lib/engine/xuong';
 import { Chon, Nhap, O, so, type Tin } from './ui';
+import { KhoDoVat } from './KhoDoVat';
 
 type Vai = { mat: string; tay: string; dt: string; cam: string; h: number };
 const CAU_THU = 'Bán nhiều chưa chắc đã có lãi đâu bạn ạ';
@@ -45,7 +46,7 @@ const goiApi = async (than: unknown) => { const r = await fetch('/api/dien-vien'
 export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi, noi, moCanh }: {
   phim: TPhim; layPhim: () => TPhim; sua: (lenh: TLenh[], khoa?: string) => boolean; chon: number; datChon: (i: number) => void; baoLoi: (s: string) => void; noi: (t: Tin) => void; moCanh: (i: number) => void;
 }) {
-  const [vai, datVai] = useState<Vai>({ mat: 'vui', tay: 'buong', dt: 'noi', cam: '', h: 1 }), [chay, datChay] = useState(true), [tg, datTg] = useState(0), [hienKhop, datHienKhop] = useState(false), [viec, datViec] = useState('');
+  const [vai, datVai] = useState<Vai>({ mat: 'vui', tay: 'buong', dt: 'noi', cam: '', h: 1 }), [chay, datChay] = useState(true), [tg, datTg] = useState(0), [hienKhop, datHienKhop] = useState(false), [viec, datViec] = useState(''), [, datBanKho] = useState(0);
   const i = Math.min(chon, phim.dienVien.length - 1), d = phim.dienVien[i], goi = useMemo(() => phongCachCua(phim), [phim.goi, phim.tuy]), P = `dienVien.${i}`;
   const dat = useCallback((duong: string, giaTri: unknown, gop = false) => sua([{ op: 'dat', duong, giaTri }], gop ? duong : ''), [sua]);
   useEffect(() => { if (!chay) return; let id = 0; const t0 = performance.now() - tg * 1000; const b = (n: number) => { datTg((n - t0) / 1000); id = requestAnimationFrame(b); }; id = requestAnimationFrame(b); return () => cancelAnimationFrame(id); }, [chay]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -57,12 +58,14 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
 
   /** Cổng chấm: chụp 3 tư thế, AI nhìn ảnh chấm thang 10. Dưới 6 thì nhờ AI sửa hồ sơ theo nhận xét rồi chấm lại, tối đa 2 lần. */
   const chamVaSua = useCallback(async (id: string, anhGoc?: string) => {
-    let diem = 0, lan = 0, canhBao = '';
+    let diem = 0, lan = 0, canhBao = '', tot: { hoSo: TDienVien; diem: number } | null = null;
     for (;;) {
       const p = layPhim(), j = viTri(id), x = p.dienVien[j]; if (!x) break;
       const r = await goiApi({ che: 'cham', anh: chupBaTuThe(x, p.kieuNV, phongCachCua(p)), anhGoc, hoSo: x, dauHieu: dauHieuCua(x) });
       diem = r.diem; sua([{ op: 'dat', duong: `dienVien.${viTri(id)}.bang`, giaTri: r.bang }, { op: 'dat', duong: `dienVien.${viTri(id)}.diem`, giaTri: r.diem }]);
-      if (diem >= 6 || lan >= 2 || (!anhGoc && !x.mo)) break;
+      if (!tot || diem > tot.diem) tot = { hoSo: { ...x, bang: r.bang, diem: r.diem }, diem };
+      // Vẽ lại tối đa 2 lần, hoặc 3 lần khi tạo từ ảnh. Hết lượt thì giữ bản điểm cao nhất, không lấy bản cuối.
+      if (diem >= 6 || lan >= (anhGoc ? 3 : 2) || (!anhGoc && !x.mo)) { if (tot.diem > diem) { sua([{ op: 'dat', duong: `dienVien.${viTri(id)}`, giaTri: tot.hoSo }]); diem = tot.diem; } break; }
       lan++; const s = await goiApi({ che: 'tao', anh: anhGoc, moTa: anhGoc ? undefined : x.mo, hoSoCu: x, nhanXet: r.bang.nhanXet, doan: layPhim().dienVien });
       canhBao = s.canhBao || canhBao; sua([{ op: 'dat', duong: `dienVien.${viTri(id)}`, giaTri: { ...s.dienVien, id } }]);
     }
@@ -112,6 +115,7 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
       {khoMau.length > 0 && <select value="" onChange={e => { const m = khoMau.find(x => x.id === e.target.value); if (m) them(m); }}><option value="">+ Lấy từ kho mẫu</option>{khoMau.map(m => <option key={m.id} value={m.id}>{m.ten} · {m.vai}</option>)}</select>}
       <p className="mo nhoti">Tạo từ mô tả hoặc lập cả đoàn từ kịch bản: nói với agent ở cột bên phải.</p>
       {viec && <p className="nhoti"><span className="cho" />{viec}…</p>}
+      <KhoDoVat goi={goi} noi={noi} doi={() => datBanKho(k => k + 1)} />
     </div>
     <div className="sandv">
       <div className="dk">

@@ -4,10 +4,11 @@ import { NextResponse } from 'next/server';
 import { doc, dsViec, idHopLe, kichHang, layViec, lenhViec, themViec, THU_MUC_DC } from '@/lib/may-chu/day-chuyen';
 import { kiemPhim } from '@/lib/schema';
 import { CONG_THUC } from '@/lib/mau-canh';
+import { KENH } from '@/lib/kenh';
 import type { Nguon } from '@/lib/day-chuyen';
 
 const TEP_JSON = new Set(['phim.json', 'goc.json', 'kich-ban.json', 'su-kien.json', 'soat-su-that.json', 'soat-hinh.json', 'goi.json', 'de-tai.json']);
-const tenAnh = (s: string | null): s is string => !!s && /^(canh-\d{2}\.png|bang\.jpg|anh-bia\.png)$/.test(s);
+const tenAnh = (s: string | null): s is string => !!s && /^(canh-\d{2}\.png|bang\.jpg|anh-bia(-doc)?\.png)$/.test(s);
 const loi = (chu: string, ma = 400) => NextResponse.json({ loi: [chu] }, { status: ma });
 
 /** Không tham số: danh sách việc. ?id: một việc kèm sản phẩm từng trạm. ?id&tep: một tệp JSON. ?id&anh: một ảnh. */
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
   if (tep) { if (!TEP_JSON.has(tep)) return loi('Tên tệp không hợp lệ'); const d = await doc(id, tep); return d === null ? loi('Chưa có tệp này', 404) : NextResponse.json(d); }
   if (anh !== null) {
     if (!tenAnh(anh)) return loi('Tên ảnh không hợp lệ');
-    const f = path.join(anh === 'anh-bia.png' ? '' : 'anh', anh);
+    const f = path.join('anh', anh); // mọi ảnh của việc nằm trong thư mục anh, kể cả ảnh bìa
     try { return new Response(new Uint8Array(await fs.readFile(path.join(THU_MUC_DC, id, f))), { headers: { 'content-type': anh.endsWith('.jpg') ? 'image/jpeg' : 'image/png', 'cache-control': 'no-store' } }); } catch { return loi('Chưa có ảnh này', 404); }
   }
   const [nguon, suKien, kichBan, soatSuThat, soatHinh, goi, deTai] = await Promise.all(['nguon.json', 'su-kien.json', 'kich-ban.json', 'soat-su-that.json', 'soat-hinh.json', 'goi.json', 'de-tai.json'].map(f => doc(id, f)));
@@ -37,8 +38,8 @@ export async function POST(req: Request) {
     const b = await req.json().catch(() => null); if (!b || typeof b !== 'object') return loi('Thiếu nội dung');
     if (b.viec === 'them') {
       const k = kiemPhim(b.phim); if (!k.ok) return NextResponse.json({ loi: ['Phim gốc không hợp lệ', ...k.loi] }, { status: 422 });
-      if (!CONG_THUC[b.ma]) return loi('Không có công thức này');
-      const v = await themViec({ deTai: typeof b.deTai === 'string' ? b.deTai : '', goiY: typeof b.goiY === 'string' ? b.goiY : undefined, ma: b.ma, kho: ['16:9', '9:16', '1:1'].includes(b.kho) ? b.kho : undefined, cheDo: ['a', 'b', 'c'].includes(b.cheDo) ? b.cheDo : 'b', tran: Number(b.tran) || undefined, phim: k.phim });
+      if (!CONG_THUC[b.ma] && !(typeof b.kenh === 'string' && KENH[b.kenh])) return loi('Không có công thức này');
+      const v = await themViec({ deTai: typeof b.deTai === 'string' ? b.deTai : '', goiY: typeof b.goiY === 'string' ? b.goiY : undefined, ma: String(b.ma ?? ''), kenh: typeof b.kenh === 'string' && KENH[b.kenh] ? b.kenh : undefined, kho: ['16:9', '9:16', '1:1'].includes(b.kho) ? b.kho : undefined, cheDo: ['a', 'b', 'c'].includes(b.cheDo) ? b.cheDo : 'b', tran: Number(b.tran) || undefined, phim: k.phim });
       return NextResponse.json({ viec: v });
     }
     if (!idHopLe(b.id)) return loi('Thiếu mã việc');
