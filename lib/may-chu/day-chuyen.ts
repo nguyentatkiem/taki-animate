@@ -13,7 +13,8 @@ import { BanTho, CONG_THUC, dungPhim, nanBanTho, type TBanTho } from '../mau-can
 import { apLenh } from '../ops';
 import { soat } from '../soat';
 import { demTieng, kiemPhim, tongGiay, type TPhim } from '../schema';
-import { longTieng } from './giong';
+import { dsDongCo, longTieng } from './giong';
+import { NGUONG_KHOP, ngheLai, timWhisper } from './nghe-lai';
 import { traCuu } from './tra-cuu';
 import { taiAnh, timAnh, type UngVien } from './anh-that';
 import { ghiCong } from '../anh-that';
@@ -285,13 +286,27 @@ async function tram7AnhThat(c: Ctx): Promise<KetTram> {
 }
 async function tram8LongTieng(c: Ctx): Promise<KetTram> {
   let p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
+  // Phim chưa chọn động cơ thì dùng VieNeu (giọng người, chạy trên máy) nếu máy có; không có thì về giọng máy Mac.
+  if (!p.dongCo && ['vi', 'en'].includes(p.ngon ?? 'vi')) { const vn = (await dsDongCo()).find(d => d.ma === 'vieneu'); if (vn?.sanSang) { p = { ...p, dongCo: 'vieneu' }; c.ghi('Dùng giọng VieNeu chạy trên máy'); } }
   c.tien(0.1, `Đang đọc ${p.canh.reduce((a, x) => a + x.loi.length, 0)} câu`);
   const r = await longTieng(p); const k = apLenh(p, r.lenh); if (!k.ok) throw new Error('Ghi tiếng vào phim lỗi: ' + k.loi.join('; '));
   const s = tuSua(k.phim, true); p = s.phim;
   const cau = p.canh.flatMap((x, i) => (x.tieng ?? []).map((t, j) => ({ canh: i + 1, chu: x.loi[j]?.[2] ?? '', tieng: demTieng(x.loi[j]?.[2] ?? ''), dai: t.dai }))), la = cauBatThuong(cau);
   la.forEach(x => c.ghi(`Cảnh ${x.canh}: "${x.chu.slice(0, 50)}" đọc ${x.toc.toFixed(1)} tiếng mỗi giây, nghi đọc sai`, 'canh'));
   await viet(c.v.id, 'phim.json', p); c.v.kq.dai = Math.round(tongGiay(p) * 10) / 10;
-  return { tom: `Lồng ${r.soCau} câu (${r.soMoi} câu đọc mới, còn lại dùng lại tiếng đã có), phim dài ${c.v.kq.dai} giây${s.so ? `, chỉnh ${s.so} cảnh cho khớp giọng` : ''}. Chưa đọc lại bằng nhận dạng giọng: máy chưa có model Whisper`, cong: la.length ? { dat: false, chu: `${la.length} câu đọc nhanh hoặc chậm bất thường` } : { dat: true, chu: `${cau.length} câu, tốc độ đọc câu nào cũng trong khoảng 1,6 đến 7,5 tiếng mỗi giây` } };
+  // Nghe lại từng câu bằng Whisper, so với lời kịch bản; câu khớp dưới ngưỡng được ghi ra để người dùng nghe lại.
+  let ngheChu = 'Chưa nghe lại: máy chưa có mlx_whisper';
+  if (timWhisper()) {
+    c.tien(0.85, 'Đang nghe lại từng câu để soát đọc sai');
+    try {
+      const ds = p.canh.flatMap((x, i) => (x.tieng ?? []).map((t, j) => ({ k: t.k, goc: x.loi[j]?.[2] ?? '', canh: i + 1 }))), kq = await ngheLai(ds, p.ngon ?? 'vi');
+      const sai = kq.map((x, i) => ({ ...x, canh: ds[i].canh })).filter(x => x.khop < NGUONG_KHOP);
+      sai.forEach(x => c.ghi(`Cảnh ${x.canh}: nghe lại thành "${x.nghe.slice(0, 60)}" (khớp ${Math.round(x.khop * 100)}%), lời gốc "${x.goc.slice(0, 50)}"`, 'canh'));
+      await viet(c.v.id, 'nghe-lai.json', kq);
+      ngheChu = `Nghe lại ${kq.length} câu: ${kq.length - sai.length} câu khớp lời, ${sai.length} câu nghi đọc sai (khớp trung bình ${Math.round(kq.reduce((a, x) => a + x.khop, 0) / Math.max(1, kq.length) * 100)}%)`;
+    } catch (e) { ngheChu = 'Nghe lại lỗi: ' + (e as Error).message; }
+  }
+  return { tom: `Lồng ${r.soCau} câu bằng ${p.dongCo === 'vieneu' ? 'VieNeu' : 'giọng máy Mac'} (${r.soMoi} câu đọc mới), phim dài ${c.v.kq.dai} giây${s.so ? `, chỉnh ${s.so} cảnh cho khớp giọng` : ''}. ${ngheChu}`, cong: la.length ? { dat: false, chu: `${la.length} câu đọc nhanh hoặc chậm bất thường` } : { dat: true, chu: `${cau.length} câu, tốc độ đọc câu nào cũng trong khoảng 1,6 đến 7,5 tiếng mỗi giây` } };
 }
 
 /** Mở trang máy quay bằng trình duyệt không giao diện rồi chạy một việc trên trang (quay, quay bản dọc, làm ảnh bìa). */

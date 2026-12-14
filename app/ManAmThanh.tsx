@@ -3,7 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { batDau, tongGiay, type TPhim } from '@/lib/schema';
 import type { TLenh } from '@/lib/ops';
 import { coGoc, veCanh, veKhung } from '@/lib/engine/khung';
-import { AM_NHAC_MAC_DINH, dongCoCua, GIONG, giongCua, NHAC, phanGiong, TEN_GIONG, TEN_NHAC, tocCua, trangTieng } from '@/lib/tieng';
+import { AM_NHAC_MAC_DINH, dongCoCua, GIONG, giongCua, NHAC, phanGiong, TEN_GIONG, TEN_NHAC, tocCua, trangTieng, VIENEU, VIENEU_MAC_DINH } from '@/lib/tieng';
+/** Danh sách giọng VieNeu cho ô chọn: giọng Bắc lên trước. */
+const dsVieNeu = Object.entries(VIENEU).sort((a, b) => Number(b[1].vung === 'Bắc') - Number(a[1].vung === 'Bắc')).map(([k, v]) => [k, `${k} (${v.gioi === 'nam' ? 'nam' : 'nữ'}, giọng ${v.vung}, ${v.mo.split(' · ').pop()!.toLowerCase()})`] as [string, string]);
 import { Chon, O, so, type Tin } from './ui';
 
 interface DongCo { ma: string; ten: string; sanSang: boolean; lyDo: string | null }
@@ -25,10 +27,12 @@ export default function ManAmThanh({ phim, layPhim, canh, moCanh, t, phat, bamPh
 
   const soCau = useMemo(() => { const m: Record<string, number> = {}; phim.canh.forEach(c => c.loi.forEach(l => { m[l[0]] = (m[l[0]] ?? 0) + 1; })); return m; }, [phim]);
   const coLoi = phim.dienVien.map((d, i) => ({ d, i })).filter(x => soCau[x.d.id]).sort((a, b) => soCau[b.d.id] - soCau[a.d.id]);
+  const [nghe, datNghe] = useState<{ cau: { k: string; goc: string; nghe: string; khop: number; canh: number }[]; nguong: number; giay: number } | null>(null), [dangSoat, datDangSoat] = useState(false);
+  const soatLoi = async () => { datDangSoat(true); try { const r = await fetch('/api/tieng', { method: 'POST', body: JSON.stringify({ viec: 'nghe', phim: layPhim() }) }), d = await r.json(); if (!r.ok) baoLoi((d.loi ?? ['Không nghe lại được']).join('; ')); else datNghe(d); } catch { baoLoi('Không nối được máy chủ'); } datDangSoat(false); };
   const thieu = tr.filter(x => x === 'chua' || x === 'cu').length, dc = dongCoCua(phim), dcNay = dongCo.find(x => x.ma === dc);
   const phatTep = (khoa: string, url: string) => { loa.current?.pause(); if (dangNghe === khoa) { datDangNghe(''); return; } const a = new Audio(url); loa.current = a; datDangNghe(khoa); a.onended = () => datDangNghe(''); a.play().catch(() => datDangNghe('')); };
   const ngheGiong = async (id: string, giong: string) => { if (dangNghe === 'g' + id) { loa.current?.pause(); datDangNghe(''); return; } const cau = phim.canh.flatMap(c => c.loi).find(l => l[0] === id)?.[2] ?? 'Xin chào, tôi là một nhân vật trong phim này.'; datDangNghe('cho' + id);
-    try { const r = await fetch('/api/tieng', { method: 'POST', body: JSON.stringify({ viec: 'thu', giong, cau, toc: tocCua(phim), dongCo: dc }) }), d = await r.json(); if (!r.ok) { baoLoi((d.loi ?? ['Không đọc thử được']).join('; ')); datDangNghe(''); return; } datDangNghe(''); phatTep('g' + id, `/api/tieng?tep=${d.tep}`); } catch { baoLoi('Không nối được máy chủ'); datDangNghe(''); } };
+    try { const r = await fetch('/api/tieng', { method: 'POST', body: JSON.stringify({ viec: 'thu', giong, ten: phim.vieneu?.[giong] ?? VIENEU_MAC_DINH[giong], cau, toc: tocCua(phim), dongCo: dc, ngon: phim.ngon }) }), d = await r.json(); if (!r.ok) { baoLoi((d.loi ?? ['Không đọc thử được']).join('; ')); datDangNghe(''); return; } datDangNghe(''); phatTep('g' + id, `/api/tieng?tep=${d.tep}`); } catch { baoLoi('Không nối được máy chủ'); datDangNghe(''); } };
   const tuPhan = () => { const p = layPhim(), doi = phanGiong(p), lenh: TLenh[] = p.dienVien.map((d, i) => ({ op: 'dat' as const, duong: `dienVien.${i}.giong`, giaTri: doi[d.id] ?? giongCua(d) })).filter((l, i) => p.dienVien[i].giong !== l.giaTri && soCau[p.dienVien[i].id]);
     if (!lenh.length) { noi({ chu: 'Các vai đã có giọng riêng, không cảnh nào có hai người chung giọng.' }); return; } if (sua(lenh)) noi({ chu: `Đã phân giọng cho ${lenh.length} vai. Cảnh nào đã lồng tiếng bằng giọng cũ thì cần lồng lại.` }); };
 
@@ -49,12 +53,19 @@ export default function ManAmThanh({ phim, layPhim, canh, moCanh, t, phat, bamPh
       <h3>Phân vai giọng <span className="tem">{coLoi.length}</span><button className="nut nho" style={{ marginLeft: 'auto' }} onClick={tuPhan}>Tự phân giọng</button></h3>
       {coLoi.map(({ d, i }) => { const g = giongCua(d); return <div className="vaigiong" key={d.id}><div><b>{d.ten}</b><small>{d.vai || 'chưa ghi vai'} · {soCau[d.id]} câu</small></div>
         <Chon gt={g} ds={Object.entries(TEN_GIONG)} doi={v => sua([{ op: 'dat', duong: `dienVien.${i}.giong`, giaTri: v }])} />
-        <button className={'nut nho' + (dangNghe === 'g' + d.id ? ' bat' : '')} title="Nghe thử một câu của vai này" disabled={dangNghe === 'cho' + d.id} onClick={() => ngheGiong(d.id, g)}>{dangNghe === 'cho' + d.id ? '…' : dangNghe === 'g' + d.id ? '■' : '▶'}</button></div>; })}
+        <button className={'nut nho' + (dangNghe === 'g' + d.id ? ' bat' : '')} title="Nghe thử một câu của vai này" disabled={dangNghe === 'cho' + d.id} onClick={() => ngheGiong(d.id, g)}>{dangNghe === 'cho' + d.id ? '…' : dangNghe === 'g' + d.id ? '■' : '▶'}</button>
+        {dc === 'vieneu' && <span className="giongvn" title="Giọng VieNeu của vai giọng này"><Chon gt={phim.vieneu?.[g] ?? VIENEU_MAC_DINH[g]} ds={dsVieNeu} doi={v => sua([{ op: 'dat', duong: 'vieneu', giaTri: { ...(phim.vieneu ?? {}), [g]: v } }])} /></span>}</div>; })}
       {!coLoi.length && <p className="mo nhoti">Phim chưa có câu lời nào. Viết lời ở màn Dựng phim trước.</p>}
       <p className="mo nhoti" style={{ marginTop: 8 }}>Mỗi giọng là giọng gốc của động cơ được chỉnh cao độ và nhịp. Hai người cùng nói trong một cảnh nên khác giọng để người nghe phân biệt được.</p>
       <h4>Giọng đọc</h4>
       <O nhan="Động cơ"><Chon gt={dc} ds={(dongCo.length ? dongCo : [{ ma: dc, ten: dc, sanSang: true, lyDo: null }]).map(x => [x.ma, x.ten + (x.sanSang ? '' : ' · chưa sẵn sàng')])} doi={v => sua([{ op: 'dat', duong: 'dongCo', giaTri: v }])} /></O>
       {dcNay && !dcNay.sanSang && <p className="nhoti" style={{ color: '#B91C1C' }}>Động cơ này {dcNay.lyDo}.</p>}
+      <h4>Soát lời đã đọc <button className="nut nho" style={{ float: 'right' }} disabled={dangSoat || !tr.some(x => x === 'du')} onClick={soatLoi}>{dangSoat ? 'Đang nghe…' : 'Nghe lại để soát'}</button></h4>
+      {nghe && (() => { const sai = nghe.cau.filter(x => x.khop < nghe.nguong); return <div className="nghelai">
+        <p className="nhoti">{nghe.cau.length} câu, {sai.length ? `${sai.length} câu nghi đọc sai` : 'không câu nào lệch lời'} · nghe trong {so(nghe.giay)} giây</p>
+        {sai.map(x => <div key={x.k} className="caulech"><b>Cảnh {x.canh + 1} · khớp {Math.round(x.khop * 100)}%</b><small>Lời: {x.goc}</small><small>Nghe được: {x.nghe || '(không nghe ra chữ)'}</small><button className="nut nho" onClick={() => phatTep('n' + x.k, `/api/tieng?tep=${x.k}.wav`)}>▶ Nghe</button></div>)}
+      </div>; })()}
+      {dc === 'vieneu' && <p className="mo nhoti">VieNeu chạy ngay trên máy này, không gửi lời ra ngoài, lần đầu mất khoảng 15 giây để bật. Mỗi vai giọng dùng một giọng VieNeu; đổi giọng của một vai thì mọi người cùng vai đổi theo. Giấy phép thương mại của model VieNeu chưa được tác giả xác nhận rõ: hỏi tác giả trước khi đăng video kiếm tiền.</p>}
       {dc === 'may' && <p className="mo nhoti">Giọng của máy Mac dùng để nghe thử và căn hình. Trước khi đăng video kiếm tiền, hãy đổi sang một động cơ có giấy phép thương mại.</p>}
       <O nhan={`Tốc độ x${tocCua(phim).toFixed(2).replace('.', ',')}`}><input type="range" min={80} max={150} step={5} value={Math.round(tocCua(phim) * 100)} onChange={e => sua([{ op: 'dat', duong: 'tocNoi', giaTri: +e.target.value / 100 }], 'tocNoi')} /></O>
     </div>

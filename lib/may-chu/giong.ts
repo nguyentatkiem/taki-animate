@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chuDoc, chuKyTron, dongCoCua, GIONG, giongCua, khoaTieng, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
+import { chuDoc, chuKyTron, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
 import { tongGiay, type TPhim } from '../schema';
 import type { TLenh } from '../ops';
 
@@ -22,7 +22,7 @@ export function chay(lenh: string, ts: string[], vao?: Buffer): Promise<{ ra: Bu
 }
 const ffmpeg = (ts: string[]) => chay('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...ts]);
 
-interface DongCo { sanSang(): Promise<string | null>; doc(loi: string, tepRa: string, ngon?: string): Promise<void> }
+interface DongCo { sanSang(): Promise<string | null>; doc(loi: string, tepRa: string, ngon?: string, ten?: string): Promise<void> }
 /** Giọng máy Mac theo ngôn ngữ phim: lấy giọng đầu tiên có trong danh sách ưu tiên, bỏ các giọng đùa (Bells, Bubbles...). */
 const UU_TIEN: Record<string, [string, string[]]> = { vi: ['vi_VN', ['Linh']], en: ['en_US', ['Samantha', 'Alex', 'Daniel', 'Flo', 'Eddy']], ja: ['ja_JP', ['Kyoko', 'Flo', 'Eddy']], es: ['es_ES', ['Monica', 'Flo', 'Eddy']], fr: ['fr_FR', ['Thomas', 'Amelie', 'Flo', 'Eddy']], ko: ['ko_KR', ['Yuna', 'Flo', 'Eddy']], zh: ['zh_CN', ['Tingting', 'Flo', 'Eddy']] };
 export function chonGiongMac(dsSay: string, ngon = 'vi'): string | null {
@@ -31,7 +31,45 @@ export function chonGiongMac(dsSay: string, ngon = 'vi'): string | null {
   for (const t of uu) { const g = co.find(c => c === t || c.startsWith(t + ' (')); if (g) return g; }
   return co[0] ?? null;
 }
+// ---- VieNeu-TTS chạy trên máy: máy chủ chuẩn OpenAI của chính dự án VieNeu (apps/openai_speech). Chưa bật thì phần mềm tự bật. ----
+const VIENEU_URL = () => (process.env.TAKI_VIENEU_URL || 'http://127.0.0.1:8124').replace(/\/$/, '');
+const VIENEU_THU_MUC = () => process.env.TAKI_VIENEU_THU_MUC || path.join(os.homedir(), 'projects', 'VieNeu-TTS');
+const ngu = (ms: number) => new Promise(r => setTimeout(r, ms));
+async function vieneuSong(): Promise<boolean> { try { const r = await fetch(VIENEU_URL() + '/v1/voices', { signal: AbortSignal.timeout(1500) }); return r.ok; } catch { return false; } }
+let dangBat: Promise<void> | null = null;
+/** Bật máy chủ VieNeu chạy nền (tách khỏi Next, tắt Next không tắt nó). Nạp model mất khoảng 15 giây. */
+export function batVieNeu(): Promise<void> {
+  if (dangBat) return dangBat;
+  dangBat = (async () => {
+    if (await vieneuSong()) return;
+    const tm = VIENEU_THU_MUC(), py = path.join(tm, '.venv', 'bin', 'python');
+    try { await fs.access(py); } catch { throw new Error(`Không thấy VieNeu-TTS ở ${tm} (đặt TAKI_VIENEU_THU_MUC trong .env nếu cài chỗ khác)`); }
+    const cong = new URL(VIENEU_URL()).port || '8124', nk = path.join(process.cwd(), 'du-lieu', 'vieneu.log');
+    const fd = await fs.open(nk, 'a');
+    const p = spawn(py, ['-m', 'apps.openai_speech'], { cwd: tm, env: { ...process.env, PORT: cong, HOST: '127.0.0.1' }, detached: true, stdio: ['ignore', fd.fd, fd.fd] });
+    p.unref(); await fd.close();
+    for (let i = 0; i < 90; i++) { await ngu(1000); if (await vieneuSong()) return; if (p.exitCode !== null) break; }
+    throw new Error('Máy chủ VieNeu không lên được, xem du-lieu/vieneu.log');
+  })().finally(() => { dangBat = null; });
+  return dangBat;
+}
 const DONG_CO: Record<string, DongCo> = {
+  // VieNeu-TTS: 24 giọng người dựng sẵn, chạy trên máy, miễn phí. Đọc tiếng Việt và tiếng Anh.
+  vieneu: {
+    async sanSang() { if (await vieneuSong()) return null; try { await fs.access(path.join(VIENEU_THU_MUC(), '.venv', 'bin', 'python')); return null; } catch { return `chưa cài VieNeu-TTS ở ${VIENEU_THU_MUC()}`; } },
+    async doc(loi, tepRa, ngon = 'vi', ten) {
+      if (ngon !== 'vi' && ngon !== 'en') throw new Error('VieNeu chỉ đọc tiếng Việt và tiếng Anh: phim tiếng khác hãy chọn giọng của máy Mac');
+      await batVieNeu();
+      // Máy chủ chạy trên CPU chỉ đọc một câu một lúc: bận (429) thì chờ rồi gửi lại.
+      for (let lan = 0; lan < 40; lan++) {
+        const r = await fetch(VIENEU_URL() + '/v1/audio/speech', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: 'vieneu-v3-turbo', voice: ten ?? 'Ngọc Linh', input: loi, response_format: 'wav', sample_rate: 24000 }), signal: AbortSignal.timeout(120000) });
+        if (r.status === 429) { await ngu(Math.max(500, Number(r.headers.get('retry-after') ?? 1) * 1000)); continue; }
+        if (!r.ok) throw new Error(`VieNeu trả lỗi ${r.status}: ${(await r.text()).slice(0, 160)}`);
+        await fs.writeFile(tepRa, Buffer.from(await r.arrayBuffer())); return;
+      }
+      throw new Error('VieNeu bận quá lâu');
+    },
+  },
   // Giọng Linh có sẵn trong macOS. Chạy ngay không cần cài, dùng để nghe thử và căn hình.
   may: {
     async sanSang() { if (process.platform !== 'darwin') return 'chỉ chạy trên máy Mac'; try { const r = await chay('say', ['-v', '?']); return /vi_VN/.test(r.ra.toString()) ? null : 'máy chưa cài giọng tiếng Việt (Cài đặt hệ thống, Trợ năng, Nội dung được đọc)'; } catch { return 'không gọi được lệnh say'; } },
@@ -77,12 +115,14 @@ export function docCau(dongCo: string, giong: string, toc: number, cau: string, 
   const viec = (async (): Promise<CauTieng> => {
     const wav = path.join(THU_MUC_TIENG, k + '.wav'), ghi = path.join(THU_MUC_TIENG, k + '.json');
     try { const d = JSON.parse(await fs.readFile(ghi, 'utf8')); await fs.access(wav); return { k, dai: d.dai, bien: d.bien, moi: false }; } catch { /* chưa có, lồng mới */ }
-    const dc = DONG_CO[dongCo], hs = GIONG[giong] ?? GIONG.ke; if (!dc) throw new Error(`Không có động cơ giọng "${dongCo}"`);
+    const [vai, ten] = tachGiong(giong), dc = DONG_CO[dongCo], hs0 = GIONG[vai] ?? GIONG.ke; if (!dc) throw new Error(`Không có động cơ giọng "${dongCo}"`);
+    // Giọng người của VieNeu đã có giới tính và tuổi riêng: chỉ trẻ con mới nâng cao độ, các vai khác giữ giọng gốc.
+    const hs = dongCo === 'vieneu' ? { ...hs0, cao: vai === 'trecon' ? 3 : 0 } : hs0;
     const lyDo = await dc.sanSang(); if (lyDo) throw new Error(`Động cơ giọng chưa sẵn sàng: ${lyDo}`);
     await fs.mkdir(THU_MUC_TIENG, { recursive: true });
     const tho = path.join(os.tmpdir(), `taki-${k}-${Date.now()}.aiff`);
     try {
-      await dc.doc(chuDoc(cau), tho, ngon);
+      await dc.doc(chuDoc(cau), tho, ngon, ten);
       // Đổi cao độ bằng cách phát lại ở tần số khác rồi bù tốc độ, nên giọng cao lên hay trầm xuống mà không nhanh chậm theo.
       const heSo = Math.pow(2, hs.cao / 12), nhanh = Math.max(0.5, Math.min(2, (toc * hs.toc) / heSo)), im = 'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02';
       await ffmpeg(['-i', tho, '-af', `aresample=${TAN_SO},asetrate=${Math.round(TAN_SO * heSo)},aresample=${TAN_SO},atempo=${nhanh.toFixed(4)},${im},areverse,${im},areverse,loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:d=0.01`, '-ar', String(TAN_SO), '-ac', '1', '-c:a', 'pcm_s16le', wav]);
@@ -101,7 +141,7 @@ export async function longTieng(p: TPhim, chi?: number[]): Promise<{ lenh: TLenh
   const dc = dongCoCua(p), toc = tocCua(p), lenh: TLenh[] = []; let soCau = 0, soMoi = 0;
   for (const i of ds) {
     const c = p.canh[i], kq: CauTieng[] = [];
-    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongCua(d), toc, l[2], p.ngon ?? 'vi')); }
+    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongDoc(p, d), toc, l[2], p.ngon ?? 'vi')); }
     const { bd, daiCanh } = xepCau(kq.map(x => x.dai));
     lenh.push({ op: 'dat', duong: `canh.${i}.tieng`, giaTri: kq.map((x, j) => ({ k: x.k, bd: bd[j], dai: x.dai, bien: x.bien })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: Math.min(40, daiCanh) });
     soCau += kq.length; soMoi += kq.filter(x => x.moi).length;

@@ -14,7 +14,40 @@ export const GIONG: Record<string, HoSoGiong> = {
   trecon: { ten: 'Trẻ con', mo: 'bé trai, bé gái', gioi: 'tre', cao: 5, toc: 1.06 },
 };
 export const TEN_GIONG: Record<string, string> = Object.fromEntries(Object.entries(GIONG).map(([k, v]) => [k, v.ten]));
-export const TEN_DONG_CO: Record<string, string> = { may: 'Giọng của máy Mac (nghe thử)', http: 'Máy chủ giọng riêng', elevenlabs: 'ElevenLabs (trả phí)' };
+export const TEN_DONG_CO: Record<string, string> = { vieneu: 'VieNeu trên máy (giọng người, miễn phí)', may: 'Giọng của máy Mac (nghe thử)', http: 'Máy chủ giọng riêng', elevenlabs: 'ElevenLabs (trả phí)' };
+/** 24 giọng dựng sẵn của VieNeu-TTS v3 Turbo (chạy trên máy). Mỗi vai giọng của phim được gán một giọng ở đây; đổi được theo từng phim. */
+export const VIENEU: Record<string, { mo: string; gioi: 'nam' | 'nu'; vung: string }> = {
+  'Trúc Ly': { mo: 'Nữ · Bắc · Phong cách tự nhiên', gioi: 'nu', vung: 'Bắc' },
+  'Thiện Minh': { mo: 'Nam · Bắc · Phong cách kể chuyện', gioi: 'nam', vung: 'Bắc' },
+  'Mai Anh': { mo: 'Nữ · Bắc · Phong cách tin tức', gioi: 'nu', vung: 'Bắc' },
+  'Hải Đăng': { mo: 'Nam · Bắc · Phong cách tự nhiên', gioi: 'nam', vung: 'Bắc' },
+  'Thùy Dung': { mo: 'Nữ · Nam · Phong cách tin tức', gioi: 'nu', vung: 'Nam' },
+  'Thiền Tâm Đức': { mo: 'Nam · Bắc · Phong cách kể chuyện', gioi: 'nam', vung: 'Bắc' },
+  'Ngọc Huyền': { mo: 'Nữ · Bắc · Giọng đọc tự nhiên', gioi: 'nu', vung: 'Bắc' },
+  'Quang Sơn': { mo: 'Nam · Trung · Phong cách tự nhiên', gioi: 'nam', vung: 'Trung' },
+  'Ngọc Trân': { mo: 'Nữ · Trung · Phong cách tự nhiên', gioi: 'nu', vung: 'Trung' },
+  'Minh Đức': { mo: 'Nam · Bắc · Phong cách tin tức', gioi: 'nam', vung: 'Bắc' },
+  'Phạm Tuyên': { mo: 'Nam · Bắc · Phong cách tự nhiên', gioi: 'nam', vung: 'Bắc' },
+  'Thái Sơn': { mo: 'Nam · Nam · Phong cách kể chuyện', gioi: 'nam', vung: 'Nam' },
+  'Xuân Vĩnh': { mo: 'Nam · Bắc · Phong cách tự nhiên', gioi: 'nam', vung: 'Bắc' },
+  'Thanh Bình': { mo: 'Nam · Bắc · Phong cách kể chuyện', gioi: 'nam', vung: 'Bắc' },
+  'Ngọc Linh': { mo: 'Nữ · Bắc · Phong cách kể chuyện', gioi: 'nu', vung: 'Bắc' },
+  'Đoan Trang': { mo: 'Nữ · Bắc · Phong cách tự nhiên', gioi: 'nu', vung: 'Bắc' },
+  'Thục Đoan': { mo: 'Nữ · Nam · Phong cách kể chuyện', gioi: 'nu', vung: 'Nam' },
+  'Minh Triết': { mo: 'Nam · Nam · Phong cách tin tức', gioi: 'nam', vung: 'Nam' },
+  'Mỹ Duyên': { mo: 'Nữ · Nam · Phong cách đọc truyện', gioi: 'nu', vung: 'Nam' },
+  'Quỳnh Anh': { mo: 'Nữ · Bắc · Phong cách đọc truyện', gioi: 'nu', vung: 'Bắc' },
+  'Đức Trí': { mo: 'Nam · Nam · Phong cách đọc truyện', gioi: 'nam', vung: 'Nam' },
+  'Kim Thanh': { mo: 'Nữ · Nam · Phong cách đọc truyện', gioi: 'nu', vung: 'Nam' },
+  'Adam': { mo: 'Nam · Nam · Giọng đọc tự nhiên', gioi: 'nam', vung: 'Nam' },
+  'Quốc Tuấn': { mo: 'Nam · Bắc · Phong cách tự nhiên', gioi: 'nam', vung: 'Bắc' },
+};
+/** Giọng VieNeu mặc định cho từng vai giọng: ưu tiên giọng Bắc. Trẻ con dùng giọng nữ rồi nâng cao độ. */
+export const VIENEU_MAC_DINH: Record<string, string> = { ke: 'Ngọc Linh', nutre: 'Trúc Ly', nugia: 'Ngọc Huyền', namtre: 'Hải Đăng', namtram: 'Thiện Minh', namgia: 'Thanh Bình', trecon: 'Quỳnh Anh' };
+/** Mã giọng thật đưa cho động cơ: VieNeu là "vai:tên giọng" để đổi giọng gán cho vai thì tiếng cũ tự hết hạn. */
+export const giongDoc = (p: TPhim, d: TDienVien) => { const g = giongCua(d); return dongCoCua(p) === 'vieneu' ? `${g}:${p.vieneu?.[g] ?? VIENEU_MAC_DINH[g]}` : g; };
+/** Tách mã giọng thành vai giọng và tên giọng của động cơ. */
+export const tachGiong = (g: string): [string, string | undefined] => { const i = g.indexOf(':'); return i < 0 ? [g, undefined] : [g.slice(0, i), g.slice(i + 1)]; };
 export const NHAC: Record<string, { ten: string; tep: string; bai: string }> = {
   kinhdoanh: { ten: 'Kinh doanh, năng động', tep: 'corporate__energizing.mp3', bai: 'Energizing, Kevin MacLeod' },
   vui: { ten: 'Vui tươi', tep: 'upbeat__and-just-like-that.mp3', bai: 'And Just Like That, Bryan Teoh' },
@@ -44,7 +77,7 @@ export const chuDoc = (cau: string) => cau.replace(/\*/g, '').replace(/\s+/g, ' 
 function bam(s: string, hat: number): string { let h = hat >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); }
 /** Khóa của một câu đã lồng tiếng: đổi động cơ, giọng, tốc độ hoặc lời là ra khóa khác, nên tiếng cũ tự bị coi là hết hạn. */
 export const khoaTieng = (dongCo: string, giong: string, toc: number, cau: string) => { const s = `${dongCo}|${giong}|${toc.toFixed(2)}|${chuDoc(cau)}`; return bam(s, 2166136261) + bam(s, 374761393); };
-export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongCua(d), tocCua(p), c.loi[j][2]); };
+export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongDoc(p, d), tocCua(p), c.loi[j][2]); };
 
 export type TrangTieng = 'khong' | 'chua' | 'cu' | 'du';
 const nhoTrang = new WeakMap<TPhim, TrangTieng[]>();

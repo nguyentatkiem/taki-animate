@@ -58,7 +58,8 @@ vi.mock('../lib/ai', async goc => {
   }) };
 });
 vi.mock('../lib/may-chu/tra-cuu', () => ({ traCuu: vi.fn(async () => ({ nguon: [1, 2].map(so => ({ so, ten: 'Trang ' + so, url: `https://vi.example.org/${so}`, mien: `trang${so}.vn`, doan: 'Văn bản nguồn đủ dài. '.repeat(20) })), ghi: ['Tìm giả lập'] })) }));
-vi.mock('../lib/may-chu/giong', () => ({ longTieng: vi.fn(async (p: TPhim) => ({ soCau: p.canh.length, soMoi: p.canh.length, soCanh: p.canh.length, lenh: p.canh.flatMap((c, i) => [{ op: 'dat', duong: `canh.${i}.tieng`, giaTri: c.loi.map((_, j) => ({ k: 'ab'.repeat(8), bd: 0.3 + j * 3, dai: 2.6, bien: '5' })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: 3.4 }]) })) }));
+vi.mock('../lib/may-chu/nghe-lai', () => ({ NGUONG_KHOP: 0.75, timWhisper: () => '/gia/mlx_whisper', ngheLai: vi.fn(async (ds: { k: string; goc: string }[]) => ds.map((c, i) => ({ ...c, nghe: i === 0 ? 'đọc sai hẳn' : c.goc, khop: i === 0 ? 0.2 : 1 }))) }));
+vi.mock('../lib/may-chu/giong', () => ({ dsDongCo: vi.fn(async () => [{ ma: 'vieneu', sanSang: true, lyDo: null }]), longTieng: vi.fn(async (p: TPhim) => ({ soCau: p.canh.length, soMoi: p.canh.length, soCanh: p.canh.length, lenh: p.canh.flatMap((c, i) => [{ op: 'dat', duong: `canh.${i}.tieng`, giaTri: c.loi.map((_, j) => ({ k: 'ab'.repeat(8), bd: 0.3 + j * 3, dai: 2.6, bien: '5' })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: 3.4 }]) })) }));
 
 type MoDun = typeof import('../lib/may-chu/day-chuyen');
 let dc: MoDun, tam = '';
@@ -76,7 +77,8 @@ describe('dây chuyền chạy thật với AI giả lập', () => {
     await dc.lenhViec(v.id, 'duyet');
     x = await choDen(v.id, y => y.tt === 'dung');
     expect(x.choDuyet).toBe('xuat'); expect(x.tram.slice(4, 8).map(t => t.tt)).toEqual(['xong', 'xong', 'bo', 'xong']);
-    const p = kiemPhim(await dc.doc(v.id, 'phim.json')); expect(p.ok).toBe(true); if (p.ok) expect(p.phim.canh.every(c => c.tieng?.length === c.loi.length)).toBe(true);
+    const p = kiemPhim(await dc.doc(v.id, 'phim.json')); expect(p.ok).toBe(true); if (p.ok) { expect(p.phim.canh.every(c => c.tieng?.length === c.loi.length)).toBe(true); expect(p.phim.dongCo).toBe('vieneu'); }
+    expect(existsSync(path.join(dc.THU_MUC_DC, v.id, 'nghe-lai.json'))).toBe(true); expect(JSON.stringify(x.tram[7])).toMatch(/1 câu nghi đọc sai/);
     expect(x.soLanAI).toBe(4);
   });
   it('cổng Biên kịch: dưới 85 điểm thì viết lại tối đa 5 lần rồi dừng chờ người; bấm cho qua thì đi tiếp', async () => {

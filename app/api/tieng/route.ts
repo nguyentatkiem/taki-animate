@@ -1,9 +1,10 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
+import { NGUONG_KHOP, ngheLai } from '@/lib/may-chu/nghe-lai';
 import { docCau, dsDongCo, longTieng, THU_MUC_NHAC, THU_MUC_TIENG, tronTieng } from '@/lib/may-chu/giong';
 import { kiemPhim, TEN_NGON } from '@/lib/schema';
-import { GIONG, NHAC, TEN_DONG_CO } from '@/lib/tieng';
+import { GIONG, NHAC, TEN_DONG_CO, VIENEU, VIENEU_MAC_DINH } from '@/lib/tieng';
 
 export const maxDuration = 300;
 const LOAI: Record<string, string> = { wav: 'audio/wav', m4a: 'audio/mp4', mp3: 'audio/mpeg' };
@@ -24,11 +25,18 @@ export async function POST(req: Request) {
       const giong = typeof than.giong === 'string' && than.giong in GIONG ? than.giong : 'ke', cau = String(than.cau ?? '').slice(0, 200).trim(), toc = Math.max(0.8, Math.min(1.5, Number(than.toc) || 1.15)), dc = typeof than.dongCo === 'string' && than.dongCo in TEN_DONG_CO ? than.dongCo : 'may';
       if (!cau) return NextResponse.json({ loi: ['Thiếu câu đọc thử'] }, { status: 400 });
       const ngon = typeof than.ngon === 'string' && than.ngon in TEN_NGON ? than.ngon : 'vi';
-      const r = await docCau(dc, giong, toc, cau, ngon); return NextResponse.json({ tep: r.k + '.wav', dai: r.dai });
+      const ten = typeof than.ten === 'string' && than.ten in VIENEU ? than.ten : VIENEU_MAC_DINH[giong]; // nghe thử một giọng VieNeu cụ thể
+      const r = await docCau(dc, dc === 'vieneu' ? `${giong}:${ten}` : giong, toc, cau, ngon); return NextResponse.json({ tep: r.k + '.wav', dai: r.dai });
     }
     const k = kiemPhim(than?.phim); if (!k.ok) return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 });
     if (viec === 'long') { const chi = Array.isArray(than.chi) ? than.chi.filter((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < k.phim.canh.length) as number[] : undefined, t0 = Date.now(); const r = await longTieng(k.phim, chi); return NextResponse.json({ ...r, giay: Math.round((Date.now() - t0) / 100) / 10 }); }
     if (viec === 'tron') return NextResponse.json(await tronTieng(k.phim));
+    if (viec === 'nghe') { // nghe lại các câu đã lồng bằng Whisper, so với lời kịch bản
+      const ds = k.phim.canh.flatMap((c, i) => (c.tieng ?? []).map((t, j) => ({ k: t.k, goc: c.loi[j]?.[2] ?? '', canh: i }))), t0 = Date.now();
+      if (!ds.length) return NextResponse.json({ loi: ['Phim chưa có câu nào đã lồng tiếng'] }, { status: 400 });
+      const kq = await ngheLai(ds, k.phim.ngon ?? 'vi');
+      return NextResponse.json({ cau: kq.map((x, i) => ({ ...x, canh: ds[i].canh })), nguong: NGUONG_KHOP, giay: Math.round((Date.now() - t0) / 100) / 10 });
+    }
     return NextResponse.json({ loi: ['Không rõ việc cần làm'] }, { status: 400 });
   } catch (e) { return NextResponse.json({ loi: [(e as Error).message] }, { status: 500 }); }
 }

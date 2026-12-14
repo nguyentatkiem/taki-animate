@@ -1,7 +1,7 @@
 // Cấu trúc tệp phim. Mọi thứ đi vào phim (người sửa, AI sửa, tệp nạp) đều phải qua kiemPhim().
 import { z } from 'zod';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
-import { NHAC, TEN_DONG_CO } from './tieng';
+import { GIONG, NHAC, TEN_DONG_CO, VIENEU } from './tieng';
 import { CACH_KE, HO_FONT, TEN_BONG, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
 
 const mau = z.string().regex(/^#[0-9a-fA-F]{3,8}$/, 'màu phải dạng #RRGGBB');
@@ -51,7 +51,7 @@ export const Phim = z.object({
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
   goi: z.string().refine(v => KHO.goi.some(g => g.k === v), { error: 'gói phong cách không có trong kho' }).default('vien'),
   kieuNV: trong(TEN_KIEU_NV, 'kiểu vẽ nhân vật').default('chibi'), tuy: TuyBien.optional(), cachKe: trong(CACH_KE, 'cách kể').default('kinhdoanh'),
-  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(),
+  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(),
   dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(60),
 }).superRefine((p, ctx) => {
   const co = new Set(p.dienVien.map(d => d.id));

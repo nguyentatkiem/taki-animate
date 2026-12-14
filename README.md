@@ -4,7 +4,9 @@ Phần mềm làm phim hoạt hình giải thích bằng code và AI agent. Mọ
 
 ## Chạy trên máy
 
-Cần: Node 20 trở lên, ffmpeg, máy Mac (giọng đọc mặc định dùng giọng có sẵn của macOS), trình duyệt không giao diện của Playwright cho trạm dựng tự động.
+Cần: Node 20 trở lên, ffmpeg, máy Mac, trình duyệt không giao diện của Playwright cho trạm dựng tự động.
+
+Giọng đọc: VieNeu-TTS cài ở `~/projects/VieNeu-TTS` (24 giọng người, chạy trên máy, phần mềm tự bật máy chủ ở cổng 8124 lần đầu lồng tiếng, nhật ký ở `du-lieu/vieneu.log`). Không có VieNeu thì dùng giọng Linh của macOS. Soát lời sau khi lồng dùng `mlx_whisper` với model whisper-large-v3-turbo có sẵn trên máy. Đặt chỗ khác trong `.env`: `TAKI_VIENEU_THU_MUC`, `TAKI_VIENEU_URL`, `TAKI_WHISPER`, `TAKI_WHISPER_MODEL`.
 
 ```bash
 npm install
@@ -28,7 +30,7 @@ AI: để trống `.env` thì phần mềm gọi AI qua gói Claude đã đăng 
 | Diễn viên | Đoàn diễn viên: tạo từ mô tả, từ ảnh, từ kịch bản; cổng chấm thang 10; 20 kiểu vẽ nhân vật trên một khung xương; mũ, khăn, đồ đeo cổ. |
 | Kho hình | Đồ vật có sẵn và đồ AI vẽ (giám khảo chấm, sổ tay tay nghề), bối cảnh, ảnh thật có giấy phép mở. |
 | Công thức | 24 mẫu cảnh, 3 công thức phim, sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
-| Phòng thu | Phân vai giọng, lồng tiếng, nhạc nền, xuất MP4 chuẩn âm lượng -14 LUFS. |
+| Phòng thu | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai, nhạc nền, xuất MP4 chuẩn âm lượng -14 LUFS. |
 | Bộ não AI | Chọn model cho từng vai, nhật ký từng lần gọi AI, luật tay nghề vẽ. |
 | Xuất, đăng | Video đã xuất, bản Shorts 9:16, ảnh bìa có chữ, gói đăng bài, dịch phim sang 6 ngôn ngữ. |
 
@@ -46,6 +48,6 @@ Phần mềm không tự đăng lên mạng xã hội. Người dùng tải vide
 
 ## Giới hạn đang có
 
-- Giọng mặc định là giọng máy Mac, đủ để nghe thử và căn hình. Bản bán nên gắn máy chủ giọng riêng (`TAKI_GIONG_URL`) hoặc ElevenLabs.
-- Chưa đọc lại tiếng bằng nhận dạng giọng: cần tải model Whisper.
+- Giấy phép thương mại của model VieNeu v3 Turbo chưa rõ (tài liệu dự án ghi dùng cá nhân trên máy, lệch với Apache 2.0 của mã): hỏi tác giả trước khi đăng video kiếm tiền.
+- Soát lời bằng Whisper chỉ bắt câu lệch nhiều (ngưỡng khớp 75%); Whisper cũng nghe nhầm, nên câu bị đánh dấu cần người nghe lại, không tự sửa.
 - Ảnh thật lấy từ Wikimedia Commons (Openverse dự phòng); hai kho này giới hạn số lần tìm khi gọi dồn.
