@@ -1,5 +1,5 @@
 // Ghép một nhân vật hoàn chỉnh: hồ sơ diễn viên + kiểu vẽ + diễn xuất tại một thời điểm -> mô tả hình trong ô 100 x 160.
-import { KHO } from '../kho';
+import { KHO, TEN_CO } from '../kho';
 import type { TDienVien } from '../schema';
 import { bong, KIEU_NV, type KieuNV } from './da';
 import type { KieuVe } from './svg';
@@ -28,6 +28,7 @@ export function dauHieuCua(d: TDienVien): string[] {
   if (d.dauHieu?.length) return d.dauHieu;
   const r = [`tóc ${(KHO.tenToc[d.kieu ?? 'ngan'] ?? '').toLowerCase()}`];
   if (d.pk && d.pk !== 'khong') r.push((KHO.tenPhuKien[d.pk] ?? '').toLowerCase());
+  if (d.co && d.co !== 'khong') r.push((TEN_CO[d.co] ?? '').toLowerCase());
   if (d.rau) r.push(d.rau === 2 ? 'râu dài' : 'ria mép');
   if (r.length < 3 && d.phuc && d.phuc !== 'thuong') r.push(d.phuc === 'giap' ? 'giáp sắt' : d.phuc === 'giaolinh' ? 'áo giao lĩnh' : d.phuc === 'vay' ? 'váy' : 'áo vest');
   return r.slice(0, 3);

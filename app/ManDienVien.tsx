@@ -1,7 +1,7 @@
 'use client';
-// Màn Diễn viên: đoàn diễn viên của phim, 5 kiểu vẽ trên cùng một khung xương, sân thử diễn xuất, hồ sơ, bảng điểm.
+// Màn Diễn viên: đoàn diễn viên của phim, 20 kiểu vẽ trên cùng một khung xương, sân thử diễn xuất, hồ sơ, bảng điểm.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { KHO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU } from '@/lib/kho';
+import { KHO, MAU_CO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU } from '@/lib/kho';
 import { phongCachCua, type PhongCach } from '@/lib/phongcach';
 import { taoBien } from '@/lib/mau';
 import type { TDienVien, TPhim } from '@/lib/schema';
@@ -28,7 +28,8 @@ function HinhNV({ d, kieu, goi, vai, lt, noi, hienKhop, w, h }: { d: TDienVien; 
   return <canvas ref={r} width={w * 2} height={h * 2} />;
 }
 const DUNG: Vai = { mat: 'vui', tay: 'buong', dt: 'tho', cam: '', h: 1 };
-/** Chụp nhân vật ở 3 tư thế thành một ảnh PNG để đưa cho AI chấm. */
+/** Chụp nhân vật ở 3 tư thế thành một ảnh PNG để đưa cho AI chấm. Tạo từ ảnh thì chụp ở gói trung tính (không phủ màu),
+ * vì gói như giấy dó, mực tàu đổi màu áo và mũ, giám khảo so với ảnh gốc sẽ trừ điểm oan. */
 function chupBaTuThe(d: TDienVien, kieu: string, goi: PhongCach): string {
   const c = document.createElement('canvas'); c.width = 720; c.height = 380; const ctx = c.getContext('2d')!;
   veNV(ctx, d, kieu, goi, DUNG, null, 0, 240, 380);
@@ -61,7 +62,7 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
     let diem = 0, lan = 0, canhBao = '', tot: { hoSo: TDienVien; diem: number } | null = null;
     for (;;) {
       const p = layPhim(), j = viTri(id), x = p.dienVien[j]; if (!x) break;
-      const r = await goiApi({ che: 'cham', anh: chupBaTuThe(x, p.kieuNV, phongCachCua(p)), anhGoc, hoSo: x, dauHieu: dauHieuCua(x) });
+      const r = await goiApi({ che: 'cham', anh: chupBaTuThe(x, p.kieuNV, phongCachCua(anhGoc ? { goi: 'vien' } : p)), anhGoc, hoSo: x, dauHieu: dauHieuCua(x) });
       diem = r.diem; sua([{ op: 'dat', duong: `dienVien.${viTri(id)}.bang`, giaTri: r.bang }, { op: 'dat', duong: `dienVien.${viTri(id)}.diem`, giaTri: r.diem }]);
       if (!tot || diem > tot.diem) tot = { hoSo: { ...x, bang: r.bang, diem: r.diem }, diem };
       // Vẽ lại tối đa 2 lần, hoặc 3 lần khi tạo từ ảnh. Hết lượt thì giữ bản điểm cao nhất, không lấy bản cuối.
@@ -123,8 +124,12 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
         <span className="mo">một khung xương {TEN_KHOP.length} khớp, {Object.keys(KIEU_NV).length} kiểu vẽ, {Object.keys(TEN_DT).length} động tác dùng chung</span>
         <span style={{ marginLeft: 'auto' }} className="hang"><button className={'nut nho' + (hienKhop ? ' bat' : '')} onClick={() => datHienKhop(!hienKhop)}>Hiện khớp</button><button className={'nut nho' + (chay ? ' bat' : '')} onClick={() => datChay(!chay)}>{chay ? 'Đang diễn' : 'Đứng yên'}</button></span>
       </div>
-      <div className="namkieu">{[phim.kieuNV, ...Object.keys(KIEU_NV).filter(k => k !== phim.kieuNV)].map((k, thu) => { const kv = KIEU_NV[k]; return <div key={k} className={'kieu' + (thu === 0 ? ' chon' : '')} onClick={() => dat('kieuNV', k)} title={thu ? 'Bấm để dùng kiểu vẽ này cho cả phim' : 'Kiểu vẽ đang dùng cho cả phim'}>
-        <div className="okieu">{thu === 0 ? <HinhNV d={d} kieu={k} goi={goi} vai={vai} lt={lt} noi={vai.dt === 'noi'} hienKhop={hienKhop} w={250} h={330} /> : <HinhNV d={d} kieu={k} goi={goi} vai={vai} lt={lt} noi={vai.dt === 'noi'} hienKhop={hienKhop} w={170} h={150} />}</div><b>{TEN_KIEU_NV[k]}</b><small>{kv.mo}</small></div>; })}</div>
+      <div className="namkieu">
+        <div className="kieu chon" title="Kiểu vẽ đang dùng cho cả phim"><div className="okieu"><HinhNV d={d} kieu={phim.kieuNV} goi={goi} vai={vai} lt={lt} noi={vai.dt === 'noi'} hienKhop={hienKhop} w={250} h={330} /></div><b>{TEN_KIEU_NV[phim.kieuNV]}</b><small>{KIEU_NV[phim.kieuNV]?.mo}</small></div>
+        {/* 19 kiểu còn lại vẽ tĩnh cho nhẹ máy; bấm để đổi cả phim sang kiểu đó. */}
+        <div className="luoikieu">{Object.keys(KIEU_NV).filter(k => k !== phim.kieuNV).map(k => <div key={k} className="kieu nho" onClick={() => dat('kieuNV', k)} title={`${TEN_KIEU_NV[k]}: ${KIEU_NV[k].mo}. Bấm để dùng cho cả phim`}>
+          <div className="okieu"><HinhNV d={d} kieu={k} goi={goi} vai={vai} lt={null} w={90} h={100} /></div><b>{TEN_KIEU_NV[k]}</b></div>)}</div>
+      </div>
       <div className="dk thu">
         <O nhan="Nét mặt"><Chon gt={vai.mat} ds={Object.entries(KHO.tenNetMat)} doi={v => datVai({ ...vai, mat: v })} /></O>
         <O nhan="Tư thế tay"><Chon gt={vai.tay} ds={Object.entries(KHO.tenTay)} doi={v => datVai({ ...vai, tay: v })} /></O>
@@ -144,6 +149,8 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
       <O nhan="Kiểu tóc"><Chon gt={d.kieu ?? 'ngan'} ds={Object.entries(KHO.tenToc)} doi={v => dat(`${P}.kieu`, v)} /></O>
       <O nhan="Phụ kiện"><Chon gt={d.pk ?? 'khong'} ds={Object.entries(KHO.tenPhuKien)} doi={v => dat(`${P}.pk`, v)} /></O>
       {MAU_PK[d.pk ?? ''] && <O nhan="Màu phụ kiện"><input type="color" value={d.mauPk ?? MAU_PK[d.pk!]} onChange={e => dat(`${P}.mauPk`, e.target.value, true)} /></O>}
+      <O nhan="Đồ đeo cổ"><Chon gt={d.co ?? 'khong'} ds={Object.entries(TEN_CO)} doi={v => dat(`${P}.co`, v)} /></O>
+      {d.co && d.co !== 'khong' && <O nhan="Màu đồ đeo cổ"><input type="color" value={d.mauCo ?? MAU_CO[d.co]} onChange={e => dat(`${P}.mauCo`, e.target.value, true)} /></O>}
       <O nhan="Râu"><Chon gt={String(Number(d.rau ?? 0))} ds={Object.entries(TEN_RAU)} doi={v => dat(`${P}.rau`, +v)} /></O>
       <h4>Thân</h4>
       <div className="haio"><O nhan="Màu áo"><input type="color" value={d.ao} onChange={e => dat(`${P}.ao`, e.target.value, true)} /></O><O nhan="Màu quần"><input type="color" value={d.quan ?? '#0F2A4A'} onChange={e => dat(`${P}.quan`, e.target.value, true)} /></O></div>
@@ -153,7 +160,7 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
       <h4>Dấu hiệu nhận dạng</h4>
       <div className="hang" style={{ flexWrap: 'wrap' }}>{dauHieuCua(d).map(x => <span key={x} className="tem">{x}</span>)}<span className="tem">áo <i className="omau" style={{ background: d.ao }} /></span></div>
       <Nhap choRong gt={(d.dauHieu ?? []).join(', ')} goiY="Tự ghi, cách nhau bằng dấu phẩy, tối đa 3" ghi={v => { const ds = v.split(',').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 3); sua([ds.length ? { op: 'dat', duong: `${P}.dauHieu`, giaTri: ds } : { op: 'xoa', duong: `${P}.dauHieu` }]); }} />
-      <p className="mo nhoti">Cả 5 kiểu vẽ đều giữ tóc, màu áo, phụ kiện và râu, nên đổi kiểu vẽ người xem vẫn nhận ra.</p>
+      <p className="mo nhoti">Cả {Object.keys(KIEU_NV).length} kiểu vẽ đều giữ tóc, màu áo, phụ kiện và râu, nên đổi kiểu vẽ người xem vẫn nhận ra.</p>
       <h4>Bảng điểm {d.bang && d.diem !== undefined && <span className={'tem ' + (d.diem >= 8 ? 'xanh' : d.diem >= 6 ? 'cam' : 'do')}>{so(d.diem)} / 10</span>}<button className="nut nho" style={{ float: 'right' }} disabled={!!viec} onClick={() => chamNhieu([d.id])}>Chấm lại</button></h4>
       {d.bang ? <><table className="bang"><tbody>
         <tr><td>Giống {d.bang.nguon.includes('ảnh') ? 'ảnh gốc' : 'mô tả'}</td><td>{so(d.bang.giong)} / 4</td></tr><tr><td>Đủ dấu hiệu nhận dạng</td><td>{so(d.bang.dauHieu)} / 2</td></tr>

@@ -3,7 +3,7 @@ import { AM_NHAC_MAC_DINH, giongCua, TEN_GIONG, TEN_NHAC, tocCua, trangTieng } f
 // Nối AI thật. Không có ANTHROPIC_API_KEY: gọi qua gói Claude đã đăng nhập trên máy (Claude Code).
 // Có key trong .env: bộ SDK tự chuyển sang API. Luôn tắt nạp cấu hình cá nhân và tắt mọi công cụ.
 import { query } from '@anthropic-ai/claude-agent-sdk';
-import { KHO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
+import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
 import type { TPhim } from './schema';
 import { ghiLanGoi, modelCua } from './may-chu/cau-hinh';
 import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
@@ -45,7 +45,8 @@ const ds = (o: Record<string, unknown>, ten = (v: unknown) => String(v)) => Obje
 
 export const HO_SO = `dienVien = { id (chữ thường không dấu, số, gạch nối), ten, vai, nhom, ao (màu áo), quan (màu quần), toc (màu tóc), da (màu da): mỗi trường là MỘT chuỗi màu dạng "#RRGGBB"; kieu, pk, mauPk (màu của mũ, khăn, nón nếu có, dạng "#RRGGBB"), phuc, rau, dang (0.7 gầy đến 1.4 đậm), cao (0.5 trẻ nhỏ đến 1.3 cao lớn), mo (mô tả ngắn dưới 200 ký tự), dauHieu (2 đến 3 chi tiết nhận dạng ngắn, phải là thứ có trong hồ sơ: kiểu tóc, màu áo, phụ kiện, râu, trang phục) }
 kieu (kiểu tóc): ${ds(KHO.tenToc)}
-pk (phụ kiện, chỉ một): ${ds(KHO.tenPhuKien)}
+pk (phụ kiện trên đầu hoặc mặt, chỉ một): ${ds(KHO.tenPhuKien)}
+co (đồ đeo cổ, đi kèm pk được), mauCo (màu đồ đeo cổ): ${ds(TEN_CO)}
 phuc (trang phục): ${ds(TEN_PHUC)}
 rau: ${ds(TEN_RAU)} (ghi số)`;
 const HE_THONG_GOC = `Bạn là đội agent của phần mềm làm phim hoạt hình giải thích bằng code. Bạn sửa phim bằng cách trả về lệnh sửa trên tệp phim JSON, hoặc viết một phim mới.
@@ -145,6 +146,10 @@ QUY TẮC
 - BẢN QUYỀN: nếu nhận ra ảnh là nhân vật có bản quyền (phim, truyện, game, linh vật thương hiệu) hoặc người nổi tiếng, người thật có tên, thì chỉ lấy dáng chung, đổi ít nhất hai dấu hiệu nhận dạng (màu áo, kiểu tóc hoặc phụ kiện), đặt một tên chung chung, và ghi lý do vào "canhBao". "canhBao" CHỈ dùng cho việc bản quyền này, ngoài ra để chuỗi rỗng; điều khác cần nói thì ghi vào "ghiChu". Không bao giờ ghi tên nhân vật hay người thật đó vào hồ sơ.
 - Tên tiếng Việt kiểu gọi đời thường ("Anh Nam", "Cô Lan", "Tướng quân"), không dùng tên người thật.
 - Nhân vật mới phải khác rõ với đoàn đang có: không trùng cả màu áo lẫn kiểu tóc với ai.
+- Dấu hiệu trên đầu (mũ, khăn) là thứ người xem nhận ra đầu tiên: ảnh có mũ hay khăn thì chọn pk gần nhất và đặt mauPk đúng màu trong ảnh. Vòng cổ, cổ áo ren, khăn quàng thì dùng co.
+- Màu áo phải tách khỏi màu da và khỏi nền sáng: áo trắng hay kem thì chọn sẫm hơn một chút (ví dụ #E7DCC8 thay vì #F8F4EC) và để quần hoặc đồ đeo cổ có màu tương phản.
+- Tóc: nam tóc ngắn dùng ngan, sat (chải gọn lộ trán) hoặc roi (rối); ngang chỉ cho tóc chạm vai. Đầu cạo đỉnh, chỉ còn tóc hai bên thì dùng hoi.
+- Ghi dauHieu: 2 đến 3 chi tiết dễ nhận nhất của ảnh mà kho vẽ được (ví dụ "mũ vành rộng đỏ", "chuỗi hạt đỏ", "áo xanh đậm").
 - Có NHẬN XÉT LẦN CHẤM TRƯỚC thì sửa đúng các điểm bị chê.
 
 CÁCH TRẢ LỜI: chỉ một đối tượng JSON, không rào mã: {"dienVien":{...},"canhBao":"","ghiChu":""}`;

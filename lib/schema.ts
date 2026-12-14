@@ -1,6 +1,6 @@
 // Cấu trúc tệp phim. Mọi thứ đi vào phim (người sửa, AI sửa, tệp nạp) đều phải qua kiemPhim().
 import { z } from 'zod';
-import { KHO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
+import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
 import { NHAC, TEN_DONG_CO } from './tieng';
 import { CACH_KE, HO_FONT, TEN_BONG, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
 
@@ -22,7 +22,7 @@ export const DienVien = z.object({
   kieu: trong(KHO.toc, 'kiểu tóc').optional(), pk: trong(KHO.tenPhuKien, 'phụ kiện').optional(),
   rau: z.union([z.number(), z.boolean()]).optional(), dang: z.number().min(0.7).max(1.4).optional(), cao: z.number().min(0.5).max(1.3).optional(),
   diem: z.number().optional(), giong: z.string().optional(),
-  phuc: trong(TEN_PHUC, 'trang phục').optional(), mauPk: mau.optional(), mo: z.string().max(200).optional(), dauHieu: z.array(z.string().min(1).max(40)).max(3).optional(),
+  phuc: trong(TEN_PHUC, 'trang phục').optional(), mauPk: mau.optional(), co: trong(TEN_CO, 'đồ đeo cổ').optional(), mauCo: mau.optional(), mo: z.string().max(200).optional(), dauHieu: z.array(z.string().min(1).max(40)).max(3).optional(),
   bang: z.object({ giong: z.number().min(0).max(4), dauHieu: z.number().min(0).max(2), hinh: z.number().min(0).max(2), ro: z.number().min(0).max(2), nhanXet: z.string().max(300).default(''), nguon: z.string().max(40).default('') }).optional(),
 });
 export const VaiTrongCanh = z.object({

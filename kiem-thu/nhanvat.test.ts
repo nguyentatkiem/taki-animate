@@ -11,11 +11,11 @@ import { tachAnh } from '../lib/ai';
 
 const tho = JSON.parse(readFileSync(new URL('../du-lieu/phim/phim-mau.json', import.meta.url), 'utf8'));
 const mau = (): TPhim => { const k = kiemPhim(structuredClone(tho)); if (!k.ok) throw new Error(k.loi.join('; ')); return k.phim; };
-const kieu = Object.keys(KIEU_NV), hung = () => mau().dienVien.find(d => d.id === 'hung')!;
+const kieu = Object.keys(KIEU_NV), giuMau = kieu.filter(k => k !== 'bongtoi' && k !== 'vienrong'), hung = () => mau().dienVien.find(d => d.id === 'hung')!;
 const soTrong = (s: string) => [...s.matchAll(/-?\d+(?:\.\d+)?/g)].map(m => +m[0]);
 
 describe('khung xương', () => {
-  it('có đúng 14 khớp, 5 kiểu vẽ, 12 động tác, 7 tư thế tay', () => { expect(TEN_KHOP.length).toBe(14); expect(kieu.length).toBe(5); expect(Object.keys(DONG_TAC).length).toBe(12); expect(Object.keys(TAY).length).toBe(7); });
+  it('có đúng 14 khớp, 20 kiểu vẽ, 12 động tác, 7 tư thế tay', () => { expect(TEN_KHOP.length).toBe(14); expect(kieu.length).toBe(20); expect(Object.keys(DONG_TAC).length).toBe(12); expect(Object.keys(TAY).length).toBe(7); });
   it('tên trong kho khớp với bộ máy: kiểu vẽ, động tác, tư thế tay', () => { expect(Object.keys(TEN_KIEU_NV).sort()).toEqual(kieu.sort()); expect(Object.keys(TEN_DT).sort()).toEqual(Object.keys(DONG_TAC).sort()); expect(Object.keys(KHO.tenTay).sort()).toEqual(Object.keys(TAY).sort()); });
   it('chân thấp nhất luôn chạm đất ở mọi động tác, mọi kiểu vẽ', () => {
     for (const k of kieu) for (const dt of Object.keys(DONG_TAC)) for (const t of [0, 0.13, 0.4, 0.77, 1.9]) { const kh = tinhKhop(DONG_TAC[dt](DUNG, t), KIEU_NV[k].tiLe); expect(Math.max(kh.coChanT[1], kh.coChanP[1])).toBeCloseTo(DAT, 5); }
@@ -40,10 +40,10 @@ describe('diễn xuất', () => {
   });
   it('có chớp mắt nhưng phần lớn thời gian mắt mở', () => { const n = { x: 0.5, mat: 'vui', tay: 'buong' }, nham = Array.from({ length: 330 }, (_, i) => dienXuat(n, i / 100).nham).filter(Boolean).length; expect(nham).toBeGreaterThan(5); expect(nham).toBeLessThan(40); });
 });
-describe('5 kiểu vẽ trên một khung xương', () => {
+describe('20 kiểu vẽ trên một khung xương', () => {
   it('kiểu nào cũng giữ dấu hiệu nhận dạng: màu áo, màu tóc, phụ kiện', () => {
     const d = hung(); expect(d.pk).toBe('cavat');
-    for (const k of kieu) { const ve = hinhVai(d, k, { x: 0.5, mat: 'vui', tay: 'buong' }, null).ve; expect(ve, k).toContain(d.ao); expect(ve, k).toContain(d.toc!); expect(ve, k).toContain('#DC2626'); }
+    for (const k of giuMau) { const ve = hinhVai(d, k, { x: 0.5, mat: 'vui', tay: 'buong' }, null).ve; expect(ve, k).toContain(d.ao); expect(ve, k).toContain(d.toc!); expect(ve, k).toContain('#DC2626'); }
     const mai = mau().dienVien.find(x => x.id === 'mai')!; for (const k of kieu) expect(hinhVai(mai, k, { x: 0.5, mat: 'vui', tay: 'buong' }, null).ve, k).toContain('r="8.5"');
   });
   it('mọi kiểu vẽ diễn được mọi động tác mà không ra số hỏng', () => {
@@ -52,7 +52,7 @@ describe('5 kiểu vẽ trên một khung xương', () => {
   });
   it('hình nằm gọn trong ô khi đứng yên', () => { for (const k of kieu) { const kh = hinhVai(hung(), k, { x: 0.5, mat: 'vui', tay: 'hong' }, null).khop; for (const p of Object.values(kh)) { expect(p[0]).toBeGreaterThan(0); expect(p[0]).toBeLessThan(100); expect(p[1]).toBeGreaterThan(0); expect(p[1]).toBeLessThanOrEqual(DAT + 0.001); } } });
   it('cầm vật: đồ vật bám theo cổ tay phải', () => { const r = hinhVai(hung(), 'anime', { x: 0.5, mat: 'vui', tay: 'gio', cam: 'den' }, null), m = r.ve.match(/translate\(([\d.]+) ([\d.]+)\) scale\(\.46\)/)!; expect(+m[1]).toBeCloseTo(r.khop.coTayP[0], 1); expect(+m[2]).toBeCloseTo(r.khop.coTayP[1], 1); });
-  it('mũ đổi được màu ở mọi kiểu vẽ', () => { const d = { ...hung(), ao: '#B91C1C', pk: 'mu', mauPk: '#4B6B2F' }; for (const k of kieu) { const ve = hinhVai(d, k, { x: 0.5, mat: 'vui', tay: 'buong' }, null).ve; expect(ve, k).toContain('#4B6B2F'); expect(ve, k).not.toContain('#1E40AF'); } });
+  it('mũ đổi được màu ở mọi kiểu vẽ', () => { const d = { ...hung(), ao: '#B91C1C', pk: 'mu', mauPk: '#4B6B2F' }; for (const k of kieu.filter(k => k !== 'vienrong')) { const ve = hinhVai(d, k, { x: 0.5, mat: 'vui', tay: 'buong' }, null).ve; expect(ve, k).toContain('#4B6B2F'); expect(ve, k).not.toContain('#1E40AF'); } });
   it('dáng đậm thì vai rộng hơn, kiểu lạ thì dùng chibi', () => { const k = KIEU_NV.chibi; expect(tiLeCua(k, { ...hung(), dang: 1.3 }).vaiRong).toBeGreaterThan(tiLeCua(k, hung()).vaiRong); expect(kieuTheoMa('khong-co')).toBe(KIEU_NV.chibi); });
   it('quay mặt sang trái là lật ngang', () => { const s = (h: number) => soTrong(hinhVai(hung(), 'chibi', { x: 0.5, mat: 'vui', tay: 'buong', h }, null).ve.match(/scale\(([-\d.]+) 1\)/)![1])[0]; expect(s(1)).toBe(1); expect(s(-1)).toBe(-1); });
 });
