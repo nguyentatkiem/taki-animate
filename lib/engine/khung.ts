@@ -14,7 +14,7 @@ type Ctx = CanvasRenderingContext2D;
 export interface Hop { k: string; x: number; y: number; w: number; h: number }
 /** lop: vẽ cảnh như một lớp trong lúc chuyển cảnh (dời chỗ, mờ, cắt theo hình tròn hoặc đường chéo), không xóa khung. */
 export interface Lop { x?: number; y?: number; alpha?: number; tron?: number; cheo?: number }
-export interface TuyChon { chon?: string | null; phuDe?: boolean; luoi?: boolean; anToan?: boolean; dong?: boolean; lop?: Lop }
+export interface TuyChon { chon?: string | null; phuDe?: boolean; luoi?: boolean; anToan?: boolean; dong?: boolean; lop?: Lop; khongMo?: boolean }
 import { coGoc, heSoNV, vungHinh } from './bocuc';
 import { veHinh } from './hinh';
 import { layAnh, veAnhPhu } from './anh';
@@ -209,7 +209,15 @@ export function lopChuyen(kieu: string, k: number): [Lop, Lop] {
   return [{}, {}];
 }
 /** Vẽ khung hình tại giây t của cả phim, kể cả đoạn chuyển giữa hai cảnh. */
+/** Hiệu ứng mở: phim hiện dần từ nền đen trong 0,7 giây đầu và tối dần ở 0,7 giây cuối. */
+export const DAI_MO = 0.7;
+export function doMo(p: TPhim, t: number): number { if (!p.moMo) return 0; const tong = p.canh.reduce((a, c) => a + c.dai, 0); return Math.max(0, 1 - t / DAI_MO, 1 - (tong - t) / DAI_MO); }
 export function veKhung(ctx: Ctx, p: TPhim, t: number, W: number, H: number, o: TuyChon = {}): { canh: number; hop: Hop[] } {
+  const kq = veKhungTho(ctx, p, t, W, H, o), m = o.dong && !o.khongMo ? doMo(p, t) : 0;
+  if (m > 0.001) { ctx.save(); ctx.globalAlpha = Math.min(1, m); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  return kq;
+}
+function veKhungTho(ctx: Ctx, p: TPhim, t: number, W: number, H: number, o: TuyChon): { canh: number; hop: Hop[] } {
   const st = trangThai(p, t), kieu = st.i > 0 ? chuyenCua(p, st.i) : 'Cắt thẳng';
   if (!o.dong || kieu === 'Cắt thẳng' || st.lt >= DAI_CHUYEN) return { canh: st.i, hop: veCanh(ctx, p, p.canh[st.i], st.lt, st.cau, W, H, o) };
   const truoc = p.canh[st.i - 1], [a, b] = lopChuyen(kieu, st.lt / DAI_CHUYEN);

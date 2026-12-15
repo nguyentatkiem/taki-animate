@@ -27,7 +27,7 @@ export default function MayQuay() {
         const cot = p.kho === '9:16' ? 6 : p.kho === '1:1' ? 5 : 4, o = 400, oh = Math.round(o * H / W), nh = 28, hang = Math.ceil(p.canh.length / cot);
         const b = document.createElement('canvas'); b.width = cot * o; b.height = hang * (oh + nh); const bx = b.getContext('2d')!; bx.fillStyle = '#111'; bx.fillRect(0, 0, b.width, b.height);
         for (let i = 0; i < p.canh.length; i++) {
-          veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.7, W, H, { dong: true, phuDe: true });
+          veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.7, W, H, { dong: true, phuDe: true, khongMo: true });
           await gui(`canh-${String(i + 1).padStart(2, '0')}.png`, chupKhung(c, 'image/png'));
           // Nhãn số cảnh nằm ở dải tối phía trên ô, không đè lên hình, để model soát không nhầm nhãn là lỗi của phim.
           const cx = (i % cot) * o, cy = Math.floor(i / cot) * (oh + nh); bx.drawImage(c, cx, cy + nh, o, oh);
@@ -38,7 +38,7 @@ export default function MayQuay() {
         await gui('bang.jpg', chupKhung(b, 'image/jpeg', 0.85));
         // Ảnh 3 giây đầu: bốn khung ở 0,3 / 1 / 2 / 3 giây, để giám khảo chấm phần mở đầu đúng như người lướt thấy.
         const MOC = [0.3, 1, 2, 3], d = document.createElement('canvas'); d.width = MOC.length * o; d.height = oh + nh; const dx = d.getContext('2d')!; dx.fillStyle = '#111'; dx.fillRect(0, 0, d.width, d.height);
-        for (const [k, t] of MOC.entries()) { veKhung(x, p, Math.min(t, p.canh.reduce((a, cc) => a + cc.dai, 0) - 0.05), W, H, { dong: true, phuDe: true }); dx.drawImage(c, k * o, nh, o, oh); dx.fillStyle = '#fff'; dx.font = '700 18px Montserrat'; dx.fillText(`${String(t).replace('.', ',')} giây`, k * o + 8, 20); }
+        for (const [k, t] of MOC.entries()) { veKhung(x, p, Math.min(t, p.canh.reduce((a, cc) => a + cc.dai, 0) - 0.05), W, H, { dong: true, phuDe: true, khongMo: true }); dx.drawImage(c, k * o, nh, o, oh); dx.fillStyle = '#fff'; dx.font = '700 18px Montserrat'; dx.fillText(`${String(t).replace('.', ',')} giây`, k * o + 8, 20); }
         await gui('dau.jpg', chupKhung(d, 'image/jpeg', 0.85));
         const mp4 = await xuatMP4(p, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(0.15 + k * 0.85, chu); datChu(chu); } });
         return { soAnh: p.canh.length, mp4 };
@@ -50,7 +50,7 @@ export default function MayQuay() {
         for (const [kho, ten] of [[p.kho, 'anh-bia.png'], ['9:16', 'anh-bia-doc.png']] as const) {
           if (ten === 'anh-bia-doc.png' && p.kho === '9:16') continue;
           const q = { ...p, kho } as TPhim, [W, H] = coXuat(q, 1080), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')!;
-          const i = Math.min(Math.max(0, canh), q.canh.length - 1); veKhung(x, q, batDau(q, i) + q.canh[i].dai * 0.7, W, H, { dong: true, phuDe: false });
+          const i = Math.min(Math.max(0, canh), q.canh.length - 1); veKhung(x, q, batDau(q, i) + q.canh[i].dai * 0.7, W, H, { khongMo: true, dong: true, phuDe: false });
           const g = x.createLinearGradient(0, H * 0.35, 0, H); g.addColorStop(0, 'rgba(15,23,42,0)'); g.addColorStop(1, 'rgba(15,23,42,.88)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
           const co = Math.round(Math.min(W, H) * (kho === '9:16' ? 0.11 : 0.12)), le = W * 0.06, rong = W - le * 2; x.font = `800 ${co}px Montserrat`; x.textBaseline = 'alphabetic';
           const tu = chuBia.toUpperCase().split(/\s+/), dong: string[] = ['']; for (const t of tu) { const thu = dong[dong.length - 1] ? dong[dong.length - 1] + ' ' + t : t; if (x.measureText(thu).width > rong && dong[dong.length - 1]) dong.push(t); else dong[dong.length - 1] = thu; }

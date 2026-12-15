@@ -21,3 +21,15 @@ export function tachCanh(p: TPhim, i: number, giay: number): { lenh: TLenh[] } |
   if (dau.tieng) { const het = Math.max(...dau.tieng.map(t => t.bd + t.dai)); if (het > dau.dai) dau.dai = Math.min(40, Math.round((het + 0.2) * 10) / 10); }
   return { lenh: [{ op: 'dat', duong: `canh.${i}`, giaTri: dau }, { op: 'chen', duong: 'canh', viTri: i + 1, giaTri: sau }] };
 }
+
+/** Độ dài ngắn nhất của cảnh: không cắt mất tiếng đã lồng. */
+export function daiToiThieu(c: TCanh): number {
+  const het = c.tieng?.length ? Math.max(...c.tieng.map(t => t.bd + t.dai)) + 0.1 : 0;
+  return Math.max(1.5, Math.ceil(het * 10) / 10);
+}
+/** Hút mép: bắt vào nửa giây gần nhất, hoặc vào chỗ hết tiếng nếu cách dưới 0,3 giây. */
+export function hutMep(dai: number, c: TCanh): number {
+  const min = daiToiThieu(c); if (c.tieng?.length && Math.abs(dai - min) < 0.3) return min;
+  return Math.max(min, Math.round(dai * 2) / 2);
+}
+
