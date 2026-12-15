@@ -100,11 +100,11 @@ function veTieuDe(ctx: Ctx, pc: PhongCach, B: (h: string) => string, t: string, 
   ctx.restore();
 }
 /** Phụ đề 4 kiểu: nhấn từ khóa, cả câu một màu, chạy theo lời, hộp nền tối. tiLe = đã đọc được bao nhiêu phần của câu. */
-function vePhuDe(ctx: Ctx, pc: PhongCach, p: TPhim, cauChu: string, tiLe: number, LW: number, LH: number, doc: boolean) {
+function vePhuDe(ctx: Ctx, pc: PhongCach, p: TPhim, cauChu: string, tiLe: number, LW: number, LH: number, doc: boolean, tuNay?: number) {
   const tu: [string, boolean][] = []; cauChu.split('*').forEach((doan, i) => doan.split(' ').filter(Boolean).forEach(w => tu.push([w, i % 2 === 1])));
   const toiDa = p.kho === '9:16' ? 20 : p.kho === '1:1' ? 26 : 50, dongChu: [string, boolean, number][][] = [[]]; let n = 0;
   tu.forEach((w, i) => { if (n + w[0].length > toiDa && dongChu[dongChu.length - 1].length) { dongChu.push([]); n = 0; } dongChu[dongChu.length - 1].push([w[0], w[1], i]); n += w[0].length + 1; });
-  const fs = doc ? LW * 0.058 : LH * 0.058, kieu = pc.chu.phuDe, dangDoc = kieu === 'chay' ? Math.min(tu.length - 1, Math.floor(tiLe * 1.12 * tu.length)) : tu.length;
+  const fs = doc ? LW * 0.058 : LH * 0.058, kieu = pc.chu.phuDe, dangDoc = kieu === 'chay' ? Math.min(tu.length - 1, tuNay ?? Math.floor(tiLe * 1.12 * tu.length)) : tu.length;
   ctx.font = fontChu(pc, 700, fs); ctx.textAlign = 'left'; const cach = ctx.measureText(' ').width;
   dongChu.forEach((dg, i) => {
     const rong = dg.reduce((a, w) => a + ctx.measureText(w[0]).width, 0) + cach * (dg.length - 1), y = LH * (p.kho === '9:16' ? 0.9 : 0.955) - (dongChu.length - 1 - i) * fs * 1.25; let x = LW / 2 - rong / 2;
@@ -184,7 +184,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
       const tw = ctx.measureText(u.t).width + fs * 1.1, cao = fs * 1.75; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1b2433'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(LW * 0.05, LH * 0.06, tw, cao, 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#0f172a'; ctx.fillText(u.t, LW * 0.05 + fs * 0.55, LH * 0.06 + cao * 0.7); }
     ctx.restore();
   });
-  if (o.phuDe !== false && c.loi.length) vePhuDe(ctx, pc, p, c.loi[Math.min(cau, c.loi.length - 1)][2], tiLeCau, LW, LH, doc);
+  if (o.phuDe !== false && c.loi.length) vePhuDe(ctx, pc, p, c.loi[Math.min(cau, c.loi.length - 1)][2], tiLeCau, LW, LH, doc, moc?.noi ? moc.tu : undefined);
   if (o.luoi) { ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 0.5; ctx.beginPath(); for (const k of [1, 2]) { ctx.moveTo(LW * k / 3, 0); ctx.lineTo(LW * k / 3, LH); ctx.moveTo(0, LH * k / 3); ctx.lineTo(LW, LH * k / 3); } ctx.stroke(); }
   if (o.anToan) { ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 0.6; ctx.setLineDash([3, 2]); ctx.strokeRect(LW * 0.05, LH * 0.05, LW * 0.9, LH * 0.9); ctx.setLineDash([]); }
   const hc = o.chon ? hop.find(h => h.k === o.chon) : null;

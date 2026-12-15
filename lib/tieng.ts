@@ -93,7 +93,7 @@ export function trangTieng(p: TPhim): TrangTieng[] {
 }
 export const coTieng = (p: TPhim, i: number) => trangTieng(p)[i] === 'du';
 
-export interface MocCau { cau: number; tiLe: number; noi: boolean; mo?: number }
+export interface MocCau { cau: number; tiLe: number; noi: boolean; mo?: number; tu?: number }
 /** Tại giây lt của cảnh: đang ở câu nào, đọc được bao nhiêu phần, có ai đang nói không, miệng mở cỡ nào (0 đến 1, chỉ có khi đã lồng tiếng). */
 export function mocCau(c: TCanh, lt: number, daLong: boolean): MocCau {
   const n = c.loi.length; if (!n) return { cau: 0, tiLe: 0, noi: false };
@@ -101,7 +101,9 @@ export function mocCau(c: TCanh, lt: number, daLong: boolean): MocCau {
   let cau = 0; for (let j = 0; j < n; j++) if (lt >= c.tieng[j].bd) cau = j;
   const t = c.tieng[cau], q = (lt - t.bd) / t.dai, noi = q >= 0 && q <= 1;
   const mo = noi ? (Number(t.bien[Math.min(t.bien.length - 1, Math.floor((lt - t.bd) * NHIP_BIEN))]) || 0) / 9 : 0;
-  return { cau, tiLe: Math.max(0, Math.min(1, q)), noi, mo };
+  // Có mốc từng từ (Whisper nghe lại) thì biết chính xác đang nói từ thứ mấy; chưa có thì phụ đề ước theo tỉ lệ thời gian.
+  let tu: number | undefined; if (t.tu?.length) { tu = 0; for (let j = 0; j < t.tu.length; j++) if (lt - t.bd >= t.tu[j]) tu = j; }
+  return { cau, tiLe: Math.max(0, Math.min(1, q)), noi, mo, ...(tu !== undefined ? { tu } : {}) };
 }
 /** Xếp các câu vào cảnh: câu đầu vào sau khi chuyển cảnh xong, giữa hai câu nghỉ một nhịp, cuối cảnh nghỉ 0,4 giây. */
 export function xepCau(dai: number[]): { bd: number[]; daiCanh: number } {

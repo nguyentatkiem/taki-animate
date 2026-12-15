@@ -32,10 +32,10 @@ export async function POST(req: Request) {
     if (viec === 'long') { const chi = Array.isArray(than.chi) ? than.chi.filter((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < k.phim.canh.length) as number[] : undefined, t0 = Date.now(); const r = await longTieng(k.phim, chi); return NextResponse.json({ ...r, giay: Math.round((Date.now() - t0) / 100) / 10 }); }
     if (viec === 'tron') return NextResponse.json(await tronTieng(k.phim));
     if (viec === 'nghe') { // nghe lại các câu đã lồng bằng Whisper, so với lời kịch bản
-      const ds = k.phim.canh.flatMap((c, i) => (c.tieng ?? []).map((t, j) => ({ k: t.k, goc: c.loi[j]?.[2] ?? '', canh: i }))), t0 = Date.now();
+      const ds = k.phim.canh.flatMap((c, i) => (c.tieng ?? []).map((t, j) => ({ k: t.k, goc: c.loi[j]?.[2] ?? '', dai: t.dai, canh: i, j }))), t0 = Date.now();
       if (!ds.length) return NextResponse.json({ loi: ['Phim chưa có câu nào đã lồng tiếng'] }, { status: 400 });
       const kq = await ngheLai(ds, k.phim.ngon ?? 'vi');
-      return NextResponse.json({ cau: kq.map((x, i) => ({ ...x, canh: ds[i].canh })), nguong: NGUONG_KHOP, giay: Math.round((Date.now() - t0) / 100) / 10 });
+      return NextResponse.json({ cau: kq.map((x, i) => ({ ...x, canh: ds[i].canh, j: ds[i].j })), nguong: NGUONG_KHOP, giay: Math.round((Date.now() - t0) / 100) / 10 });
     }
     return NextResponse.json({ loi: ['Không rõ việc cần làm'] }, { status: 400 });
   } catch (e) { return NextResponse.json({ loi: [(e as Error).message] }, { status: 500 }); }

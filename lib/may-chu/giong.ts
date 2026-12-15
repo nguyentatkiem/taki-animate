@@ -146,7 +146,22 @@ export async function longTieng(p: TPhim, chi?: number[]): Promise<{ lenh: TLenh
     lenh.push({ op: 'dat', duong: `canh.${i}.tieng`, giaTri: kq.map((x, j) => ({ k: x.k, bd: bd[j], dai: x.dai, bien: x.bien })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: Math.min(40, daiCanh) });
     soCau += kq.length; soMoi += kq.filter(x => x.moi).length;
   }
+  await themMocTu(p, lenh);
   return { lenh, soCau, soMoi, soCanh: ds.length };
+}
+
+/**
+ * Gắn mốc từng từ vào các câu vừa lồng: Whisper nghe lại tệp tiếng (kết quả lưu cạnh tệp, câu cũ không nghe lại),
+ * để phụ đề chạy đúng từ đang đọc. Máy chưa có Whisper hoặc nghe lỗi thì bỏ qua, phụ đề ước theo thời gian như cũ.
+ */
+async function themMocTu(p: TPhim, lenh: TLenh[]) {
+  const ds: { k: string; goc: string; dai: number; o: { tu?: number[] } }[] = [];
+  for (const l of lenh) { const m = l.op === 'dat' && /^canh\.(\d+)\.tieng$/.exec(l.duong); if (!m) continue; const c = p.canh[Number(m[1])];
+    (l.giaTri as { k: string; dai: number; tu?: number[] }[]).forEach((t, j) => ds.push({ k: t.k, goc: c.loi[j]?.[2] ?? '', dai: t.dai, o: t })); }
+  if (!ds.length || process.env.TAKI_MOC_TU === '0') return;
+  try { const { ngheLai, timWhisper } = await import('./nghe-lai'); if (!timWhisper()) return;
+    const kq = await ngheLai(ds, p.ngon ?? 'vi'); kq.forEach((x, i) => { if (x.tu?.length) ds[i].o.tu = x.tu; });
+  } catch (e) { console.error('[mốc từ]', (e as Error).message); }
 }
 
 async function doLufs(tep: string): Promise<number | null> {

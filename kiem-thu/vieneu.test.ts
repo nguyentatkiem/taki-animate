@@ -53,3 +53,24 @@ describe('Soát lời bằng nhận dạng giọng', () => {
     expect(doKhop(goc, '')).toBe(0);
   });
 });
+
+describe('mốc từng từ cho phụ đề', () => {
+  it('gióng từ Whisper nghe được vào từ của câu gốc, số viết bằng chữ vẫn khớp', async () => {
+    const { canTu, tuPhuDe } = await import('../lib/may-chu/nghe-lai');
+    const nghe = [{ w: 'Quán', bd: 0 }, { w: 'thuê', bd: 0.4 }, { w: 'bốn', bd: 0.8 }, { w: 'mươi', bd: 1 }, { w: 'triệu', bd: 1.3 }];
+    expect(tuPhuDe('Quán thuê *40 triệu*.')).toEqual(['Quán', 'thuê', '40', 'triệu', '.']); // tách y như phụ đề vẽ
+    expect(canTu('Quán thuê *40 triệu*.', nghe, 2).slice(0, 4)).toEqual([0, 0.4, 0.8, 1.3]);
+  });
+  it('từ không nghe ra thì nội suy giữa hai từ kề; mốc luôn tăng dần và nằm trong tệp', async () => {
+    const { canTu } = await import('../lib/may-chu/nghe-lai');
+    const r = canTu('một hai ba bốn năm', [{ w: 'một', bd: 0.1 }, { w: 'năm', bd: 2 }], 3);
+    expect(r[0]).toBe(0.1); expect(r[4]).toBe(2); expect(r).toEqual([...r].sort((a, b) => a - b)); expect(r[2]).toBeCloseTo(1.05, 1);
+    const lui = canTu('a b c', [{ w: 'c', bd: 0.2 }, { w: 'a', bd: 1 }, { w: 'b', bd: 1.5 }], 2); expect(lui).toEqual([...lui].sort((a, b) => a - b));
+    expect(canTu('xin chào', [], 1)).toEqual([0, 0.46]);
+  });
+  it('phụ đề biết đang đọc từ thứ mấy khi câu có mốc từ', async () => {
+    const { mocCau } = await import('../lib/tieng');
+    const c = { dai: 4, loi: [['a', 'x', 'một hai ba']], tieng: [{ k: 'ab'.repeat(8), bd: 0.5, dai: 2, bien: '5', tu: [0, 0.6, 1.2] }] } as never;
+    expect(mocCau(c, 0.5 + 0.7, true).tu).toBe(1); expect(mocCau(c, 0.5 + 1.5, true).tu).toBe(2);
+  });
+});

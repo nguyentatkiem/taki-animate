@@ -27,8 +27,11 @@ export default function ManAmThanh({ phim, layPhim, canh, moCanh, t, phat, bamPh
 
   const soCau = useMemo(() => { const m: Record<string, number> = {}; phim.canh.forEach(c => c.loi.forEach(l => { m[l[0]] = (m[l[0]] ?? 0) + 1; })); return m; }, [phim]);
   const coLoi = phim.dienVien.map((d, i) => ({ d, i })).filter(x => soCau[x.d.id]).sort((a, b) => soCau[b.d.id] - soCau[a.d.id]);
-  const [nghe, datNghe] = useState<{ cau: { k: string; goc: string; nghe: string; khop: number; canh: number }[]; nguong: number; giay: number } | null>(null), [dangSoat, datDangSoat] = useState(false);
-  const soatLoi = async () => { datDangSoat(true); try { const r = await fetch('/api/tieng', { method: 'POST', body: JSON.stringify({ viec: 'nghe', phim: layPhim() }) }), d = await r.json(); if (!r.ok) baoLoi((d.loi ?? ['Không nghe lại được']).join('; ')); else datNghe(d); } catch { baoLoi('Không nối được máy chủ'); } datDangSoat(false); };
+  const [nghe, datNghe] = useState<{ cau: { k: string; goc: string; nghe: string; khop: number; canh: number; j: number; tu?: number[] }[]; nguong: number; giay: number } | null>(null), [dangSoat, datDangSoat] = useState(false);
+  // Gắn mốc từng từ nghe được vào các câu chưa có, để phụ đề chạy đúng từ đang đọc (phim lồng tiếng từ trước khi có tính năng này).
+  const ganMocTu = (ds: { k: string; canh: number; j: number; tu?: number[] }[]) => { const p = layPhim(), lenh: TLenh[] = ds.filter(x => x.tu?.length && p.canh[x.canh]?.tieng?.[x.j]?.k === x.k && !p.canh[x.canh].tieng![x.j].tu).map(x => ({ op: 'dat' as const, duong: `canh.${x.canh}.tieng.${x.j}.tu`, giaTri: x.tu }));
+    if (lenh.length) sua(lenh, 'moc-tu'); };
+  const soatLoi = async () => { datDangSoat(true); try { const r = await fetch('/api/tieng', { method: 'POST', body: JSON.stringify({ viec: 'nghe', phim: layPhim() }) }), d = await r.json(); if (!r.ok) baoLoi((d.loi ?? ['Không nghe lại được']).join('; ')); else { datNghe(d); ganMocTu(d.cau); } } catch { baoLoi('Không nối được máy chủ'); } datDangSoat(false); };
   const thieu = tr.filter(x => x === 'chua' || x === 'cu').length, dc = dongCoCua(phim), dcNay = dongCo.find(x => x.ma === dc);
   const phatTep = (khoa: string, url: string) => { loa.current?.pause(); if (dangNghe === khoa) { datDangNghe(''); return; } const a = new Audio(url); loa.current = a; datDangNghe(khoa); a.onended = () => datDangNghe(''); a.play().catch(() => datDangNghe('')); };
   const ngheGiong = async (id: string, giong: string) => { if (dangNghe === 'g' + id) { loa.current?.pause(); datDangNghe(''); return; } const cau = phim.canh.flatMap(c => c.loi).find(l => l[0] === id)?.[2] ?? 'Xin chào, tôi là một nhân vật trong phim này.'; datDangNghe('cho' + id);
