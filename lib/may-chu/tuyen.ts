@@ -43,8 +43,10 @@ Bắt các lỗi làm khán giả theo dõi tuyến thấy "sai người":
 - Nhân vật nói hay làm trái tính cách, cách nói, mong muốn, nỗi sợ trong hồ sơ mà kịch bản không cho lý do.
 - Mâu thuẫn với điều đã xảy ra ở tập trước (sự kiện không được mâu thuẫn), hoặc quên mất thay đổi nhân vật đã có (ví dụ đã học được bài học mà lại hành xử như chưa học, không có lý do).
 - Xưng hô giữa hai nhân vật khác với quan hệ trong hồ sơ.
-- Tập không đi đúng nấc được giao.
-Không bắt lỗi văn, nhịp, số liệu; chỉ bắt lỗi nhất quán. Kịch bản đúng hồ sơ thì trả mảng rỗng. Tối đa 4 lỗi, lỗi nặng trước.
+- Tập đi ngược hướng của nấc được giao (ví dụ nấc "Thất bại" mà tập kết thúc thắng lợi, nấc "Nhận ra" mà nhân vật chưa nhận ra gì).
+Mục tiêu của nấc chỉ là hướng đi, không phải danh sách bắt buộc: KHÔNG bắt thiếu hay khác một con số, một việc, một vật, một chi tiết cụ thể trong mục tiêu nấc, miễn tập vẫn đi đúng hướng đó.
+Chỉ so với các tập đã phát được liệt kê; không đòi những việc mà chưa tập nào kể.
+Không bắt lỗi văn, nhịp, số liệu, cách đặt tên con số; chỉ bắt lỗi nhân vật và mạch chuyện. Kịch bản đúng hồ sơ thì trả mảng rỗng. Tối đa 4 lỗi, lỗi nặng trước.
 Chỉ trả JSON: {"loi":[{"canh":số cảnh,"viec":"chỗ lệch và cách sửa, một câu"}]}`;
 /** Cổng nhất quán của tuyến: kịch bản tập mới có lệch hồ sơ hay sổ tập không. */
 export async function kiemNhatQuan(t: TTuyen, buoc: number | undefined, kichBan: string, ai: (h: string, l: string) => Promise<string>): Promise<{ loi: { canh?: number; viec: string }[] }> {

@@ -90,7 +90,7 @@ export async function lenhViec(id: string, lenh: string, o: { tram?: number; tra
     v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; }
   else if (lenh === 'huy') { if (v.tt === 'xong') throw new Error('Việc đã xong'); v.tt = 'huy'; sangLuot(id); ghi('Bạn hủy việc'); }
   else if (lenh === 'chayLai') { if (v.tt === 'chay') throw new Error('Việc đang chạy: chờ nó dừng ở điểm duyệt hoặc hủy trước'); const k = Math.max(0, Math.min(9, o.tram ?? tramDo(v))); for (let i = k; i < 10; i++) v.tram[i] = { tt: 'chua', soAI: 0 };
-    v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined, diemPhim: undefined }; if (k <= 2) v.kq.diemKB = undefined; // điểm cũ không còn đúng với bản sẽ làm lại sangLuot(id);
+    v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined, diemPhim: undefined }; if (k <= 2) v.kq.diemKB = undefined; sangLuot(id); // điểm cũ không còn đúng với bản sẽ làm lại; tăng lượt để tiến trình cũ (nếu còn) tự dừng
     // Chạy lại vẫn tính vào trần của phim; còn ít hơn 12 lần gọi thì tự nới trần để trạm chạy lại có đủ lượt.
     v.tran = Math.min(80, Math.max(o.tran ?? v.tran, v.soLanAI + 12)); ghi(`Bạn cho chạy lại từ trạm ${k + 1} (trần ${v.tran} lần gọi AI)`); }
   else throw new Error('Không rõ lệnh');
@@ -188,7 +188,7 @@ async function tram2TraCuu(c: Ctx): Promise<KetTram> {
 }
 
 export const kichBanChu = (tho: TBanTho) => tho.canh.map((x, i) => `Cảnh ${i + 1} [${x.nhip ?? ''} · ${x.mau}]${x.td ? ` chữ: ${x.td}` : ''}${x.muc?.length ? ` hình: ${x.muc.map(m => m.v ? `${m.v} ${m.t}` : m.t).join(' / ')}` : ''}${x.tdHinh ? ` chữ trên hình: ${x.tdHinh}` : ''}${x.vat ? ` vật: ${x.vat}` : ''}${x.anh ? ` ảnh thật: ${x.anh.chu}` : ''}${x.nguon?.length ? ` (dòng ${x.nguon.join(', ')})` : ''}\n${x.loi.map((l, j) => `  c${i + 1}.${j + 1} ${l[0]}: ${l[2]}`).join('\n')}`).join('\n');
-interface LanViet { lan: number; diem?: Diem; tong: number; sua: string[]; lech: string[] }
+export interface LanViet { lan: number; diem?: Diem; tong: number; sua: string[]; lech: string[] }
 interface KichBan { tho: TBanTho; tong: number; diem?: Diem; lan: LanViet[]; gopY?: string[] }
 
 interface BanViet { tho?: TBanTho; kq?: ReturnType<typeof dungPhim>['kq']; lech: string[]; loi?: string[] }
@@ -227,11 +227,20 @@ async function nangCauMo(c: Ctx, tho: TBanTho, goc: TPhim, bang: string, lap?: T
   return { tho: k.data, kieu: pa[tot - 1].kieu, diem: diem[tot], cu: diem[0] };
 }
 
+/**
+ * Góp ý cho vòng sửa kế tiếp. Vòng sửa luôn sửa trên bản tốt nhất, nên góp ý phải là góp ý của bản tốt nhất:
+ * bản vừa sửa bị chấm thấp hơn thì không đưa góp ý của nó (nói về một bản đã bỏ), chỉ nhắc đừng lặp các thay đổi làm tụt điểm.
+ */
+export function gopYVongSau(l: LanViet, totL: LanViet | null, totTong: number): string[] {
+  if (!totL || totL === l) return [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`];
+  return [...totL.lech, ...totL.sua, `Lần sửa vừa rồi bị chấm ${l.tong}/100, thấp hơn bản tốt nhất ${totTong}/100 nên đã bỏ. Sửa lại từ bản tốt nhất bên dưới, không lặp các thay đổi đó${l.sua.length ? ` (giám khảo chê bản đó: ${l.sua.slice(0, 2).join('; ')})` : ''}`, `Giám khảo chấm bản tốt nhất ${totTong}/100, cần từ ${NGUONG_KB}`];
+}
+
 async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   const goc = (await doc<TPhim>(c.v.id, 'goc.json'))!, sk = (await doc<{ suKien: SuKien[] }>(c.v.id, 'su-kien.json'))?.suKien ?? [], nguon = (await doc<Nguon[]>(c.v.id, 'nguon.json')) ?? [];
   const tu = c.v.tuyen ? docTuyen(c.v.tuyen) : null; if (tu) c.ghi(`Tuyến "${tu.ten}": biên kịch nhận hồ sơ ${tu.nhanVat.length} nhân vật và ${tu.so.length} tập đã phát`);
   const he = heThongCT(c.v.ma) + themBienKich(sk, nguon, c.v.ma) + (tu ? `\n\n${danTuyen(tu, c.v.buoc)}` : '') + (c.v.goiY && !c.v.tuSan ? `\n\nHƯỚNG ĐÃ CHỌN CHO PHIM NÀY (bám theo): ${c.v.goiY}` : ''), bang = bangSuKien(sk, nguon), cu = gopY ? await doc<KichBan>(c.v.id, 'kich-ban.json') : null;
-  const lan: LanViet[] = cu?.lan ?? []; let tot: KichBan | null = null;
+  const lan: LanViet[] = cu?.lan ?? []; let tot: KichBan | null = null, totL: LanViet | null = null; // totL: lần chấm của bản tốt nhất, góp ý vòng sửa lấy từ đây
   // Mọi góp ý giám khảo đã đưa: đưa lại cho giám khảo để chấm nhất quán giữa các lần, và cho biên kịch để không mắc lại lỗi đã sửa.
   const gopYPhim = cu ? [] : ((await doc<string[]>(c.v.id, 'gop-y-phim.json')) ?? []).map(g => `Giám khảo cả phim: ${g}`);
   const daChi: string[] = [...gopYPhim, ...lan.flatMap(l => l.sua)].slice(-24);
@@ -243,7 +252,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
     const l: LanViet = { lan: lan.length + 1, diem, tong, sua, lech }; lan.push(l); c.ghi(`Bản ${l.lan}: ${tong}/100${lech.length ? `, lệch công thức ${lech.length} chỗ` : ''}`); return l;
   };
   const dat = (l: LanViet) => l.tong >= NGUONG_KB && !l.lech.length;
-  const nhan = (b: BanViet, l: LanViet) => { if (b.kq?.ok && b.tho && (!tot || (dat(l) ? 1000 : 0) + l.tong > (tot.tong >= NGUONG_KB ? 1000 : 0) + tot.tong)) tot = { tho: b.tho, tong: l.tong, diem: l.diem, lan, gopY }; };
+  const nhan = (b: BanViet, l: LanViet) => { if (b.kq?.ok && b.tho && (!tot || (dat(l) ? 1000 : 0) + l.tong > (tot.tong >= NGUONG_KB ? 1000 : 0) + tot.tong)) { tot = { tho: b.tho, tong: l.tong, diem: l.diem, lan, gopY }; totL = l; } };
   let loiTruoc: string[] | undefined, daDat = false, truoc: TBanTho | null = cu?.tho ?? null;
   if (!cu) {
     // Vòng đầu: viết song song 2 bản theo 2 góc kể, chấm cả hai, giữ bản cao hơn.
@@ -257,7 +266,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
     const t0 = tot as KichBan | null;
     if (t0) { const m = await nangCauMo(c, t0.tho, goc, bang, lap); await viet(c.v.id, 'cau-mo.json', { kieu: m?.kieu ?? 'goc' });
       if (m) { c.ghi(`Thay câu mở bằng kiểu ${m.kieu} (${m.diem}/20, bản gốc ${m.cu}/20)`); const kq = dungPhim(goc, c.v.ma, m.tho); const l = await cham(m.tho, kq.lech, daChi.slice(-24)); const b: BanViet = { tho: m.tho, kq: kq.kq, lech: kq.lech };
-        if (l.tong >= t0.tong) { tot = { tho: m.tho, tong: l.tong, diem: l.diem, lan, gopY }; daDat = !!kq.kq.ok && dat(l); loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`]; } else nhan(b, l); } }
+        if (l.tong >= t0.tong) { tot = { tho: m.tho, tong: l.tong, diem: l.diem, lan, gopY }; totL = l; daDat = !!kq.kq.ok && dat(l); loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`]; } else nhan(b, l); } }
     // Cổng nhất quán của tuyến: soát bản tốt nhất vòng đầu; lệch hồ sơ hay mâu thuẫn tập trước thì đưa vào vòng sửa cùng góp ý giám khảo.
     if (tu && tot) { c.tien(0.26, 'Cổng nhất quán: soát nhân vật đúng hồ sơ tuyến');
       const nq = await kiemNhatQuan(tu, c.v.buoc, kichBanChu((tot as KichBan).tho), c.ai);
@@ -272,9 +281,9 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
     if (!b.tho) { loiTruoc = b.loi; lan.push({ lan: lan.length + 1, tong: 0, sua: b.loi ?? [], lech: [] }); continue; }
     c.tien(0.38 + n * 0.16, `Giám khảo chấm bản ${lan.length + 1}`);
     daChi.push(...(loiTruoc ?? []).filter(g => !daChi.includes(g) && !g.startsWith('Giám khảo chấm') && !g.startsWith('Bản trước bị agent'))); const gopYCu = daChi.slice(-24);
-    const l = await cham(b.tho, b.lech, gopYCu); nhan(b, l);
+    const totCu = tot, l = await cham(b.tho, b.lech, gopYCu); nhan(b, l);
     if (b.kq?.ok && dat(l)) daDat = true;
-    loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`];
+    loiTruoc = gopYVongSau(l, tot === totCu ? totL : null, (tot as KichBan | null)?.tong ?? 0);
   }
   // Cổng nhất quán của tuyến, lần cuối: ghi lại bản cuối còn lệch hồ sơ không (lệch đã được đưa vào vòng sửa ở trên).
   if (tu && tot && !gopY) {
