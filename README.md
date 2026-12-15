@@ -22,15 +22,15 @@ AI: để trống `.env` thì phần mềm gọi AI qua gói Claude đã đăng 
 
 | Phòng | Làm gì |
 |---|---|
-| Điều phối AI | Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch (cổng 85 điểm), soát sự thật, đạo diễn, diễn viên và đồ vật, ảnh thật, lồng tiếng, dựng và soát hình, đóng gói. Chạy thẳng hoặc dừng 2 điểm chờ duyệt. |
+| Điều phối AI | Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch (viết 2 bản theo 2 góc kể, giữ bản cao hơn, sửa tối đa 4 lần, cổng 85 điểm), soát sự thật, đạo diễn, diễn viên và đồ vật, ảnh thật, lồng tiếng, dựng và soát hình, đóng gói. Chạy thẳng hoặc dừng 2 điểm chờ duyệt. |
 | Kênh | Template kênh: phong cách, kiểu vẽ, công thức, nhạc, khổ, mẫu tiêu đề, hashtag, lịch đăng. Chọn kênh, đưa đề tài, giao cho dây chuyền. |
 | Kịch bản | Lời cả phim trên một trang: người nói, cảm xúc, chữ trên hình, tốc độ đọc từng cảnh. |
 | Phòng dựng | Xem phim, sửa từng cảnh, timeline 5 làn, hoàn tác bằng Ctrl Z. |
-| Phong cách | 20 gói phong cách, bộ nét, bảng màu, chữ, cách kể, chiều sâu 2.5D. |
-| Diễn viên | Đoàn diễn viên: tạo từ mô tả, từ ảnh, từ kịch bản; cổng chấm thang 10; 20 kiểu vẽ nhân vật trên một khung xương; mũ, khăn, đồ đeo cổ. |
+| Phong cách | 20 gói phong cách, 8 chất nét (phấn, khắc gỗ lệch bản, bút lông, bút chì gạch bóng, nét kỹ thuật, neon, chấm in lưới, nét trơn), bảng màu, chữ, cách kể, chiều sâu 2.5D. |
+| Diễn viên | Đoàn diễn viên: tạo từ mô tả, từ ảnh, từ kịch bản; cổng chấm thang 10; 20 kiểu vẽ nhân vật trên một khung xương; 30 kiểu tóc, 24 phụ kiện, đồ đeo cổ; 13 động tác có cưỡi ngựa; tóc dài và váy đung đưa theo động tác. |
 | Kho hình | Đồ vật có sẵn và đồ AI vẽ (giám khảo chấm, sổ tay tay nghề), bối cảnh, ảnh thật có giấy phép mở. |
-| Công thức | 24 mẫu cảnh, 3 công thức phim, sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
-| Phòng thu | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai, nhạc nền, xuất MP4 chuẩn âm lượng -14 LUFS. |
+| Công thức | 24 mẫu cảnh, 7 công thức phim (thêm Vì sao, Chuyện con vật, Vụ án và hồ sơ, Truyện ngắn có thoại), sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
+| Phòng thu | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai và lấy mốc từng từ cho phụ đề chạy theo lời, tiếng động và âm nền tự đặt theo hình và bối cảnh (kho 46 tiếng tự tổng hợp, giấy phép MIT), nhạc nền, xuất MP4 chuẩn âm lượng -14 LUFS. |
 | Bộ não AI | Chọn model cho từng vai, nhật ký từng lần gọi AI, luật tay nghề vẽ. |
 | Xuất, đăng | Video đã xuất, bản Shorts 9:16, ảnh bìa có chữ, gói đăng bài, dịch phim sang 6 ngôn ngữ. |
 
@@ -50,4 +50,5 @@ Phần mềm không tự đăng lên mạng xã hội. Người dùng tải vide
 
 - Giấy phép thương mại của model VieNeu v3 Turbo chưa rõ (tài liệu dự án ghi dùng cá nhân trên máy, lệch với Apache 2.0 của mã): hỏi tác giả trước khi đăng video kiếm tiền.
 - Soát lời bằng Whisper chỉ bắt câu lệch nhiều (ngưỡng khớp 75%); Whisper cũng nghe nhầm, nên câu bị đánh dấu cần người nghe lại, không tự sửa.
+- Biên kịch mới (2 góc kể, giám khảo nhất quán) chưa được đo với AI thật; 4 công thức phim mới cũng chưa chạy thật. Cần đăng nhập lại Claude trên máy rồi chạy `tsx scripts/thu-bien-kich.mts <việc cũ> <tên mới>`.
 - Ảnh thật lấy từ Wikimedia Commons (Openverse dự phòng); hai kho này giới hạn số lần tìm khi gọi dồn.
