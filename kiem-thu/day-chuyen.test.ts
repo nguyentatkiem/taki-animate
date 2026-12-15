@@ -65,7 +65,7 @@ vi.mock('../lib/may-chu/giong', () => ({ dsDongCo: vi.fn(async () => [{ ma: 'vie
 
 type MoDun = typeof import('../lib/may-chu/day-chuyen');
 let dc: MoDun, tam = '';
-const choDen = async (id: string, dk: (v: Viec) => boolean) => { for (let i = 0; i < 400; i++) { const v = dc.layViec(id)!; if (dk(v)) return v; await new Promise(r => setTimeout(r, 10)); } const v = dc.layViec(id); throw new Error('quá giờ, trạng thái ' + JSON.stringify(v?.tt) + ' ' + JSON.stringify(v?.tram.map(t => t.tt)) + ' ' + JSON.stringify(v?.choDuyet) + ' ' + JSON.stringify(v?.nhatKy.slice(-4), v?.lyDo)); };
+const choDen = async (id: string, dk: (v: Viec) => boolean) => { for (let i = 0; i < 400; i++) { const v = dc.layViec(id)!; if (dk(v)) return v; await new Promise(r => setTimeout(r, 10)); } const v = dc.layViec(id); throw new Error('quá giờ, trạng thái ' + JSON.stringify(v?.tt) + ' ' + JSON.stringify(v?.tram.map(t => t.tt)) + ' ' + JSON.stringify(v?.choDuyet) + ' ' + JSON.stringify([v?.nhatKy.slice(-4), v?.lyDo])); };
 beforeAll(async () => { tam = mkdtempSync(path.join(os.tmpdir(), 'taki-dc-')); process.chdir(tam); dc = await import('../lib/may-chu/day-chuyen'); });
 
 describe('dây chuyền chạy thật với AI giả lập', () => {

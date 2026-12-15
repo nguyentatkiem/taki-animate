@@ -15,8 +15,8 @@ function banTho(ma: string, them = 0): TBanTho {
     return { nhip: nh.ten, mau: m, ten: `${nh.ten} ${j + 1}`, loi: [['hung', 'điềm đạm', 'Câu lời ví dụ khá dài cho đúng một dòng phụ đề.'] as [string, string, string], ['mai', 'lo lắng', 'Câu thứ hai ngắn hơn một chút.'] as [string, string, string]], nv: ['hung', 'mai'], td: 'NHÃN NGẮN', muc: Array.from({ length: Math.min(soMuc, 5) }, (_, k) => ({ t: `Mục số ${k + 1} có chữ dài vừa phải để thử xuống dòng`, v: k % 2 ? '-120.000' : '2024' })) }; })) };
 }
 
-describe('24 mẫu cảnh', () => {
-  it('có đủ 24 mẫu, khớp danh sách mẫu trong kho', () => { expect(Object.keys(MAU_CANH).length).toBe(24); });
+describe('40 mẫu cảnh', () => {
+  it('có đủ 40 mẫu, mọi mẫu trong nhịp công thức đều có thật', () => { expect(Object.keys(MAU_CANH).length).toBe(40); for (const [k, ct] of Object.entries(CONG_THUC)) for (const n of ct.nhip) for (const m of n.mau) expect(MAU_CANH[m], `${k}: ${m}`).toBeTruthy(); });
   for (const kho of KHO3) it(`khổ ${kho}: mỗi mẫu dựng ra cảnh hợp lệ, hình không đè người, không bị ép chật, không lỗi bố cục`, () => {
     for (const [ten, m] of Object.entries(MAU_CANH)) {
       const p = { ...mau, kho }, c = dungCanh(p, { mau: ten, ten, loi: [['hung', 'vui', 'Lời ví dụ.'], ['mai', 'lo lắng', 'Câu đáp lại.']], nv: ['hung', 'mai', 'linh'], td: 'NHÃN', muc: m.vd }, 0);

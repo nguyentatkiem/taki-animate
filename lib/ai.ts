@@ -77,7 +77,7 @@ tay: ${ds(KHO.tenTay)}
 vao: ${ds(TEN_VAO)}
 dt: ${ds(TEN_DT)}
 cam: ${KHO.mayQuay.join(' | ')}
-mau: ${KHO.mauCanh.join(' | ')}
+mau: ${Object.keys(MAU_CANH).join(' | ')}
 goi: ${KHO.goi.map(g => `${g.k}=${g.ten}`).join(', ')}
 
 LỆNH SỬA

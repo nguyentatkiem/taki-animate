@@ -49,6 +49,19 @@ describe('mũ, khăn và đồ đeo cổ', () => {
 });
 
 describe('chất nét', () => {
+  it('đủ 20 chất nét, mỗi chất cho ra cách vẽ khác nhau (ghi lệnh bút vẽ giả)', async () => {
+    const { TEN_NET } = await import('../lib/phongcach'); const { veManh } = await import('../lib/engine/svg');
+    expect(Object.keys(TEN_NET)).toHaveLength(20);
+    const butGia = (ghi: string[]) => new Proxy({ globalAlpha: 1 } as Record<string, unknown>, {
+      get(o, k) { if (k in o) return o[k as string]; if (k === 'getTransform') return () => ({ a: 2 }); if (typeof k === 'string' && /^create/.test(k)) return () => ({ addColorStop() {} }); return (...a: unknown[]) => { ghi.push(`${String(k)}(${a.filter(x => typeof x === 'number').map(x => (x as number).toFixed(1)).join(',')})`); }; },
+      set(o, k, v) { ghi.push(`${String(k)}=${typeof v === 'number' ? v.toFixed(2) : String(v)}`); o[k as string] = v; return true; },
+    });
+    (globalThis as Record<string, unknown>).Path2D = function () { return new Proxy({}, { get: () => () => {} }); };
+    (globalThis as Record<string, unknown>).OffscreenCanvas = class { width = 6; height = 6; getContext() { return butGia([]); } };
+    const hinh = '<rect x="10" y="10" width="60" height="60" fill="#F97316"/><circle cx="40" cy="40" r="12" fill="#fff"/>';
+    const vet = Object.keys(TEN_NET).map(kn => { const ghi: string[] = []; veManh(butGia(ghi) as unknown as CanvasRenderingContext2D, hinh, { net: '#111', day: 2, mau: {}, kn }, 0, 0, 100, 100, 100, 100); return ghi.join('|'); });
+    expect(new Set(vet).size).toBe(20);
+  });
   it('mỗi gói có chất nét hợp lệ, ít nhất 8 chất nét khác nhau được dùng, tùy biến đè được', async () => {
     const { phongCachCua, TEN_NET } = await import('../lib/phongcach');
     const { KHO } = await import('../lib/kho');

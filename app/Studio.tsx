@@ -20,7 +20,7 @@ import { MUC, Ray, type Man } from './Ray';
 import { TimAnh } from './TimAnh';
 import { napKhoVeKhach } from './KhoDoVat';
 import { khiCoAnh } from '@/lib/engine/anh';
-import { apMau } from '@/lib/mau-canh';
+import { apMau, MAU_CANH } from '@/lib/mau-canh';
 import { TEN_HINH } from '@/lib/schema';
 import { chuKyTron, trangTieng } from '@/lib/tieng';
 import { HO_FONT, TEN_CHUYEN, TEN_GIO } from '@/lib/phongcach';
@@ -214,7 +214,7 @@ export default function Studio() {
             <O nhan="Tên cảnh"><Nhap gt={c.ten} ghi={v => dat(`${P}.ten`, v)} /></O>
             <O nhan={`Dài ${so(c.dai)} giây`}><input type="range" min={20} max={Math.max(120, Math.ceil(c.dai * 10))} value={c.dai * 10} onChange={e => dat(`${P}.dai`, +e.target.value / 10, true)} /></O>
             <O nhan="Bối cảnh"><Chon gt={c.bc} ds={Object.entries(KHO.boiCanh).map(([k, b]) => [k, b.ten])} doi={v => dat(`${P}.bc`, v)} /></O>
-            <O nhan="Mẫu cảnh"><Chon gt={c.mau} ds={[...new Set([c.mau, ...KHO.mauCanh])].map(m => [m, m])} doi={v => { const r = apMau(pr.current ?? phim, canh, v); if (r.ok) sua([{ op: 'dat', duong: P, giaTri: r.phim.canh[canh] }]); else loi('Không áp được mẫu: ' + r.loi.join('; ')); }} /></O>
+            <O nhan="Mẫu cảnh"><Chon gt={c.mau} ds={[...new Set([c.mau, ...Object.keys(MAU_CANH)])].map(m => [m, m])} doi={v => { const r = apMau(pr.current ?? phim, canh, v); if (r.ok) sua([{ op: 'dat', duong: P, giaTri: r.phim.canh[canh] }]); else loi('Không áp được mẫu: ' + r.loi.join('; ')); }} /></O>
             <O nhan="Máy quay"><Chon gt={c.cam} ds={[...new Set([c.cam, ...KHO.mayQuay])].map(m => [m, m])} doi={v => dat(`${P}.cam`, v)} /></O>
             <O nhan="Giờ"><Chon gt={c.gio ?? 'ngay'} ds={Object.entries(TEN_GIO)} doi={v => dat(`${P}.gio`, v)} /></O>
             <O nhan="Chuyển vào"><Chon gt={c.chuyen ?? ''} ds={[['', 'Theo cách kể'], ...TEN_CHUYEN.map(x => [x, x] as [string, string])]} doi={v => sua([v ? { op: 'dat', duong: `${P}.chuyen`, giaTri: v } : { op: 'xoa', duong: `${P}.chuyen` }])} /></O>

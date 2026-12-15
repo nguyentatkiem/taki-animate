@@ -5,9 +5,9 @@ import { datTuongPhan, type Loc, type Phu } from './mau';
 
 export type KieuTo = 'phang' | 'bong' | 'loang';
 export const TEN_TO: Record<string, string> = { phang: 'Tô phẳng', bong: 'Phẳng có một lớp bóng', loang: 'Loang màu nước' };
-export type KieuNet = 'tron' | 'chi' | 'phan' | 'khac' | 'but' | 'kythuat' | 'sang' | 'cham';
+export type KieuNet = 'tron' | 'chi' | 'phan' | 'khac' | 'but' | 'kythuat' | 'sang' | 'cham' | 'luoi' | 'sap' | 'mucnho' | 'dut' | 'chamtron' | 'doi' | 'catgiay' | 'vuong' | 'manh' | 'dam' | 'phac' | 'nuoc';
 /** Tầng A, chất nét: cùng một hình nhưng mỗi kiểu nét để lại dấu tay khác hẳn nhau. */
-export const TEN_NET: Record<string, string> = { tron: 'Nét trơn', chi: 'Bút chì gạch bóng', phan: 'Phấn đứt quãng', khac: 'Khắc gỗ lệch bản', but: 'Bút lông mực', kythuat: 'Nét kỹ thuật hai lớp', sang: 'Nét neon phát sáng', cham: 'Chấm in lưới' };
+export const TEN_NET: Record<string, string> = { tron: 'Nét trơn', chi: 'Bút chì gạch bóng', phan: 'Phấn đứt quãng', khac: 'Khắc gỗ lệch bản', but: 'Bút lông mực', kythuat: 'Nét kỹ thuật hai lớp', sang: 'Nét neon phát sáng', cham: 'Chấm in lưới', luoi: 'Gạch chéo đan lưới', sap: 'Bút sáp màu', mucnho: 'Mực nho đậm nhạt', dut: 'Nét đứt', chamtron: 'Nét chấm tròn', doi: 'Nét đôi lệch', catgiay: 'Cắt giấy nổi', vuong: 'Nét vuông góc cạnh', manh: 'Nét mảnh nhẹ', dam: 'Nét đậm truyện tranh', phac: 'Phác thảo nhiều nét', nuoc: 'Viền màu nước nhòe' };
 export const TEN_GIAY: Record<string, string> = { khong: 'Không', hat: 'Hạt giấy nhẹ', van: 'Vân giấy rõ', cham: 'Chấm in báo', luoi: 'Lưới kẻ ô', phan: 'Bụi phấn' };
 export const TEN_BONG: Record<string, string> = { khong: 'Không bóng', cung: 'Bóng cứng lệch', vien: 'Viền trắng nhãn dán', sang: 'Quầng sáng' };
 /** Font đều có giấy phép mở OFL và đủ dấu tiếng Việt. */
