@@ -51,7 +51,7 @@ vi.mock('../lib/ai', async goc => {
   const that = await goc<typeof import('../lib/ai')>();
   return { ...that, goiAI: vi.fn(async (he: string, loi: string, _anh?: unknown, model?: string) => {
     if (he.includes('agent Tra cứu')) { goi.push('tracuu'); return JSON.stringify({ suKien: Array.from({ length: 6 }, (_, i) => ({ t: `Sự kiện số ${i + 1} của quán`, nguon: [1] })), mauThuan: [] }); }
-    if (he.includes('Agent Câu mở')) { goi.push('caumo'); return JSON.stringify({ mo: [{ kieu: 'nghichly', cau: 'Quán *đông nghịt* mà vẫn lỗ.', td: 'ĐÔNG MÀ LỖ' }, { kieu: 'noidau', cau: 'Bán mãi không lãi?', td: 'KHÔNG LÃI' }, { kieu: 'conso', cau: 'Ba tháng, mất trắng.', td: '3 THÁNG' }] }); }
+    if (he.includes('Agent Câu mở')) { goi.push('caumo'); return JSON.stringify({ mo: [{ kieu: 'nghichly', cau: 'Quán *đông nghịt* mà vẫn lỗ.', td: 'ĐÔNG MÀ LỖ' }, { kieu: 'noidau', cau: 'Bán mãi cả năm trời mà sổ sách vẫn không thấy *lãi*?', td: 'KHÔNG LÃI' }, { kieu: 'conso', cau: 'Chỉ ba tháng thôi, cả vốn liếng mất trắng không còn gì.', td: '3 THÁNG' }] }); }
     if (he.includes('giám khảo chấm câu mở')) { goi.push('chammo:' + model); return JSON.stringify({ diem: [10, 18, 12, 11] }); }
     if (he.includes('giám khảo chấm kịch bản')) { goi.push('cham:' + model); const d = Math.round(diemKB / 5); return JSON.stringify({ hook: d, camXuc: d, giaTri: d, deHieu: d, cta: d, sua: ['cảnh 1 cần câu móc mạnh hơn'] }); }
     if (he.includes('Bạn là biên kịch')) { goi.push('bienkich'); const ma = Object.keys(CONG_THUC).find(k => he.includes(`công thức "${CONG_THUC[k].ten}"`)) ?? 'kinhdoanh60'; return JSON.stringify(banTho(ma, !CONG_THUC[ma].khongTraCuu)); }
@@ -65,7 +65,7 @@ vi.mock('../lib/may-chu/giong', () => ({ dsDongCo: vi.fn(async () => [{ ma: 'vie
 
 type MoDun = typeof import('../lib/may-chu/day-chuyen');
 let dc: MoDun, tam = '';
-const choDen = async (id: string, dk: (v: Viec) => boolean) => { for (let i = 0; i < 400; i++) { const v = dc.layViec(id)!; if (dk(v)) return v; await new Promise(r => setTimeout(r, 10)); } throw new Error('quá giờ, trạng thái ' + JSON.stringify(dc.layViec(id)?.tt)); };
+const choDen = async (id: string, dk: (v: Viec) => boolean) => { for (let i = 0; i < 400; i++) { const v = dc.layViec(id)!; if (dk(v)) return v; await new Promise(r => setTimeout(r, 10)); } const v = dc.layViec(id); throw new Error('quá giờ, trạng thái ' + JSON.stringify(v?.tt) + ' ' + JSON.stringify(v?.tram.map(t => t.tt)) + ' ' + JSON.stringify(v?.choDuyet) + ' ' + JSON.stringify(v?.nhatKy.slice(-4), v?.lyDo)); };
 beforeAll(async () => { tam = mkdtempSync(path.join(os.tmpdir(), 'taki-dc-')); process.chdir(tam); dc = await import('../lib/may-chu/day-chuyen'); });
 
 describe('dây chuyền chạy thật với AI giả lập', () => {

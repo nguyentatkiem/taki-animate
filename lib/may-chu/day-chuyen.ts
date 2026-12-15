@@ -6,6 +6,7 @@ import path from 'node:path';
 import { goiAI, heThongCT, loiNhacCT, rutJson, type AnhGui } from '../ai';
 import { bangSuKien, CAU_TIM, dongSoatThanhChu, HE_THONG_CHAM_GOI, HE_THONG_CHON_ANH, HE_THONG_SOAT, HE_THONG_TIM_ANH, HE_THONG_SU_KIEN, HE_THONG_CAU_MO, HE_THONG_CHAM_CAU_MO, heThongChamKB, heThongGoi, heThongSan, GOC_VIET, loiNhacChamKB, loiNhacSan, loiNhacSua, loiNhacSuKien, themBienKich } from '../ai-day-chuyen';
 import { apKenh, danKenh, KENH } from '../kenh';
+import { danChongLap, moTrung, tomLap, vanTay, type TomLap, type VanTay } from '../chong-lap';
 import { modelCua } from './cau-hinh';
 import { cauBatThuong, chuanHashtag, congSoat, DIEM_DUYET, LA_KIEN_THUC, locSuKien, NGUONG_GOI, NGUONG_KB, tongDiem, tramDo, trungVoi, tuCam, TRAM, TRAN_MAC_DINH, type CheDo, type Diem, type DongSoat, type KieuCau, type Nguon, type SuKien, type Viec } from '../day-chuyen';
 import { KHO } from '../kho';
@@ -181,15 +182,22 @@ async function vietMotBan(c: Ctx, he: string, loiNhac: string, goc: TPhim): Prom
  * Câu mở: viết 3 phương án cho câu đầu và chữ trên hình cảnh 1, giám khảo chấm riêng 3 giây đầu cùng bản gốc, giữ cái cao nhất.
  * Trả bản thô đã thay câu mở, hoặc null nếu bản gốc vẫn tốt nhất.
  */
-async function nangCauMo(c: Ctx, tho: TBanTho, goc: TPhim, bang: string): Promise<{ tho: TBanTho; kieu: string; diem: number; cu: number } | null> {
+/** Vân tay các phim gần nhất cùng kênh (không có kênh thì cùng công thức), đã qua trạm Biên kịch. */
+async function phimGan(c: Ctx): Promise<VanTay[]> {
+  const ds = dsViec().filter(v => v.id !== c.v.id && (c.v.kenh ? v.kenh === c.v.kenh : !v.kenh && v.ma === c.v.ma)).slice(0, 20), ra: VanTay[] = [];
+  for (const v of ds) { if (ra.length >= 10) break; const p = (await doc<TPhim>(v.id, 'phim.json')) ?? null; if (!p?.canh?.length) continue; const m = await doc<{ kieu?: string }>(v.id, 'cau-mo.json'); ra.push(vanTay(v.id, v.tao, p, m?.kieu)); }
+  return ra;
+}
+async function nangCauMo(c: Ctx, tho: TBanTho, goc: TPhim, bang: string, lap?: TomLap): Promise<{ tho: TBanTho; kieu: string; diem: number; cu: number } | null> {
   c.tien(0.24, 'Agent Câu mở viết 3 phương án mở đầu');
   const c1 = tho.canh[0], cauGoc = c1.loi[0][2], tom = tho.canh.slice(0, 6).map((x, i) => `${i + 1}. ${x.loi.map(l => l[2]).join(' ')}`).join('\n');
-  const r = json<{ mo?: { kieu?: string; cau?: string; td?: string }[] }>(await c.ai(HE_THONG_CAU_MO, `${bang ? `BẢNG SỰ KIỆN:\n${bang}\n\n` : ''}KỊCH BẢN "${tho.ten}" (6 cảnh đầu):\n${tom}\n\nMỞ ĐẦU HIỆN TẠI: câu "${cauGoc}", chữ trên hình "${c1.td ?? ''}"`, [], moHinhViet()));
-  const pa = (r.mo ?? []).filter(m => m.cau && String(m.cau).length <= 80).slice(0, 3).map(m => ({ kieu: String(m.kieu ?? ''), cau: String(m.cau).trim(), td: String(m.td ?? '').slice(0, 40) }));
+  const r = json<{ mo?: { kieu?: string; cau?: string; td?: string }[] }>(await c.ai(HE_THONG_CAU_MO, `${bang ? `BẢNG SỰ KIỆN:\n${bang}\n\n` : ''}KỊCH BẢN "${tho.ten}" (6 cảnh đầu):\n${tom}\n\nMỞ ĐẦU HIỆN TẠI: câu "${cauGoc}", chữ trên hình "${c1.td ?? ''}"${lap?.cauMo.length ? `\n\nCÂU MỞ CÁC PHIM GẦN ĐÂY CỦA KÊNH (không viết giống): ${lap.cauMo.slice(0, 6).map(x => `"${x}"`).join('; ')}${lap.kieuMoGan.length ? `\nKIỂU MỞ VỪA DÙNG (tránh): ${lap.kieuMoGan.join(', ')}` : ''}` : ''}`, [], moHinhViet()));
+  const pa = (r.mo ?? []).filter(m => m.cau && String(m.cau).length <= 80).map(m => ({ kieu: String(m.kieu ?? ''), cau: String(m.cau).trim(), td: String(m.td ?? '').slice(0, 40) })).filter(m => !lap || !moTrung(m.cau, lap)).slice(0, 3);
   if (!pa.length) return null;
   c.tien(0.27, 'Giám khảo chấm riêng 3 giây đầu');
   const ds = [{ cau: cauGoc, td: c1.td ?? '' }, ...pa], d = json<{ diem?: unknown[] }>(await c.ai(HE_THONG_CHAM_CAU_MO, `CHUYỆN PHÍA SAU:\n${tom}\n\nCÁC PHƯƠNG ÁN:\n${ds.map((x, i) => `${i}. Lời: "${x.cau.replace(/\*/g, '')}" | Chữ trên hình: "${x.td}"`).join('\n')}`, [], moHinhCham()));
-  const diem = ds.map((_, i) => Number(d.diem?.[i]) || 0), tot = diem.indexOf(Math.max(...diem));
+  const diem = ds.map((_, i) => Number(d.diem?.[i]) || 0), gocTrung = !!lap && !!moTrung(cauGoc, lap); if (gocTrung) { c.ghi('Câu mở gốc giống câu mở một phim gần đây của kênh, buộc thay'); diem[0] = Math.min(diem[0], 6); }
+  const tot = diem.indexOf(Math.max(...diem));
   c.ghi(`Câu mở: bản gốc ${diem[0]}/20; ${pa.map((x, i) => `${x.kieu} ${diem[i + 1]}/20`).join(', ')}`);
   if (tot <= 0 || diem[tot] < diem[0] + 2) return null; // hơn rõ mới thay, tránh đổi vì nhiễu chấm
   const moi: TBanTho = { ...tho, canh: [{ ...c1, loi: [[c1.loi[0][0], c1.loi[0][1], pa[tot - 1].cau.slice(0, 200)], ...c1.loi.slice(1)] as typeof c1.loi, ...(pa[tot - 1].td ? { td: pa[tot - 1].td } : {}) }, ...tho.canh.slice(1)] };
@@ -204,6 +212,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   // Mọi góp ý giám khảo đã đưa: đưa lại cho giám khảo để chấm nhất quán giữa các lần, và cho biên kịch để không mắc lại lỗi đã sửa.
   const gopYPhim = cu ? [] : ((await doc<string[]>(c.v.id, 'gop-y-phim.json')) ?? []).map(g => `Giám khảo cả phim: ${g}`);
   const daChi: string[] = [...gopYPhim, ...lan.flatMap(l => l.sua)].slice(-24);
+  const lap = tomLap(cu ? [] : await phimGan(c)), danLap = danChongLap(lap); if (danLap) c.ghi(`Chống lặp: nhớ ${lap.cauMo.length} phim gần nhất của kênh`);
   if (gopYPhim.length) c.ghi(`Biên kịch nhận ${gopYPhim.length} góp ý từ lần chấm cả phim trước`);
   const cham = async (tho: TBanTho, lech: string[], gopYCu: string[]) => {
     const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(heThongChamKB(c.v.ma), loiNhacChamKB(kichBanChu(tho), bang, gopYCu), [], moHinhCham()));
@@ -216,14 +225,14 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   if (!cu) {
     // Vòng đầu: viết song song 2 bản theo 2 góc kể, chấm cả hai, giữ bản cao hơn.
     c.tien(0.08, 'Agent Biên kịch viết 2 bản đầu theo 2 góc kể');
-    const ban = await Promise.all(GOC_VIET.map(g => vietMotBan(c, he, loiNhacCT(goc, c.v.deTai) + '\n\n' + g + (gopYPhim.length ? `\n\nGÓP Ý TỪ LẦN CHẤM CẢ PHIM TRƯỚC (phải sửa được):\n${gopYPhim.map(x => `- ${x}`).join('\n')}` : ''), goc)));
+    const ban = await Promise.all(GOC_VIET.map(g => vietMotBan(c, he, loiNhacCT(goc, c.v.deTai) + '\n\n' + g + (danLap ? `\n\n${danLap}` : '') + (gopYPhim.length ? `\n\nGÓP Ý TỪ LẦN CHẤM CẢ PHIM TRƯỚC (phải sửa được):\n${gopYPhim.map(x => `- ${x}`).join('\n')}` : ''), goc)));
     c.tien(0.2, 'Giám khảo chấm 2 bản đầu');
     const ls = await Promise.all(ban.map(async b => { if (!b.tho) { const l: LanViet = { lan: lan.length + 1, tong: 0, sua: b.loi ?? [], lech: [] }; lan.push(l); return l; } return cham(b.tho, b.lech, []); }));
     ban.forEach((b, i) => nhan(b, ls[i])); daDat = ban.some((b, i) => !!b.kq?.ok && dat(ls[i]));
     const tl = ls.reduce((a, l) => (l.tong > a.tong ? l : a), ls[0]); loiTruoc = [...tl.lech, ...tl.sua, `Giám khảo chấm ${tl.tong}/100, cần từ ${NGUONG_KB}`];
     // Câu mở: nâng riêng 3 giây đầu của bản tốt nhất. Thay thì chấm lại cả kịch bản để điểm phản ánh câu mở mới.
     const t0 = tot as KichBan | null;
-    if (t0) { const m = await nangCauMo(c, t0.tho, goc, bang);
+    if (t0) { const m = await nangCauMo(c, t0.tho, goc, bang, lap); await viet(c.v.id, 'cau-mo.json', { kieu: m?.kieu ?? 'goc' });
       if (m) { c.ghi(`Thay câu mở bằng kiểu ${m.kieu} (${m.diem}/20, bản gốc ${m.cu}/20)`); const kq = dungPhim(goc, c.v.ma, m.tho); const l = await cham(m.tho, kq.lech, daChi.slice(-24)); const b: BanViet = { tho: m.tho, kq: kq.kq, lech: kq.lech };
         if (l.tong >= t0.tong) { tot = { tho: m.tho, tong: l.tong, diem: l.diem, lan, gopY }; daDat = !!kq.kq.ok && dat(l); loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`]; } else nhan(b, l); } }
   } else loiTruoc = [`Bản trước bị agent Soát sự thật trả lại: ${gopY!.join('; ')}. Sửa đúng các câu đó theo bảng sự kiện, giữ phần còn lại.`];
