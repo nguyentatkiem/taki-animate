@@ -13,15 +13,17 @@ export const TEN_KHOP = ['dau', 'co', 'than', 'hong', 'vaiT', 'vaiP', 'khuyuT', 
 export const DAT = 150; // mặt đất trong hệ toạ độ nhân vật 100 x 160
 
 export const DUNG: TuThe = { dx: 0, dy: 0, nghieng: 0, xoay: 1, than: 0, dau: 0, dauY: 0, vaiT: -12, khuyuT: 6, vaiP: 12, khuyuP: -6, hangT: 0, goiT: 0, hangP: 0, goiP: 0 };
-/** 7 tư thế tay. */
+/** 12 tư thế tay. om: ôm đầu, xoe: xòe hai tay giải thích, chong: chống cằm suy nghĩ, dem: giơ tay đếm, nguc: đặt tay lên ngực. */
 export const TAY: Record<string, Partial<TuThe>> = {
   buong: {}, hong: { vaiT: -52, khuyuT: 112, vaiP: 52, khuyuP: -112 }, chi: { vaiP: 100, khuyuP: -8 }, gio: { vaiP: 155, khuyuP: 12 },
   so: { vaiT: -24, khuyuT: 96, vaiP: 24, khuyuP: -96 }, khoanh: { vaiT: -18, khuyuT: 112, vaiP: 18, khuyuP: -112 }, vay: { vaiP: 150, khuyuP: 20 },
+  om: { vaiT: -100, khuyuT: -80, vaiP: 100, khuyuP: 80 }, xoe: { vaiT: -40, khuyuT: -50, vaiP: 40, khuyuP: 50 }, chong: { vaiT: -18, khuyuT: 112, vaiP: 25, khuyuP: 170 },
+  dem: { vaiP: 50, khuyuP: 110 }, nguc: { vaiP: 28, khuyuP: -165 },
 };
 const KHOA = Object.keys(DUNG) as (keyof TuThe)[];
 export const tron = (a: TuThe, b: TuThe, k: number): TuThe => { const r = {} as TuThe, q = Math.max(0, Math.min(1, k)); for (const x of KHOA) r[x] = a[x] + (b[x] - a[x]) * q; return r; };
 const sin = Math.sin, abs = Math.abs;
-/** 12 động tác. Nhận tư thế nền (đã gồm tư thế tay) và giây, trả tư thế tại giây đó. */
+/** 15 động tác. Nhận tư thế nền (đã gồm tư thế tay) và giây, trả tư thế tại giây đó. */
 export const DONG_TAC: Record<string, (n: TuThe, t: number) => TuThe> = {
   tho: (n, t) => ({ ...n, dy: sin(t * 3) * 0.7 }),
   di: (n, t) => { const s = sin(t * 9); return { ...n, hangT: 24 * s, hangP: -24 * s, goiT: -20 * Math.max(0, s), goiP: 20 * Math.max(0, -s), vaiT: n.vaiT - 14 * s, vaiP: n.vaiP - 14 * s, dy: -abs(s) * 1.6 }; },
@@ -35,6 +37,9 @@ export const DONG_TAC: Record<string, (n: TuThe, t: number) => TuThe> = {
   nga: (n, t) => { const k = Math.min(1, t / 0.55), e = k * k; return { ...n, nghieng: 84 * e, vaiT: n.vaiT - 120 * e, vaiP: n.vaiP + 120 * e, hangT: -14 * e, hangP: 14 * e }; },
   nhay: (n, t) => { const s = abs(sin(t * 6)), d = 1 - s; return { ...n, dy: -s * 15, vaiT: n.vaiT - 118 * s, vaiP: n.vaiP + 118 * s, hangT: -12 * d, goiT: 24 * d, hangP: 12 * d, goiP: -24 * d }; },
   vay: (n, t) => ({ ...n, vaiP: 150, khuyuP: 18 + sin(t * 11) * 28, dy: sin(t * 3) * 0.6 }),
+  // Giật mình: bật lùi, hai tay hất lên trong 0,2 giây đầu cảnh rồi dịu dần trong khoảng 3 giây, người hơi run, còn ngả ra sau. Dùng cho cảnh mở đầu có chuyển động ngay giây đầu.
+  giat: (n, t) => { const k = Math.min(1, t / 0.18), r = Math.exp(-Math.max(0, t - 0.18) * 0.9), a = k * (0.35 + 0.65 * r), run = sin(t * 19) * 1.2 * a; return { ...n, than: -9 * a + run * 0.4, dy: -6 * a * r, dauY: -2 * a, dau: run, vaiT: n.vaiT - 50 * a * r, vaiP: n.vaiP + 50 * a * r }; },
+  nhun: (n, t) => { const s = Math.max(0, sin(t * 3.2)); return { ...n, dy: -1.5 * s, dauY: 1.5 * s, vaiT: n.vaiT - 18 * s, vaiP: n.vaiP + 18 * s, dau: sin(t * 1.6) * 3 }; },
   // Cưỡi ngựa: ngồi dạng chân hai bên lưng ngựa, tay cầm cương phía trước, người nhún theo nhịp phi. Con ngựa do lớp ghép vẽ thêm.
   cuoi: (n, t) => { const s = sin(t * 9); return { ...n, than: 6 + s * 2, dau: -s * 1.5, vaiT: 40, khuyuT: 70, vaiP: 52, khuyuP: 62, hangT: -62, goiT: 74, hangP: -48, goiP: 66, dy: abs(s) * -1.4 }; },
 };
@@ -68,7 +73,7 @@ export interface VaiDien { x: number; mat: string; tay: string; vao?: string; dt
 /** lac: góc đung đưa của tóc và vạt váy. ngua: giây của nhịp ngựa phi khi động tác là cưỡi ngựa (không có thì không vẽ ngựa). */
 export interface KetQuaDien { tuThe: TuThe; mat: string; mieng: KhauHinh; nham: boolean; x: number; lac: number; ngua?: number }
 /** Biên độ đung đưa (độ) theo động tác: chạy, nhảy, cưỡi ngựa lắc mạnh; đứng thở chỉ khẽ lay. */
-const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9] };
+const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9], giat: [5, 6], nhun: [2.5, 3.2] };
 /** Diễn xuất của một vai tại giây lt của cảnh. lt = null là tư thế tĩnh lúc dựng. Đi vào xong tự trộn sang động tác chính trong 0,2 giây. */
 export function dienXuat(n: VaiDien, lt: number | null, o: { noi?: { cau: string; tiLe: number; mo?: number } | null; hat?: number } = {}): KetQuaDien {
   const nen: TuThe = { ...DUNG, ...(TAY[n.tay] ?? {}) };

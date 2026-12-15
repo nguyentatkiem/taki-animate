@@ -1,6 +1,7 @@
 // Chấm cả phim thang 100, cổng 90. Phần đo được bằng máy (tiếng, đa dạng hình, sự thật) do code tính;
 // phần cần mắt người (mở đầu, kịch bản, hình, nhịp, kết) do giám khảo AI chấm trên ảnh và lời.
 // Giám khảo không nghe được, nên điểm tiếng chỉ lấy từ số đo, không để AI đoán.
+import { dienTheoCau } from './engine/dien';
 import type { TPhim } from './schema';
 
 export const NGUONG_PHIM = 90;
@@ -22,16 +23,29 @@ export interface DiemMay { daDang: number; tieng: number; that: number; ghi: str
 
 const kep = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 /** Đa dạng hình: phim nhìn mãi một kiểu là phim chán dù từng cảnh đẹp. */
-export function doDaDang(p: Pick<TPhim, 'canh'>): { diem: number; ghi: string[] } {
+/**
+ * Số dáng nhân vật thật sự hiện trên hình: động tác và tư thế tay ghi trong tệp, cộng phần nhân vật tự diễn theo từng câu lời
+ * (lấy mẫu ở đầu câu, nơi động tác nhấn rõ nhất). Tư thế mặc định (đứng thở, nói, buông tay) không tính.
+ */
+export function soDang(p: Pick<TPhim, 'canh'> & { dienTuDong?: boolean }): number {
+  const ds = new Set<string>(), them = (v: { dt?: string; tay?: string }) => { if (v.dt && v.dt !== 'noi' && v.dt !== 'tho') ds.add(`dt:${v.dt}`); if (v.tay && v.tay !== 'buong') ds.add(`tay:${v.tay}`); };
+  for (const c of p.canh) for (const v of c.nv) {
+    them(v);
+    if (p.dienTuDong === false) continue;
+    c.loi.forEach((l, j) => { const xn = c.nv.find(x => x.id === l[0])?.x; them(dienTheoCau(v, { cau: l[2], camXuc: l[1], j, tien: 0.3, laNguoiNoi: l[0] === v.id, xNguoiNoi: l[0] !== v.id ? xn : undefined })); });
+  }
+  return ds.size;
+}
+export function doDaDang(p: Pick<TPhim, 'canh'> & { dienTuDong?: boolean }): { diem: number; ghi: string[] } {
   const n = p.canh.length || 1, ghi: string[] = [];
   const kieu = new Set(p.canh.map(c => c.hinh?.k ?? (c.anh ? 'anh' : c.nv.length ? `nv${c.nv.length}` : 'trong'))).size;
   const may = new Set(p.canh.map(c => c.cam)).size;
-  const dt = new Set(p.canh.flatMap(c => c.nv.map(v => v.dt ?? 'noi'))).size;
+  const dt = soDang(p);
   const dai = p.canh.map(c => c.dai), tb = dai.reduce((a, b) => a + b, 0) / n, lau = dai.filter(d => d > 9).length;
   let d = 0;
   const kk = kep(kieu / Math.min(6, Math.max(2, Math.ceil(n / 2))), 0, 1); d += 2.5 * kk; if (kk < 0.7) ghi.push(`chỉ ${kieu} kiểu hình cho ${n} cảnh`);
   const mm = kep(may / Math.min(4, n), 0, 1); d += 1.5 * mm; if (mm < 0.7) ghi.push(`chỉ ${may} kiểu máy quay`);
-  const dd = kep(dt / 3, 0, 1); d += 1.5 * dd; if (dd < 0.7) ghi.push(`nhân vật chỉ có ${dt} động tác`);
+  const dd = kep(dt / 6, 0, 1); d += 1.5 * dd; if (dd < 0.7) ghi.push(`nhân vật chỉ có ${dt} dáng (động tác và tư thế tay)`);
   const nn = tb <= 6.5 && !lau ? 1 : tb <= 8 && lau <= 1 ? 0.5 : 0; d += 1.5 * nn; if (nn < 1) ghi.push(`cảnh dài trung bình ${tb.toFixed(1)} giây${lau ? `, ${lau} cảnh quá 9 giây` : ''}`);
   return { diem: Math.round(d * 10) / 10, ghi };
 }

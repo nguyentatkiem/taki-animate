@@ -1,6 +1,7 @@
 // Bộ chạy dây chuyền 10 trạm. Mỗi việc là một thư mục trong du-lieu/day-chuyen: viec.json giữ trạng thái,
 // các tệp còn lại là sản phẩm từng trạm. Lưu sau mỗi bước nên máy chủ tắt giữa chừng thì chạy tiếp từ trạm dang dở.
 // Không bao giờ đăng lên mạng: trạm cuối chỉ đóng gói.
+import { moDauDong } from '../engine/dien';
 import { promises as fs, existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { goiAI, heThongCT, loiNhacCT, rutJson, type AnhGui } from '../ai';
@@ -322,7 +323,7 @@ export function tuSua(p: TPhim, loaiTieng = false): { phim: TPhim; so: number } 
 async function tram5DaoDien(c: Ctx): Promise<KetTram> {
   const goc = (await doc<TPhim>(c.v.id, 'goc.json'))!, kb = (await doc<KichBan>(c.v.id, 'kich-ban.json'))!, { kq, lech } = dungPhim(goc, c.v.ma, kb.tho);
   if (!kq.ok) return { tom: 'Không dựng được tệp phim từ kịch bản', cong: { dat: false, chu: kq.loi.slice(0, 3).join('; ') } };
-  const { phim, so } = tuSua(kq.phim), bc = soat(phim).filter(d => d.loai === 'bc');
+  const { phim, so } = tuSua(moDauDong(kq.phim)), bc = soat(phim).filter(d => d.loai === 'bc');
   await viet(c.v.id, 'phim.json', phim); c.v.kq.ten = phim.ten; c.v.kq.dai = Math.round(tongGiay(phim) * 10) / 10;
   return { tom: `Dựng ${phim.canh.length} cảnh, ${c.v.kq.dai} giây, khổ ${phim.kho}; agent soát tự sửa ${so} chỗ${lech.length ? `; lệch công thức: ${lech.join('; ')}` : ''}`, cong: bc.length ? { dat: false, chu: bc.map(d => d.moTa).join('; ') } : { dat: true, chu: 'Tệp phim hợp lệ, không lỗi bố cục' } };
 }
@@ -350,7 +351,7 @@ async function tram6TuyenVai(c: Ctx): Promise<KetTram> {
   }
   if (Object.keys(doiMa).length) { // dựng lại phim với đồ vật mới, giữ nguyên mọi thứ khác của trạm Đạo diễn
     kb.tho.canh.forEach(x => { if (x.vat && doiMa[x.vat]) x.vat = doiMa[x.vat]; }); await viet(c.v.id, 'kich-ban.json', kb);
-    const { kq } = dungPhim(goc, c.v.ma, kb.tho); if (kq.ok) { p = tuSua(kq.phim).phim; await viet(c.v.id, 'phim.json', p); }
+    const { kq } = dungPhim(goc, c.v.ma, kb.tho); if (kq.ok) { p = tuSua(moDauDong(kq.phim)).phim; await viet(c.v.id, 'phim.json', p); }
   }
   thieuBc.forEach(x => c.ghi(`Kho chưa có bối cảnh "${x}": đã dùng bối cảnh có sẵn thay`, 'canh'));
   const moi = p.dienVien.filter(d => !goc.dienVien.some(x => x.id === d.id)).map(d => d.ten), vat = new Set(p.canh.flatMap(x => [...x.dv.map(d => d.id), ...(x.hinh?.vat ? [x.hinh.vat] : [])])), bc = new Set(p.canh.map(x => x.bc));

@@ -216,7 +216,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
     veCoBong(ctx, pc, B(pc.net), s, k => veManh(k, hinh.ve, kvNV, x, y, w, hh, 100, 160)); hop.push({ k: 'nv' + i, x, y, w, h: hh });
   });
   ctx.restore();
-  if (c.hinh && c.hinh.k !== 'dong') veHinh(ctx, pc, B, kv, c.hinh, vungHinh(p, c), dong ? lt : null);
+  if (c.hinh && c.hinh.k !== 'dong') veHinh(ctx, pc, B, kv, c.hinh, vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
   phuGiay(ctx, pc.giay, LW, LH);
   const opc = dong ? Math.min(1, lt / 0.35) : 1;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';

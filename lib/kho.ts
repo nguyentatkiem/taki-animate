@@ -13,7 +13,7 @@ export interface Kho {
 }
 export const KHO = khoJson as unknown as Kho;
 export const TEN_VAO: Record<string, string> = { san: 'Đứng sẵn', trai: 'Đi vào từ trái', phai: 'Đi vào từ phải' };
-export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', nga: 'Ngã', cuoi: 'Cưỡi ngựa' };
+export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', giat: 'Giật mình', nhun: 'Nhún vai', nga: 'Ngã', cuoi: 'Cưỡi ngựa' };
 export const TEN_KIEU_NV: Record<string, string> = { chibi: 'Chibi đầy đặn', anime: 'Anime viền đậm', que: 'Người que', giay: 'Cắt giấy dán', phang: 'Phẳng tối giản',
   tron: 'Tròn mũm mĩm', cao: 'Dáng cao thanh', tamgiac: 'Thân tam giác', khoi: 'Khối vuông', bot: 'Đất nặn', icon: 'Biểu tượng', tre: 'Đầu to trẻ thơ', ongcaosu: 'Tay ống mềm',
   vienrong: 'Nét viền nhạt màu', bongtoi: 'Bóng đen', kawaii: 'Dễ thương', dauduoi: 'Đầu dẹt ngang', bupbego: 'Búp bê gỗ', khacgo: 'Tranh khắc gỗ', manocanh: 'Ma-nơ-canh' };
@@ -87,6 +87,6 @@ export const TEN_CO: Record<string, string> = { khong: 'Không', hat: 'Chuỗi h
 export const MAU_CO: Record<string, string> = { hat: '#D8472F', coren: '#F5F1E6', khanco: '#2563EB', no: '#DC2626' };
 Object.assign(KHO.netMat, { nghiem: ['M44 65 L56 65', 0, 'M33 41 L44 42 M56 42 L67 41'], so: ['M45 64 a5 5.5 0 1 0 10 0 a5 5.5 0 1 0 -10 0Z', 1, 'M33 43 L43 38 M57 38 L67 43'] });
 Object.assign(KHO.tenNetMat, { nghiem: 'Nghiêm', so: 'Sợ' });
-Object.assign(KHO.tenTay, { vay: 'Giơ vẫy' });
+Object.assign(KHO.tenTay, { vay: 'Giơ vẫy', om: 'Ôm đầu', xoe: 'Xòe tay', chong: 'Chống cằm', dem: 'Giơ tay đếm', nguc: 'Tay lên ngực' });
 export const goiTheoMa = (k: string): Goi => KHO.goi.find(g => g.k === k) ?? KHO.goi[0];
 export const TEN_SP = 'TAKI Animate';

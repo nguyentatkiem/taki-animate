@@ -8,6 +8,7 @@ import type { Diem, KhauHinh, Khop, TiLe } from './xuong';
 export interface Mat { mat: string; mieng: KhauHinh; nham: boolean; dau: number; tay: string; lac?: number }
 export interface KieuNV { ten: string; mo: string; tiLe: TiLe; khongVien?: boolean; heSoNet?: number; ve: (d: TDienVien, k: Khop, m: Mat, tl: TiLe) => string }
 const f = (n: number) => Math.round(n * 10) / 10, P = (p: Diem) => `${f(p[0])} ${f(p[1])}`;
+const MIENG_TRON: Record<string, [string, boolean]> = { A: ['M44.5 66 a5.5 6.5 0 1 0 11 0 a5.5 6.5 0 1 0 -11 0Z', true], E: ['M45 65 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0Z', true] };
 const MIENG: Record<string, [string, boolean]> = { A: ['M43 60 Q50 75 57 60Z', true], E: ['M42 62 Q50 69 58 62Z', true], O: ['M46 64 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0Z', true], U: ['M47.5 64 a2.5 3 0 1 0 5 0 a2.5 3 0 1 0 -5 0Z', true], M: ['M44 64 L56 64', false] };
 /** Màu mặc định của các phụ kiện đổi được màu. */
 export const MAU_PK: Record<string, string> = { mu: '#1E40AF', khanvan: '#2F4A7A', mucoi: '#5B7A3A', mutru: '#9CA3AF', non: '#E8D5A3', muvanh: '#B91C1C', munoi: '#1F2937', khantrum: '#F3EFE6', muvai: '#EDE4D3', muchop: '#1F2937', bangdo: '#DB2777', mulen: '#B45309', mubaohiem: '#F59E0B' };
@@ -25,7 +26,8 @@ function dau(d: TDienVien, k: Khop, m: Mat, tl: TiLe, o: TuyDau = {}) {
   const mat = m.nham ? `<path d="M35 50h8 M57 50h8" fill="none"${n}/>` : m.mat === 'cuoi' ? `<path d="M35 51 Q39 46 43 51 M57 51 Q61 46 65 51" fill="none"${n}/>`
     : o.mat === 'to' ? `<ellipse class="ko" cx="39" cy="50" rx="${4.2 * r}" ry="${5.8 * r}" fill="#1b2433"/><ellipse class="ko" cx="61" cy="50" rx="${4.2 * r}" ry="${5.8 * r}" fill="#1b2433"/><circle class="ko" cx="40.5" cy="47.5" r="1.7" fill="#fff"/><circle class="ko" cx="62.5" cy="47.5" r="1.7" fill="#fff"/>`
     : `<circle class="ko" cx="39" cy="50" r="${(o.mat === 'nho' ? 2.6 : 3.4) * r}" fill="#1b2433"/><circle class="ko" cx="61" cy="50" r="${(o.mat === 'nho' ? 2.6 : 3.4) * r}" fill="#1b2433"/>`;
-  const mg = m.mieng !== 'nghi' ? MIENG[m.mieng] : [nm[0], !!nm[1]] as [string, boolean];
+  // Mặt sốc, lo, buồn, tức mà đang nói: miệng A, E hình nửa vầng trăng trông như cười, nên đổi sang miệng tròn.
+  const xau = ['ngac', 'lo', 'buon', 'tuc', 'so', 'nghiem'].includes(m.mat), mg = m.mieng !== 'nghi' ? (xau && (m.mieng === 'A' || m.mieng === 'E') ? MIENG_TRON[m.mieng] : MIENG[m.mieng]) : [nm[0], !!nm[1]] as [string, boolean];
   let pk = ((d.pk && KHO.phuKien[d.pk]) || '').replaceAll('fill="none"/>', `fill="none"${n}/>`);
   const mauGoc = MAU_PK[d.pk ?? '']; if (mauGoc && d.mauPk) pk = pk.replaceAll(mauGoc, d.mauPk); // mũ, khăn đổi được màu
   const tf = `translate(${f(k.dau[0])} ${f(k.dau[1])}) rotate(${f(m.dau)}) scale(${f(tl.dauR / 30 * 100 * (o.sx ?? 1)) / 100} ${f(tl.dauR / 30 * 100) / 100}) translate(-50 -48)`;
