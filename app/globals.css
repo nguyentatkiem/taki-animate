@@ -184,3 +184,15 @@ a.nut{text-decoration:none;display:inline-block;color:inherit}a.nut.chinh{color:
 .maucham{display:flex;gap:8px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:6px;padding:6px;margin-bottom:6px}.maucham img{width:120px;border-radius:4px;flex:none}.maucham div{display:flex;flex-direction:column;gap:2px;font-size:12px}.maucham .nho{align-self:flex-start;font-size:11px;padding:2px 8px}
 .napmau{display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:12px}.napmau input,.napmau select{font-size:12px}
 .diemtc{display:flex;flex-direction:column;gap:3px;font-size:12px;margin:4px 0}.diemtc div{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:6px}.diemtc i{display:block;height:6px;border-radius:3px;background:#F97316}.diemtc b{text-align:right}
+.thuvien{border-top:1px solid #e2e8f0;margin-top:6px;padding-top:6px;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:2px}.thuvien>b{font-size:11px;color:#64748b;padding:2px 8px}.thuvien>div{display:flex;align-items:center}.thuvien>div.chon{background:#FFF7ED}.thuvien>div>button:first-child{flex:1;text-align:left}.thuvien .xoa{flex:none;width:28px;color:#94a3b8}
+.tem.chuong{background:#0F2A4A;color:#fff;white-space:nowrap;font-size:11px}
+.dauchuong{font-size:11px;font-weight:700;color:#0F2A4A;background:#E0E7FF;border-radius:4px;padding:3px 6px;margin:6px 0 3px}
+/* Nền tối: đảo màu giao diện, giữ nguyên màu khung phim, ảnh và ô chọn màu. */
+html.toi{filter:invert(.92) hue-rotate(180deg);background:#111}
+html.toi canvas,html.toi img,html.toi video,html.toi input[type=color]{filter:invert(1) hue-rotate(180deg)}
+.khung:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}.khung:fullscreen canvas{max-width:100vw;max-height:100vh;width:auto;height:auto}
+.mauphude{display:inline-flex;align-items:center;gap:4px}.mauphude input{width:18px;height:16px;padding:0;border:0;background:none}
+select.nho{font-size:12px;padding:2px 4px}
+.tlzoom{display:flex;align-items:center;padding:0 4px}.tlzoom input{width:100%;height:12px}
+.dk{flex-wrap:wrap;row-gap:4px}.dk>span.hang{flex-wrap:wrap;justify-content:flex-end;gap:4px}.dk .nut.nho{white-space:nowrap;flex:none}
+.dk select.nho{width:auto;flex:none;min-width:0}

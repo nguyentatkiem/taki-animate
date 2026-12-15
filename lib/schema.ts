@@ -57,7 +57,7 @@ export const Phim = z.object({
   goi: z.string().refine(v => KHO.goi.some(g => g.k === v), { error: 'gói phong cách không có trong kho' }).default('vien'),
   kieuNV: trong(TEN_KIEU_NV, 'kiểu vẽ nhân vật').default('chibi'), tuy: TuyBien.optional(), cachKe: trong(CACH_KE, 'cách kể').default('kinhdoanh'),
   tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), tiengDong: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(), dienTuDong: z.boolean().optional(), nhacTheoDoan: z.boolean().optional(), nhanTuKhoa: z.boolean().optional(),
-  dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(60),
+  dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(120),
 }).superRefine((p, ctx) => {
   const co = new Set(p.dienVien.map(d => d.id));
   if (co.size !== p.dienVien.length) ctx.addIssue({ code: 'custom', path: ['dienVien'], message: 'hai diễn viên trùng mã' });

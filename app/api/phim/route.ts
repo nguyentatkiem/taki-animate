@@ -13,9 +13,10 @@ export async function GET(req: Request) {
     await fs.mkdir(THU_MUC, { recursive: true });
     const ds = [];
     for (const f of (await fs.readdir(THU_MUC)).filter(f => f.endsWith('.json')).sort()) {
-      try { const p = JSON.parse(await fs.readFile(path.join(THU_MUC, f), 'utf8')); ds.push({ ma: f.slice(0, -5), ten: String(p.ten ?? f), soCanh: Array.isArray(p.canh) ? p.canh.length : 0 }); } catch { /* bỏ qua tệp hỏng */ }
+      try { const tf = path.join(THU_MUC, f), p = JSON.parse(await fs.readFile(tf, 'utf8')), canh = Array.isArray(p.canh) ? p.canh : [];
+        ds.push({ ma: f.slice(0, -5), ten: String(p.ten ?? f), soCanh: canh.length, dai: Math.round(canh.reduce((a: number, c: { dai?: number }) => a + (Number(c.dai) || 0), 0)), kho: p.kho ?? '16:9', sua: (await fs.stat(tf)).mtimeMs }); } catch { /* bỏ qua tệp hỏng */ }
     }
-    return NextResponse.json({ ds });
+    return NextResponse.json({ ds: ds.sort((a, b) => b.sua - a.sua) });
   }
   if (!maHopLe(ma)) return NextResponse.json({ loi: ['Mã phim không hợp lệ'] }, { status: 400 });
   try {
@@ -31,4 +32,11 @@ export async function PUT(req: Request) {
   await fs.mkdir(THU_MUC, { recursive: true });
   await fs.writeFile(tep(ma), JSON.stringify(k.phim, null, 1));
   return NextResponse.json({ ok: true });
+}
+/** Xóa một phim khỏi thư viện: chuyển vào du-lieu/phim/thung-rac, lấy lại được bằng tay. Phim mẫu không xóa được. */
+export async function DELETE(req: Request) {
+  const ma = new URL(req.url).searchParams.get('ma');
+  if (!maHopLe(ma) || ma === 'phim-mau') return NextResponse.json({ loi: ['Không xóa được phim này'] }, { status: 400 });
+  const rac = path.join(THU_MUC, 'thung-rac'); await fs.mkdir(rac, { recursive: true });
+  try { await fs.rename(tep(ma), path.join(rac, `${ma}-${Date.now()}.json`)); return NextResponse.json({ ok: true }); } catch { return NextResponse.json({ loi: ['Không tìm thấy phim'] }, { status: 404 }); }
 }
