@@ -2,7 +2,7 @@
 // Màn Phong cách: 4 tầng A bộ nét, B màu và ánh sáng, C cách kể, D bộ chữ. Chọn gói, tùy biến, xem bảng kiểm tương phản, lưu thành gói riêng.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KHO } from '@/lib/kho';
-import { CACH_KE, MO_FONT, phongCachCua, TEN_BONG, TEN_CHUYEN, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO, type TuyBien } from '@/lib/phongcach';
+import { CACH_KE, MO_FONT, phongCachCua, TEN_BONG, TEN_CHUYEN, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO, type TuyBien } from '@/lib/phongcach';
 import { batDau, type TGoiRieng, type TPhim } from '@/lib/schema';
 import type { TLenh } from '@/lib/ops';
 import { apCachKe, kiemTuongPhan, lenhTuy } from '@/lib/soat';
@@ -69,6 +69,7 @@ export default function ManPhongCach({ phim, layPhim, canh, datCanh, sua, baoLoi
       <h3>A. Bộ nét</h3>
       <O nhan={`Dày nét ${so(pc.day)}`}><input type="range" min={0} max={50} value={pc.day * 10} onChange={e => tuy('day', +e.target.value / 10, true)} /></O>
       <O nhan={`Run tay ${so(pc.rung)}`}><input type="range" min={0} max={100} step={5} value={pc.rung * 100} onChange={e => tuy('rung', +e.target.value / 100, true)} /></O>
+      <O nhan="Chất nét"><Chon gt={pc.kieuNet} ds={dsTen(TEN_NET)} doi={v => tuy('kieuNet', v)} /></O>
       <O nhan="Kiểu tô"><Chon gt={pc.to} ds={dsTen(TEN_TO)} doi={v => tuy('to', v)} /></O>
       <O nhan="Nền giấy"><Chon gt={pc.giay} ds={dsTen(TEN_GIAY)} doi={v => tuy('giay', v)} /></O>
       <O nhan="Đổ bóng"><Chon gt={pc.bong} ds={dsTen(TEN_BONG)} doi={v => tuy('bong', v)} /></O>

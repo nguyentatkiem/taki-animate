@@ -5,6 +5,9 @@ import { datTuongPhan, type Loc, type Phu } from './mau';
 
 export type KieuTo = 'phang' | 'bong' | 'loang';
 export const TEN_TO: Record<string, string> = { phang: 'Tô phẳng', bong: 'Phẳng có một lớp bóng', loang: 'Loang màu nước' };
+export type KieuNet = 'tron' | 'chi' | 'phan' | 'khac' | 'but' | 'kythuat' | 'sang' | 'cham';
+/** Tầng A, chất nét: cùng một hình nhưng mỗi kiểu nét để lại dấu tay khác hẳn nhau. */
+export const TEN_NET: Record<string, string> = { tron: 'Nét trơn', chi: 'Bút chì gạch bóng', phan: 'Phấn đứt quãng', khac: 'Khắc gỗ lệch bản', but: 'Bút lông mực', kythuat: 'Nét kỹ thuật hai lớp', sang: 'Nét neon phát sáng', cham: 'Chấm in lưới' };
 export const TEN_GIAY: Record<string, string> = { khong: 'Không', hat: 'Hạt giấy nhẹ', van: 'Vân giấy rõ', cham: 'Chấm in báo', luoi: 'Lưới kẻ ô', phan: 'Bụi phấn' };
 export const TEN_BONG: Record<string, string> = { khong: 'Không bóng', cung: 'Bóng cứng lệch', vien: 'Viền trắng nhãn dán', sang: 'Quầng sáng' };
 /** Font đều có giấy phép mở OFL và đủ dấu tiếng Việt. */
@@ -31,39 +34,39 @@ export const CACH_KE: Record<string, CachKe> = {
   cothoai: { ten: 'Kể chuyện có thoại', mo: 'hai nhân vật nói qua lại, cảnh ngắn, nhiều phản ứng', dung: 'tiểu phẩm, tình huống', nhip: [3, 6], cam: ['Đứng yên', 'Zoom nhanh vào mặt', 'Nghiêng theo nhân vật', 'Rung nhẹ', 'Đẩy vào chậm'], chuyen: 'Trượt ngang', anh: 0, mau: ['Hai người đối thoại', 'Cận mặt phản ứng', 'Đám đông', 'Cảnh kết'], hay: 'hai người đối thoại, cận mặt phản ứng' },
 };
 export interface TuyBien {
-  day?: number; rung?: number; to?: string; giay?: string; bong?: string; net?: string;
+  day?: number; rung?: number; to?: string; kieuNet?: string; giay?: string; bong?: string; net?: string;
   t1?: string; t2?: string; dat?: string; go?: string; n1?: string; n2?: string; sang?: string;
   xam?: number; nau?: number; baoHoa?: number; doSang?: number;
   chu1?: string; chu2?: string; nhan?: string; font?: string; kieuTD?: string; phuDe?: string;
 }
 export interface PhongCach {
   ma: string; ten: string; mo: string;
-  day: number; net: string; chiNet: boolean; rung: number; to: KieuTo; giay: string; bong: string;            // A
+  day: number; net: string; chiNet: boolean; rung: number; to: KieuTo; kieuNet: KieuNet; giay: string; bong: string; // A
   mau: { t1: string; t2: string; dat: string; go: string; n1: string; n2: string; sang: string }; loc: Loc;    // B
   chu: { font: string; kieu: string; c1: string; c2: string; phuDe: string; nhan: string };                    // D
 }
-type Them = { rung: number; to: KieuTo; giay: string; bong?: string; loc?: Loc; font: string; kieu: string; phuDe?: string };
+type Them = { rung: number; to: KieuTo; kn?: KieuNet; giay: string; bong?: string; loc?: Loc; font: string; kieu: string; phuDe?: string };
 /** Phần bộ nét, giấy, bóng, lọc màu và bộ chữ của 20 gói có sẵn. */
 const THEM: Record<string, Them> = {
   vien: { rung: 0.25, to: 'bong', giay: 'hat', font: 'montserrat', kieu: 'nghieng' },
   phang: { rung: 0, to: 'phang', giay: 'khong', font: 'bevietnam', kieu: 'hop' },
   giay: { rung: 0, to: 'phang', giay: 'van', bong: 'cung', font: 'baloo', kieu: 'hop' },
-  chi: { rung: 0.8, to: 'phang', giay: 'hat', loc: { xam: 1 }, font: 'patrick', kieu: 'gach', phuDe: 'cau' },
+  chi: { rung: 0.8, to: 'phang', kn: 'chi', giay: 'hat', loc: { xam: 1 }, font: 'patrick', kieu: 'gach', phuDe: 'cau' },
   nuoc: { rung: 0.35, to: 'loang', giay: 'van', loc: { baoHoa: 0.8 }, font: 'lora', kieu: 'gach' },
-  phan: { rung: 0.7, to: 'phang', giay: 'phan', font: 'patrick', kieu: 'gach' },
-  truyen: { rung: 0.1, to: 'bong', giay: 'cham', loc: { baoHoa: 1.4, doTuongPhan: 1.1 }, font: 'baloo', kieu: 'bong' },
-  giaydo: { rung: 0.4, to: 'phang', giay: 'van', loc: { nau: 0.75 }, font: 'lora', kieu: 'nghieng' },
-  neon: { rung: 0, to: 'phang', giay: 'khong', bong: 'sang', font: 'montserrat', kieu: 'bong' },
-  kythuat: { rung: 0, to: 'phang', giay: 'luoi', font: 'bevietnam', kieu: 'hop', phuDe: 'hop' },
+  phan: { rung: 0.7, to: 'phang', kn: 'phan', giay: 'phan', font: 'patrick', kieu: 'gach' },
+  truyen: { rung: 0.1, to: 'bong', kn: 'cham', giay: 'cham', loc: { baoHoa: 1.4, doTuongPhan: 1.1 }, font: 'baloo', kieu: 'bong' },
+  giaydo: { rung: 0.4, to: 'phang', kn: 'but', giay: 'van', loc: { nau: 0.75 }, font: 'lora', kieu: 'nghieng' },
+  neon: { rung: 0, to: 'phang', kn: 'sang', giay: 'khong', bong: 'sang', font: 'montserrat', kieu: 'bong' },
+  kythuat: { rung: 0, to: 'phang', kn: 'kythuat', giay: 'luoi', font: 'bevietnam', kieu: 'hop', phuDe: 'hop' },
   pastel: { rung: 0.15, to: 'phang', giay: 'hat', loc: { baoHoa: 0.75, doSang: 1.06 }, font: 'baloo', kieu: 'nghieng' },
   taki: { rung: 0, to: 'phang', giay: 'khong', font: 'montserrat', kieu: 'hop' },
-  dangian: { rung: 0.6, to: 'phang', giay: 'van', loc: { baoHoa: 1.1 }, font: 'lora', kieu: 'nghieng' },
-  apphich: { rung: 0.2, to: 'bong', giay: 'hat', loc: { doTuongPhan: 1.08, baoHoa: 0.85 }, font: 'montserrat', kieu: 'bong' },
+  dangian: { rung: 0.6, to: 'phang', kn: 'khac', giay: 'van', loc: { baoHoa: 1.1 }, font: 'lora', kieu: 'nghieng' },
+  apphich: { rung: 0.2, to: 'bong', kn: 'khac', giay: 'hat', loc: { doTuongPhan: 1.08, baoHoa: 0.85 }, font: 'montserrat', kieu: 'bong' },
   toisang: { rung: 0, to: 'phang', giay: 'khong', font: 'lora', kieu: 'gach' },
   nhandan: { rung: 0, to: 'phang', giay: 'khong', bong: 'vien', font: 'baloo', kieu: 'hop' },
-  muctau: { rung: 0.5, to: 'loang', giay: 'van', loc: { xam: 1, doTuongPhan: 1.15 }, font: 'lora', kieu: 'gach', phuDe: 'cau' },
+  muctau: { rung: 0.5, to: 'loang', kn: 'but', giay: 'van', loc: { xam: 1, doTuongPhan: 1.15 }, font: 'lora', kieu: 'gach', phuDe: 'cau' },
   keongot: { rung: 0.1, to: 'bong', giay: 'khong', loc: { baoHoa: 1.35 }, font: 'baloo', kieu: 'bong' },
-  baoin: { rung: 0.5, to: 'phang', giay: 'cham', loc: { nau: 0.5, xam: 0.7, doTuongPhan: 1.2 }, font: 'lora', kieu: 'hop', phuDe: 'hop' },
+  baoin: { rung: 0.5, to: 'phang', kn: 'cham', giay: 'cham', loc: { nau: 0.5, xam: 0.7, doTuongPhan: 1.2 }, font: 'lora', kieu: 'hop', phuDe: 'hop' },
   xanhla: { rung: 0.2, to: 'bong', giay: 'hat', font: 'bevietnam', kieu: 'nghieng' },
 };
 export const NGUONG_CHU = 4.5;
@@ -72,7 +75,7 @@ export function phongCachCua(p: { goi: string; tuy?: TuyBien }): PhongCach {
   const g = goiTheoMa(p.goi), th = THEM[g.k] ?? THEM.vien, t = p.tuy ?? {}, c2 = t.chu2 ?? g.chu2;
   return {
     ma: g.k, ten: g.ten, mo: g.mo,
-    day: t.day ?? g.day, net: t.net ?? g.net, chiNet: !!g.kn, rung: t.rung ?? th.rung, to: (t.to as KieuTo) ?? th.to, giay: t.giay ?? th.giay, bong: t.bong ?? th.bong ?? 'khong',
+    day: t.day ?? g.day, net: t.net ?? g.net, chiNet: !!g.kn, rung: t.rung ?? th.rung, to: (t.to as KieuTo) ?? th.to, kieuNet: (t.kieuNet as KieuNet) ?? th.kn ?? 'tron', giay: t.giay ?? th.giay, bong: t.bong ?? th.bong ?? 'khong',
     mau: { t1: t.t1 ?? g.t1, t2: t.t2 ?? g.t2, dat: t.dat ?? g.dat, go: t.go ?? g.go, n1: t.n1 ?? g.n1, n2: t.n2 ?? g.n2, sang: t.sang ?? g.sang },
     loc: { ...th.loc, ...(t.xam !== undefined ? { xam: t.xam } : {}), ...(t.nau !== undefined ? { nau: t.nau } : {}), ...(t.baoHoa !== undefined ? { baoHoa: t.baoHoa } : {}), ...(t.doSang !== undefined ? { doSang: t.doSang } : {}) },
     chu: { font: t.font ?? th.font, kieu: t.kieuTD ?? th.kieu, c1: t.chu1 ?? datTuongPhan(g.chu1, c2, NGUONG_CHU), c2, phuDe: t.phuDe ?? th.phuDe ?? 'nhan', nhan: t.nhan ?? '#FDBA74' },

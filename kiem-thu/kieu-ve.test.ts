@@ -47,3 +47,17 @@ describe('mũ, khăn và đồ đeo cổ', () => {
   });
   it('kiểu tóc mới hợp lệ', () => { for (const k of ['sat', 'roi']) expect(DienVien.safeParse(vai({ kieu: k })).success).toBe(true); });
 });
+
+describe('chất nét', () => {
+  it('mỗi gói có chất nét hợp lệ, ít nhất 8 chất nét khác nhau được dùng, tùy biến đè được', async () => {
+    const { phongCachCua, TEN_NET } = await import('../lib/phongcach');
+    const { KHO } = await import('../lib/kho');
+    const ds = KHO.goi.map(g => phongCachCua({ goi: g.k }).kieuNet);
+    for (const k of ds) expect(TEN_NET[k]).toBeTruthy();
+    expect(new Set(ds).size).toBeGreaterThanOrEqual(8);
+    expect(phongCachCua({ goi: 'vien', tuy: { kieuNet: 'phan' } }).kieuNet).toBe('phan');
+    const { TuyBien } = await import('../lib/schema');
+    expect(TuyBien.partial().safeParse({ kieuNet: 'khac' }).success).toBe(true);
+    expect(TuyBien.partial().safeParse({ kieuNet: 'bay' }).success).toBe(false);
+  });
+});

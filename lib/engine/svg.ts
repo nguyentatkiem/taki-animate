@@ -2,11 +2,22 @@
 // Hình trong kho không chứa màu nét hay độ dày nét, hai thứ đó do gói phong cách quyết định lúc vẽ.
 export interface Nut { tag: string; a: Record<string, string>; st: Record<string, string>; lop: string[]; con: Nut[] }
 /** bien: hàm lọc màu của gói phong cách và giờ trong cảnh. rung: độ run tay 0 đến 1. to: kiểu tô. */
-export interface KieuVe { net: string; day: number; mau: Record<string, string>; chiNet?: boolean; khongVien?: boolean; bien?: (h: string) => string; rung?: number; to?: 'phang' | 'bong' | 'loang' }
+export interface KieuVe { net: string; day: number; mau: Record<string, string>; chiNet?: boolean; khongVien?: boolean; bien?: (h: string) => string; rung?: number; to?: 'phang' | 'bong' | 'loang'; kn?: string }
 /** Số ngẫu nhiên cố định theo thứ tự hình, để nét run giống nhau ở mọi khung và mọi lần xuất. */
 export const ngau = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const duLon = (n: Nut) => (n.tag === 'circle' ? soDo(n.a.r) >= 5 : n.tag === 'rect' ? soDo(n.a.width) >= 7 && soDo(n.a.height) >= 7 : n.tag === 'ellipse' ? soDo(n.a.ry) >= 4 : true);
 
+/** Mẫu lặp cho chất nét: gạch chéo bút chì và chấm in lưới. Tạo một lần, dùng lại cho mọi hình. */
+const MAU_LAP = new Map<string, CanvasPattern | null>();
+function mauLap(ctx: CanvasRenderingContext2D, loai: 'gach' | 'cham'): CanvasPattern | null {
+  if (MAU_LAP.has(loai)) return MAU_LAP.get(loai)!;
+  if (typeof document === 'undefined' && typeof OffscreenCanvas === 'undefined') { MAU_LAP.set(loai, null); return null; }
+  const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(6, 6) : Object.assign(document.createElement('canvas'), { width: 6, height: 6 });
+  const x = c.getContext('2d') as CanvasRenderingContext2D | null; if (!x) { MAU_LAP.set(loai, null); return null; }
+  if (loai === 'gach') { x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 0.7; x.beginPath(); x.moveTo(-1, 7); x.lineTo(7, -1); x.moveTo(-1, 1); x.lineTo(1, -1); x.moveTo(5, 7); x.lineTo(7, 5); x.stroke(); }
+  else { x.fillStyle = 'rgba(0,0,0,.6)'; x.beginPath(); x.arc(1.5, 1.5, 1.05, 0, Math.PI * 2); x.arc(4.5, 4.5, 1.05, 0, Math.PI * 2); x.fill(); }
+  const p = ctx.createPattern(c as CanvasImageSource, 'repeat'); MAU_LAP.set(loai, p); return p;
+}
 const boNho = new Map<string, Nut[]>();
 export function phanTich(s: string): Nut[] {
   const co = boNho.get(s); if (co) return co;
@@ -65,14 +76,28 @@ export function veNut(ctx: CanvasRenderingContext2D, ds: Nut[], kv: KieuVe, dem 
     if (to !== 'none') to = B(to); if (net) net = B(net);
     const chi = tay || tayv, lech = rung && !chi ? [(ngau(thu) - 0.5) * rung * 1.2, (ngau(thu + 0.5) - 0.5) * rung * 1.2] : null;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const kn = kv.kn ?? 'tron';
     if (to !== 'none') {
+      if (kn === 'khac' && !ko && !chi) ctx.translate(0.9, 0.7); // khắc gỗ: mảng màu in lệch khỏi bản nét
       ctx.fillStyle = to;
       if (kv.to === 'loang' && !ko) { ctx.save(); ctx.globalAlpha *= 0.86; ctx.shadowColor = to; ctx.shadowBlur = 2.4 * Math.abs(ctx.getTransform().a); ctx.fill(p); ctx.restore(); } // mép loang ra ngoài như màu nước
       else if (lech && !ko) { ctx.save(); ctx.translate(lech[0] * 0.6, lech[1] * 0.6); ctx.fill(p); ctx.restore(); } // mảng màu lệch nhẹ khỏi nét như tô tay
       else ctx.fill(p);
+      if (kn === 'khac' && !ko && !chi) ctx.translate(-0.9, -0.7);
+      if ((kn === 'chi' || kn === 'cham') && !ko && duLon(n)) { const pt = mauLap(ctx, kn === 'chi' ? 'gach' : 'cham'); if (pt) { ctx.save(); ctx.globalAlpha *= kn === 'chi' ? 0.22 : 0.16; ctx.fillStyle = pt; ctx.fill(p); ctx.restore(); } } // gạch bóng bút chì, chấm in lưới
       if (kv.to === 'bong' && !ko && duLon(n)) { ctx.save(); ctx.clip(p); ctx.translate(-1.1, -1.3); ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.lineWidth = 4.4; ctx.stroke(p); ctx.restore(); } // một lớp bóng ở mép dưới phải
     }
-    if (net && day > 0) {
+    if (net && day > 0 && kn !== 'tron' && !chi) {
+      // Chất nét riêng của từng gói: vẽ nét theo cách khác nhau, không chỉ đổi màu và độ dày.
+      ctx.strokeStyle = net; const s = Math.abs(ctx.getTransform().a) || 1;
+      if (kn === 'phan') { ctx.lineWidth = day; ctx.setLineDash([day * 3.2, day * 0.9, day * 1.6, day * 0.7]); ctx.lineDashOffset = ngau(thu) * 12; ctx.stroke(p); ctx.globalAlpha *= 0.45; ctx.lineWidth = day * 0.55; ctx.lineDashOffset = ngau(thu + 0.3) * 12 + day * 2; ctx.translate(0.4, 0.3); ctx.stroke(p); }
+      else if (kn === 'khac') { ctx.lineWidth = day * 1.25; ctx.stroke(p); ctx.globalAlpha *= 0.3; ctx.lineWidth = day * 2.1; ctx.translate(0.5, 0.6); ctx.stroke(p); }
+      else if (kn === 'but') { for (let k = 0; k < 3; k++) { ctx.save(); ctx.globalAlpha *= [0.9, 0.5, 0.3][k]; ctx.lineWidth = day * [1, 1.7, 0.5][k]; ctx.translate((ngau(thu + k) - 0.5) * 0.8, (ngau(thu + k + 0.5) - 0.5) * 0.8); ctx.stroke(p); ctx.restore(); } }
+      else if (kn === 'kythuat') { ctx.lineWidth = day; ctx.stroke(p); ctx.globalAlpha *= 0.45; ctx.lineWidth = day * 0.45; ctx.setLineDash([2.2, 1.6]); ctx.translate(1.4, 1.4); ctx.stroke(p); }
+      else if (kn === 'sang') { ctx.shadowColor = net; ctx.shadowBlur = 5 * s; ctx.lineWidth = day * 1.4; ctx.stroke(p); ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = day * 0.4; ctx.stroke(p); }
+      else if (kn === 'chi') { for (let k = 0; k < 2; k++) { ctx.save(); ctx.globalAlpha *= k ? 0.45 : 0.85; ctx.lineWidth = day * (k ? 0.6 : 0.9); ctx.translate((ngau(thu + k * 2) - 0.5) * (1 + rung * 2), (ngau(thu + k * 2 + 0.5) - 0.5) * (1 + rung * 2)); ctx.stroke(p); ctx.restore(); } }
+      else { ctx.lineWidth = day; ctx.stroke(p); } // cham: nét trơn, chất nằm ở mảng chấm
+    } else if (net && day > 0) {
       ctx.strokeStyle = net;
       if (lech) {
         ctx.save(); ctx.lineWidth = day * (0.85 + ngau(thu + 0.2) * 0.3); ctx.translate(lech[0], lech[1]); ctx.stroke(p); ctx.restore();

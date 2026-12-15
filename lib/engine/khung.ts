@@ -18,7 +18,7 @@ import { coGoc, heSoNV, vungHinh } from './bocuc';
 import { veHinh } from './hinh';
 import { layAnh, veAnhPhu } from './anh';
 export { coGoc };
-export const kieuVe = (pc: PhongCach, bien: (h: string) => string = taoBien(pc.loc)): KieuVe => ({ net: pc.net, day: pc.day, chiNet: pc.chiNet, mau: { ...pc.mau, net: pc.net }, bien, rung: pc.rung, to: pc.to });
+export const kieuVe = (pc: PhongCach, bien: (h: string) => string = taoBien(pc.loc)): KieuVe => ({ net: pc.net, day: pc.day, chiNet: pc.chiNet, mau: { ...pc.mau, net: pc.net }, bien, rung: pc.rung, to: pc.to, kn: pc.kieuNet });
 export const fontChu = (pc: PhongCach, dam: number, co: number) => `${dam} ${co}px ${HO_FONT[pc.chu.font] ?? 'Montserrat'}, Montserrat, "Helvetica Neue", Arial, sans-serif`;
 const FONT = 'Montserrat, "Helvetica Neue", Arial, sans-serif';
 export const DAI_CHUYEN = 0.4;

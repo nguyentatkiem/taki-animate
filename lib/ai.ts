@@ -6,7 +6,7 @@ import { query } from '@anthropic-ai/claude-agent-sdk';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
 import type { TPhim } from './schema';
 import { ghiLanGoi, modelCua } from './may-chu/cau-hinh';
-import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
+import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO } from './phongcach';
 
 export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy');
 export interface AnhGui { loai: string; duLieu: string }
@@ -90,7 +90,7 @@ Cho vai cầm một đồ vật ở tay phải: dat canh.N.nv.M.cam bằng một
 PHONG CÁCH (4 tầng độc lập: bộ nét, màu và ánh sáng, cách kể, bộ chữ)
 - Gói có sẵn: dat goi. Phần tùy biến đè lên gói nằm ở "tuy"; trường nào không ghi thì theo gói.
   Phim CHƯA có "tuy": đặt cả đối tượng {"op":"dat","duong":"tuy","giaTri":{"rung":0.6}}. Phim ĐÃ có "tuy": đặt từng trường {"op":"dat","duong":"tuy.rung","giaTri":0.6}. Bỏ hết tùy biến: {"op":"xoa","duong":"tuy"}.
-  tuy = { day (độ dày nét 0 đến 5), rung (độ run tay 0 đến 1), to (${ds(TEN_TO)}), giay (${ds(TEN_GIAY)}), bong (${ds(TEN_BONG)}), net (màu nét), t1 và t2 (màu tường), dat (màu sàn), go (màu đồ gỗ), n1 và n2 (màu nhấn), sang (màu chỗ sáng), xam (ngả xám 0 đến 1), nau (ngả nâu cũ 0 đến 1), baoHoa (0 đến 2, 1 là giữ nguyên), doSang (0.5 đến 1.5), chu1 (màu chữ tiêu đề), chu2 (màu viền chữ tiêu đề), nhan (màu từ khóa phụ đề), font (${ds(TEN_FONT)}), kieuTD (kiểu tiêu đề: ${ds(TEN_KIEU_TD)}), phuDe (${ds(TEN_PHU_DE)}) }
+  tuy = { day (độ dày nét 0 đến 5), rung (độ run tay 0 đến 1), to (${ds(TEN_TO)}), kieuNet (chất nét: ${ds(TEN_NET)}), giay (${ds(TEN_GIAY)}), bong (${ds(TEN_BONG)}), net (màu nét), t1 và t2 (màu tường), dat (màu sàn), go (màu đồ gỗ), n1 và n2 (màu nhấn), sang (màu chỗ sáng), xam (ngả xám 0 đến 1), nau (ngả nâu cũ 0 đến 1), baoHoa (0 đến 2, 1 là giữ nguyên), doSang (0.5 đến 1.5), chu1 (màu chữ tiêu đề), chu2 (màu viền chữ tiêu đề), nhan (màu từ khóa phụ đề), font (${ds(TEN_FONT)}), kieuTD (kiểu tiêu đề: ${ds(TEN_KIEU_TD)}), phuDe (${ds(TEN_PHU_DE)}) }
   Mọi màu dạng "#RRGGBB" đủ 6 chữ số. chu1 và chu2 phải tương phản từ 4,5 trở lên (một sáng một tối).
 - Giờ trong một cảnh: dat canh.N.gio (${ds(TEN_GIO)}). Chỉ đổi ánh sáng, không vẽ lại bối cảnh.
 - Kiểu chuyển vào cảnh N: dat canh.N.chuyen (${KHO.chuyenCanh.join(' | ')}). Không đặt thì theo cách kể.

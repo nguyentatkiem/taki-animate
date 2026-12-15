@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
 import { AM_NEN, GIONG, NHAC, TEN_DONG_CO, TIENG_DONG, VIENEU } from './tieng';
-import { CACH_KE, HO_FONT, TEN_BONG, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_PHU_DE, TEN_TO } from './phongcach';
+import { CACH_KE, HO_FONT, TEN_BONG, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO } from './phongcach';
 
 const mau = z.string().regex(/^#[0-9a-fA-F]{3,8}$/, 'màu phải dạng #RRGGBB');
 const ma = z.string().regex(/^[a-z0-9_-]{1,32}$/, 'mã chỉ gồm chữ thường, số, gạch');
@@ -11,7 +11,7 @@ const trong = (tap: Record<string, unknown>, ten: string) => z.string().refine(v
 const mau6 = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'màu phải dạng #RRGGBB');
 /** Tùy biến đè lên gói phong cách. Trường nào bỏ trống thì lấy theo gói. */
 export const TuyBien = z.object({
-  day: z.number().min(0).max(5), rung: z.number().min(0).max(1), to: trong(TEN_TO, 'kiểu tô'), giay: trong(TEN_GIAY, 'nền giấy'), bong: trong(TEN_BONG, 'kiểu bóng'), net: mau6,
+  day: z.number().min(0).max(5), rung: z.number().min(0).max(1), to: trong(TEN_TO, 'kiểu tô'), kieuNet: trong(TEN_NET, 'kiểu nét'), giay: trong(TEN_GIAY, 'nền giấy'), bong: trong(TEN_BONG, 'kiểu bóng'), net: mau6,
   t1: mau6, t2: mau6, dat: mau6, go: mau6, n1: mau6, n2: mau6, sang: mau6,
   xam: z.number().min(0).max(1), nau: z.number().min(0).max(1), baoHoa: z.number().min(0).max(2), doSang: z.number().min(0.5).max(1.5),
   chu1: mau6, chu2: mau6, nhan: mau6, font: trong(HO_FONT, 'font chữ'), kieuTD: trong(TEN_KIEU_TD, 'kiểu tiêu đề'), phuDe: trong(TEN_PHU_DE, 'kiểu phụ đề'),
