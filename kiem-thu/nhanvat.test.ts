@@ -15,7 +15,7 @@ const kieu = Object.keys(KIEU_NV), giuMau = kieu.filter(k => k !== 'bongtoi' && 
 const soTrong = (s: string) => [...s.matchAll(/-?\d+(?:\.\d+)?/g)].map(m => +m[0]);
 
 describe('khung xương', () => {
-  it('có đúng 14 khớp, 20 kiểu vẽ, 12 động tác, 7 tư thế tay', () => { expect(TEN_KHOP.length).toBe(14); expect(kieu.length).toBe(20); expect(Object.keys(DONG_TAC).length).toBe(12); expect(Object.keys(TAY).length).toBe(7); });
+  it('có đúng 14 khớp, 20 kiểu vẽ, 13 động tác, 7 tư thế tay', () => { expect(TEN_KHOP.length).toBe(14); expect(kieu.length).toBe(20); expect(Object.keys(DONG_TAC).length).toBe(13); expect(Object.keys(TAY).length).toBe(7); });
   it('tên trong kho khớp với bộ máy: kiểu vẽ, động tác, tư thế tay', () => { expect(Object.keys(TEN_KIEU_NV).sort()).toEqual(kieu.sort()); expect(Object.keys(TEN_DT).sort()).toEqual(Object.keys(DONG_TAC).sort()); expect(Object.keys(KHO.tenTay).sort()).toEqual(Object.keys(TAY).sort()); });
   it('chân thấp nhất luôn chạm đất ở mọi động tác, mọi kiểu vẽ', () => {
     for (const k of kieu) for (const dt of Object.keys(DONG_TAC)) for (const t of [0, 0.13, 0.4, 0.77, 1.9]) { const kh = tinhKhop(DONG_TAC[dt](DUNG, t), KIEU_NV[k].tiLe); expect(Math.max(kh.coChanT[1], kh.coChanP[1])).toBeCloseTo(DAT, 5); }
@@ -69,4 +69,19 @@ describe('hồ sơ và đoàn diễn viên', () => {
     const sinhDoi: TDienVien = { ...doan[0], id: 'mai-2', ten: 'Chị Mai 2', ao: '#F5720F' }; const r = soatDoan([...doan, sinhDoi]); expect(r.length).toBe(1); expect(r[0].moTa).toContain('Chị Mai 2');
   });
   it('ảnh gửi AI: chỉ nhận PNG, JPEG, WEBP dạng base64', () => { expect(tachAnh('data:image/png;base64,AAAA')?.loai).toBe('image/png'); expect(tachAnh('data:image/svg+xml;base64,AAAA')).toBeNull(); expect(tachAnh('https://vi-du.vn/a.png')).toBeNull(); expect(tachAnh(undefined)).toBeNull(); });
+});
+
+describe('cưỡi ngựa và đung đưa', () => {
+  it('cưỡi ngựa: có con ngựa, người ngồi trên yên, ngựa chuyển động theo nhịp phi; tĩnh vẫn có ngựa', async () => {
+    const { hinhVai, veNgua } = await import('../lib/engine/nhanvat');
+    const d = { id: 'a', ten: 'A', ao: '#1E40AF' } as never;
+    const dong = hinhVai(d, 'chibi', { x: 0.5, mat: 'vui', tay: 'buong', dt: 'cuoi' }, 0.3), tinh = hinhVai(d, 'chibi', { x: 0.5, mat: 'vui', tay: 'buong', dt: 'cuoi' }, null);
+    expect(dong.ve).toContain('#9A6332'); expect(tinh.ve).toContain('#9A6332');
+    expect(veNgua(0).ve).not.toBe(veNgua(0.1).ve); expect(veNgua(0).lung).toBeLessThan(90);
+  });
+  it('tóc dài đung đưa theo động tác: chạy lắc mạnh hơn đứng thở', async () => {
+    const { dienXuat } = await import('../lib/engine/xuong');
+    const bien = (dt: string) => Math.max(...Array.from({ length: 40 }, (_, i) => Math.abs(dienXuat({ x: 0.5, mat: 'vui', tay: 'buong', dt }, i * 0.05).lac)));
+    expect(bien('chay')).toBeGreaterThan(bien('tho') * 4); expect(dienXuat({ x: 0.5, mat: 'vui', tay: 'buong' }, null).lac).toBe(0);
+  });
 });

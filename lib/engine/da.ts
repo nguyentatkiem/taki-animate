@@ -4,7 +4,8 @@ import { KHO, MAU_CO } from '../kho';
 import type { TDienVien } from '../schema';
 import type { Diem, KhauHinh, Khop, TiLe } from './xuong';
 
-export interface Mat { mat: string; mieng: KhauHinh; nham: boolean; dau: number; tay: string }
+/** lac: góc đung đưa (độ) của tóc dài và vạt váy, do động tác tạo ra. */
+export interface Mat { mat: string; mieng: KhauHinh; nham: boolean; dau: number; tay: string; lac?: number }
 export interface KieuNV { ten: string; mo: string; tiLe: TiLe; khongVien?: boolean; heSoNet?: number; ve: (d: TDienVien, k: Khop, m: Mat, tl: TiLe) => string }
 const f = (n: number) => Math.round(n * 10) / 10, P = (p: Diem) => `${f(p[0])} ${f(p[1])}`;
 const MIENG: Record<string, [string, boolean]> = { A: ['M43 60 Q50 75 57 60Z', true], E: ['M42 62 Q50 69 58 62Z', true], O: ['M46 64 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0Z', true], U: ['M47.5 64 a2.5 3 0 1 0 5 0 a2.5 3 0 1 0 -5 0Z', true], M: ['M44 64 L56 64', false] };
@@ -29,7 +30,8 @@ function dau(d: TDienVien, k: Khop, m: Mat, tl: TiLe, o: TuyDau = {}) {
   const mauGoc = MAU_PK[d.pk ?? '']; if (mauGoc && d.mauPk) pk = pk.replaceAll(mauGoc, d.mauPk); // mũ, khăn đổi được màu
   const tf = `translate(${f(k.dau[0])} ${f(k.dau[1])}) rotate(${f(m.dau)}) scale(${f(tl.dauR / 30 * 100 * (o.sx ?? 1)) / 100} ${f(tl.dauR / 30 * 100) / 100}) translate(-50 -48)`;
   // Tóc phía sau tách thành lớp riêng, đứng trước dấu TACH: xepLop đặt nó sau lưng thân, để tóc dài không che áo và đồ đeo cổ.
-  return (sau ? `<g transform="${tf}">${sau}</g>` : '') + TACH + `<g transform="${tf}"><circle cx="50" cy="48" r="30" fill="${mauDa(d)}"/>${tr}${o.khongMat ? '' : mat}`
+  // Tóc sau đung đưa quanh đỉnh đầu theo góc lac (tóc dài lắc rõ, tóc ngắn gần như không thấy).
+  return (sau ? `<g transform="${tf}"><g transform="rotate(${f(m.lac ?? 0)} 50 22)">${sau}</g></g>` : '') + TACH + `<g transform="${tf}"><circle cx="50" cy="48" r="30" fill="${mauDa(d)}"/>${tr}${o.khongMat ? '' : mat}`
     + (o.ma === false || o.khongMat ? '' : `<ellipse class="ko" cx="32" cy="60" rx="5" ry="3" fill="#F28B82" opacity=".55"/><ellipse class="ko" cx="68" cy="60" rx="5" ry="3" fill="#F28B82" opacity=".55"/>`)
     + (nm[2] && !m.nham && !o.khongMat ? `<path d="${nm[2]}" fill="none"${n}/>` : '') + (d.rau === 2 ? `<path d="M37 61 Q50 56 63 61 Q62 84 50 93 Q38 84 37 61Z" fill="${mauToc(d)}"/>` : d.rau ? `<path d="M38 58.5 Q44 52.5 50 56 Q56 52.5 62 58.5 Q56 56.5 50 59 Q44 56.5 38 58.5Z" fill="${mauToc(d)}"/>` : '')
     + ((o.mieng === false && m.mieng === 'nghi') || o.khongMat ? '' : `<path d="${mg[0]}" fill="${mg[1] ? '#7f1d1d' : 'none'}"${mg[1] ? '' : n}/>`) + pk + '</g>';
@@ -39,11 +41,12 @@ const doCam = (d: TDienVien, k: Khop, tay: string, co = 1) => tay === 'so' ? `<r
 /** Thân mềm: vai bo tròn xuống hông. */
 const thanMem = (d: TDienVien, k: Khop, rv: number, rh: number, vong = 12) => `<path d="M${f(k.vaiT[0] - rv)} ${f(k.vaiT[1] - 2)} Q${P([k.than[0], k.than[1] - vong])} ${f(k.vaiP[0] + rv)} ${f(k.vaiP[1] - 2)} L${f(k.hangP[0] + rh)} ${f(k.hong[1] + 4)} Q${f(k.hong[0])} ${f(k.hong[1] + 11)} ${f(k.hangT[0] - rh)} ${f(k.hong[1] + 4)}Z" fill="${d.ao}"/>`;
 /** Chi tiết trên thân: cà vạt, tạp dề và trang phục (vest, váy, giao lĩnh, giáp). hw = nửa bề ngang thân của kiểu vẽ. */
-const doThan = (d: TDienVien, k: Khop, tl: TiLe, co = 1) => {
+const doThan = (d: TDienVien, k: Khop, tl: TiLe, co = 1, lac = 0) => {
   const [x, y] = k.than, h = k.hong[1] - y, hw = Math.max(5, tl.vaiRong + 2), q = (a: number, b: number) => `${f(x + a * hw)} ${f(y + b * h)}`;
   const phuc: Record<string, string> = {
     vest: `<path d="M${q(-0.42, -0.04)} L${q(0.42, -0.04)} L${q(0, 0.55)}Z" fill="#fff"/><path d="M${q(-0.42, -0.04)} L${q(0, 0.55)} L${q(0.42, -0.04)}" fill="none"/>`,
-    vay: `<path d="M${q(-0.9, 0.72)} L${q(0.9, 0.72)} L${f(x + hw * 1.4)} ${f(k.hong[1] + 15)} L${f(x - hw * 1.4)} ${f(k.hong[1] + 15)}Z" fill="${mauQuan(d)}"/>`,
+    // Váy đung đưa: lệch vạt dưới theo góc lac quanh đường eo.
+    vay: `<g transform="translate(${f(x)} ${f(y + 0.72 * h)}) skewX(${f(lac * 0.8)}) translate(${f(-x)} ${f(-(y + 0.72 * h))})"><path d="M${q(-0.9, 0.72)} L${q(0.9, 0.72)} L${f(x + hw * 1.4)} ${f(k.hong[1] + 15)} L${f(x - hw * 1.4)} ${f(k.hong[1] + 15)}Z" fill="${mauQuan(d)}"/></g>`,
     giaolinh: `<path d="M${q(-0.6, -0.04)} L${q(0.3, 0.56)} M${q(0.6, -0.04)} L${q(-0.08, 0.3)}" fill="none"/><rect x="${f(x - hw - 1)}" y="${f(y + h * 0.62)}" width="${f(hw * 2 + 2)}" height="${f(h * 0.17)}" rx="1" fill="#B23A2E"/>`,
     giap: `<path d="M${q(-0.82, 0.04)} L${q(0.82, 0.04)} L${q(0.72, 0.7)} L${q(0, 0.92)} L${q(-0.72, 0.7)}Z" fill="#9CA3AF"/><circle class="ko" cx="${f(x - hw * 0.36)}" cy="${f(y + h * 0.3)}" r="${f(Math.max(1, hw * 0.09))}" fill="#4B5563"/><circle class="ko" cx="${f(x + hw * 0.36)}" cy="${f(y + h * 0.3)}" r="${f(Math.max(1, hw * 0.09))}" fill="#4B5563"/>`,
   };
@@ -69,25 +72,25 @@ export const KIEU_NV: Record<string, KieuNV> = {
   chibi: { ten: 'Chibi đầy đặn', mo: 'đầu to, thân tròn, viền theo gói phong cách', tiLe: { dauR: 30, vaiY: 86, hongY: 120, vaiRong: 19, hongRong: 8, coDai: 12, tay: [17, 16], chan: [15, 15] },
     ve: (d, k, m, tl) => xepLop(k, tl, chi(k.hangT, k.goiT, k.coChanT, 11, mauQuan(d)) + chi(k.hangP, k.goiP, k.coChanP, 11, mauQuan(d)),
       chi(k.vaiT, k.khuyuT, k.coTayT, 10, d.ao) + tron(k.coTayT, 5, mauDa(d)), chi(k.vaiP, k.khuyuP, k.coTayP, 10, d.ao) + tron(k.coTayP, 5, mauDa(d)),
-      thanMem(d, k, 3, 12), doThan(d, k, tl) + doCam(d, k, m.tay), dau(d, k, m, tl)) },
+      thanMem(d, k, 3, 12), doThan(d, k, tl, 1, m.lac) + doCam(d, k, m.tay), dau(d, k, m, tl)) },
   anime: { ten: 'Anime viền đậm', mo: 'người cao, mắt to có đốm sáng, viền dày hơn', heSoNet: 1.25, tiLe: { dauR: 19, vaiY: 58, hongY: 102, vaiRong: 15, hongRong: 6, coDai: 6, tay: [21, 20], chan: [24, 24] },
     ve: (d, k, m, tl) => xepLop(k, tl, chi(k.hangT, k.goiT, k.coChanT, 8.5, mauQuan(d)) + chi(k.hangP, k.goiP, k.coChanP, 8.5, mauQuan(d)) + tron(k.coChanT, 4.2, '#1f2937') + tron(k.coChanP, 4.2, '#1f2937'),
       chi(k.vaiT, k.khuyuT, k.coTayT, 7.5, d.ao) + tron(k.coTayT, 3.8, mauDa(d)), chi(k.vaiP, k.khuyuP, k.coTayP, 7.5, d.ao) + tron(k.coTayP, 3.8, mauDa(d)),
-      `<rect x="${f(k.co[0] - 3.5)}" y="${f(k.co[1] - 4)}" width="7" height="9" fill="${mauDa(d)}"/>` + thanMem(d, k, 2, 8, 7), doThan(d, k, tl, 0.8) + doCam(d, k, m.tay, 0.8), dau(d, k, m, tl, { mat: 'to' })) },
+      `<rect x="${f(k.co[0] - 3.5)}" y="${f(k.co[1] - 4)}" width="7" height="9" fill="${mauDa(d)}"/>` + thanMem(d, k, 2, 8, 7), doThan(d, k, tl, 0.8, m.lac) + doCam(d, k, m.tay, 0.8), dau(d, k, m, tl, { mat: 'to' })) },
   que: { ten: 'Người que', mo: 'tay chân là nét, vẫn giữ tóc, màu áo và phụ kiện', tiLe: { dauR: 15, vaiY: 54, hongY: 100, vaiRong: 3, hongRong: 2, coDai: 2, tay: [20, 19], chan: [25, 25] },
     ve: (d, k, m, tl) => { const [tocSau, dauTruoc] = tachDau(dau(d, k, m, tl, { mat: 'nho', ma: false, net: 2.6 })); return tocSau + chi(k.hangT, k.goiT, k.coChanT, 4, 'var(--net)', false) + chi(k.hangP, k.goiP, k.coChanP, 4, 'var(--net)', false)
       + chi(k.than, k.than, k.hong, 9, d.ao) + (d.pk === 'cavat' ? chi(k.than, k.than, [k.than[0], k.than[1] + 16], 2.5, '#DC2626', false) : '') + (d.pk === 'tapde' ? chi([k.than[0], k.than[1] + 14], k.hong, k.hong, 9, '#fff', false) : '')
-      + (d.phuc && d.phuc !== 'thuong' ? doThan({ ...d, pk: undefined }, k, tl, 0.6) : doCo(d, k, tl)) + chi(k.vaiT, k.khuyuT, k.coTayT, 4, 'var(--net)', false) + chi(k.vaiP, k.khuyuP, k.coTayP, 4, 'var(--net)', false) + doCam(d, k, m.tay, 0.7) + dauTruoc; } },
+      + (d.phuc && d.phuc !== 'thuong' ? doThan({ ...d, pk: undefined }, k, tl, 0.6, m.lac) : doCo(d, k, tl)) + chi(k.vaiT, k.khuyuT, k.coTayT, 4, 'var(--net)', false) + chi(k.vaiP, k.khuyuP, k.coTayP, 4, 'var(--net)', false) + doCam(d, k, m.tay, 0.7) + dauTruoc; } },
   giay: { ten: 'Cắt giấy dán', mo: 'mảng phẳng không viền, mỗi mảng có bóng giấy', khongVien: true, tiLe: { dauR: 24, vaiY: 76, hongY: 114, vaiRong: 18, hongRong: 9, coDai: 8, tay: [17, 16], chan: [18, 18] },
     ve: (d, k, m, tl) => { const bg = (s: string) => `<g transform="translate(1.4 1.8)" opacity=".2">${s.replace(/fill="[^"]*"/g, 'fill="#000"').replace(/stroke:[^";]*/g, 'stroke:#000')}</g>${s}`;
       const thanVe = `<path d="M${f(k.vaiT[0] - 4)} ${f(k.vaiT[1] - 5)} L${f(k.vaiP[0] + 4)} ${f(k.vaiP[1] - 5)} L${f(k.hangP[0] + 12)} ${f(k.hong[1] + 6)} L${f(k.hangT[0] - 12)} ${f(k.hong[1] + 6)}Z" fill="${d.ao}"/>`;
       return xepLop(k, tl, bg(chi(k.hangT, k.goiT, k.coChanT, 10, mauQuan(d), false) + chi(k.hangP, k.goiP, k.coChanP, 10, mauQuan(d), false)),
         bg(chi(k.vaiT, k.khuyuT, k.coTayT, 9, d.ao, false) + tron(k.coTayT, 4.6, mauDa(d))), bg(chi(k.vaiP, k.khuyuP, k.coTayP, 9, d.ao, false) + tron(k.coTayP, 4.6, mauDa(d))),
-        bg(thanVe), doThan(d, k, tl) + doCam(d, k, m.tay), `<g transform="translate(1.4 1.8)" opacity=".2">${tron(k.dau, tl.dauR, '#000')}</g>` + dau(d, k, m, tl, { net: 2.4 })); } },
+        bg(thanVe), doThan(d, k, tl, 1, m.lac) + doCam(d, k, m.tay), `<g transform="translate(1.4 1.8)" opacity=".2">${tron(k.dau, tl.dauR, '#000')}</g>` + dau(d, k, m, tl, { net: 2.4 })); } },
   phang: { ten: 'Phẳng tối giản', mo: 'khối màu gọn, không viền, mặt chỉ còn mắt', khongVien: true, tiLe: { dauR: 20, vaiY: 63, hongY: 108, vaiRong: 14, hongRong: 7, coDai: 4, tay: [20, 19], chan: [21, 21] },
     ve: (d, k, m, tl) => xepLop(k, tl, chi(k.hangT, k.goiT, k.coChanT, 8, mauQuan(d), false) + chi(k.hangP, k.goiP, k.coChanP, 8, mauQuan(d), false),
       chi(k.vaiT, k.khuyuT, k.coTayT, 7, d.ao, false) + tron(k.coTayT, 3.2, mauDa(d)), chi(k.vaiP, k.khuyuP, k.coTayP, 7, d.ao, false) + tron(k.coTayP, 3.2, mauDa(d)),
-      `<path class="tay" data-d="${f(tl.vaiRong * 2 + 7)}" d="M${P([k.than[0], k.than[1] + 4])} L${P([k.hong[0], k.hong[1] - 2])}" style="stroke:${d.ao}"/>`, doThan(d, k, tl, 0.8) + doCam(d, k, m.tay, 0.8), dau(d, k, m, tl, { mat: 'nho', ma: false, mieng: false, net: 2.2 })) },
+      `<path class="tay" data-d="${f(tl.vaiRong * 2 + 7)}" d="M${P([k.than[0], k.than[1] + 4])} L${P([k.hong[0], k.hong[1] - 2])}" style="stroke:${d.ao}"/>`, doThan(d, k, tl, 0.8, m.lac) + doCam(d, k, m.tay, 0.8), dau(d, k, m, tl, { mat: 'nho', ma: false, mieng: false, net: 2.2 })) },
 };
 
 // ---- 15 kiểu vẽ ghép: mỗi kiểu chọn dáng thân, độ dày tay chân, kiểu đầu và một bộ lọc màu. Vẫn giữ tóc, màu áo, phụ kiện, đồ đeo cổ. ----
@@ -106,7 +109,7 @@ function taoKieu(c: CauHinh): KieuNV {
     const ch = c.chan ?? c.chi, giay = c.giay ? tron(k.coChanT, c.giay, '#1f2937') + tron(k.coChanP, c.giay, '#1f2937') : '';
     const s = xepLop(k, tl, chi(k.hangT, k.goiT, k.coChanT, ch, mauQuan(d), v) + chi(k.hangP, k.goiP, k.coChanP, ch, mauQuan(d), v) + giay,
       chi(k.vaiT, k.khuyuT, k.coTayT, c.chi, d.ao, v) + tron(k.coTayT, c.tayR, c.gang ?? mauDa(d)), chi(k.vaiP, k.khuyuP, k.coTayP, c.chi, d.ao, v) + tron(k.coTayP, c.tayR, c.gang ?? mauDa(d)),
-      THAN[c.than](d, k, tl, v), doThan(d, k, tl, c.co ?? 1) + doCam(d, k, m.tay, c.co ?? 1), dau(d, k, m, tl, c.dau));
+      THAN[c.than](d, k, tl, v), doThan(d, k, tl, c.co ?? 1, m.lac) + doCam(d, k, m.tay, c.co ?? 1), dau(d, k, m, tl, c.dau));
     return c.loc ? c.loc(s, d, k, tl) : s;
   } };
 }

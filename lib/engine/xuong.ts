@@ -35,6 +35,8 @@ export const DONG_TAC: Record<string, (n: TuThe, t: number) => TuThe> = {
   nga: (n, t) => { const k = Math.min(1, t / 0.55), e = k * k; return { ...n, nghieng: 84 * e, vaiT: n.vaiT - 120 * e, vaiP: n.vaiP + 120 * e, hangT: -14 * e, hangP: 14 * e }; },
   nhay: (n, t) => { const s = abs(sin(t * 6)), d = 1 - s; return { ...n, dy: -s * 15, vaiT: n.vaiT - 118 * s, vaiP: n.vaiP + 118 * s, hangT: -12 * d, goiT: 24 * d, hangP: 12 * d, goiP: -24 * d }; },
   vay: (n, t) => ({ ...n, vaiP: 150, khuyuP: 18 + sin(t * 11) * 28, dy: sin(t * 3) * 0.6 }),
+  // Cưỡi ngựa: ngồi dạng chân hai bên lưng ngựa, tay cầm cương phía trước, người nhún theo nhịp phi. Con ngựa do lớp ghép vẽ thêm.
+  cuoi: (n, t) => { const s = sin(t * 9); return { ...n, than: 6 + s * 2, dau: -s * 1.5, vaiT: 40, khuyuT: 70, vaiP: 52, khuyuP: 62, hangT: -62, goiT: 74, hangP: -48, goiP: 66, dy: abs(s) * -1.4 }; },
 };
 const rad = (d: number) => d * Math.PI / 180, huong = (d: number, l: number): Diem => [sin(rad(d)) * l, Math.cos(rad(d)) * l], cong = (a: Diem, b: Diem): Diem => [a[0] + b[0], a[1] + b[1]];
 /** Tính vị trí 14 khớp (và hai ổ háng) từ tư thế. Chân thấp nhất luôn chạm đất; nhảy và ngả người do lớp vẽ áp sau. */
@@ -63,13 +65,17 @@ export function khauHinh(cau: string, tiLe: number, mo?: number): KhauHinh {
 export const chopMat = (t: number, hat: number) => (t + hat * 1.37) % 3.3 < 0.12;
 
 export interface VaiDien { x: number; mat: string; tay: string; vao?: string; dt?: string }
-export interface KetQuaDien { tuThe: TuThe; mat: string; mieng: KhauHinh; nham: boolean; x: number }
+/** lac: góc đung đưa của tóc và vạt váy. ngua: giây của nhịp ngựa phi khi động tác là cưỡi ngựa (không có thì không vẽ ngựa). */
+export interface KetQuaDien { tuThe: TuThe; mat: string; mieng: KhauHinh; nham: boolean; x: number; lac: number; ngua?: number }
+/** Biên độ đung đưa (độ) theo động tác: chạy, nhảy, cưỡi ngựa lắc mạnh; đứng thở chỉ khẽ lay. */
+const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9] };
 /** Diễn xuất của một vai tại giây lt của cảnh. lt = null là tư thế tĩnh lúc dựng. Đi vào xong tự trộn sang động tác chính trong 0,2 giây. */
 export function dienXuat(n: VaiDien, lt: number | null, o: { noi?: { cau: string; tiLe: number; mo?: number } | null; hat?: number } = {}): KetQuaDien {
   const nen: TuThe = { ...DUNG, ...(TAY[n.tay] ?? {}) };
-  if (lt === null) return { tuThe: nen, mat: n.mat, mieng: 'nghi', nham: false, x: n.x };
-  const chinh = (DONG_TAC[n.dt ?? (o.noi ? 'noi' : 'tho')] ?? DONG_TAC.tho)(nen, lt), vao = n.vao ?? 'san';
+  if (lt === null) return n.dt === 'cuoi' ? { tuThe: DONG_TAC.cuoi(nen, 0), mat: n.mat, mieng: 'nghi', nham: false, x: n.x, lac: 0, ngua: 0 } : { tuThe: nen, mat: n.mat, mieng: 'nghi', nham: false, x: n.x, lac: 0 };
+  const ma = n.dt ?? (o.noi ? 'noi' : 'tho'), chinh = (DONG_TAC[ma] ?? DONG_TAC.tho)(nen, lt), vao = n.vao ?? 'san';
+  const [bien, nhip] = LAC[ma] ?? LAC.tho, lac = bien * sin(lt * nhip - 0.6 + (o.hat ?? 0)); // tóc trễ nhịp so với thân một chút
   let tuThe = chinh, x = n.x;
   if (vao !== 'san' && lt < 1.1) { const tu = vao === 'trai' ? -0.15 : 1.15; x = lt < 0.9 ? tu + (n.x - tu) * (lt / 0.9) : n.x; tuThe = tron(DONG_TAC.di(nen, lt), chinh, (lt - 0.9) / 0.2); }
-  return { tuThe, mat: n.mat, mieng: o.noi ? khauHinh(o.noi.cau, o.noi.tiLe, o.noi.mo) : 'nghi', nham: chopMat(lt, o.hat ?? 0), x };
+  return { tuThe, mat: n.mat, mieng: o.noi ? khauHinh(o.noi.cau, o.noi.tiLe, o.noi.mo) : 'nghi', nham: chopMat(lt, o.hat ?? 0), x, lac: vao !== 'san' && lt < 0.9 ? LAC.di[0] * sin(lt * LAC.di[1]) : lac, ...(ma === 'cuoi' ? { ngua: lt } : {}) };
 }

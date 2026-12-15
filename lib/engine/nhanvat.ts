@@ -10,14 +10,40 @@ export const kieuTheoMa = (ma?: string): KieuNV => KIEU_NV[ma ?? 'chibi'] ?? KIE
 export const tiLeCua = (kieu: KieuNV, d: TDienVien): TiLe => ({ ...kieu.tiLe, vaiRong: kieu.tiLe.vaiRong * (d.dang ?? 1), hongRong: kieu.tiLe.hongRong * (d.dang ?? 1) });
 /** Nét của nhân vật theo kiểu vẽ: anime dày hơn, cắt giấy và phẳng bỏ viền. */
 export const netNhanVat = (kv: KieuVe, kieu: KieuNV): KieuVe => ({ ...kv, day: kv.day * (kieu.heSoNet ?? 1), khongVien: kieu.khongVien });
+/**
+ * Con ngựa vẽ trong ô nhân vật 100 x 160, mặt hướng sang phải, móng chạm đất ở DAT. t = giây của nhịp phi (bốn chân lệch pha).
+ * Trả hình và độ cao lưng ngựa để đặt người cưỡi lên.
+ */
+export function veNgua(t: number): { ve: string; lung: number } {
+  const s = (p: number) => Math.sin(t * 9 + p), nhun = Math.abs(s(0)) * 1.8, y = (v: number) => (v - nhun).toFixed(1), than = 'fill="#9A6332"', bom = 'fill="#3E2A14"';
+  // Mỗi chân hai đoạn (đùi, ống) lệch pha nhau, gập ở gối khi nhấc lên; móng chạm đất ở DAT.
+  const chan = (x: number, p: number, mau: string) => { const g = s(p) * 28, r = (g * Math.PI) / 180, gx = x + Math.sin(r) * 21, gy = 112 + Math.cos(r) * 21, k = Math.max(0, -s(p)) * 55 * Math.PI / 180;
+    const mx = gx + Math.sin(r - k) * 19, my = Math.min(DAT - 1, gy + Math.cos(r - k) * 19);
+    return `<path d="M${x} ${y(104)} L${gx.toFixed(1)} ${(gy - nhun).toFixed(1)} L${mx.toFixed(1)} ${(my - nhun).toFixed(1)}" fill="none" style="stroke:${mau};stroke-width:8px;stroke-linecap:round;stroke-linejoin:round"/><rect class="ko" x="${(mx - 4.5).toFixed(1)}" y="${(my - nhun - 1).toFixed(1)}" width="9" height="4" rx="1.5" fill="#2B1B12"/>`; };
+  const ve = chan(14, 2.4, '#7A4A22') + chan(80, 0.8, '#7A4A22')
+    + `<path d="M-6 ${y(88)} Q-22 ${y(104)} -14 ${y(130)} Q-4 ${y(108)} 4 ${y(94)}Z" ${bom}/>` // đuôi
+    + `<ellipse cx="46" cy="${y(94)}" rx="48" ry="21" ${than}/>`
+    + `<path d="M76 ${y(86)} L98 ${y(46)} L114 ${y(52)} L96 ${y(98)}Z" ${than}/>` // cổ
+    + `<path d="M96 ${y(42)} Q118 ${y(36)} 130 ${y(58)} Q126 ${y(68)} 116 ${y(66)} L102 ${y(60)}Z" ${than}/>` // đầu
+    + `<path d="M98 ${y(42)} L102 ${y(28)} L107 ${y(41)}Z" ${than}/><circle class="ko" cx="111" cy="${y(48)}" r="2.2" fill="#1b2433"/><circle class="ko" cx="126" cy="${y(60)}" r="1.4" fill="#2B1B12"/>`
+    + `<path d="M96 ${y(42)} Q84 ${y(58)} 74 ${y(86)} L82 ${y(88)} Q90 ${y(62)} 103 ${y(46)}Z" ${bom}/>` // bờm
+    + `<path d="M30 ${y(74)} Q46 ${y(68)} 62 ${y(74)} L60 ${y(88)} L32 ${y(88)}Z" fill="#B23A2E"/>` // yên
+    + chan(24, 5.5, '#9A6332') + chan(90, 4, '#9A6332');
+  return { ve, lung: 76 - nhun };
+}
 export interface TuyChonHinh { h?: number; tay?: string; cam?: string; hienKhop?: boolean }
 export function hinhNhanVat(d: TDienVien, maKieu: string | undefined, dx: KetQuaDien, o: TuyChonHinh = {}): { ve: string; khop: Khop } {
   const kieu = kieuTheoMa(maKieu), tl = tiLeCua(kieu, d), k = tinhKhop(dx.tuThe, tl), t = dx.tuThe;
-  let s = kieu.ve(d, k, { mat: dx.mat, mieng: dx.mieng, nham: dx.nham, dau: t.dau, tay: o.tay ?? 'buong' }, tl);
+  let s = kieu.ve(d, k, { mat: dx.mat, mieng: dx.mieng, nham: dx.nham, dau: t.dau, tay: o.tay ?? 'buong', lac: dx.lac }, tl);
   if (o.cam && KHO.doVat[o.cam]) s += `<g transform="translate(${k.coTayP[0].toFixed(1)} ${k.coTayP[1].toFixed(1)}) scale(.46) translate(-30 -36)">${KHO.doVat[o.cam].ve}</g>`;
   if (o.hienKhop) s += Object.entries(k).filter(([ten]) => !ten.startsWith('hang')).map(([, p]) => `<circle class="ko" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="#22D3EE"/>`).join('');
   const lat = (o.h ?? 1) * (Math.abs(t.xoay) < 0.08 ? 0.08 : t.xoay), cao = Math.max(0.35, 1 + t.dy / 40);
   const b = bong(k).replace(/rx="([\d.]+)" ry="([\d.]+)"/, (_, a, c) => `rx="${(a * cao).toFixed(1)}" ry="${(c * cao).toFixed(1)}"`);
+  if (dx.ngua !== undefined) { // cưỡi ngựa: hông người đặt lên yên, ngựa và người lật cùng chiều
+    // Người thu nhỏ 0,72 quanh hông rồi đặt hông lên yên, để tỉ lệ người và ngựa trông hợp lý ở mọi kiểu vẽ.
+    const ng = veNgua(dx.ngua), so = 0.78, nguoi = 0.72;
+    return { ve: `<ellipse class="ko" cx="50" cy="153" rx="52" ry="5" fill="rgba(0,0,0,.16)"/><g transform="translate(50 ${DAT}) scale(${((o.h ?? 1) * so).toFixed(3)} ${so}) translate(-50 -${DAT})">${ng.ve}<g transform="translate(44 ${(ng.lung + 4).toFixed(1)}) scale(${nguoi}) translate(${(-k.hong[0]).toFixed(1)} ${(-k.hong[1]).toFixed(1)})">${s}</g></g>`, khop: k };
+  }
   return { ve: `${b}<g transform="translate(50 ${DAT}) rotate(${t.nghieng.toFixed(1)}) translate(${t.dx.toFixed(1)} ${t.dy.toFixed(1)}) scale(${lat.toFixed(3)} 1) translate(-50 -${DAT})">${s}</g>`, khop: k };
 }
 /** Hình tĩnh hoặc động của một vai, dùng chung cho khung dựng, hình thu nhỏ và màn Diễn viên. */
