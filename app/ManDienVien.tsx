@@ -75,22 +75,25 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
   const chayViec = async (ten: string, f: () => Promise<void>) => { if (viec) return; datViec(ten); try { await f(); } catch (e) { baoLoi((e as Error).message); noi({ loi: true, chu: 'Tôi chưa làm xong việc này: ' + (e as Error).message }); } datViec(''); };
   const theoLo = async <T,>(ds: T[], f: (x: T, k: number) => Promise<void>) => { let k = 0; await Promise.all(Array.from({ length: Math.min(3, ds.length) }, async () => { while (k < ds.length) { const m = k++; await f(ds[m], m); } })); };
 
-  const taoTuAnh = (tep: File[]) => chayViec(`Đang tạo ${tep.length} vai từ ảnh`, async () => {
+  const [loNhom, datLoNhom] = useState(''), [loYKien, datLoYKien] = useState('');
+  /** Tạo vai từ nhiều ảnh hoặc cả một thư mục: mỗi ảnh một vai, gắn tên nhóm chung, ý kiến của bạn đi kèm từng lần vẽ lại. */
+  const taoTuAnh = (tatCa: File[]) => { const tep = tatCa.filter(f => /\.(png|jpe?g|webp)$/i.test(f.name)).slice(0, Math.max(0, 30 - phim.dienVien.length)); if (!tep.length) { baoLoi(tatCa.length ? 'Đoàn đã đủ 30 người hoặc thư mục không có ảnh PNG, JPEG, WEBP' : 'Chưa chọn ảnh'); return; } return chayViec(`Đang tạo ${tep.length} vai từ ảnh`, async () => {
     const t0 = Date.now(), kq: string[] = [], canhBao: string[] = [], ghiChu: string[] = [], loi: string[] = []; let xong = 0;
-    await theoLo(tep.slice(0, 12), async f => {
+    await theoLo(tep, async f => {
       try {
         if (layPhim().dienVien.length >= 30) throw new Error('đoàn đã đủ 30 người');
-        const anh = await thuNho(f), r = await goiApi({ che: 'tao', anh, doan: layPhim().dienVien }), id = maMoi(r.dienVien.id);
-        if (!sua([{ op: 'chen', duong: 'dienVien', giaTri: { ...r.dienVien, id } }])) throw new Error('hồ sơ không hợp lệ');
+        const goiY = f.name.replace(/\.[a-z]+$/i, '').replace(/[-_]+/g, ' ').trim(), moTa = [loYKien.trim() && `Ý kiến của người dùng khi vẽ lại: ${loYKien.trim()}`, /\p{L}{2}/u.test(goiY) && !/^(img|dsc|image|photo|anh)\s*\d/i.test(goiY) ? `Tên gợi ý theo tệp: ${goiY}` : ''].filter(Boolean).join('\n');
+        const anh = await thuNho(f), r = await goiApi({ che: 'tao', anh, doan: layPhim().dienVien, ...(moTa ? { moTa } : {}) }), id = maMoi(r.dienVien.id);
+        if (!sua([{ op: 'chen', duong: 'dienVien', giaTri: { ...r.dienVien, id, ...(loNhom.trim() ? { nhom: loNhom.trim().slice(0, 40) } : {}) } }])) throw new Error('hồ sơ không hợp lệ');
         const ten = () => layPhim().dienVien[viTri(id)]?.ten ?? id; let c = { diem: -1, lan: 0, canhBao: '' };
         try { c = await chamVaSua(id, anh); } catch (e) { loi.push(`${ten()}: đã tạo nhưng chưa chấm được (${(e as Error).message})`); }
         kq.push(c.diem < 0 ? `${ten()}: chưa chấm` : `${ten()}: ${so(c.diem)} điểm${c.lan ? `, đã sửa ${c.lan} lần` : ''}`); if (r.canhBao || c.canhBao) canhBao.push(`${ten()}: ${r.canhBao || c.canhBao}`); if (r.ghiChu) ghiChu.push(`${ten()}: ${r.ghiChu}`);
       } catch (e) { loi.push(`${f.name}: ${(e as Error).message}`); }
-      datViec(`Đang tạo vai từ ảnh, xong ${++xong}/${Math.min(12, tep.length)}`);
+      datViec(`Đang tạo vai từ ảnh, xong ${++xong}/${tep.length}`);
     });
     if (kq.length) datChon(layPhim().dienVien.length - 1);
-    noi({ chu: kq.length ? `Tôi đã tạo ${kq.length} diễn viên từ ${Math.min(12, tep.length)} ảnh, chỉ rút nét rồi vẽ lại bằng code.` : 'Tôi chưa tạo được diễn viên nào từ các ảnh này.', buoc: [...kq, ...canhBao.map(x => 'Lưu ý bản quyền. ' + x), ...ghiChu.map(x => 'Ghi chú. ' + x), ...loi.map(x => 'Lỗi. ' + x)], ghi: `AI nhìn ảnh · ${so((Date.now() - t0) / 1000)} giây` });
-  });
+    noi({ chu: kq.length ? `Tôi đã tạo ${kq.length} diễn viên từ ${tep.length} ảnh${loNhom.trim() ? ` vào nhóm ${loNhom.trim()}` : ''}, chỉ rút nét rồi vẽ lại bằng code.` : 'Tôi chưa tạo được diễn viên nào từ các ảnh này.', buoc: [...kq, ...canhBao.map(x => 'Lưu ý bản quyền. ' + x), ...ghiChu.map(x => 'Ghi chú. ' + x), ...loi.map(x => 'Lỗi. ' + x)], ghi: `AI nhìn ảnh · ${so((Date.now() - t0) / 1000)} giây` });
+  }); };
   const chamNhieu = (ids: string[]) => chayViec(`Đang chấm ${ids.length} diễn viên`, async () => {
     const t0 = Date.now(), kq: string[] = [];
     await theoLo(ids, async id => { const c = await chamVaSua(id); kq.push(`${layPhim().dienVien[viTri(id)]?.ten}: ${so(c.diem)} điểm${c.lan ? `, đã sửa ${c.lan} lần` : ''}`); });
@@ -111,8 +114,10 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
       <div className="hang" style={{ flexWrap: 'wrap' }}>
         <button className="nut nho" disabled={phim.dienVien.length >= 30} onClick={() => them()}>+ Vai trắng</button>
         <label className={'nut nho' + (viec ? ' tat' : '')} title="Thả một hoặc nhiều ảnh, mỗi ảnh ra một diễn viên">Tạo từ ảnh<input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden disabled={!!viec} onChange={e => { const f = [...(e.target.files ?? [])]; e.target.value = ''; if (f.length) taoTuAnh(f); }} /></label>
+        <label className={'nut nho' + (viec ? ' tat' : '')} title="Chọn cả một thư mục ảnh, mỗi ảnh ra một diễn viên (tối đa đủ 30 người)">Tạo từ thư mục<input type="file" multiple hidden disabled={!!viec} {...{ webkitdirectory: '', directory: '' }} onChange={e => { const f = [...(e.target.files ?? [])]; e.target.value = ''; if (f.length) taoTuAnh(f); }} /></label>
         <button className="nut nho" disabled={!!viec} onClick={() => chamNhieu(phim.dienVien.map(x => x.id))}>Chấm cả đoàn</button>
       </div>
+      <div className="lotao"><input placeholder="Tên nhóm cho lô ảnh (ví dụ: Nhân viên quán)" value={loNhom} onChange={e => datLoNhom(e.target.value)} maxLength={40} /><input placeholder="Ý kiến khi vẽ lại (ví dụ: giữ màu áo, vẽ trẻ hơn)" value={loYKien} onChange={e => datLoYKien(e.target.value)} maxLength={300} /></div>
       {khoMau.length > 0 && <select value="" onChange={e => { const m = khoMau.find(x => x.id === e.target.value); if (m) them(m); }}><option value="">+ Lấy từ kho mẫu</option>{khoMau.map(m => <option key={m.id} value={m.id}>{m.ten} · {m.vai}</option>)}</select>}
       <p className="mo nhoti">Tạo từ mô tả hoặc lập cả đoàn từ kịch bản: nói với agent ở cột bên phải.</p>
       {viec && <p className="nhoti"><span className="cho" />{viec}…</p>}

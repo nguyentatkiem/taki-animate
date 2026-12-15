@@ -197,3 +197,5 @@ select.nho{font-size:12px;padding:2px 4px}
 .dk{flex-wrap:wrap;row-gap:4px}.dk>span.hang{flex-wrap:wrap;justify-content:flex-end;gap:4px}.dk .nut.nho{white-space:nowrap;flex:none}
 .dk select.nho{width:auto;flex:none;min-width:0}
 .nolucai .hang{gap:8px;align-items:center}.nolucai input{flex:1}.nolucai b{width:58px;font-size:12px}
+.lotao{display:flex;flex-direction:column;gap:4px;margin:6px 0}.lotao input{font-size:12px}
+.noiluu{display:flex;flex-direction:column;gap:6px}.noiluu .hang{gap:8px;align-items:center;flex-wrap:wrap}.noiluu input{flex:1;min-width:220px;font-size:12px}

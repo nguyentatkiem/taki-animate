@@ -37,11 +37,14 @@ function TheViec({ v }: { v: Viec }) {
 }
 
 export default function ManXuat({ phim, nhan, moXuat, noi, baoLoi }: { phim: TPhim; nhan: (p: TPhim) => void; moXuat: () => void; noi: (t: Tin) => void; baoLoi: (s: string) => void }) {
+  const [noi2, datNoi2] = useState<{ goc: string; chep: string; trongGB: number | null; trongGocGB: number | null } | null>(null), [oNoi, datONoi] = useState('');
+  const napNoi = () => fetch('/api/xuat?noiLuu=1').then(r => r.json()).then(d => { datNoi2(d); datONoi(d.chep); }).catch(() => {});
+  const goi = async (viec: string, than: object) => { const r = await fetch(`/api/xuat?viec=${viec}`, { method: 'POST', body: JSON.stringify(than) }), d = await r.json().catch(() => ({})); if (!r.ok) { baoLoi((d.loi ?? ['Lỗi']).join('; ')); return null; } return d; };
   const [ds, datDs] = useState<Viec[]>([]), [tep, datTep] = useState<Tep[]>([]), [ngon, datNgon] = useState('en'), [dich, datDich] = useState(false);
   useEffect(() => {
     fetch('/api/day-chuyen').then(r => r.json()).then(d => datDs((d.ds ?? []).filter((v: Viec) => v.tt === 'xong' && v.kq.mp4))).catch(() => {});
-    fetch('/api/xuat').then(r => r.json()).then(d => datTep(d.ds ?? [])).catch(() => {});
-  }, []);
+    fetch('/api/xuat').then(r => r.json()).then(d => datTep(d.ds ?? [])).catch(() => {}); napNoi();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const dichPhim = async () => { if (dich) return; datDich(true); noi({ toi: true, chu: `Dịch phim "${phim.ten}" sang ${TEN_NGON[ngon]}` });
     try { const r = await fetch('/api/dich', { method: 'POST', body: JSON.stringify({ phim, ngon }) }), d = await r.json();
       if (!r.ok) baoLoi((d.loi ?? ['Dịch lỗi']).join('; ')); else { const k = kiemPhim(d.phim); if (k.ok) { nhan(k.phim); noi({ chu: `Đã dịch ${d.soDong} dòng sang ${TEN_NGON[ngon]}. Tiếng cũ đã bỏ: vào Phòng thu bấm Lồng tiếng để đọc bằng giọng ${TEN_NGON[ngon].toLowerCase()}, rồi Xuất MP4. Hoàn tác bằng Ctrl Z nếu muốn quay lại bản gốc.` }); } }
@@ -57,9 +60,14 @@ export default function ManXuat({ phim, nhan, moXuat, noi, baoLoi }: { phim: TPh
       </div>
       <p className="mo nhoti">Phần mềm không đăng lên đâu cả. Bạn tải video và chép gói đăng bài rồi tự đăng.</p>
     </div>
+    {noi2 && <div className="khung noiluu">
+      <div className="hang"><b>Nơi lưu</b><span className="mo">Bản xuất gốc ở {noi2.goc}{noi2.trongGocGB != null ? ` · ổ còn trống ${String(noi2.trongGocGB).replace('.', ',')} GB` : ''}</span><button className="nut nho" onClick={() => goi('moThuMuc', { goc: true })}>Mở thư mục xuất</button></div>
+      <div className="hang"><span className="mo">Chép bản xong ra</span><input value={oNoi} onChange={e => datONoi(e.target.value)} placeholder="~/Movies/TAKI Animate" /><button className="nut nho" disabled={oNoi === noi2.chep} onClick={async () => { const d = await goi('datNoiLuu', { duong: oNoi }); if (d) { datNoi2(d); datONoi(d.chep); } }}>Lưu chỗ này</button><button className="nut nho" onClick={() => goi('moThuMuc', {})}>Mở</button>{noi2.trongGB != null && <small className="mo">còn trống {String(noi2.trongGB).replace('.', ',')} GB</small>}</div>
+      {noi2.trongGocGB != null && noi2.trongGocGB < 5 && <p className="loi nhoti">Ổ chứa bản xuất còn dưới 5 GB, xuất phim dài có thể hỏng giữa chừng.</p>}
+    </div>}
     <h4>Phim dây chuyền đã xong <span className="tem">{ds.length}</span></h4>
     <div className="dsxuat">{ds.length ? ds.map(v => <TheViec key={v.id} v={v} />) : <p className="mo">Chưa có phim nào chạy xong dây chuyền.</p>}</div>
     <h4>Tệp MP4 khác đã xuất</h4>
-    <div className="dstep">{tep.filter(t => !viecTep.has(t.tep)).map(t => <div key={t.tep}><span>{t.tep}</span><small className="mo">{t.mb} MB · {new Date(t.luc).toLocaleString('vi-VN')}</small><a className="nut nho" href={`/api/xuat?tep=${t.tep}&tai=1`}>Tải</a></div>)}</div>
+    <div className="dstep">{tep.filter(t => !viecTep.has(t.tep)).map(t => <div key={t.tep}><span>{t.tep}</span><small className="mo">{t.mb} MB · {new Date(t.luc).toLocaleString('vi-VN')}</small><a className="nut nho" href={`/api/xuat?tep=${t.tep}&tai=1`}>Tải</a><button className="nut nho" title={`Chép vào ${noi2?.chep ?? ''}`} onClick={async () => { const d = await goi('chep', { tep: t.tep }); if (d) noi({ chu: `Đã chép ${t.tep} vào ${d.duong}.` }); }}>Chép ra thư mục</button></div>)}</div>
   </section>;
 }
