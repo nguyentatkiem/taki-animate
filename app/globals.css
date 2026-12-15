@@ -133,7 +133,7 @@ h3{font-size:12.5px;margin:0 0 8px;display:flex;align-items:center;gap:6px}h4{fo
 .tepphim .menu>*:hover{background:#FFF7ED}.tepphim .menu small{display:block;font-weight:500;color:var(--mo);font-size:10.5px}
 .congcu{display:flex;align-items:center;gap:8px;padding:4px 14px 8px;flex-wrap:wrap}
 .congcu .ten{flex:1;min-width:150px;font-weight:800;font-size:13px;border-color:transparent}.congcu .ten:hover,.congcu .ten:focus{border-color:var(--vien)}
-.mkb,.mkho,.mnao,.mxuat,.mkenh,.mtuyen{grid-row:2 / 4;min-height:0;overflow:auto;padding:12px}
+.mkb,.mkho,.mnao,.mxuat,.mkenh,.mtuyen,.mmotcham{grid-row:2 / 4;min-height:0;overflow:auto;padding:12px}
 .khung.cot{background:#fff;border:1px solid var(--vien);border-radius:10px;padding:12px;min-width:0;overflow:auto}
 .khung.cot h4,.mxuat>h4{margin:0 0 8px;font-size:13px;display:flex;gap:6px;align-items:center}
 /* Kịch bản */
@@ -257,3 +257,25 @@ ol.nac li.xong{color:var(--mo)}ol.nac li.xong b::after{content:' (đã làm)';fo
 .tuyenct .khung>*{max-width:none}.luoinv{width:100%}
 .tuyenct .khung,.mtuyen .dskenh .khung{display:flex;flex-direction:column;place-items:stretch;gap:6px}
 .tuyenct .thenv canvas{max-width:none;max-height:none;cursor:default;width:84px;height:110px}
+
+/* Màn Phim 1 chạm */
+.mmotcham{display:flex;flex-direction:column;gap:12px;text-align:left}
+.luong{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.buocl{border:2px solid var(--vien);border-radius:10px;padding:8px 10px;background:#fff;display:flex;align-items:center;gap:8px}
+.buocl b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E2E8F0;color:var(--chu);font-size:12px;flex:none}
+.buocl span{font-weight:600}.buocl small{margin-left:auto;color:var(--mo);font-size:11px}
+.buocl.b-xong{border-color:#16A34A}.buocl.b-xong b{background:#16A34A;color:#fff}
+.buocl.b-dang{border-color:var(--cam);background:#FFF7ED}.buocl.b-dang b{background:var(--cam);color:#fff}
+.buocl.b-dung{border-color:#CA8A04;background:#FEFCE8}.buocl.b-dung b{background:#CA8A04;color:#fff}
+.buocl.b-loi{border-color:#DC2626;background:#FEF2F2}.buocl.b-loi b{background:#DC2626;color:#fff}
+.motcham-than{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+.mmotcham .khung{display:flex;flex-direction:column;place-items:stretch;gap:8px;background:#fff;padding:12px;text-align:left}
+.chatmc{min-height:420px}.dongchat{flex:1;min-height:300px;max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.tinmc{white-space:pre-wrap;border-radius:10px;padding:8px 10px;max-width:88%;font-size:13px;line-height:1.45}
+.tinmc.ban{align-self:flex-end;background:var(--navy);color:#fff}.tinmc.ai{align-self:flex-start;background:#F1F5F9}
+.nhapmc{gap:8px;align-items:stretch}.nhapmc textarea{flex:1;resize:none}
+.pamc{display:flex;flex-direction:column;gap:10px}
+.thepa{border:2px solid var(--vien);border-radius:12px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:6px}
+.thepa.chon{border-color:var(--cam);background:#FFF7ED}.thepa p{margin:0}.thepa .caumo{font-style:italic;color:var(--navy);font-weight:600}
+.thepa .nut.chinh{align-self:flex-start}
+.tdmc ul.nkmc{margin:0;padding-left:18px;font-size:12px;color:var(--mo);display:flex;flex-direction:column;gap:2px}

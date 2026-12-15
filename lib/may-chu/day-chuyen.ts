@@ -57,14 +57,15 @@ export function layViec(id: string): Viec | undefined {
   try { return JSON.parse(readFileSync(path.join(THU_MUC_DC, id, 'viec.json'), 'utf8')) as Viec; } catch { return undefined; }
 }
 
-export interface YeuCau { deTai?: string; goiY?: string; ma: string; kenh?: string; tuyen?: string; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
+export interface YeuCau { deTai?: string; goiY?: string; ma: string; kenh?: string; tuyen?: string; buoc?: number; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
 export async function themViec(y: YeuCau): Promise<Viec> {
   napHet();
   if (y.kenh && !KENH[y.kenh]) throw new Error('Không có kênh này');
   if (y.kenh) { y = { ...y, ma: KENH[y.kenh].congThuc, kho: y.kho ?? KENH[y.kenh].kho, phim: apKenh(y.phim, y.kenh) }; }
   // Tập của tuyến nhân vật: đoàn diễn viên và từ điển đọc lấy theo tuyến; bỏ trống đề tài thì lấy nấc kế tiếp của kế hoạch tuyến.
   const tu = y.tuyen ? docTuyen(y.tuyen) : null; if (y.tuyen && !tu) throw new Error('Không thấy tuyến nhân vật này');
-  const buoc = tu ? nacKe(tu) : -1;
+  // Nấc của tập: nấc người dùng hay Agent Điều phối chọn (nấc chưa làm), không thì nấc kế tiếp.
+  const buoc = tu ? (y.buoc !== undefined && tu.buoc[y.buoc] && !tu.buoc[y.buoc].tap ? y.buoc : nacKe(tu)) : -1;
   if (tu) { y = { ...y, phim: apTuyen(y.phim, tu), deTai: y.deTai?.trim() || (buoc >= 0 ? tu.buoc[buoc].ten : ''), goiY: y.goiY ?? (buoc >= 0 ? tu.buoc[buoc].muc : undefined) }; }
   if (!CONG_THUC[y.ma]) throw new Error('Không có công thức này');
   const deTai = (y.deTai ?? '').trim().slice(0, 300), id = new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8);
@@ -225,7 +226,7 @@ async function nangCauMo(c: Ctx, tho: TBanTho, goc: TPhim, bang: string, lap?: T
 async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   const goc = (await doc<TPhim>(c.v.id, 'goc.json'))!, sk = (await doc<{ suKien: SuKien[] }>(c.v.id, 'su-kien.json'))?.suKien ?? [], nguon = (await doc<Nguon[]>(c.v.id, 'nguon.json')) ?? [];
   const tu = c.v.tuyen ? docTuyen(c.v.tuyen) : null; if (tu) c.ghi(`Tuyến "${tu.ten}": biên kịch nhận hồ sơ ${tu.nhanVat.length} nhân vật và ${tu.so.length} tập đã phát`);
-  const he = heThongCT(c.v.ma) + themBienKich(sk, nguon, c.v.ma) + (tu ? `\n\n${danTuyen(tu, c.v.buoc)}` : ''), bang = bangSuKien(sk, nguon), cu = gopY ? await doc<KichBan>(c.v.id, 'kich-ban.json') : null;
+  const he = heThongCT(c.v.ma) + themBienKich(sk, nguon, c.v.ma) + (tu ? `\n\n${danTuyen(tu, c.v.buoc)}` : '') + (c.v.goiY && !c.v.tuSan ? `\n\nHƯỚNG ĐÃ CHỌN CHO PHIM NÀY (bám theo): ${c.v.goiY}` : ''), bang = bangSuKien(sk, nguon), cu = gopY ? await doc<KichBan>(c.v.id, 'kich-ban.json') : null;
   const lan: LanViet[] = cu?.lan ?? []; let tot: KichBan | null = null;
   // Mọi góp ý giám khảo đã đưa: đưa lại cho giám khảo để chấm nhất quán giữa các lần, và cho biên kịch để không mắc lại lỗi đã sửa.
   const gopYPhim = cu ? [] : ((await doc<string[]>(c.v.id, 'gop-y-phim.json')) ?? []).map(g => `Giám khảo cả phim: ${g}`);

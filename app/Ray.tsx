@@ -1,7 +1,8 @@
 'use client';
 // Thanh menu trái: mỗi mục là một phòng của xưởng. Số cam ở góc là việc đang chờ bạn.
-export type Man = 'day' | 'kenh' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export type Man = 'motcham' | 'day' | 'kenh' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
 export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
+  { k: 'motcham', ten: 'Phim 1 chạm', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm tới MP4', ve: 'M4 5h16v10H9l-5 4ZM9 9h6M9 12h4' },
   { k: 'day', ten: 'Điều phối AI', mo: 'Chạy cả dây chuyền 10 trạm, duyệt ở điểm dừng', ve: 'M4 12a2 2 0 104 0 2 2 0 10-4 0M16 6a2 2 0 104 0 2 2 0 10-4 0M16 18a2 2 0 104 0 2 2 0 10-4 0M8 11l8-4M8 13l8 4' },
   { k: 'kenh', ten: 'Kênh', mo: 'Template kênh: chọn kênh, đưa đề tài, agent làm phần còn lại', ve: 'M4 6h16v12H4ZM9 10l5 2-5 2ZM8 21h8' },
   { k: 'tuyen', ten: 'Tuyến nhân vật', mo: 'Dàn nhân vật có hồ sơ và trí nhớ qua từng tập, kế hoạch tuyến, sổ tập', ve: 'M7 7a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0M3 19c0-3 2-5 6.5-5M15 10a2 2 0 104 0 2 2 0 10-4 0M13 19c0-2.5 2-4 4-4s4 1.5 4 4M3 4h6M15 4h6' },
