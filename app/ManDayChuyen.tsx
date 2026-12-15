@@ -1,4 +1,5 @@
 'use client';
+import { NGUONG_PHIM, TIEU_CHI_PHIM } from '@/lib/cham-phim';
 import { useCallback, useEffect, useState } from 'react';
 import { kiemPhim, type TPhim } from '@/lib/schema';
 import { KENH } from '@/lib/kenh';
@@ -12,6 +13,7 @@ interface SanPham {
   suKien: { suKien: { so: number; t: string; nguon: number[] }[]; loai: { t: string; lyDo: string }[]; mauThuan: string[] } | null;
   kichBan: { tho: { ten: string; canh: { nhip?: string; mau: string; ten: string; loi: [string, string, string][]; nguon?: number[] }[] }; tong: number; diem?: Record<string, number>; lan: { lan: number; tong: number; sua: string[]; lech: string[] }[] } | null;
   soatSuThat: DongSoat[] | null; soatHinh: { boCuc: string[]; mat: { canh: number; moTa: string }[]; nhanXet: string } | null;
+  chamPhim: { lan: number; tong: number; diem: Record<string, number>; sua: { tc: string; canh?: number; viec: string }[]; nhanXet: string; ghiMay: string[] }[] | null;
   goi: { tieuDe: string; moTa: string; hashtag: string[]; chuAnhBia: string; tong: number; diem?: Record<string, number>; anhThat?: { canh: number; tieuDe: string; tacGia: string; giayPhep: string; trang: string }[] } | null; anhCanh: string[];
 }
 const TAB = [['nk', 'Nhật ký'], ['ng', 'Nguồn và sự kiện'], ['kb', 'Kịch bản'], ['st', 'Soát sự thật'], ['hv', 'Hình và video'], ['goi', 'Gói đăng bài']] as const;
@@ -102,6 +104,9 @@ export default function ManDayChuyen({ phim, layPhim, nhan, baoLoi, noi, chonId,
         {v.kq.mp4 ? <video className="viddc" src={`/api/xuat?tep=${v.kq.mp4}`} controls preload="metadata" /> : <p className="mo">Chưa xuất MP4.</p>}
         {v.kq.mp4 && <a className="nut" href={`/api/xuat?tep=${v.kq.mp4}&tai=1`} download={v.kq.mp4}>Tải MP4 về máy</a>}
         {v.kq.mp4Doc && <><h4>Bản Shorts 9:16</h4><video className="viddc doc" src={`/api/xuat?tep=${v.kq.mp4Doc}`} controls preload="metadata" /><a className="nut" href={`/api/xuat?tep=${v.kq.mp4Doc}&tai=1`} download={v.kq.mp4Doc}>Tải bản Shorts về máy</a></>}
+        {sp?.chamPhim?.length ? (() => { const k = sp.chamPhim[sp.chamPhim.length - 1]; return <><h4>Chấm cả phim <span className={`tem ${k.tong >= NGUONG_PHIM ? 'xanh' : 'cam'}`}>{k.tong}/100</span>{sp.chamPhim.length > 1 ? <span className="mo nhoti"> · {sp.chamPhim.map(x => x.tong).join(' → ')}</span> : null}</h4>
+          <div className="diemtc">{Object.entries(TIEU_CHI_PHIM).map(([t, tc]) => <div key={t} title={tc.mo}><span>{tc.ten}</span><i style={{ width: `${Math.round((k.diem[t] ?? 0) / tc.toi * 100)}%` }} /><b>{k.diem[t] ?? 0}/{tc.toi}</b></div>)}</div>
+          {k.nhanXet ? <p className="nhoti">{k.nhanXet}</p> : null}{k.sua.map((x, i) => <p key={i} className="nhoti mo">{TIEU_CHI_PHIM[x.tc]?.ten ?? x.tc}{x.canh ? `, cảnh ${x.canh}` : ''}: {x.viec}</p>)}{k.ghiMay.length ? <p className="nhoti mo">Máy đo: {k.ghiMay.join('; ')}</p> : null}</>; })() : null}
         {sp?.soatHinh && <><h4>Model nhìn ảnh soát {sp.soatHinh.mat.length ? <span className="tem cam">{sp.soatHinh.mat.length} chỗ</span> : <span className="tem xanh">sạch</span>}</h4>{sp.soatHinh.mat.map((m, i) => <p key={i} className="nhoti">Cảnh {m.canh}: {m.moTa}</p>)}<p className="mo nhoti">{sp.soatHinh.nhanXet}</p></>}
         <div className="anhdc">{sp?.anhCanh.map(a => <figure key={a}><img src={`/api/day-chuyen?id=${v.id}&anh=${a}&t=${v.tram[8].kt ?? 0}`} alt={a} /><figcaption>Cảnh {Number(a.slice(5, 7))}</figcaption></figure>)}</div>
       </div>}

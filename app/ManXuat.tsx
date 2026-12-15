@@ -19,7 +19,7 @@ function TheViec({ v }: { v: Viec }) {
     <img className="bia" src={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png`} alt="Ảnh bìa" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
     <div className="noidung">
       <b>{goi?.tieuDe ?? v.kq.ten ?? v.deTai}</b>
-      <small className="mo">{v.deTai} · {v.kq.dai ? Math.round(v.kq.dai) + ' giây' : ''} · kịch bản {v.kq.diemKB ?? '?'} điểm · gói đăng {v.kq.diemGoi ?? '?'} điểm</small>
+      <small className="mo">{v.deTai} · {v.kq.dai ? Math.round(v.kq.dai) + ' giây' : ''} · kịch bản {v.kq.diemKB ?? '?'} điểm · cả phim {v.kq.diemPhim ?? '?'} điểm · gói đăng {v.kq.diemGoi ?? '?'} điểm</small>
       <div className="vid">
         {v.kq.mp4 && <video controls muted preload="none" src={`/api/xuat?tep=${v.kq.mp4}`} poster={`/api/day-chuyen?id=${v.id}&anh=anh-bia.png`} />}
         {v.kq.mp4Doc && <video className="doc" controls muted preload="none" src={`/api/xuat?tep=${v.kq.mp4Doc}`} poster={`/api/day-chuyen?id=${v.id}&anh=anh-bia-doc.png`} />}

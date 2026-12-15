@@ -98,3 +98,10 @@ export async function ngheLai(cau: { k: string; goc: string; dai?: number }[], n
   }
   return cau.map(c => { const x = cu.get(c.k) ?? { nghe: '', tu: [] }; return { k: c.k, goc: c.goc, nghe: x.nghe, khop: doKhop(c.goc, x.nghe), ...(c.dai && x.tu.length ? { tu: canTu(c.goc, x.tu, c.dai) } : {}) }; });
 }
+/** Nghe nguyên một tệp tiếng (ví dụ tiếng tách từ video mẫu), trả lời nghe được và mốc từng từ. */
+export async function ngheTep(tep: string, ngon = 'vi'): Promise<{ chu: string; tu: TuNghe[] }> {
+  const wh = timWhisper(); if (!wh) throw new Error('Máy chưa có mlx_whisper (cài bằng: pip install mlx-whisper)');
+  const r = await chay('env', ['HF_HUB_OFFLINE=1', pythonCua(wh), '-c', KICH_BAN], Buffer.from(JSON.stringify({ tep: [tep], model: MODEL(), ngon })));
+  const ra = JSON.parse(r.ra.toString().trim().split('\n').pop() ?? '{}') as Record<string, { chu: string; tu: TuNghe[] }>;
+  return ra[tep] ?? { chu: '', tu: [] };
+}

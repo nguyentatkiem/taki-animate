@@ -143,6 +143,28 @@ Thang TAKI 100 điểm, 5 tiêu chí mỗi tiêu chí 0 đến 20: hook (tiêu �
 Trừ nặng: giật tít sai nội dung, số liệu không có trong phim, câu sáo rỗng, viết hoa cả câu.
 Chỉ trả một đối tượng JSON, không rào mã: {"hook":0,"camXuc":0,"giaTri":0,"deHieu":0,"cta":0,"sua":["..."]}`;
 
+/** Kho kiểu câu mở đầu: 3 giây đầu quyết định người lướt có dừng lại không. Mở bằng nỗi đau hoặc điều bất ngờ, không chào hỏi. */
+export const KIEU_CAU_MO: Record<string, { ten: string; mau: string }> = {
+  nghichly: { ten: 'Nghịch lý', mau: 'Quán đông nghịt mà cuối tháng vẫn lỗ.' },
+  conso: { ten: 'Con số gây sốc', mau: 'Một con sông nuốt trọn cả đạo thuyền giặc.' },
+  noidau: { ten: 'Chạm thẳng nỗi đau', mau: 'Bạn chạy quảng cáo đều mà đơn vẫn phập phù?' },
+  ketqua: { ten: 'Kết quả trước, nguyên nhân sau', mau: 'Ba tháng sau, cả kho hàng nằm im không bán được.' },
+  saolam: { ten: 'Cảnh báo sai lầm', mau: 'Đừng giảm giá khi khách chê đắt.' },
+  bimat: { ten: 'Bên trong ít ai thấy', mau: 'Bên trong tờ hóa đơn nóng hổi này là một cái đầu in nhỏ bằng ngón tay.' },
+  sosanh: { ten: 'So sánh bất ngờ', mau: 'Hai quán cùng phố, cùng giá, một quán sống, một quán đóng cửa.' },
+  khoanhkhac: { ten: 'Khoảnh khắc nhân vật', mau: 'Chị Mai nhìn két tiền đầy rồi lặng người.' },
+};
+export const HE_THONG_CAU_MO = `Bạn là Agent Câu mở của xưởng phim hoạt hình giải thích ngắn. Bạn chỉ viết lại PHẦN MỞ ĐẦU (3 giây đầu) của một kịch bản đã có: câu lời đầu tiên của cảnh 1 và chữ lớn trên hình cảnh 1.
+Luật 3 giây đầu: người xem đang lướt, phải dừng lại ngay. Mở bằng nỗi đau, điều bất ngờ hoặc khoảnh khắc, không chào hỏi, không giới thiệu chủ đề kiểu "hôm nay chúng ta". Câu mở phải khớp đúng chuyện phía sau và đúng bảng sự kiện, không hứa điều phim không trả lời.
+Các kiểu câu mở (chọn 3 kiểu KHÁC NHAU, hợp đề tài nhất):
+${Object.entries(KIEU_CAU_MO).map(([k, v]) => `- ${k} (${v.ten}), ví dụ: "${v.mau}"`).join('\n')}
+Câu lời tối đa 60 ký tự, được đánh dấu *từ khóa* bằng dấu sao như kịch bản gốc. Chữ trên hình (td) tối đa 28 ký tự, in hoa không bắt buộc.
+${CHUNG}
+{"mo":[{"kieu":"nghichly","cau":"...","td":"..."}]}`;
+export const HE_THONG_CHAM_CAU_MO = `Bạn là giám khảo chấm câu mở đầu (3 giây đầu) của video ngắn. Chấm thật, không nể. Mỗi phương án gồm câu lời đầu tiên và chữ lớn trên hình.
+Chấm mỗi phương án 0 đến 20: người đang lướt có dừng lại không (8 điểm), có khớp chuyện phía sau không (6 điểm), ngắn và rõ không (6 điểm). Câu hứa điều phim không trả lời, câu sáo rỗng, câu chào hỏi: tối đa 8 điểm.
+Chỉ trả một đối tượng JSON, không rào mã: {"diem":[0,0,0,0],"lyDo":"một câu về phương án tốt nhất"}`;
+
 export const dongSoatThanhChu = (ds: DongSoat[]) => ds.filter(d => d.kieu === 'thieu' || d.kieu === 'sai').map(d => `cảnh ${d.canh}: "${d.chu}" bị đánh ${d.kieu === 'sai' ? 'SAI' : 'THIẾU NGUỒN'} (${d.ghi})`);
 
 /** Trạm 7: đặt cụm tìm ảnh thật. Tiếng Anh vì kho Wikimedia phần lớn đặt tên tiếng Anh. */

@@ -7,8 +7,8 @@ import { CONG_THUC } from '@/lib/mau-canh';
 import { KENH } from '@/lib/kenh';
 import type { Nguon } from '@/lib/day-chuyen';
 
-const TEP_JSON = new Set(['phim.json', 'goc.json', 'kich-ban.json', 'su-kien.json', 'soat-su-that.json', 'soat-hinh.json', 'goi.json', 'de-tai.json']);
-const tenAnh = (s: string | null): s is string => !!s && /^(canh-\d{2}\.png|bang\.jpg|anh-bia(-doc)?\.png)$/.test(s);
+const TEP_JSON = new Set(['phim.json', 'goc.json', 'kich-ban.json', 'su-kien.json', 'soat-su-that.json', 'soat-hinh.json', 'cham-phim.json', 'goi.json', 'de-tai.json']);
+const tenAnh = (s: string | null): s is string => !!s && /^(canh-\d{2}\.png|bang\.jpg|dau\.jpg|anh-bia(-doc)?\.png)$/.test(s);
 const loi = (chu: string, ma = 400) => NextResponse.json({ loi: [chu] }, { status: ma });
 
 /** Không tham số: danh sách việc. ?id: một việc kèm sản phẩm từng trạm. ?id&tep: một tệp JSON. ?id&anh: một ảnh. */
@@ -23,9 +23,9 @@ export async function GET(req: Request) {
     const f = path.join('anh', anh); // mọi ảnh của việc nằm trong thư mục anh, kể cả ảnh bìa
     try { return new Response(new Uint8Array(await fs.readFile(path.join(THU_MUC_DC, id, f))), { headers: { 'content-type': anh.endsWith('.jpg') ? 'image/jpeg' : 'image/png', 'cache-control': 'no-store' } }); } catch { return loi('Chưa có ảnh này', 404); }
   }
-  const [nguon, suKien, kichBan, soatSuThat, soatHinh, goi, deTai] = await Promise.all(['nguon.json', 'su-kien.json', 'kich-ban.json', 'soat-su-that.json', 'soat-hinh.json', 'goi.json', 'de-tai.json'].map(f => doc(id, f)));
+  const [nguon, suKien, kichBan, soatSuThat, soatHinh, goi, deTai, chamPhim] = await Promise.all(['nguon.json', 'su-kien.json', 'kich-ban.json', 'soat-su-that.json', 'soat-hinh.json', 'goi.json', 'de-tai.json', 'cham-phim.json'].map(f => doc(id, f)));
   let anhCanh: string[] = []; try { anhCanh = (await fs.readdir(path.join(THU_MUC_DC, id, 'anh'))).filter(f => /^canh-\d{2}\.png$/.test(f)).sort(); } catch { /* chưa có */ }
-  return NextResponse.json({ viec: layViec(id), sp: { deTai, nguon: (nguon as Nguon[] | null)?.map(n => ({ ...n, doan: n.doan.slice(0, 280) })) ?? null, suKien, kichBan, soatSuThat, soatHinh, goi, anhCanh } });
+  return NextResponse.json({ viec: layViec(id), sp: { deTai, nguon: (nguon as Nguon[] | null)?.map(n => ({ ...n, doan: n.doan.slice(0, 280) })) ?? null, suKien, kichBan, soatSuThat, soatHinh, chamPhim, goi, anhCanh } });
 }
 export async function POST(req: Request) {
   const q = new URL(req.url).searchParams;

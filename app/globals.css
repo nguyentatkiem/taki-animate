@@ -181,3 +181,6 @@ a.nut{text-decoration:none;display:inline-block;color:inherit}a.nut.chinh{color:
 @media (max-width:1500px){.namkieu{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}.luoikieu{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}.kieu.nho{grid-template-rows:56px auto}}
 .giongvn{grid-column:1 / -1}.giongvn select{width:100%;font-size:11px}
 .nghelai{display:grid;gap:5px;margin-bottom:8px}.caulech{display:grid;gap:2px;padding:6px;border:1px solid #FCA5A5;background:#FEF2F2;border-radius:6px}.caulech small{font-size:11px;color:#475569}.caulech .nut{justify-self:start}
+.maucham{display:flex;gap:8px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:6px;padding:6px;margin-bottom:6px}.maucham img{width:120px;border-radius:4px;flex:none}.maucham div{display:flex;flex-direction:column;gap:2px;font-size:12px}.maucham .nho{align-self:flex-start;font-size:11px;padding:2px 8px}
+.napmau{display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:12px}.napmau input,.napmau select{font-size:12px}
+.diemtc{display:flex;flex-direction:column;gap:3px;font-size:12px;margin:4px 0}.diemtc div{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:6px}.diemtc i{display:block;height:6px;border-radius:3px;background:#F97316}.diemtc b{text-align:right}

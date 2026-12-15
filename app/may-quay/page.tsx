@@ -36,6 +36,10 @@ export default function MayQuay() {
           tien(0.15 * (i + 1) / p.canh.length, `Chụp ảnh cảnh ${i + 1} trên ${p.canh.length}`);
         }
         await gui('bang.jpg', chupKhung(b, 'image/jpeg', 0.85));
+        // Ảnh 3 giây đầu: bốn khung ở 0,3 / 1 / 2 / 3 giây, để giám khảo chấm phần mở đầu đúng như người lướt thấy.
+        const MOC = [0.3, 1, 2, 3], d = document.createElement('canvas'); d.width = MOC.length * o; d.height = oh + nh; const dx = d.getContext('2d')!; dx.fillStyle = '#111'; dx.fillRect(0, 0, d.width, d.height);
+        for (const [k, t] of MOC.entries()) { veKhung(x, p, Math.min(t, p.canh.reduce((a, cc) => a + cc.dai, 0) - 0.05), W, H, { dong: true, phuDe: true }); dx.drawImage(c, k * o, nh, o, oh); dx.fillStyle = '#fff'; dx.font = '700 18px Montserrat'; dx.fillText(`${String(t).replace('.', ',')} giây`, k * o + 8, 20); }
+        await gui('dau.jpg', chupKhung(d, 'image/jpeg', 0.85));
         const mp4 = await xuatMP4(p, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(0.15 + k * 0.85, chu); datChu(chu); } });
         return { soAnh: p.canh.length, mp4 };
       };

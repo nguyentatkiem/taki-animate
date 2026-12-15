@@ -12,7 +12,7 @@ export const TRAM: Tram[] = [
   { ten: 'Tuyển vai và đạo cụ', agent: 'Agent Tuyển vai', ra: 'nhân vật, bối cảnh, đồ vật; vật kho chưa có thì agent vẽ mới', cong: 'mọi thứ trong phim có trong kho, vật vẽ mới từ 7 điểm' },
   { ten: 'Ảnh thật', agent: 'Agent Ảnh thật', ra: 'ảnh có tác giả và giấy phép', cong: 'chỉ nhận CC0, PD, CC BY, CC BY-SA' },
   { ten: 'Lồng tiếng', agent: 'Agent Âm thanh', ra: 'tệp tiếng từng câu và mốc thời gian', cong: 'đo độ dài từng câu, bắt câu đọc bất thường' },
-  { ten: 'Dựng và soát hình', agent: 'Agent Dựng hình', ra: 'MP4 nháp và một ảnh mỗi cảnh', cong: 'không lỗi bố cục, model nhìn ảnh soát' },
+  { ten: 'Dựng và chấm phim', agent: 'Agent Dựng hình', ra: 'MP4, ảnh mỗi cảnh, điểm cả phim thang 100', cong: 'không lỗi bố cục, cả phim từ 90 điểm; dưới 90 tự sửa hình và nhịp tối đa 2 lần' },
   { ten: 'Đóng gói', agent: 'Agent Đóng gói', ra: 'tiêu đề, mô tả, hashtag, ảnh bìa', cong: 'chấm thang TAKI 100, không tự đăng' },
 ];
 export const CHE_DO: Record<CheDo, string> = { a: 'Tự động hết, chỉ dừng khi lỗi', b: 'Dừng duyệt sau kịch bản và trước khi xuất', c: 'Từng trạm một' };
@@ -25,7 +25,7 @@ export interface DongNhatKy { luc: number; tram: number; chu: string; loai?: 'lo
 export interface Viec {
   id: string; tao: number; deTai: string; tuSan: boolean; goiY?: string; ma: string; kenh?: string; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
   soLanAI: number; tt: TrangThaiViec; choDuyet?: 'kb' | 'xuat' | 'buoc' | 'cong' | 'tran'; daDuyet: string[]; lyDo?: string;
-  tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; mp4Doc?: string; dai?: number; diemKB?: number; diemGoi?: number };
+  tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; mp4Doc?: string; dai?: number; diemKB?: number; diemGoi?: number; diemPhim?: number };
 }
 export const TRAN_MAC_DINH = 30;
 /** Hai điểm dừng duyệt của chế độ b: sau trạm Soát sự thật (xem kịch bản) và trước trạm Dựng (xem trước khi xuất). */
