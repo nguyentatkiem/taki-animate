@@ -73,7 +73,7 @@ QUY TẮC NỘI DUNG
 
 CẤU TRÚC PHIM
 phim = { ten, kho: "16:9"|"9:16"|"1:1", goi, dienVien: [...], canh: [...] }
-canh = { ten, dai (giây), bc, mau, chu: [{k:"td"|"nh", t}] (td = tiêu đề lớn in hoa tối đa 5 từ, nh = nhãn nhỏ; tối đa 2), nv: [{id, x (0..1), mat, tay, h (1 nhìn phải, -1 nhìn trái), vao?, dt?}] (tối đa 3), dv: [{id, x, y, s}] (x y từ 0 đến 1, s cỡ quanh 1), anh: null | {chu, gp}, loi: [[idNguoiNoi, camXuc, cau]], cam }
+canh = { ten, dai (giây), bc, mau, chu: [{k:"td"|"nh"|"cg", t, phu?, vat?}] (td = tiêu đề lớn in hoa tối đa 5 từ, nh = nhãn nhỏ, cg = chú thích có mũi tên chỉ vào đồ vật thứ vat trong dv của cảnh, t tối đa 4 từ, phu là dòng nhỏ tối đa 6 từ; dùng cg khi lời đang nói về một bộ phận hay một vật trên hình; tối đa 3), nv: [{id, x (0..1), mat, tay, h (1 nhìn phải, -1 nhìn trái), vao?, dt?}] (tối đa 3), dv: [{id, x, y, s}] (x y từ 0 đến 1, s cỡ quanh 1), anh: null | {chu, gp}, loi: [[idNguoiNoi, camXuc, cau]], cam }
 canh.hinh (tùy chọn) = hình thông tin: { k (${MO_HINH}), td (tiêu đề nhỏ của hình), muc: [{t (chữ, tối đa 70 ký tự), v (số hoặc mốc, tối đa 18 ký tự)}] (tối đa 6), vat (mã dv.id cho chuthich, thao, lup), nv (mã diễn viên làm đám đông khi k = dong) }. Cảnh có hinh thì tối đa 1 vai và vai đứng x khoảng 0,2; phần mềm tự đặt hình vào chỗ trống.
 Mẫu cảnh (mau): ${Object.entries(MAU_CANH).map(([k, m]) => `${k}${m.hinh ? ` (hinh.k=${m.hinh})` : ''}`).join(' | ')}
 Hai vai trong một cảnh đứng cách nhau ít nhất 0,3 theo x. Đồ vật đặt y từ 0,3 đến 0,55 và không trùng x với vai.

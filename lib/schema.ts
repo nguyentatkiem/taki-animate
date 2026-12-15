@@ -30,7 +30,8 @@ export const VaiTrongCanh = z.object({
   h: z.union([z.literal(1), z.literal(-1)]).default(1), vao: trong(TEN_VAO, 'động tác vào').optional(), dt: trong(TEN_DT, 'động tác').optional(), cam: trong(KHO.doVat, 'đồ vật cầm tay').optional(),
 });
 export const DoVatTrongCanh = z.object({ id: trong(KHO.doVat, 'đồ vật'), x: z.number().min(0).max(1), y: z.number().min(0).max(1), s: z.number().min(0.3).max(2.5).default(1) });
-export const Chu = z.object({ k: z.enum(['td', 'nh']), t: z.string().min(1).max(60) });
+/** Chữ trên hình. td: tiêu đề, nh: nhãn, cg: chú thích có mũi tên chỉ vào đồ vật (vat = thứ tự đồ vật trong cảnh, phu = dòng nhỏ). */
+export const Chu = z.object({ k: z.enum(['td', 'nh', 'cg']), t: z.string().min(1).max(60), phu: z.string().max(50).optional(), vat: z.number().int().min(0).max(5).optional() });
 /** Một câu đã lồng tiếng: khóa của tệp tiếng, giây bắt đầu trong cảnh, độ dài, đường bao âm lượng (mỗi chữ số là một nấc 0 đến 9, 20 nấc mỗi giây). */
 export const Tieng = z.object({ k: z.string().regex(/^[0-9a-f]{16}$/), bd: z.number().min(0).max(40), dai: z.number().min(0.05).max(40), bien: z.string().regex(/^[0-9]*$/).max(900), tu: z.array(z.number().min(0).max(40)).max(80).optional() });
 export const TEN_HINH: Record<string, string> = { the: 'Thẻ chữ lớn', so: 'Số liệu lớn', ds: 'Bảng xếp hạng', liet: 'Danh sách', lai: 'Bảng lãi lỗ', moc: 'Dòng thời gian', buoc: 'Sơ đồ các bước', pheu: 'Phễu', trich: 'Trích dẫn', sosanh: 'Trước và sau', chuthich: 'Chú thích đánh số', thao: 'Tháo rời bộ phận', lup: 'Phóng to chi tiết', bando: 'Bản đồ có đường đi', anhto: 'Ảnh thật toàn màn', dong: 'Đám đông' };
@@ -41,7 +42,7 @@ export const Hinh = z.object({ ...ANH_THAT, k: trong(TEN_HINH, 'kiểu hình'), 
 export const Loi = z.tuple([ma, z.string().max(30), z.string().min(1).max(200)]);
 export const Canh = z.object({
   ten: z.string().min(1).max(60), dai: z.number().min(1.5).max(40), bc: trong(KHO.boiCanh, 'bối cảnh'), mau: z.string().default('Một người dẫn chuyện'),
-  chu: z.array(Chu).max(2).default([]), nv: z.array(VaiTrongCanh).max(3), dv: z.array(DoVatTrongCanh).max(6).default([]),
+  chu: z.array(Chu).max(3).default([]), nv: z.array(VaiTrongCanh).max(3), dv: z.array(DoVatTrongCanh).max(6).default([]),
   anh: z.object({ chu: z.string().max(60), gp: z.string().max(30), ...ANH_THAT }).nullable().default(null),
   loi: z.array(Loi).max(4), cam: z.string().default('Đẩy vào chậm'),
   gio: trong(TEN_GIO, 'giờ trong cảnh').optional(), chuyen: z.string().refine(v => KHO.chuyenCanh.includes(v), { error: 'kiểu chuyển cảnh không có trong kho' }).optional(),

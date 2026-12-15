@@ -14,7 +14,7 @@ export const TEN_BONG: Record<string, string> = { khong: 'Không bóng', cung: '
 export const TEN_FONT: Record<string, string> = { montserrat: 'Montserrat', bevietnam: 'Be Vietnam Pro', baloo: 'Baloo 2', lora: 'Lora', patrick: 'Patrick Hand' };
 export const HO_FONT: Record<string, string> = { montserrat: 'Montserrat', bevietnam: '"Be Vietnam Pro"', baloo: '"Baloo 2"', lora: 'Lora', patrick: '"Patrick Hand"' };
 export const MO_FONT: Record<string, string> = { montserrat: 'đậm, hiện đại', bevietnam: 'gọn, dễ đọc', baloo: 'tròn, vui', lora: 'có chân, trang trọng', patrick: 'viết tay' };
-export const TEN_KIEU_TD: Record<string, string> = { nghieng: 'Nghiêng có viền', hop: 'Hộp màu', gach: 'Gạch chân', bong: 'Chữ to bóng cứng' };
+export const TEN_KIEU_TD: Record<string, string> = { nghieng: 'Nghiêng có viền', hop: 'Hộp màu', gach: 'Gạch chân', bong: 'Chữ to bóng cứng', nghethuat: 'Chữ nghệ thuật viền dày' };
 export const TEN_PHU_DE: Record<string, string> = { nhan: 'Nhấn từ khóa', cau: 'Cả câu một màu', chay: 'Chạy theo lời', hop: 'Hộp nền tối' };
 export const TEN_GIO: Record<string, string> = { ngay: 'Ban ngày', sang: 'Sáng sớm', hoanghon: 'Hoàng hôn', dem: 'Ban đêm', trongnha: 'Đèn trong nhà' };
 /** Biến thể theo giờ: chỉ phủ màu lên hình và thêm một dải sáng từ trên xuống, không vẽ lại bối cảnh. */

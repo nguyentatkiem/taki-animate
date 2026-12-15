@@ -100,6 +100,42 @@ function veTieuDe(ctx: Ctx, pc: PhongCach, B: (h: string) => string, t: string, 
   else chuVien(ctx, t, x, y, c1, c2, fs * 0.13);
   ctx.restore();
 }
+/** Tiêu đề chữ nghệ thuật: chữ hoa nghiêng, viền tối dày, lõi màu chuyển, viền sáng mảnh bên trong, nét quét màu nhấn bên dưới, bật ra khi vào cảnh. */
+function veTieuDeNgheThuat(ctx: Ctx, pc: PhongCach, B: (h: string) => string, t: string, LW: number, LH: number, doc: boolean, opc: number) {
+  const chu = t.toLocaleUpperCase('vi'); let fs = (doc ? LW * 0.11 : LH * 0.13); ctx.font = fontChu(pc, 800, fs);
+  const toiDa = LW * 0.82; let w = ctx.measureText(chu).width; if (w > toiDa) { fs *= toiDa / w; ctx.font = fontChu(pc, 800, fs); w = ctx.measureText(chu).width; }
+  const cx = LW / 2, y = LH * (doc ? 0.1 : 0.17), bat = opc < 1 ? 0.6 + 0.4 * opc + Math.sin(opc * Math.PI) * 0.12 : 1;
+  ctx.save(); ctx.translate(cx, y - fs * 0.35); ctx.scale(bat, bat); ctx.rotate(-2.5 * Math.PI / 180); ctx.transform(1, 0, -0.16, 1, 0, 0); ctx.translate(-w / 2, fs * 0.35);
+  ctx.fillStyle = B(pc.mau.n1); ctx.strokeStyle = B(pc.net); ctx.lineWidth = fs * 0.06; ctx.globalAlpha *= 0.95; ctx.beginPath(); ctx.moveTo(w * 0.02, fs * 0.22); ctx.quadraticCurveTo(w * 0.5, fs * 0.06, w * 1.0, fs * 0.14); ctx.lineTo(w * 0.97, fs * 0.42); ctx.quadraticCurveTo(w * 0.5, fs * 0.3, w * 0.05, fs * 0.46); ctx.closePath(); ctx.stroke(); ctx.closePath(); ctx.fill(); ctx.globalAlpha /= 0.95;
+  ctx.lineJoin = 'round'; ctx.strokeStyle = B(pc.net); ctx.lineWidth = fs * 0.26; ctx.strokeText(chu, fs * 0.05, fs * 0.06); ctx.strokeText(chu, 0, 0);
+  const g = ctx.createLinearGradient(0, -fs * 0.8, 0, fs * 0.1); const loi = pc.chu.nhan || pc.chu.c1; g.addColorStop(0, lamSang(loi, 0.45)); g.addColorStop(0.55, loi); g.addColorStop(1, loi);
+  ctx.fillStyle = g; ctx.fillText(chu, 0, 0); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(0.6, fs * 0.03); ctx.strokeText(chu, 0, 0);
+  ctx.restore();
+}
+function lamSang(hex: string, k: number): string { const m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return hex; const n = parseInt(m[1], 16), f = (v: number) => Math.round(v + (255 - v) * k); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+/** Chú thích chỉ vào đồ vật: thẻ trắng có dấu tròn màu nhấn, chữ đậm nghiêng, dòng phụ, đường dẫn và chấm đích; đường dẫn mọc dần khi vào cảnh. */
+function veChuThich(ctx: Ctx, pc: PhongCach, B: (h: string) => string, u: { t: string; phu?: string; vat?: number }, dich: Hop | undefined, tranh: Hop[], thu: number, LW: number, LH: number, doc: boolean, opc: number) {
+  const fs = (doc ? LW * 0.056 : LH * 0.064), fp = fs * 0.66; ctx.font = fontChu(pc, 800, fs); const w1 = ctx.measureText(u.t).width; ctx.font = fontChu(pc, 500, fp); const w2 = u.phu ? ctx.measureText(u.phu).width : 0;
+  const tw = Math.min(LW * 0.42, Math.max(w1, w2) + fs * 2.2), th = u.phu ? fs * 2.15 : fs * 1.55;
+  const tx = dich ? dich.x + dich.w / 2 : LW * 0.5, ty = dich ? dich.y + dich.h * 0.45 : LH * 0.5, dw = dich ? dich.w * 0.55 : 0, dh = dich ? dich.h * 0.55 : 0, kc = LW * 0.04, lech = (thu - 0.5) * th * 1.4;
+  // Thử 4 chỗ đặt thẻ (phải, trái, trên, dưới đồ vật), lấy chỗ nằm trong khung và đè ít nhất lên nhân vật, đồ vật khác.
+  const kep = (x: number, y: number) => [Math.max(LW * 0.03, Math.min(LW * 0.97 - tw, x)), Math.max(LH * 0.2, Math.min(LH * 0.82 - th, y))];
+  const cho = [kep(tx + dw + kc, ty - th / 2 + lech), kep(tx - dw - kc - tw, ty - th / 2 + lech), kep(tx - tw / 2, ty - dh - kc - th), kep(tx - tw / 2, ty + dh + kc)];
+  const de = ([x, y]: number[]) => tranh.filter(h => h !== dich).reduce((a, h) => a + Math.max(0, Math.min(x + tw, h.x + h.w) - Math.max(x, h.x)) * Math.max(0, Math.min(y + th, h.y + h.h) - Math.max(y, h.y)), 0) + (dich ? Math.max(0, Math.min(x + tw, dich.x + dich.w) - Math.max(x, dich.x)) * Math.max(0, Math.min(y + th, dich.y + dich.h) - Math.max(y, dich.y)) * 3 : 0);
+  const [x, y] = cho.reduce((a, b) => (de(b) < de(a) - 1 ? b : a));
+  // Đích là điểm trên viền trong của đồ vật gần thẻ nhất, để đường dẫn và chấm đích không chìm vào giữa hình.
+  const kx = x + tw / 2, ky = y + th / 2, ex = dich ? Math.max(dich.x + dich.w * 0.2, Math.min(dich.x + dich.w * 0.8, kx)) : tx, ey = dich ? Math.max(dich.y + dich.h * 0.2, Math.min(dich.y + dich.h * 0.8, ky)) : ty;
+  const ax = Math.max(x, Math.min(x + tw, ex)), ay = Math.max(y, Math.min(y + th, ey)), mo = Math.min(1, opc * 1.4);
+  if (dich) { ctx.strokeStyle = '#fff'; ctx.lineWidth = fs * 0.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (ex - ax) * mo, ay + (ey - ay) * mo); ctx.stroke(); ctx.strokeStyle = B(pc.net); ctx.lineWidth = fs * 0.09; ctx.stroke();
+    if (mo >= 1) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, fs * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = B(pc.mau.n1); ctx.beginPath(); ctx.arc(ex, ey, fs * 0.19, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = fs * 0.4; ctx.shadowOffsetY = fs * 0.12; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(x, y, tw, th, fs * 0.28); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = B(pc.net); ctx.lineWidth = Math.max(0.7, fs * 0.06); ctx.beginPath(); ctx.roundRect(x, y, tw, th, fs * 0.28); ctx.stroke();
+  const r = fs * 0.42, cx = x + fs * 0.25 + r, cy = y + (u.phu ? fs * 0.72 : th / 2); ctx.fillStyle = B(pc.mau.n1); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = fontChu(pc, 800, fs * 0.6); ctx.textAlign = 'center'; ctx.fillText('!', cx, cy + fs * 0.21); ctx.textAlign = 'left';
+  const lx = cx + r + fs * 0.3, rong = x + tw - lx - fs * 0.3; ctx.save(); ctx.beginPath(); ctx.rect(lx, y, rong + fs * 0.2, th); ctx.clip();
+  ctx.font = `italic ${fontChu(pc, 800, fs)}`; ctx.fillStyle = '#111827'; ctx.fillText(u.t, lx, cy + fs * 0.34);
+  if (u.phu) { ctx.font = `italic ${fontChu(pc, 500, fp)}`; ctx.fillStyle = '#475569'; ctx.fillText(u.phu, lx, y + th - fs * 0.42); }
+  ctx.restore();
+}
 /** Phụ đề 4 kiểu: nhấn từ khóa, cả câu một màu, chạy theo lời, hộp nền tối. tiLe = đã đọc được bao nhiêu phần của câu. */
 function vePhuDe(ctx: Ctx, pc: PhongCach, p: TPhim, cauChu: string, tiLe: number, LW: number, LH: number, doc: boolean, tuNay?: number) {
   const tu: [string, boolean][] = []; cauChu.split('*').forEach((doan, i) => doan.split(' ').filter(Boolean).forEach(w => tu.push([w, i % 2 === 1])));
@@ -183,7 +219,8 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   c.chu.forEach(u => {
     ctx.save(); ctx.globalAlpha *= opc;
-    if (u.k === 'td') veTieuDe(ctx, pc, B, u.t, LW, LH, doc, opc);
+    if (u.k === 'td') { if (pc.chu.kieu === 'nghethuat') veTieuDeNgheThuat(ctx, pc, B, u.t, LW, LH, doc, opc); else veTieuDe(ctx, pc, B, u.t, LW, LH, doc, opc); }
+    else if (u.k === 'cg') { const ds = c.chu.filter(x => x.k === 'cg'); veChuThich(ctx, pc, B, u, hop.find(h => h.k === 'dv' + (u.vat ?? 0)), hop, ds.length > 1 ? ds.indexOf(u) / (ds.length - 1) : 0.5, LW, LH, doc, dong ? Math.min(1, Math.max(0, (lt - 0.3) / 0.6)) : 1); }
     else { let fs = (doc ? LW * 0.075 : LH * 0.082) * 0.55; ctx.font = fontChu(pc, 700, fs); const r0 = ctx.measureText(u.t).width; if (r0 > LW * 0.86) { fs *= LW * 0.86 / r0; ctx.font = fontChu(pc, 700, fs); }
       const tw = ctx.measureText(u.t).width + fs * 1.1, cao = fs * 1.75; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1b2433'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(LW * 0.05, LH * 0.06, tw, cao, 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#0f172a'; ctx.fillText(u.t, LW * 0.05 + fs * 0.55, LH * 0.06 + cao * 0.7); }
     ctx.restore();
