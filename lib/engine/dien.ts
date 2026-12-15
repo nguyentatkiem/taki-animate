@@ -67,7 +67,7 @@ const soCua = (id: unknown) => [...String(id ?? '')].reduce((a, c) => a + c.char
  * Cảnh mở đầu phải động ngay giây đầu: người nói câu đầu giật mình khi câu là sốc, lo, ngạc nhiên, câu hỏi hay câu có số
  * (nếu Đạo diễn chưa chọn động tác riêng), và máy quay không đứng yên.
  */
-export function moDauDong<P extends { canh: { cam?: string; nv: (VaiDien & { id: string })[]; loi: [string, string, string][] }[] }>(p: P): P {
+export function moDauDong<P extends { canh: { cam?: string; hinh?: { k: string } | null; nv: (VaiDien & { id: string })[]; loi: [string, string, string][] }[] }>(p: P): P {
   const c = p.canh[0]; if (!c) return p;
   const [id, camXuc, cau] = c.loi[0] ?? ['', '', ''], cx = matTheoCamXuc(camXuc), k = kieuCau(cau), soc = cx === 'ngac' || cx === 'lo' || /soc|sung/.test(bo(camXuc)) || k === 'hoi' || k === 'cam' || k === 'so';
   // Động tác riêng thì bộ diễn theo lời không chạm tới, nên nét mặt cũng phải đặt theo cảm xúc ngay ở đây.
@@ -76,5 +76,6 @@ export function moDauDong<P extends { canh: { cam?: string; nv: (VaiDien & { id:
   // Zoom vào mặt chỉ khi người nói đứng gần giữa khung; đứng sát mép thì zoom đẩy họ ra ngoài, dùng máy rung.
   const giua = c.nv.find(v => v.id === id) ?? c.nv[0], mat0 = !!giua && giua.x >= 0.3 && giua.x <= 0.7;
   const cam = !c.cam || ['Đứng yên', 'Đẩy vào chậm', 'Lùi ra chậm'].includes(c.cam) || (c.cam === 'Zoom nhanh vào mặt' && !mat0) ? (mat0 ? 'Zoom nhanh vào mặt' : 'Rung nhẹ') : c.cam;
-  return { ...p, canh: [{ ...c, nv, cam }, ...p.canh.slice(1)] };
+  // Cảnh 1 có vật mang mâu thuẫn (tin nhắn, con số) thì rung khung: cú sốc nằm ở vật, không ở mặt.
+  return { ...p, canh: [{ ...c, nv, cam: c.hinh && ['chat', 'so'].includes(c.hinh.k) ? 'Rung khung' : cam }, ...p.canh.slice(1)] };
 }

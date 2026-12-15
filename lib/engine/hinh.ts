@@ -36,9 +36,9 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
   let { x, y, w, h: cao } = r;
   // Hình dạng danh sách ít mục thì thu chiều cao theo số mục, khỏi để một khung trống lớn.
   if (['ds', 'liet', 'lai', 'pheu'].includes(h.k) || (h.k === 'moc' && (doc || n > 4))) { const vua = n * u * 3.6 + (h.td ? u * 1.6 : 0) + u * 1.8; if (vua < cao) cao = vua; }
-  const nen = !['the', 'so', 'trich', 'dong'].includes(h.k);
+  const nen = !['the', 'so', 'trich', 'dong', 'chat'].includes(h.k);
   if (nen) { ctx.save(); ctx.globalAlpha *= 0.94; the(x, y, w, cao, GIAY, net, 5); ctx.restore(); x += u * 0.9; y += u * 0.9; w -= u * 1.8; cao -= u * 1.8; }
-  if (h.td && h.k !== 'the') { const c = viet(h.td.toUpperCase(), x, y + u * 1.15, w, u * 1.15, { dam: 800, mau: nhan, dong: 1 }); y += c + u * 0.35; cao -= c + u * 0.35; }
+  if (h.td && h.k !== 'the' && h.k !== 'chat') { const c = viet(h.td.toUpperCase(), x, y + u * 1.15, w, u * 1.15, { dam: 800, mau: nhan, dong: 1 }); y += c + u * 0.35; cao -= c + u * 0.35; }
 
   if (h.k === 'the') { // thẻ tiêu đề phim, thẻ chương: chữ lớn giữa ô, gạch nhấn bên dưới
     const t = (m[0]?.t ?? h.td ?? '').toUpperCase(), co = Math.min(u * 3, w / Math.max(6, Math.min(t.length, 16)) * 1.75); font(800, co); const d = ngat(t, w * 0.94, 3), tong = d.length * co * 1.15, y0 = y + cao / 2 - tong / 2 + co * 0.8, op = hien(0);
@@ -50,6 +50,21 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
     const cy = y + cao * 0.46 + (1 - op) * 6; ctx.lineWidth = co * 0.12; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(v, x + w / 2, cy, w); ctx.fillStyle = pc.chu.c1; ctx.fillText(v, x + w / 2, cy, w);
     if (m[0]?.v && m[0].t) { font(700, u * 1.25); const d = ngat(m[0].t, w * 0.86, 2), rw = Math.min(w, Math.max(...d.map(s => ctx.measureText(s).width)) + u * 1.8), hh = d.length * u * 1.5 + u * 0.8; the(x + w / 2 - rw / 2, cy + u * 0.8, rw, hh, GIAY, net, 3); viet(m[0].t, x + w / 2, cy + u * 0.8 + u * 1.45, rw - u * 1.2, u * 1.25, { dam: 700, can: 'center' }); }
     m.slice(1, 3).forEach((e, i) => { ctx.globalAlpha = hien(i + 1); viet(`${e.t}${e.v ? ': ' + e.v : ''}`, x + w / 2, y + cao - u * 0.4 - (1 - i) * u * 1.5 * Math.min(1, n - 2), w, u * 1.05, { dam: 600, mau: MUC, can: 'center', dong: 1 }); });
+  } else if (h.k === 'chat') { // khung tin nhắn: màn hình chat chiếm cả ô, tin bật ra lần lượt, thiếu chỗ thì giữ các tin mới nhất như điện thoại tự cuộn
+    const vien = u * 0.5; ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.roundRect(x, y, w, cao, u * 1.2); ctx.fill();
+    const sx = x + vien, sy = y + vien, sw = w - vien * 2, sh = cao - vien * 2; ctx.fillStyle = '#F1F5F9'; ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, u * 0.9); ctx.fill();
+    const dau = u * 2.6; ctx.fillStyle = GIAY; ctx.fillRect(sx, sy + u * 0.3, sw, dau); ctx.fillStyle = B(pc.mau.n1); ctx.beginPath(); ctx.arc(sx + u * 1.6, sy + u * 0.3 + dau / 2, u * 0.8, 0, Math.PI * 2); ctx.fill();
+    viet(h.td || 'Tin nhắn', sx + u * 2.8, sy + u * 0.3 + dau / 2 + u * 0.42, sw - u * 3.4, u * 1.15, { dam: 700, dong: 1 });
+    const co = u * 1.15, rongTin = sw * 0.84, tren = sy + u * 0.3 + dau + u * 0.7, day = sy + sh - u * 0.5; font(600, co);
+    const ds = m.slice(0, 4).map((e, i) => { const d = ngat(e.t, rongTin - u * 1.6, 3), bw = Math.min(rongTin, Math.max(...d.map(t => ctx.measureText(t).width)) + u * 1.6), bh = d.length * co * 1.22 + u * 0.9; return { e, i, d, bw, bh, cach: bh + (e.v === 'xem' ? u * 1.7 : u * 0.7) }; });
+    let bd = 0; while (bd < ds.length - 1 && ds.slice(bd).reduce((a, b) => a + b.cach, 0) > day - tren) bd++;
+    let yy = tren;
+    ds.slice(bd).forEach(({ e, i, d, bw, bh, cach }) => { const op = hien(i - bd), toi = e.v === 'toi' || e.v === 'xem'; if (op <= 0) return; const bx = toi ? sx + sw - u * 0.6 - bw : sx + u * 0.6;
+      ctx.save(); ctx.globalAlpha *= op; const k = 0.85 + 0.15 * op, gx = bx + (toi ? bw : 0); ctx.translate(gx, yy); ctx.scale(k, k); ctx.translate(-gx, -yy); // tin bật ra từ góc của người gửi
+      ctx.fillStyle = toi ? B(pc.mau.n1) : GIAY; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx, yy, bw, bh, u * 0.9); ctx.fill(); if (!toi) ctx.stroke();
+      font(600, co); ctx.fillStyle = toi ? GIAY : MUC; ctx.textAlign = 'left'; d.forEach((t, j) => ctx.fillText(t, bx + u * 0.8, yy + u * 0.45 + co * 0.95 + j * co * 1.22, bw - u * 1.6));
+      if (e.v === 'xem') { font(600, u * 0.9); ctx.fillStyle = MO; ctx.textAlign = 'right'; ctx.fillText('Đã xem', bx + bw, yy + bh + u * 1.1); }
+      ctx.restore(); yy += cach; });
   } else if (h.k === 'trich') { // trích dẫn lời nói
     const op = hien(0); ctx.globalAlpha *= op; the(x, y, w, cao, GIAY, net, 6); font(800, u * 5); ctx.fillStyle = nhan; ctx.fillText('“', x + u * 0.6, y + u * 4.3);
     const co = Math.min(u * 1.7, Math.max(u * 1.05, Math.sqrt(w * cao / Math.max(20, (m[0]?.t ?? '').length)) * 0.5)); const c = viet(m[0]?.t ?? '', x + u * 1.4, y + u * 4.4, w - u * 2.8, co, { dam: 700, dong: 5 });

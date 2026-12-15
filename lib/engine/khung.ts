@@ -37,6 +37,8 @@ function tinhMay(cam: string, lt: number, dai: number, W: number, H: number) {
   else if (cam === 'Lia ngang trái') { s = 1.08; dx = (0.03 - 0.06 * p) * W; } else if (cam === 'Lia ngang phải') { s = 1.08; dx = (-0.03 + 0.06 * p) * W; }
   else if (cam === 'Rung nhẹ') { s = 1.02; dx = Math.sin(lt * 40) * 0.004 * W; dy = Math.cos(lt * 33) * 0.004 * H; }
   else if (cam === 'Zoom nhanh vào mặt') s = 1 + 0.3 * Math.min(1, lt / 0.5);
+  // Rung khung: cú sốc ở giây đầu, khung giật mạnh rồi dịu dần trong khoảng 1,5 giây, đồng thời đẩy vào nhẹ.
+  else if (cam === 'Rung khung') { const e = Math.exp(-lt * 2.2) * 0.022 + 0.002; s = 1.04 + 0.06 * Math.min(1, lt / 3); dx = Math.sin(lt * 47) * e * W; dy = Math.cos(lt * 39) * e * H * 0.6; r = Math.sin(lt * 31) * e * 0.5; }
   else if (cam === 'Nghiêng theo nhân vật') { s = 1.05; r = Math.sin(lt * 1.5) * 1.2 * Math.PI / 180; }
   else if (cam === 'Trượt chiều sâu') s = 1 + 0.12 * p * p * (3 - 2 * p);
   else if (cam === 'Xoay quanh nhẹ') { s = 1.08; dx = Math.sin((p - 0.5) * Math.PI) * 0.04 * W; }

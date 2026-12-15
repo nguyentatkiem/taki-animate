@@ -64,7 +64,7 @@ LUẬT DÙNG BẢNG
 
 LỖI GIÁM KHẢO HAY TRỪ ĐIỂM (rút từ các lần chấm thật, tránh ngay từ bản đầu)
 - Câu móc: một câu đủ ý trong 3 giây đầu, nêu một nghịch lý cụ thể nhìn thấy được (ví dụ két đầy tiền mà vẫn lỗ), câu hỏi chính nằm trong LỜI chứ không chỉ trên hình.
-- Hình 3 giây đầu (giám khảo xem 4 khung ở 0,3 / 1 / 2 / 3 giây, trừ nặng khi 4 khung giống nhau): cảnh 1 có nhân vật chính của chuyện (không phải người dẫn chuyện) cùng một con số hoặc vật cụ thể to trên hình, nét mặt đúng cảm xúc; không dùng biểu tượng dấu hỏi chung chung; cảnh 1 chỉ MỘT câu lời ngắn để cảnh 2 tới trước giây thứ 3.
+- Hình 3 giây đầu (giám khảo xem 4 khung ở 0,3 / 1 / 2 / 3 giây, trừ nặng khi 4 khung giống nhau): cảnh 1 có nhân vật chính của chuyện (không phải người dẫn chuyện) cùng vật mang mâu thuẫn to trên hình, nét mặt đúng cảm xúc: chuyện bắt đầu từ một tin nhắn thì dùng mẫu "Tin nhắn trên điện thoại" ghi nguyên văn tin (không để điện thoại màn hình trống), chuyện bắt đầu từ con số thì dùng "Số liệu lớn" với con số ngắn (tối đa 8 ký tự); không dùng biểu tượng dấu hỏi chung chung; cảnh 1 chỉ MỘT câu lời ngắn để cảnh 2 tới trước giây thứ 3.
 - Chi tiết đắt nhất của bảng sự kiện (con số gây sốc, giá cả kẹt giữa, kết cục buồn) phải có trong phim, đặt sớm.
 - Mỗi cảnh đúng một ý. Có câu chuyển nối phần chuyện sang phần nguyên nhân, ví dụ "Quán không vắng khách, vậy tiền đi đâu?".
 - Hai người nói qua lại thì xưng hô thống nhất từ đầu tới cuối; người hỏi và người đáp đúng vai, không để nhân vật tự hỏi mình.

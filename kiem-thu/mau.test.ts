@@ -16,7 +16,7 @@ function banTho(ma: string, them = 0): TBanTho {
 }
 
 describe('40 mẫu cảnh', () => {
-  it('có đủ 40 mẫu, mọi mẫu trong nhịp công thức đều có thật', () => { expect(Object.keys(MAU_CANH).length).toBe(40); for (const [k, ct] of Object.entries(CONG_THUC)) for (const n of ct.nhip) for (const m of n.mau) expect(MAU_CANH[m], `${k}: ${m}`).toBeTruthy(); });
+  it('có đủ 41 mẫu, mọi mẫu trong nhịp công thức đều có thật', () => { expect(Object.keys(MAU_CANH).length).toBe(41); for (const [k, ct] of Object.entries(CONG_THUC)) for (const n of ct.nhip) for (const m of n.mau) expect(MAU_CANH[m], `${k}: ${m}`).toBeTruthy(); });
   for (const kho of KHO3) it(`khổ ${kho}: mỗi mẫu dựng ra cảnh hợp lệ, hình không đè người, không bị ép chật, không lỗi bố cục`, () => {
     for (const [ten, m] of Object.entries(MAU_CANH)) {
       const p = { ...mau, kho }, c = dungCanh(p, { mau: ten, ten, loi: [['hung', 'vui', 'Lời ví dụ.'], ['mai', 'lo lắng', 'Câu đáp lại.']], nv: ['hung', 'mai', 'linh'], td: 'NHÃN', muc: m.vd }, 0);

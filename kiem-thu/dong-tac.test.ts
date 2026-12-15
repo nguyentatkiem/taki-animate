@@ -30,3 +30,13 @@ describe('máy quay cảnh mở đầu', () => {
     expect(r.canh[0].cam).toBe('Rung nhẹ');
   });
 });
+describe('cảnh mở đầu bằng vật mang mâu thuẫn', () => {
+  it('mẫu Tin nhắn trên điện thoại dựng ra khung tin nhắn có chữ; cảnh 1 có tin nhắn hay con số thì rung khung', async () => {
+    const { dungCanh, MAU_CANH } = await import('../lib/mau-canh');
+    expect(MAU_CANH['Tin nhắn trên điện thoại'].hinh).toBe('chat');
+    const c = dungCanh({ dienVien: [{ id: 'mai', ten: 'Chị Mai' }] as never, cachKe: 'kinhdoanh' } as never, { mau: 'Tin nhắn trên điện thoại', ten: 'Mở', tdHinh: 'Chú Tâm', muc: [{ t: 'Thôi, chú không mua nữa' }, { t: 'Cháu xin lỗi chú', v: 'xem' }], loi: [['mai', 'sững sờ', 'Khách quen nhất lại bỏ đi.']] }, 0, 'shop');
+    expect(c.hinh?.k).toBe('chat'); expect(c.hinh?.muc[0].t).toBe('Thôi, chú không mua nữa');
+    const r = moDauDong({ canh: [{ ...c, cam: 'Đẩy vào chậm' }] as never });
+    expect((r.canh[0] as { cam: string }).cam).toBe('Rung khung');
+  });
+});
