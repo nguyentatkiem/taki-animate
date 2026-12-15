@@ -3,7 +3,7 @@
 // hoặc bật "tự chọn" để máy lấy phương án điểm ước cao nhất; dây chuyền chạy tiếp Thiết kế, Dựng, Chỉnh, Xuất. Thanh 6 bước theo dõi luồng.
 import { useEffect, useRef, useState } from 'react';
 import { KENH } from '@/lib/kenh';
-import { LUONG, trangLuong, type KetDeXuat, type TPhuongAn, type TTinChat } from '@/lib/mot-cham';
+import { CONG_PHIM, LUONG, trangLuong, type KetDeXuat, type SoDo, type TPhuongAn, type TTinChat } from '@/lib/mot-cham';
 import type { Viec } from '@/lib/day-chuyen';
 import type { TPhim } from '@/lib/schema';
 import type { Tin } from './ui';
@@ -23,6 +23,17 @@ function BangPhanCanh({ id, ban }: { id: string; ban: number }) {
   if (!p) return null;
   return <div className="khung cot bangpc"><b>Bảng phân cảnh: {p.canh.length} cảnh</b><span className="mo nhoti">Khung giữa mỗi cảnh, vẽ bằng đúng bộ vẽ của phim. Chưa có tiếng; ảnh thật và đồ vật mới hiện sau trạm Tuyển vai.</span>
     <div ref={hop} className={'luoipc' + (p.kho === '9:16' ? ' doc' : '')}>{p.canh.map((c, i) => <figure key={i}><canvas /><figcaption><b>{i + 1}.</b> {c.ten}</figcaption></figure>)}</div></div>;
+}
+/** Sổ đo: điểm Agent Điều phối ước lúc đề xuất so với điểm giám khảo chấm thật, để biết lời ước có đáng tin không. */
+function SoDoMotCham({ ban }: { ban: string }) {
+  const [d, datD] = useState<SoDo | null>(null);
+  useEffect(() => { fetch('/api/mot-cham').then(r => r.json()).then(datD).catch(() => {}); }, [ban]);
+  if (!d?.soPhim) return null;
+  return <div className="khung cot sodomc"><b>Sổ đo phim 1 chạm</b>
+    <span className="nhoti mo">{d.soXong} trên {d.soPhim} phim đã chấm, {d.soQua} phim qua cổng {CONG_PHIM}{d.lechTB !== undefined ? `, điểm ước lệch trung bình ${d.lechTB > 0 ? '+' : ''}${String(d.lechTB).replace('.', ',')}` : ''}{d.aiTB !== undefined ? `, ${String(d.aiTB).replace('.', ',')} lượt AI mỗi phim` : ''}{d.phutTB !== undefined ? `, ${String(d.phutTB).replace('.', ',')} phút mỗi phim` : ''}.</span>
+    <table><thead><tr><th>Phim</th><th>Ước</th><th>Kịch bản</th><th>Phim</th><th>Lệch</th><th>Lượt AI</th><th>Chỉnh</th></tr></thead>
+      <tbody>{d.dong.map(x => <tr key={x.id} className={x.quaCong ? 'qua' : ''}><td title={x.id}>{x.ten.slice(0, 40)}</td><td>{x.uoc ?? ''}</td><td>{x.kb ?? ''}</td><td>{x.phim ?? (x.tt === 'chay' || x.tt === 'cho' ? 'đang làm' : '')}</td><td>{x.lech === undefined ? '' : (x.lech > 0 ? '+' : '') + x.lech}</td><td>{x.soAI}</td><td>{x.soChinh || ''}</td></tr>)}</tbody></table>
+  </div>;
 }
 type LanChinh = { luc: number; loi: string; tra: string; doiLoi: boolean };
 /** Bước CHỈNH: nói bằng lời điều muốn đổi; gợi ý lấy từ góp ý của giám khảo lần chấm cuối. Chỉnh xong máy lồng lại câu đổi và quay lại. */
@@ -135,6 +146,7 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
         {viec?.kq.mp4 && <div className="khung cot"><b>Phim đã xuất</b><video className={'vidmc' + ((viec.kq.mp4.includes('9x16')) ? ' doc' : '')} src={`/api/xuat?tep=${viec.kq.mp4}`} controls preload="metadata" /></div>}
         {viec && viec.tram[4]?.tt === 'xong' && <ChinhBangLoi v={viec} noi={noi} baoLoi={baoLoi} doi={() => datKeoLai(k => k + 1)} />}
         {viec && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
+        <SoDoMotCham ban={`${viec?.id}-${viec?.tt}-${viec?.kq.diemPhim}`} />
         {!s.ket && !viec && <div className="khung cot"><p className="mo nhoti">Phương án sẽ hiện ở đây. Mỗi phương án có tên phim, câu mở 3 giây, kênh, tuyến nhân vật và điểm ước.</p></div>}
       </div>
     </div>

@@ -108,7 +108,7 @@ export interface CongThuc { ten: string; mo: string; cachKe: string; giay: [numb
 export const CONG_THUC: Record<string, CongThuc> = {
   kinhdoanh60: { ten: 'Bài học kinh doanh 60 giây', mo: 'một chủ shop gặp chuyện thật, người dẫn bóc bằng số, kết bằng cách làm', cachKe: 'kinhdoanh', giay: [50, 75], bc: 'shop', nhac: 'kinhdoanh', doan: 'người dẫn chuyện, một chủ shop, một nhân viên',
     nhip: [
-      { ten: 'Câu móc', viec: 'một câu hỏi hoặc con số gây bất ngờ về đúng vấn đề', mau: ['Câu hỏi mở đầu', 'Số liệu lớn'], so: [1, 1] },
+      { ten: 'Câu móc', viec: 'chủ shop (nhân vật chính, không phải người dẫn) đứng trước con số gây sốc to trên hình, một câu lời ngắn để cảnh 2 tới trước giây thứ 3', mau: ['Số liệu lớn', 'Cận mặt phản ứng'], so: [1, 1] },
       { ten: 'Tình huống', viec: 'chủ shop gặp chuyện, kể bằng hai người nói qua lại', mau: ['Hai người đối thoại', 'Một người dẫn chuyện', 'Cận mặt phản ứng'], so: [2, 3] },
       { ten: 'Nguyên nhân', viec: 'bóc vì sao bằng số cụ thể, mỗi cảnh một nguyên nhân', mau: ['Số liệu lớn', 'Bảng lãi lỗ', 'Trước và sau', 'Bảng xếp hạng', 'Phễu khách hàng'], so: [2, 3] },
       { ten: 'Cách làm', viec: 'các bước làm được ngay', mau: ['Sơ đồ dòng chảy', 'Bảng lãi lỗ', 'Một người dẫn chuyện'], so: [2, 2] },

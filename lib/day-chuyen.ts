@@ -25,11 +25,13 @@ export interface DongNhatKy { luc: number; tram: number; chu: string; loai?: 'lo
 export interface Viec {
   id: string; tao: number; deTai: string; tuSan: boolean; goiY?: string; ma: string; kenh?: string;
   /** Tập thuộc tuyến nhân vật nào, ở nấc thứ mấy của kế hoạch tuyến. */
-  tuyen?: string; buoc?: number; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
+  tuyen?: string; buoc?: number;
+  /** Phim 1 chạm: điểm Agent Điều phối ước cho phương án lúc đề xuất, để đo độ lệch với điểm chấm thật. */
+  uoc?: number; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
   soLanAI: number; tt: TrangThaiViec; choDuyet?: 'kb' | 'xuat' | 'buoc' | 'cong' | 'tran'; daDuyet: string[]; lyDo?: string;
   tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; mp4Doc?: string; dai?: number; diemKB?: number; diemGoi?: number; diemPhim?: number };
 }
-export const TRAN_MAC_DINH = 30;
+export const TRAN_MAC_DINH = 40; // một lượt đủ 10 trạm tốn 26 đến 30 lần (đo 12-15/12), chừa chỗ cho cổng chữ và một lần chấm lại
 /** Hai điểm dừng duyệt của chế độ b: sau trạm Soát sự thật (xem kịch bản) và trước trạm Dựng (xem trước khi xuất). */
 export const DIEM_DUYET: Record<'kb' | 'xuat', number> = { kb: 4, xuat: 8 };
 

@@ -4,13 +4,14 @@
 import { useEffect, useState } from 'react';
 import { veKhung } from '@/lib/engine/khung';
 import { chuBiCat } from '@/lib/engine/hinh';
+import { batChu, tim as timLoiChu, type LoiChu } from '@/lib/engine/soat-chu';
 import { napAnh } from '@/lib/engine/anh';
 import { napKhoVeKhach } from '../KhoDoVat';
 import { HO_FONT } from '@/lib/phongcach';
 import { batDau, type TPhim } from '@/lib/schema';
 import { chupKhung, coXuat, xuatMP4 } from '@/lib/xuat-khach';
 
-type CuaSo = Window & { SAN_SANG?: boolean; LOI?: string; quay?: () => Promise<unknown>; quayDoc?: () => Promise<unknown>; bia?: (chu: string, canh: number) => Promise<unknown> };
+type CuaSo = Window & { SAN_SANG?: boolean; LOI?: string; quay?: () => Promise<unknown>; soatChu?: () => Promise<unknown>; quayDoc?: () => Promise<unknown>; bia?: (chu: string, canh: number) => Promise<unknown> };
 const tien = (k: number, chu: string) => console.log(`TIEN ${k.toFixed(3)} ${chu}`);
 
 export default function MayQuay() {
@@ -23,13 +24,18 @@ export default function MayQuay() {
       const p = (await r.json()) as TPhim;
       await Promise.all(Object.values(HO_FONT).flatMap(f => [400, 700, 800].map(d => document.fonts.load(`${d} 20px ${f}`, 'Tiếng Việt ắ').catch(() => null)))); await document.fonts.ready; await napAnh(p);
       const gui = (ten: string, b: Blob) => fetch(`/api/day-chuyen?viec=anh&id=${id}&ten=${ten}`, { method: 'POST', body: b }).then(r => { if (!r.ok) throw new Error('Gửi ảnh lỗi'); });
+      // Soát chữ nhanh, không xuất MP4: dùng để thử máy soát chữ trên một phim.
+      w.soatChu = async () => { const [W, H] = coXuat(p, 720), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')!, kq: unknown[] = [];
+        for (let i = 0; i < p.canh.length; i++) { chuBiCat().clear(); const lay = batChu(x); veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.95, W, H, { dong: true, phuDe: true, khongMo: true }); const ds = lay();
+          kq.push({ canh: i + 1, soChu: ds.length, cat: [...chuBiCat()], loi: timLoiChu(ds, W, H) }); } return kq; };
       w.quay = async () => {
         const [W, H] = coXuat(p, 720), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')!;
         const cot = p.kho === '9:16' ? 6 : p.kho === '1:1' ? 5 : 4, o = 400, oh = Math.round(o * H / W), nh = 28, hang = Math.ceil(p.canh.length / cot);
         const b = document.createElement('canvas'); b.width = cot * o; b.height = hang * (oh + nh); const bx = b.getContext('2d')!; bx.fillStyle = '#111'; bx.fillRect(0, 0, b.width, b.height);
-        const catChu: { canh: number; chu: string[] }[] = [];
+        const catChu: { canh: number; chu: string[] }[] = [], loiChu: ({ canh: number } & LoiChu)[] = [];
         for (let i = 0; i < p.canh.length; i++) {
-          chuBiCat().clear(); veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.95, W, H, { dong: true, phuDe: true, khongMo: true }); // cuối cảnh: mọi mục đã hiện
+          chuBiCat().clear(); const lay = batChu(x); veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.95, W, H, { dong: true, phuDe: true, khongMo: true }); // cuối cảnh: mọi mục đã hiện
+          for (const l of timLoiChu(lay(), W, H)) loiChu.push({ canh: i + 1, ...l });
           if (chuBiCat().size) catChu.push({ canh: i + 1, chu: [...chuBiCat()] });
           veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.7, W, H, { dong: true, phuDe: true, khongMo: true });
           await gui(`canh-${String(i + 1).padStart(2, '0')}.png`, chupKhung(c, 'image/png'));
@@ -45,7 +51,7 @@ export default function MayQuay() {
         for (const [k, t] of MOC.entries()) { veKhung(x, p, Math.min(t, p.canh.reduce((a, cc) => a + cc.dai, 0) - 0.05), W, H, { dong: true, phuDe: true, khongMo: true }); dx.drawImage(c, k * o, nh, o, oh); dx.fillStyle = '#fff'; dx.font = '700 18px Montserrat'; dx.fillText(`${String(t).replace('.', ',')} giây`, k * o + 8, 20); }
         await gui('dau.jpg', chupKhung(d, 'image/jpeg', 0.85));
         const mp4 = await xuatMP4(p, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(0.15 + k * 0.85, chu); datChu(chu); } });
-        return { soAnh: p.canh.length, mp4, catChu };
+        return { soAnh: p.canh.length, mp4, catChu, loiChu };
       };
       // Bản Shorts: cùng phim, bố cục khổ dọc 9:16 do bộ vẽ tự xếp lại (hình lên trên, nhân vật thu nhỏ).
       w.quayDoc = async () => xuatMP4({ ...p, kho: '9:16' }, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(k, 'Bản Shorts 9:16: ' + chu); datChu(chu); } });

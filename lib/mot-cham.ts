@@ -20,6 +20,11 @@ export function timNac(buoc: { nac: string; ten: string; tap?: string }[], nac?:
   const i = buoc.findIndex(b => !b.tap && (n.includes(b.ten.toLowerCase()) || n.startsWith(b.nac.toLowerCase())));
   return i >= 0 ? i : undefined;
 }
+/** Người dùng gọi tên nấc trong câu chat (ví dụ "nấc Thất bại") thì đi đúng nấc đó, kể cả khi agent gắn nấc kế tiếp. Chỉ xét nấc chưa làm. */
+export function nacTrongChat(buoc: { nac: string; ten: string; tap?: string }[], chu: string): string | undefined {
+  const c = chu.toLowerCase(), b = buoc.find(x => !x.tap && (c.includes(`nấc ${x.nac.toLowerCase()}`) || c.includes(x.ten.toLowerCase())));
+  return b ? `${b.nac}: ${b.ten}` : undefined;
+}
 /** Lọc kết quả agent: bỏ kênh, tuyến không có thật; tối đa 2 câu hỏi; phương án xếp theo điểm ước. */
 export function locDeXuat(d: unknown, kenh: Set<string>, tuyen: Set<string>, duocHoi: boolean): KetDeXuat {
   const r = (d ?? {}) as { hieu?: unknown; hoi?: unknown[]; phuongAn?: unknown[] };
@@ -58,4 +63,19 @@ export function trangLuong(v: Pick<Viec, 'tram' | 'tt' | 'tienDo'> | null, daCoP
     const dau = v.tram.findIndex(t => !xong(t.tt)); if (!(b.tram as readonly number[]).includes(dau)) return 'cho';
     return v.tt === 'dung' || v.tt === 'huy' ? 'dung' : v.tt === 'loi' ? 'loi' : 'dang';
   });
+}
+
+/** Sổ đo phim 1 chạm: mỗi phim một dòng, so điểm ước lúc đề xuất với điểm chấm thật. */
+export interface DongDo { id: string; ten: string; tt: Viec['tt']; uoc?: number; kb?: number; phim?: number; lech?: number; quaCong: boolean; soAI: number; soChinh: number; phut: number }
+export interface SoDo { dong: DongDo[]; soPhim: number; soXong: number; soQua: number; lechTB?: number; aiTB?: number; phutTB?: number }
+export const CONG_PHIM = 90;
+export function soDo(ds: Pick<Viec, 'id' | 'deTai' | 'tt' | 'uoc' | 'kq' | 'soLanAI' | 'nhatKy' | 'tao'>[]): SoDo {
+  const dong: DongDo[] = ds.filter(v => v.uoc !== undefined && v.tt !== 'huy').map(v => {
+    const phim = v.kq.diemPhim, cuoi = v.nhatKy[v.nhatKy.length - 1]?.luc ?? v.tao;
+    return { id: v.id, ten: v.kq.ten ?? v.deTai, tt: v.tt, uoc: v.uoc, kb: v.kq.diemKB, phim, lech: phim !== undefined && v.uoc !== undefined ? v.uoc - phim : undefined,
+      quaCong: (phim ?? 0) >= CONG_PHIM, soAI: v.soLanAI, soChinh: v.nhatKy.filter(n => n.chu.startsWith('Bạn chỉnh bằng lời')).length, phut: Math.round((cuoi - v.tao) / 60000) };
+  });
+  const coDiem = dong.filter(d => d.lech !== undefined), tb = (a: number[]) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : undefined);
+  return { dong, soPhim: dong.length, soXong: coDiem.length, soQua: dong.filter(d => d.quaCong).length, lechTB: tb(coDiem.map(d => d.lech!)),
+    aiTB: tb(coDiem.map(d => d.soAI)), phutTB: tb(coDiem.map(d => d.phut)) };
 }

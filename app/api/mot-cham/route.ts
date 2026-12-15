@@ -2,14 +2,17 @@
 // POST {viec:'giao', phuongAn, phim, cheDo}: giao phương án cho dây chuyền, trả về việc.
 // POST {viec:'chinh', id, loi, canh?}: chỉnh phim của việc bằng lời rồi chạy lại từ lồng tiếng hoặc dựng. {viec:'hoanTac', id}: bỏ lần chỉnh cuối.
 import { NextResponse } from 'next/server';
-import { PhuongAn, TinChat } from '@/lib/mot-cham';
+import { PhuongAn, soDo, TinChat } from '@/lib/mot-cham';
 import { deXuat, giaoPhuongAn } from '@/lib/may-chu/mot-cham';
 import { kiemPhimMoi } from '@/lib/may-chu/kiem-moi';
 import { chinhViec, hoanTac } from '@/lib/may-chu/chinh';
-import { idHopLe } from '@/lib/may-chu/day-chuyen';
+import { dsViec, idHopLe } from '@/lib/may-chu/day-chuyen';
 
 export const maxDuration = 300;
 const loi = (s: string, st = 400) => NextResponse.json({ loi: [s] }, { status: st });
+
+// GET: sổ đo các phim 1 chạm (điểm ước so với điểm thật, qua cổng 90, số lượt AI).
+export async function GET() { return NextResponse.json(soDo(dsViec())); }
 
 export async function POST(req: Request) {
   const b = await req.json().catch(() => null); if (!b) return loi('Yêu cầu không hợp lệ');

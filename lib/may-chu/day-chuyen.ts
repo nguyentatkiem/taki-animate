@@ -32,8 +32,11 @@ import { vatMoi } from '../kho-ve';
 napCongThucRieng(); // công thức sao chép từ video mẫu nằm trên đĩa, nạp khi máy chủ mở
 
 export const THU_MUC_DC = path.join(process.cwd(), 'du-lieu', 'day-chuyen');
-interface KhoDC { viec: Map<string, Viec>; dangChay: boolean; nap: boolean; hen?: ReturnType<typeof setTimeout> }
+/** luot: số lượt của mỗi việc, tăng khi hủy hay chạy lại; tiến trình đang chạy lượt cũ thấy lệch thì tự dừng, không chạy trùng. */
+interface KhoDC { viec: Map<string, Viec>; dangChay: boolean; nap: boolean; hen?: ReturnType<typeof setTimeout>; luot?: Map<string, number> }
 const G: KhoDC = ((globalThis as unknown as { __takiDC?: KhoDC }).__takiDC ??= { viec: new Map(), dangChay: false, nap: false });
+const luotCua = (id: string) => (G.luot ??= new Map()).get(id) ?? 0;
+const sangLuot = (id: string) => (G.luot ??= new Map()).set(id, luotCua(id) + 1);
 const thuMuc = (id: string) => path.join(THU_MUC_DC, id);
 export const idHopLe = (id: unknown): id is string => typeof id === 'string' && /^[a-z0-9-]{6,40}$/.test(id);
 
@@ -58,7 +61,7 @@ export function layViec(id: string): Viec | undefined {
   try { return JSON.parse(readFileSync(path.join(THU_MUC_DC, id, 'viec.json'), 'utf8')) as Viec; } catch { return undefined; }
 }
 
-export interface YeuCau { deTai?: string; goiY?: string; ma: string; kenh?: string; tuyen?: string; buoc?: number; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
+export interface YeuCau { deTai?: string; goiY?: string; ma: string; kenh?: string; tuyen?: string; buoc?: number; uoc?: number; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
 export async function themViec(y: YeuCau): Promise<Viec> {
   napHet();
   if (y.kenh && !KENH[y.kenh]) throw new Error('Không có kênh này');
@@ -70,7 +73,7 @@ export async function themViec(y: YeuCau): Promise<Viec> {
   if (tu) { y = { ...y, phim: apTuyen(y.phim, tu), deTai: y.deTai?.trim() || (buoc >= 0 ? tu.buoc[buoc].ten : ''), goiY: y.goiY ?? (buoc >= 0 ? tu.buoc[buoc].muc : undefined) }; }
   if (!CONG_THUC[y.ma]) throw new Error('Không có công thức này');
   const deTai = (y.deTai ?? '').trim().slice(0, 300), id = new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8);
-  const v: Viec = { id, tao: Date.now(), deTai, tuSan: !deTai, goiY: y.goiY?.trim().slice(0, 200) || undefined, ma: y.ma, kenh: y.kenh, kho: y.kho ?? y.phim.kho, ...(tu ? { tuyen: tu.ma, ...(buoc >= 0 ? { buoc } : {}) } : {}), cheDo: y.cheDo ?? 'b', tran: Math.max(6, Math.min(80, y.tran ?? TRAN_MAC_DINH)),
+  const v: Viec = { id, tao: Date.now(), deTai, tuSan: !deTai, goiY: y.goiY?.trim().slice(0, 200) || undefined, ma: y.ma, kenh: y.kenh, kho: y.kho ?? y.phim.kho, ...(tu ? { tuyen: tu.ma, ...(buoc >= 0 ? { buoc } : {}) } : {}), ...(y.uoc ? { uoc: y.uoc } : {}), cheDo: y.cheDo ?? 'b', tran: Math.max(6, Math.min(80, y.tran ?? TRAN_MAC_DINH)),
     soLanAI: 0, tt: 'cho', daDuyet: [], tram: TRAM.map(() => ({ tt: 'chua', soAI: 0 })), nhatKy: [{ luc: Date.now(), tram: -1, chu: deTai ? `Nhận đề tài: ${deTai}` : `Nhận việc tự săn đề tài${y.goiY ? ` theo hướng: ${y.goiY}` : ''}` }], kq: {} };
   // Phim gốc: lấy đoàn diễn viên, phong cách, giọng của phim đang mở; bỏ cảnh và tiếng.
   const goc = { ...y.phim, kho: v.kho, canh: [{ ...y.phim.canh[0], tieng: undefined }] };
@@ -85,9 +88,9 @@ export async function lenhViec(id: string, lenh: string, o: { tram?: number; tra
     else if (v.choDuyet === 'tran') { v.tran = Math.max(v.soLanAI + 4, Math.min(80, o.tran ?? v.tran + 8)); ghi(`Bạn nâng trần lên ${v.tran} lần gọi AI`); }
     else { v.daDuyet.push(v.choDuyet === 'buoc' ? `t${i}` : v.choDuyet); ghi(v.choDuyet === 'kb' ? 'Bạn duyệt kịch bản' : v.choDuyet === 'xuat' ? 'Bạn duyệt cho xuất' : `Bạn cho chạy trạm ${i + 1}`); }
     v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; }
-  else if (lenh === 'huy') { if (v.tt === 'xong') throw new Error('Việc đã xong'); v.tt = 'huy'; ghi('Bạn hủy việc'); }
+  else if (lenh === 'huy') { if (v.tt === 'xong') throw new Error('Việc đã xong'); v.tt = 'huy'; sangLuot(id); ghi('Bạn hủy việc'); }
   else if (lenh === 'chayLai') { if (v.tt === 'chay') throw new Error('Việc đang chạy: chờ nó dừng ở điểm duyệt hoặc hủy trước'); const k = Math.max(0, Math.min(9, o.tram ?? tramDo(v))); for (let i = k; i < 10; i++) v.tram[i] = { tt: 'chua', soAI: 0 };
-    v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined };
+    v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined, diemPhim: undefined }; if (k <= 2) v.kq.diemKB = undefined; // điểm cũ không còn đúng với bản sẽ làm lại sangLuot(id);
     // Chạy lại vẫn tính vào trần của phim; còn ít hơn 12 lần gọi thì tự nới trần để trạm chạy lại có đủ lượt.
     v.tran = Math.min(80, Math.max(o.tran ?? v.tran, v.soLanAI + 12)); ghi(`Bạn cho chạy lại từ trạm ${k + 1} (trần ${v.tran} lần gọi AI)`); }
   else throw new Error('Không rõ lệnh');
@@ -120,28 +123,28 @@ async function ghiSoTuyen(v: Viec) {
   } catch (e) { v.nhatKy.push({ luc: Date.now(), tram: 9, chu: `Chưa ghi được sổ tuyến: ${(e as Error).message}`, loai: 'loi' }); }
 }
 async function chayViec(v: Viec) {
-  v.tt = 'chay'; await luu(v);
+  v.tt = 'chay'; await luu(v); const luot = luotCua(v.id), cu = () => luotCua(v.id) !== luot;
   for (;;) {
-    if ((v.tt as Viec['tt']) === 'huy') return;
+    if ((v.tt as Viec['tt']) === 'huy' || cu()) return;
     const i = tramDo(v); if (i < 0) { if (v.tuyen) await ghiSoTuyen(v); v.tt = 'xong'; v.tienDo = undefined; v.nhatKy.push({ luc: Date.now(), tram: 9, chu: 'Xong cả dây chuyền. Chưa đăng đâu cả: gói đăng bài chờ bạn duyệt.' }); await luu(v); return; }
     const dung = v.cheDo === 'b' ? (i === DIEM_DUYET.kb && !v.daDuyet.includes('kb') ? 'kb' : i === DIEM_DUYET.xuat && !v.daDuyet.includes('xuat') ? 'xuat' : null) : v.cheDo === 'c' && i > 0 && !v.daDuyet.includes(`t${i}`) ? 'buoc' : null;
     if (dung) { v.tt = 'dung'; v.choDuyet = dung; v.lyDo = dung === 'kb' ? 'Kịch bản và bảng soát sự thật xong, chờ bạn duyệt' : dung === 'xuat' ? 'Phim đã dựng và lồng tiếng, chờ bạn duyệt trước khi xuất MP4' : `Chờ bạn cho chạy trạm ${i + 1}: ${TRAM[i].ten}`; v.tienDo = undefined; await luu(v); return; }
     const t = v.tram[i]; t.tt = 'chay'; t.bd = Date.now(); t.cong = undefined; v.tienDo = { tram: i, k: 0, chu: `Trạm ${i + 1}: ${TRAM[i].ten}` }; await luu(v);
     const ctx: Ctx = {
       v, i,
-      ai: async (heThong, loi, anh, model) => { if (v.tt === 'huy') throw new DaHuy(); if (v.soLanAI >= v.tran) throw new VuotTran(); v.soLanAI++; t.soAI++; await luu(v); return goiAI(heThong, loi, anh, model); },
+      ai: async (heThong, loi, anh, model) => { if (v.tt === 'huy' || cu()) throw new DaHuy(); if (v.soLanAI >= v.tran) throw new VuotTran(); v.soLanAI++; t.soAI++; await luu(v); return goiAI(heThong, loi, anh, model); },
       ghi: (chu, loai) => { v.nhatKy.push({ luc: Date.now(), tram: i, chu, ...(loai ? { loai } : {}) }); },
       tien: (k, chu) => { v.tienDo = { tram: i, k, chu }; luu(v).catch(() => {}); },
     };
     try {
-      const kq = await CAC_TRAM[i](ctx);
+      const kq = await CAC_TRAM[i](ctx); if (cu()) return; // bị hủy hoặc chạy lại giữa chừng: bỏ kết quả của lượt cũ
       t.kt = Date.now(); t.tom = kq.tom; t.cong = kq.cong; ctx.ghi(`${kq.tom}`); ctx.ghi(`Cổng kiểm: ${kq.cong.chu}`, kq.cong.dat ? 'cong' : 'loi');
       if (kq.cong.dat || kq.bo) t.tt = kq.bo ? 'bo' : 'xong';
       else { t.tt = 'chua'; v.tt = 'dung'; v.choDuyet = 'cong'; v.lyDo = `Trạm ${i + 1} chưa qua cổng kiểm: ${kq.cong.chu}`; v.tienDo = undefined; await luu(v); return; }
       await luu(v);
     } catch (e) {
       t.kt = Date.now(); v.tienDo = undefined;
-      if (e instanceof DaHuy) { t.tt = 'chua'; await luu(v); return; }
+      if (e instanceof DaHuy || cu()) { if (!cu()) { t.tt = 'chua'; await luu(v); } return; }
       if (e instanceof VuotTran) { t.tt = 'chua'; v.tt = 'dung'; v.choDuyet = 'tran'; v.lyDo = `Đã dùng hết trần ${v.tran} lần gọi AI cho phim này`; ctx.ghi(v.lyDo, 'loi'); await luu(v); return; }
       if ((v.tt as Viec['tt']) === 'huy') { t.tt = 'chua'; await luu(v); return; }
       t.tt = 'loi'; v.tt = 'loi'; v.lyDo = `Trạm ${i + 1} lỗi: ${(e as Error).message}`; ctx.ghi(v.lyDo, 'loi'); await luu(v); return;
@@ -436,16 +439,22 @@ async function doMay(c: Ctx, p: TPhim, lufs: number | null) {
 }
 async function tram9Dung(c: Ctx): Promise<KetTram> {
   let p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
-  const quay = async (k0: number, k1: number) => (await moMayQuay(c, t => t.evaluate('window.quay()') as Promise<{ soAnh: number; mp4: KqMp4; catChu?: { canh: number; chu: string[] }[] }>, k0, k1));
+  const quay = async (k0: number, k1: number) => (await moMayQuay(c, t => t.evaluate('window.quay()') as Promise<{ soAnh: number; mp4: KqMp4; catChu?: { canh: number; chu: string[] }[]; loiChu?: { canh: number; loai: 'chong' | 'tran'; chu: string[] }[] }>, k0, k1));
   c.tien(0.02, 'Mở trình duyệt không giao diện');
   let kqQuay = await quay(0.04, 0.45), ket: KetChamPhim | null = null;
-  // Cổng chữ: máy quay báo chữ trên hình vẫn bị cắt sau khi đã thu nhỏ; Đạo diễn rút gọn đúng mục đó rồi quay lại một lần, trước khi giám khảo chấm.
-  if (kqQuay.catChu?.length) {
-    const cat = kqQuay.catChu; c.ghi(`Máy soát chữ: ${cat.length} cảnh có chữ trên hình bị cắt (${cat.map(x => `cảnh ${x.canh}: "${x.chu[0].slice(0, 40)}"`).join('; ')})`, 'canh');
-    c.tien(0.45, `Agent Đạo diễn rút gọn chữ bị cắt ở ${cat.length} cảnh`);
-    const s = await suaPhim(c.ai, p, cat.map(x => ({ tc: 'hinh', canh: x.canh, viec: `Chữ trên hình bị cắt cụt vì quá dài so với ô: ${x.chu.map(t => `"${t}"`).join(', ')}. Viết lại các mục đó ngắn hơn một nửa, giữ nguyên ý và con số; nếu nhiều mục quá thì gộp bớt mục.` })));
-    if (s.phim) { p = s.phim; await viet(c.v.id, 'phim.json', p); kqQuay = await quay(0.45, 0.5); c.ghi(kqQuay.catChu?.length ? `Sau khi rút gọn vẫn còn ${kqQuay.catChu.length} cảnh có chữ bị cắt` : 'Đã rút gọn, không còn chữ bị cắt', kqQuay.catChu?.length ? 'canh' : 'cong'); }
-    else c.ghi(`Đạo diễn chưa rút gọn được: ${s.loi.join('; ')}`, 'canh');
+  // Cổng chữ: máy quay báo chữ bị cắt sau khi đã thu nhỏ, chữ chồng lên chữ khác, chữ tràn khỏi khung. Đạo diễn sửa đúng mục đó rồi quay lại một lần, trước khi giám khảo chấm.
+  type KqQuay = typeof kqQuay;
+  const loiChuCua = (q: KqQuay) => { const m = new Map<number, string[]>();
+    for (const x of q.catChu ?? []) m.set(x.canh, [...(m.get(x.canh) ?? []), `chữ bị cắt cụt vì quá dài so với ô: ${x.chu.map(t => `"${t}"`).join(', ')}`]);
+    for (const x of q.loiChu ?? []) m.set(x.canh, [...(m.get(x.canh) ?? []), x.loai === 'chong' ? `chữ "${x.chu[0]}" đè lên chữ "${x.chu[1]}"` : `chữ "${x.chu[0]}" tràn ra ngoài khung`]);
+    return [...m].map(([canh, ds]) => ({ canh, ds })); };
+  let loiChu = loiChuCua(kqQuay);
+  if (loiChu.length) {
+    c.ghi(`Máy soát chữ: ${loiChu.length} cảnh có lỗi chữ (${loiChu.map(x => `cảnh ${x.canh}: ${x.ds[0].slice(0, 70)}`).join('; ')})`, 'canh');
+    c.tien(0.45, `Agent Đạo diễn sửa lỗi chữ ở ${loiChu.length} cảnh`);
+    const s = await suaPhim(c.ai, p, loiChu.map(x => ({ tc: 'hinh', canh: x.canh, viec: `Lỗi chữ trên khung: ${x.ds.join('; ')}. Chữ dài thì viết lại ngắn hơn một nửa, giữ ý và con số, nhiều mục quá thì gộp bớt; chữ đè nhau thì dời hoặc bỏ bớt một lớp chữ (chú thích, nhãn, thẻ số) cho hai chữ không cùng chỗ; chữ tràn thì rút ngắn hoặc đưa vào trong khung.` })));
+    if (s.phim) { p = s.phim; await viet(c.v.id, 'phim.json', p); kqQuay = await quay(0.45, 0.5); loiChu = loiChuCua(kqQuay); c.ghi(loiChu.length ? `Sau khi sửa vẫn còn ${loiChu.length} cảnh có lỗi chữ` : 'Đã sửa, không còn chữ bị cắt, đè hay tràn', loiChu.length ? 'canh' : 'cong'); }
+    else c.ghi(`Đạo diễn chưa sửa được: ${s.loi.join('; ')}`, 'canh');
   }
   const lichSu: (KetChamPhim & { lan: number })[] = [], anhDir = path.join(thuMuc(c.v.id), 'anh');
   for (let lan = 0; ; lan++) {
