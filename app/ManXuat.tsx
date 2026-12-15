@@ -60,7 +60,7 @@ export default function ManXuat({ phim, nhan, moXuat, noi, baoLoi }: { phim: TPh
       </div>
       <p className="mo nhoti">Phần mềm không đăng lên đâu cả. Bạn tải video và chép gói đăng bài rồi tự đăng.</p>
     </div>
-    {noi2 && <div className="khung noiluu">
+    {noi2 && <div className="noiluu">
       <div className="hang"><b>Nơi lưu</b><span className="mo">Bản xuất gốc ở {noi2.goc}{noi2.trongGocGB != null ? ` · ổ còn trống ${String(noi2.trongGocGB).replace('.', ',')} GB` : ''}</span><button className="nut nho" onClick={() => goi('moThuMuc', { goc: true })}>Mở thư mục xuất</button></div>
       <div className="hang"><span className="mo">Chép bản xong ra</span><input value={oNoi} onChange={e => datONoi(e.target.value)} placeholder="~/Movies/TAKI Animate" /><button className="nut nho" disabled={oNoi === noi2.chep} onClick={async () => { const d = await goi('datNoiLuu', { duong: oNoi }); if (d) { datNoi2(d); datONoi(d.chep); } }}>Lưu chỗ này</button><button className="nut nho" onClick={() => goi('moThuMuc', {})}>Mở</button>{noi2.trongGB != null && <small className="mo">còn trống {String(noi2.trongGB).replace('.', ',')} GB</small>}</div>
       {noi2.trongGocGB != null && noi2.trongGocGB < 5 && <p className="loi nhoti">Ổ chứa bản xuất còn dưới 5 GB, xuất phim dài có thể hỏng giữa chừng.</p>}

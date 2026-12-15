@@ -103,7 +103,7 @@ export function veNut(ctx: CanvasRenderingContext2D, ds: Nut[], kv: KieuVe, dem 
       else if (kn === 'sap') { for (let k = 0; k < 3; k++) { ctx.save(); ctx.globalAlpha *= 0.55; ctx.lineWidth = day * (1.1 + k * 0.25); ctx.setLineDash([day * 4, day * 0.5]); ctx.lineDashOffset = ngau(thu + k) * 20; ctx.translate((ngau(thu + k * 3) - 0.5) * 1.2, (ngau(thu + k * 3 + 0.4) - 0.5) * 1.2); ctx.stroke(p); ctx.restore(); } }
       else if (kn === 'mucnho') { ctx.shadowColor = net; ctx.shadowBlur = 1.6 * s; ctx.globalAlpha *= 0.9; ctx.lineWidth = day * (0.7 + ngau(thu) * 1.1); ctx.stroke(p); }
       else if (kn === 'dut') { ctx.lineWidth = day; ctx.setLineDash([day * 2.4, day * 1.4]); ctx.stroke(p); }
-      else if (kn === 'chamtron') { ctx.lineWidth = day * 1.3; ctx.setLineDash([0.01, day * 2.1]); ctx.stroke(p); }
+      else if (kn === 'chamtron') { ctx.lineWidth = day * 0.35; ctx.globalAlpha *= 0.7; ctx.stroke(p); ctx.globalAlpha /= 0.7; ctx.lineWidth = day * 1.15; ctx.setLineDash([0.01, day * 2.4]); ctx.stroke(p); } // nét mảnh nối các chấm để hình nhỏ (miệng, bàn tay) không vỡ thành hình sao
       else if (kn === 'doi') { ctx.lineWidth = day * 0.55; ctx.stroke(p); ctx.translate(day * 0.9, day * 0.9); ctx.globalAlpha *= 0.8; ctx.stroke(p); }
       else if (kn === 'catgiay') { ctx.lineWidth = day * 0.35; ctx.globalAlpha *= 0.5; ctx.stroke(p); }
       else if (kn === 'vuong') { ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; ctx.lineWidth = day * 1.35; ctx.stroke(p); }

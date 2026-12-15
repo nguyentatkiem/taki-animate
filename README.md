@@ -16,23 +16,23 @@ npm run dev
 
 Mở http://localhost:4200. Lưu ý: dùng `localhost`, không dùng `127.0.0.1`, vì bản dev của Next chặn nạp mã khi vào bằng địa chỉ số.
 
-AI: để trống `.env` thì phần mềm gọi AI qua gói Claude đã đăng nhập trên máy (Claude Code). Điền `ANTHROPIC_API_KEY` vào `.env` thì chuyển sang API. Chép `.env.example` thành `.env` rồi điền. Không dán khóa vào mã hay vào chat.
+AI: để trống `.env` thì phần mềm gọi AI qua gói Claude đã đăng nhập trên máy (Claude Code). Điền `ANTHROPIC_API_KEY` vào `.env` thì chuyển sang API. Chép `.env.example` thành `.env` rồi điền. Không dán khóa vào mã hay vào chat. Khóa dự phòng `TAKI_KHOA_DU_PHONG`: chỉ dùng khi đăng nhập gói hết hạn hoặc hết hạn mức, nhật ký ghi rõ lượt nào chạy bằng khóa này.
 
 ## Các phòng (thanh menu trái)
 
 | Phòng | Làm gì |
 |---|---|
-| Điều phối AI | Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch (viết 2 bản theo 2 góc kể, giữ bản cao hơn, sửa tối đa 4 lần, cổng 85 điểm), soát sự thật, đạo diễn, diễn viên và đồ vật, ảnh thật, lồng tiếng, dựng và soát hình, đóng gói. Chạy thẳng hoặc dừng 2 điểm chờ duyệt. |
+| Điều phối AI | Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch (viết 2 bản theo 2 góc kể, giữ bản cao hơn, sửa tối đa 4 lần, cổng 85 điểm; 3 phương án câu mở chấm riêng 3 giây đầu; chống lặp câu mở, mẫu cảnh, nhạc theo 10 phim gần nhất của kênh), chấm cả phim thang 100 cổng 90 (AI 73 điểm, máy đo 27 điểm: đa dạng, tiếng, ảnh thật), soát sự thật, đạo diễn, diễn viên và đồ vật, ảnh thật, lồng tiếng, dựng và soát hình, đóng gói. Chạy thẳng hoặc dừng 2 điểm chờ duyệt. |
 | Kênh | Template kênh: phong cách, kiểu vẽ, công thức, nhạc, khổ, mẫu tiêu đề, hashtag, lịch đăng. Chọn kênh, đưa đề tài, giao cho dây chuyền. |
 | Kịch bản | Lời cả phim trên một trang: người nói, cảm xúc, chữ trên hình, tốc độ đọc từng cảnh. |
-| Phòng dựng | Xem phim, sửa từng cảnh, timeline 5 làn, hoàn tác bằng Ctrl Z. |
-| Phong cách | 20 gói phong cách, 8 chất nét (phấn, khắc gỗ lệch bản, bút lông, bút chì gạch bóng, nét kỹ thuật, neon, chấm in lưới, nét trơn), bảng màu, chữ, cách kể, chiều sâu 2.5D. |
-| Diễn viên | Đoàn diễn viên: tạo từ mô tả, từ ảnh, từ kịch bản; cổng chấm thang 10; 20 kiểu vẽ nhân vật trên một khung xương; 30 kiểu tóc, 24 phụ kiện, đồ đeo cổ; 13 động tác có cưỡi ngựa; tóc dài và váy đung đưa theo động tác. |
+| Phòng dựng | Thư viện nhiều phim (Tệp phim: phim trống mới, nhân bản, mở, chuyển vào thùng rác), phim tới 120 cảnh chia chương bằng cảnh Thẻ chương. Xem phim với tốc độ 0,5 đến 2 lần, lặp cảnh, xem toàn màn hình, lưu ảnh khung PNG, màu phụ đề; nền tối. Sửa từng cảnh, tách cảnh tại đầu phát, timeline 5 làn có thu phóng, hoàn tác bằng Ctrl Z. Nhân vật tự diễn theo lời (tay, nét mặt, gật lắc, người nghe quay về người nói). |
+| Phong cách | 20 gói phong cách, 20 chất nét (thêm gạch chéo, sáp màu, mực nho, nét đứt, chấm tròn, nét đôi, cắt giấy, vuông góc, mảnh, đậm truyện tranh, phác nhiều nét, viền màu nước), bảng màu, chữ, cách kể, chiều sâu 2.5D. |
+| Diễn viên | Đoàn diễn viên: tạo từ mô tả, từ ảnh, từ cả thư mục ảnh (tên nhóm và ý kiến chung cho cả lô), từ kịch bản; cổng chấm thang 10; 20 kiểu vẽ nhân vật trên một khung xương; 30 kiểu tóc, 24 phụ kiện, đồ đeo cổ; 13 động tác có cưỡi ngựa; tóc dài và váy đung đưa theo động tác. |
 | Kho hình | Đồ vật có sẵn và đồ AI vẽ (giám khảo chấm, sổ tay tay nghề), bối cảnh, ảnh thật có giấy phép mở. |
-| Công thức | 24 mẫu cảnh, 7 công thức phim (thêm Vì sao, Chuyện con vật, Vụ án và hồ sơ, Truyện ngắn có thoại), sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
-| Phòng thu | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai và lấy mốc từng từ cho phụ đề chạy theo lời, tiếng động và âm nền tự đặt theo hình và bối cảnh (kho 46 tiếng tự tổng hợp, giấy phép MIT), nhạc nền, xuất MP4 chuẩn âm lượng -14 LUFS. |
-| Bộ não AI | Chọn model cho từng vai, nhật ký từng lần gọi AI, luật tay nghề vẽ. |
-| Xuất, đăng | Video đã xuất, bản Shorts 9:16, ảnh bìa có chữ, gói đăng bài, dịch phim sang 6 ngôn ngữ. |
+| Công thức | 40 mẫu cảnh, 10 công thức phim (thêm Vì sao, Chuyện con vật, Vụ án và hồ sơ, Truyện ngắn có thoại, Top danh sách, Hai phe tranh luận, Sai lầm và cách đúng), sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
+| Phòng thu | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai và lấy mốc từng từ cho phụ đề chạy theo lời, tiếng động và âm nền tự đặt theo hình và bối cảnh (kho 46 tiếng tự tổng hợp, giấy phép MIT), nhạc nền đổi theo đoạn (mở, cao trào, kết), nhấn từ khóa khi đọc, xuất MP4 chuẩn âm lượng -14 LUFS. |
+| Bộ não AI | Chọn model và mức nỗ lực cho từng vai, khóa dự phòng, nhật ký từng lần gọi AI, luật tay nghề vẽ, video mẫu chuẩn để hiệu chỉnh giám khảo chấm phim. |
+| Xuất, đăng | Nơi lưu và dung lượng trống, mở thư mục, chép bản xong ra thư mục bạn chọn; video đã xuất, bản Shorts 9:16, ảnh bìa có chữ, gói đăng bài, dịch phim sang 6 ngôn ngữ. |
 
 Phần mềm không tự đăng lên mạng xã hội. Người dùng tải video, chép gói đăng bài và tự đăng.
 
@@ -51,4 +51,5 @@ Phần mềm không tự đăng lên mạng xã hội. Người dùng tải vide
 - Giấy phép thương mại của model VieNeu v3 Turbo chưa rõ (tài liệu dự án ghi dùng cá nhân trên máy, lệch với Apache 2.0 của mã): hỏi tác giả trước khi đăng video kiếm tiền.
 - Soát lời bằng Whisper chỉ bắt câu lệch nhiều (ngưỡng khớp 75%); Whisper cũng nghe nhầm, nên câu bị đánh dấu cần người nghe lại, không tự sửa.
 - Biên kịch mới (2 góc kể, giám khảo nhất quán) chưa được đo với AI thật; 4 công thức phim mới cũng chưa chạy thật. Cần đăng nhập lại Claude trên máy rồi chạy `tsx scripts/thu-bien-kich.mts <việc cũ> <tên mới>`.
+- Cổng chấm phim 90 và giám khảo chưa được hiệu chỉnh với video mẫu thật: cần nạp khoảng 5 video mẫu ở màn Bộ não AI rồi bấm cho giám khảo chấm thử.
 - Ảnh thật lấy từ Wikimedia Commons (Openverse dự phòng); hai kho này giới hạn số lần tìm khi gọi dồn.

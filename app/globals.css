@@ -199,3 +199,7 @@ select.nho{font-size:12px;padding:2px 4px}
 .nolucai .hang{gap:8px;align-items:center}.nolucai input{flex:1}.nolucai b{width:58px;font-size:12px}
 .lotao{display:flex;flex-direction:column;gap:4px;margin:6px 0}.lotao input{font-size:12px}
 .noiluu{display:flex;flex-direction:column;gap:6px}.noiluu .hang{gap:8px;align-items:center;flex-wrap:wrap}.noiluu input{flex:1;min-width:220px;font-size:12px}
+.mnao .khung.cot>*{flex-shrink:0}
+.mnao>:nth-child(1),.mnao>:nth-child(2){grid-row:1 / 3}.mnao>:nth-child(4){grid-column:3}
+.noiluu{background:#fff;border:1px solid var(--vien);border-radius:10px;padding:12px;margin-bottom:12px;color:var(--chu)}
+.noiluu{text-align:left;overflow:hidden}.noiluu .hang>.mo{word-break:break-all;flex:1 1 200px;min-width:0;white-space:normal}
