@@ -170,7 +170,10 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   const may = dong ? tinhMay(c.cam, lt, c.dai, LW, LH) : null, sau = p.sau ?? 0, lop = (k: number) => { ctx.restore(); ctx.save(); if (may) apMay(ctx, may, 1 + (k - 1) * sau); };
   ctx.save(); if (may) apMay(ctx, may, 1 - 0.55 * sau);
   if (sau && may) { ctx.save(); ctx.translate(LW / 2, LH * 0.6); ctx.scale(1 + 0.04 * sau, 1 + 0.04 * sau); ctx.translate(-LW / 2, -LH * 0.6); }
-  veManh(ctx, KHO.boiCanh[c.bc].ve, kv, 0, 0, LW, LH, 320, 180, true);
+  if (doc) { // khổ dọc: cắt kín chiều cao chỉ còn dải giữa nên biển hiệu, kệ phóng to thành khối trống. Thu nền thấy 62% bề ngang, sàn nền (y 135) khớp đường chân nhân vật, dưới tô màu đất.
+    const k = LW / (320 * 0.62), y0 = LH * 0.75 - 135 * k; ctx.fillStyle = B(pc.mau.dat); ctx.fillRect(0, y0 + 178 * k, LW, LH);
+    veManh(ctx, KHO.boiCanh[c.bc].ve, kv, (LW - 320 * k) / 2, y0, 320 * k, 180 * k, 320, 180);
+  } else veManh(ctx, KHO.boiCanh[c.bc].ve, kv, 0, 0, LW, LH, 320, 180, true);
   if (sau && may) ctx.restore();
   if (gio.dai) { const g = ctx.createLinearGradient(0, -LH * 0.1, 0, LH * 0.7); g.addColorStop(0, gio.dai[0]); g.addColorStop(1, gio.dai[0] + '00'); ctx.save(); ctx.globalAlpha *= gio.dai[1] * 2; ctx.fillStyle = g; ctx.fillRect(-LW * 0.1, -LH * 0.1, LW * 1.2, LH * 0.8); ctx.restore(); }
   if (sau) lop(0.85);
