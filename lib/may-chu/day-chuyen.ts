@@ -294,7 +294,7 @@ async function tram6TuyenVai(c: Ctx): Promise<KetTram> {
     const ten = vatMoi(v) ?? v.replace(/[-_]+/g, ' ').trim();
     if (k >= 2) { khongVe.push(ten); continue; }
     c.tien(0.1 + k * 0.4, `Agent Vẽ đồ vật đang vẽ "${ten}"`);
-    const r = await veDoVat(ten, `Đồ vật trong phim "${kb.tho.ten}"`, { goiAi: c.ai, toiDaLan: 2, du: 8 });
+    const r = await veDoVat(ten, `Đồ vật trong phim "${kb.tho.ten}"`, { goiAi: c.ai, toiDaLan: 2, du: 8, chiTiet: /máy|lò|động cơ|tua|nhà máy|cầu|tàu|xe|tháp|đập|bơm|ống/i.test(ten) });
     r.ghi.forEach(g => c.ghi(`Vẽ "${ten}": ${g}`));
     if (r.ma) { doiMa[v] = r.ma; c.ghi(`Đã vẽ "${ten}" vào kho, ${r.diem}/10, mã ${r.ma}`); } else { khongVe.push(ten); c.ghi(`Vẽ "${ten}" chưa đạt 7 điểm, dùng đồ có sẵn thay`, 'canh'); }
   }

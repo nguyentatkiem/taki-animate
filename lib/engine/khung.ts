@@ -6,7 +6,7 @@ import { taoBien } from '../mau';
 import { cachKeCua, GIO, HO_FONT, phongCachCua, type PhongCach } from '../phongcach';
 import type { TCanh, TPhim } from '../schema';
 import { coTieng, mocCau } from '../tieng';
-import { veManh, type KieuVe } from './svg';
+import { coVat, veManh, veVat, type KieuVe } from './svg';
 import { hinhVai, kieuTheoMa, netNhanVat } from './nhanvat';
 import { dienTheoCau } from './dien';
 
@@ -175,9 +175,9 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   if (gio.dai) { const g = ctx.createLinearGradient(0, -LH * 0.1, 0, LH * 0.7); g.addColorStop(0, gio.dai[0]); g.addColorStop(1, gio.dai[0] + '00'); ctx.save(); ctx.globalAlpha *= gio.dai[1] * 2; ctx.fillStyle = g; ctx.fillRect(-LW * 0.1, -LH * 0.1, LW * 1.2, LH * 0.8); ctx.restore(); }
   if (sau) lop(0.85);
   c.dv.forEach((d, i) => {
-    const z = d.s * LH * (doc ? 0.14 : 0.22), x = X(d.x) - z / 2; let y = d.y * LH * (p.kho === '9:16' ? 0.86 : 1) - z / 2;
+    const z = d.s * LH * (doc ? 0.14 : 0.22) * coVat(KHO.doVat[d.id]), x = X(d.x) - z / 2; let y = d.y * LH * (p.kho === '9:16' ? 0.86 : 1) - z / 2;
     if (dong) { const q = (lt - 0.15 - i * 0.18) / 0.28; if (q < 0) return; if (q < 1) y -= (1 - q) * (1 - q) * LH * 0.12; }
-    veCoBong(ctx, pc, B(pc.net), s, k => veManh(k, KHO.doVat[d.id].ve, kv, x, y, z, z, 60, 60)); hop.push({ k: 'dv' + i, x, y, w: z, h: z });
+    veCoBong(ctx, pc, B(pc.net), s, k => veVat(k, KHO.doVat[d.id], kv, x, y, z, z)); hop.push({ k: 'dv' + i, x, y, w: z, h: z });
   });
   if (c.anh) {
     const w = LW * (doc ? 0.44 : 0.26), x = doc ? LW * 0.5 - w / 2 : LW * 0.7, y = LH * (doc ? 0.12 : 0.1);

@@ -9,18 +9,18 @@ export const NGUONG_DAT = 7; // hình dưới 7 điểm không vào kho
 
 const THE_DUOC = new Set(['path', 'rect', 'circle', 'ellipse', 'g']);
 /** Kiểm mã hình AI trả về: chỉ các thẻ bộ vẽ hiểu, không chữ, không ảnh, không liên kết, toạ độ nằm trong khung 60x60. Trả danh sách lỗi. */
-export function kiemHinh(ve: string): string[] {
+export function kiemHinh(ve: string, khung = 60): string[] {
   const loi: string[] = [];
   if (!ve.trim()) return ['Hình rỗng'];
-  if (ve.length > 6000) loi.push('Mã hình quá dài, tối đa 6000 ký tự');
+  const dai = khung > 60 ? 16000 : 6000; if (ve.length > dai) loi.push(`Mã hình quá dài, tối đa ${dai} ký tự`);
   const the = [...ve.matchAll(/<\/?([a-zA-Z]+)/g)].map(m => m[1].toLowerCase()), la = [...new Set(the.filter(t => !THE_DUOC.has(t)))];
   if (la.length) loi.push(`Thẻ không được dùng: ${la.join(', ')}`);
   if (/url\(|href|<script|on\w+=|javascript:/i.test(ve)) loi.push('Không được dùng liên kết, mã chạy hay url()');
   if (the.filter(t => t !== 'g').length < 2) loi.push('Hình quá ít mảnh, cần từ 2 mảnh');
   const so = [...ve.matchAll(/\b(?:x|y|cx|cy|width|height|r|rx|ry)="(-?[\d.]+)"/g)].map(m => Number(m[1]));
-  if (so.some(v => v < -10 || v > 70)) loi.push('Có toạ độ nằm ngoài khung 60x60');
+  if (so.some(v => v < -10 || v > khung + 10)) loi.push(`Có toạ độ nằm ngoài khung ${khung}x${khung}`);
   const dsD = [...ve.matchAll(/\bd="([^"]*)"/g)].flatMap(m => [...m[1].matchAll(/-?\d+(?:\.\d+)?/g)].map(x => Number(x[0])));
-  if (dsD.some(v => v < -10 || v > 70)) loi.push('Có điểm của đường nằm ngoài khung 60x60');
+  if (dsD.some(v => v < -10 || v > khung + 10)) loi.push(`Có điểm của đường nằm ngoài khung ${khung}x${khung}`);
   return loi;
 }
 /** Mã đồ vật từ tên tiếng Việt: không dấu, gạch nối, có tiền tố ai- để không đè mã kho gốc. */
@@ -29,7 +29,7 @@ export function maDoVat(ten: string, daCo: (k: string) => boolean = k => !!KHO.d
   let ma = goc, n = 2; while (daCo(ma)) ma = `${goc}-${n++}`; return ma;
 }
 /** Gộp đồ vật AI vẽ vào kho chung, để mọi màn, agent và bộ kiểm phim nhận như đồ có sẵn. */
-export function gopKhoVe(ds: Record<string, DoVatAI>) { for (const [k, v] of Object.entries(ds)) if (/^ai-[a-z0-9-]{1,40}$/.test(k) && !kiemHinh(v.ve).length) KHO.doVat[k] = v; }
+export function gopKhoVe(ds: Record<string, DoVatAI>) { for (const [k, v] of Object.entries(ds)) if (/^ai-[a-z0-9-]{1,40}$/.test(k) && !kiemHinh(v.ve, v.khung).length) KHO.doVat[k] = v; }
 /** Biên kịch được đặt vat = "moi:<tên vật>" khi kho chưa có; tách tên ra. */
 export const vatMoi = (v?: string) => (v && /^moi:/i.test(v) ? v.slice(4).trim().slice(0, 40) : null);
 

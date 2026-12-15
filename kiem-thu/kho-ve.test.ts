@@ -26,3 +26,12 @@ describe('kho đồ vật AI vẽ', () => {
     expect(chu).toMatch(/## Thiết bị/); expect(chu).toMatch(/- Màn hình luôn có viền tối/);
   });
 });
+
+import { coVat } from '../lib/engine/svg';
+describe('đồ vật chi tiết khung 120', () => {
+  it('khung 120 nhận toạ độ tới 130, khung 60 thì không', () => {
+    const ve = '<rect x="10" y="20" width="100" height="80" fill="#888"/><circle cx="60" cy="60" r="20" fill="#333"/>';
+    expect(kiemHinh(ve, 120)).toEqual([]); expect(kiemHinh(ve).length).toBeGreaterThan(0);
+    expect(coVat({ khung: 120 })).toBe(1.5); expect(coVat({})).toBe(1);
+  });
+});

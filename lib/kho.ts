@@ -2,7 +2,8 @@
 import khoJson from './kho.json';
 
 export interface Goi { k: string; ten: string; mo: string; day: number; net: string; t1: string; t2: string; dat: string; go: string; n1: string; n2: string; sang: string; chu1: string; chu2: string; loc?: string; bong?: string; kn?: number | boolean }
-export interface ManhVe { ten: string; ve: string }
+/** khung: cỡ khung toạ độ của hình (60 mặc định, 120 cho đồ vật vẽ chi tiết). */
+export interface ManhVe { ten: string; ve: string; khung?: number }
 export interface DoVat extends ManhVe { diem: number; nhom: string }
 export interface Kho {
   boiCanh: Record<string, ManhVe>; doVat: Record<string, DoVat>; goi: Goi[];

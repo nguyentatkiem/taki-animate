@@ -5,7 +5,7 @@ import { datTuongPhan } from '../mau';
 import { HO_FONT, type PhongCach } from '../phongcach';
 import type { TCanh } from '../schema';
 import type { O4 } from './bocuc';
-import { veManh, type KieuVe } from './svg';
+import { veVat, type KieuVe } from './svg';
 import { layAnh, veAnhPhu } from './anh';
 
 type Ctx = CanvasRenderingContext2D;
@@ -23,7 +23,7 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
   /** Viết chữ gọn trong bề ngang cho phép: xuống dòng trước, vẫn tràn thì bóp ngang. Trả về chiều cao đã dùng. */
   const viet = (t: string, x: number, y: number, rong: number, co: number, o: { dam?: number; mau?: string; can?: CanvasTextAlign; dong?: number } = {}) => { font(o.dam ?? 600, co); ctx.fillStyle = o.mau ?? MUC; ctx.textAlign = o.can ?? 'left'; const d = ngat(t, rong, o.dong ?? 2); d.forEach((s, i) => ctx.fillText(s, x, y + i * co * 1.18, rong)); return d.length * co * 1.18; };
   const the = (x: number, y: number, w: number, hh: number, to = GIAY, vien = net, bo = 4) => { ctx.fillStyle = to; ctx.strokeStyle = vien; ctx.lineWidth = Math.max(0.8, pc.day * 0.5); ctx.beginPath(); ctx.roundRect(x, y, w, hh, bo); ctx.fill(); ctx.stroke(); };
-  const vat = (id: string | undefined, x: number, y: number, z: number) => { const d = KHO.doVat[id ?? ''] ?? KHO.doVat.hop; veManh(ctx, d.ve, kv, x, y, z, z, 60, 60); };
+  const vat = (id: string | undefined, x: number, y: number, z: number) => { const d = KHO.doVat[id ?? ''] ?? KHO.doVat.hop; veVat(ctx, d, kv, x, y, z, z); };
   ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
   const doc = r.h > r.w * 1.05, m = h.muc, n = m.length, u = Math.min(r.w, r.h * 1.5) / 20; // u: đơn vị cỡ chữ theo ô
   let { x, y, w, h: cao } = r;
