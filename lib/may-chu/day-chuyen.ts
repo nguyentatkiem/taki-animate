@@ -4,7 +4,7 @@
 import { promises as fs, existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { goiAI, heThongCT, loiNhacCT, rutJson, type AnhGui } from '../ai';
-import { bangSuKien, CAU_TIM, dongSoatThanhChu, HE_THONG_CHAM_GOI, HE_THONG_CHON_ANH, HE_THONG_SOAT, HE_THONG_TIM_ANH, HE_THONG_SOAT_HINH, HE_THONG_SU_KIEN, heThongChamKB, heThongGoi, heThongSan, loiNhacChamKB, loiNhacSan, loiNhacSuKien, themBienKich } from '../ai-day-chuyen';
+import { bangSuKien, CAU_TIM, dongSoatThanhChu, HE_THONG_CHAM_GOI, HE_THONG_CHON_ANH, HE_THONG_SOAT, HE_THONG_TIM_ANH, HE_THONG_SOAT_HINH, HE_THONG_SU_KIEN, heThongChamKB, heThongGoi, heThongSan, GOC_VIET, loiNhacChamKB, loiNhacSan, loiNhacSua, loiNhacSuKien, themBienKich } from '../ai-day-chuyen';
 import { apKenh, danKenh, KENH } from '../kenh';
 import { modelCua } from './cau-hinh';
 import { cauBatThuong, chuanHashtag, congSoat, DIEM_DUYET, LA_KIEN_THUC, locSuKien, NGUONG_GOI, NGUONG_KB, tongDiem, tramDo, trungVoi, tuCam, TRAM, TRAN_MAC_DINH, type CheDo, type Diem, type DongSoat, type KieuCau, type Nguon, type SuKien, type Viec } from '../day-chuyen';
@@ -93,8 +93,8 @@ interface KetTram { tom: string; cong: { dat: boolean; chu: string }; bo?: boole
 const moHinhCham = () => modelCua('cham');
 /** Kịch bản quyết định chất lượng nên dùng model lớn (đặc tả mục 4.3); việc lặp lại dùng model mặc định. */
 const moHinhViet = () => modelCua('viet');
-/** Số lần viết tối đa ở trạm Biên kịch; mỗi lần sửa trên bản điểm cao nhất theo góp ý giám khảo. */
-const SO_LAN_VIET = 5;
+/** Số lần sửa tối đa ở trạm Biên kịch sau vòng đầu (vòng đầu viết song song 2 bản theo 2 góc kể); mỗi lần sửa trên bản điểm cao nhất theo góp ý giám khảo. */
+const SO_LAN_SUA = 4;
 
 async function chayViec(v: Viec) {
   v.tt = 'chay'; await luu(v);
@@ -148,6 +148,7 @@ async function tram1San(c: Ctx): Promise<KetTram> {
 }
 
 async function tram2TraCuu(c: Ctx): Promise<KetTram> {
+  if (CONG_THUC[c.v.ma]?.khongTraCuu) { await viet(c.v.id, 'nguon.json', []); await viet(c.v.id, 'su-kien.json', { suKien: [], loai: [], mauThuan: [] }); return { tom: 'Phim hư cấu, không cần tra cứu', cong: { dat: true, chu: 'Công thức hư cấu: biên kịch không được nêu sự kiện hay số liệu như sự thật' }, bo: true }; }
   c.tien(0.1, 'Đang tìm nguồn trên mạng');
   const { nguon, ghi } = await traCuu((CAU_TIM[c.v.ma] ?? CAU_TIM[CONG_THUC[c.v.ma]?.goc ?? ''] ?? ((d: string) => [d]))(c.v.deTai)); ghi.forEach(g => c.ghi(g));
   await viet(c.v.id, 'nguon.json', nguon);
@@ -164,33 +165,54 @@ export const kichBanChu = (tho: TBanTho) => tho.canh.map((x, i) => `Cảnh ${i +
 interface LanViet { lan: number; diem?: Diem; tong: number; sua: string[]; lech: string[] }
 interface KichBan { tho: TBanTho; tong: number; diem?: Diem; lan: LanViet[]; gopY?: string[] }
 
+interface BanViet { tho?: TBanTho; kq?: ReturnType<typeof dungPhim>['kq']; lech: string[]; loi?: string[] }
+async function vietMotBan(c: Ctx, he: string, loiNhac: string, goc: TPhim): Promise<BanViet> {
+  try {
+    const r = BanTho.safeParse(nanBanTho(json(await c.ai(he, loiNhac, [], moHinhViet()))));
+    if (!r.success) return { lech: [], loi: r.error.issues.slice(0, 8).map(x => `${x.path.join('.')}: ${x.message}`) };
+    const { kq, lech } = dungPhim(goc, c.v.ma, r.data); return { tho: r.data, kq, lech: [...lech, ...(kq.ok ? [] : kq.loi.slice(0, 6))] };
+  } catch (e) { if (e instanceof VuotTran || e instanceof DaHuy) throw e; return { lech: [], loi: [(e as Error).message] }; }
+}
+
 async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   const goc = (await doc<TPhim>(c.v.id, 'goc.json'))!, sk = (await doc<{ suKien: SuKien[] }>(c.v.id, 'su-kien.json'))?.suKien ?? [], nguon = (await doc<Nguon[]>(c.v.id, 'nguon.json')) ?? [];
-  const he = heThongCT(c.v.ma) + themBienKich(sk, nguon), bang = bangSuKien(sk, nguon), cu = gopY ? await doc<KichBan>(c.v.id, 'kich-ban.json') : null;
-  let loiTruoc: string[] | undefined = gopY ? [`Bản trước bị agent Soát sự thật trả lại: ${gopY.join('; ')}. Sửa đúng các câu đó theo bảng sự kiện, giữ phần còn lại.`] : undefined;
-  const lan: LanViet[] = cu?.lan ?? []; let tot: KichBan | null = null, truoc: TBanTho | null = cu?.tho ?? null;
-  for (let n = 0; n < SO_LAN_VIET; n++) {
-    c.tien(0.1 + n * 0.18, `Agent Biên kịch viết bản ${lan.length + 1}`);
-    // Viết lại thì đưa bản trước kèm góp ý của giám khảo: agent sửa trên bản đó, không viết lại từ đầu, nên điểm tăng dần.
-    const loiNhac = loiNhacCT(goc, c.v.deTai, loiTruoc) + (truoc && loiTruoc ? `\n\nBẢN TRƯỚC CỦA BẠN (sửa trên bản này, giữ chỗ tốt, làm đúng từng góp ý):\n${kichBanChu(truoc)}` : '');
-    let tho: TBanTho;
-    try { const r = BanTho.safeParse(nanBanTho(json(await c.ai(he, loiNhac, [], moHinhViet())))); if (!r.success) { loiTruoc = r.error.issues.slice(0, 8).map(x => `${x.path.join('.')}: ${x.message}`); lan.push({ lan: lan.length + 1, tong: 0, sua: loiTruoc, lech: [] }); continue; } tho = r.data; }
-    catch (e) { if (e instanceof VuotTran || e instanceof DaHuy) throw e; loiTruoc = [(e as Error).message]; lan.push({ lan: lan.length + 1, tong: 0, sua: loiTruoc, lech: [] }); continue; }
-    const { kq, lech } = dungPhim(goc, c.v.ma, tho), loiDung = kq.ok ? [] : kq.loi.slice(0, 6);
-    c.tien(0.18 + n * 0.18, `Giám khảo chấm bản ${lan.length + 1}`);
-    const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(heThongChamKB(c.v.ma), loiNhacChamKB(kichBanChu(tho), bang), [], moHinhCham()));
+  const he = heThongCT(c.v.ma) + themBienKich(sk, nguon, c.v.ma), bang = bangSuKien(sk, nguon), cu = gopY ? await doc<KichBan>(c.v.id, 'kich-ban.json') : null;
+  const lan: LanViet[] = cu?.lan ?? []; let tot: KichBan | null = null;
+  // Mọi góp ý giám khảo đã đưa: đưa lại cho giám khảo để chấm nhất quán giữa các lần, và cho biên kịch để không mắc lại lỗi đã sửa.
+  const daChi: string[] = lan.flatMap(l => l.sua).slice(-24);
+  const cham = async (tho: TBanTho, lech: string[], gopYCu: string[]) => {
+    const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(heThongChamKB(c.v.ma), loiNhacChamKB(kichBanChu(tho), bang, gopYCu), [], moHinhCham()));
     const diem = { hook: Number(d.hook) || 0, camXuc: Number(d.camXuc) || 0, giaTri: Number(d.giaTri) || 0, deHieu: Number(d.deHieu) || 0, cta: Number(d.cta) || 0 }, tong = tongDiem(diem), sua = (d.sua ?? []).map(String).slice(0, 8);
-    lan.push({ lan: lan.length + 1, diem, tong, sua, lech: [...lech, ...loiDung] }); c.ghi(`Bản ${lan.length}: ${tong}/100${lech.length + loiDung.length ? `, lệch công thức ${lech.length + loiDung.length} chỗ` : ''}`);
-    const dat = tong >= NGUONG_KB && !lech.length && !loiDung.length;
-    if (kq.ok && (!tot || (dat ? 1000 : 0) + tong > (tot.tong >= NGUONG_KB ? 1000 : 0) + tot.tong)) tot = { tho, tong, diem, lan, gopY };
-    if (dat) break;
-    truoc = tot?.tho ?? tho; // sửa tiếp trên bản điểm cao nhất, không trên bản vừa viết
-    loiTruoc = [...lech, ...loiDung, ...sua, `Giám khảo chấm ${tong}/100, cần từ ${NGUONG_KB}`];
+    const l: LanViet = { lan: lan.length + 1, diem, tong, sua, lech }; lan.push(l); c.ghi(`Bản ${l.lan}: ${tong}/100${lech.length ? `, lệch công thức ${lech.length} chỗ` : ''}`); return l;
+  };
+  const dat = (l: LanViet) => l.tong >= NGUONG_KB && !l.lech.length;
+  const nhan = (b: BanViet, l: LanViet) => { if (b.kq?.ok && b.tho && (!tot || (dat(l) ? 1000 : 0) + l.tong > (tot.tong >= NGUONG_KB ? 1000 : 0) + tot.tong)) tot = { tho: b.tho, tong: l.tong, diem: l.diem, lan, gopY }; };
+  let loiTruoc: string[] | undefined, daDat = false, truoc: TBanTho | null = cu?.tho ?? null;
+  if (!cu) {
+    // Vòng đầu: viết song song 2 bản theo 2 góc kể, chấm cả hai, giữ bản cao hơn.
+    c.tien(0.08, 'Agent Biên kịch viết 2 bản đầu theo 2 góc kể');
+    const ban = await Promise.all(GOC_VIET.map(g => vietMotBan(c, he, loiNhacCT(goc, c.v.deTai) + '\n\n' + g, goc)));
+    c.tien(0.2, 'Giám khảo chấm 2 bản đầu');
+    const ls = await Promise.all(ban.map(async b => { if (!b.tho) { const l: LanViet = { lan: lan.length + 1, tong: 0, sua: b.loi ?? [], lech: [] }; lan.push(l); return l; } return cham(b.tho, b.lech, []); }));
+    ban.forEach((b, i) => nhan(b, ls[i])); daDat = ban.some((b, i) => !!b.kq?.ok && dat(ls[i]));
+    const tl = ls.reduce((a, l) => (l.tong > a.tong ? l : a), ls[0]); loiTruoc = [...tl.lech, ...tl.sua, `Giám khảo chấm ${tl.tong}/100, cần từ ${NGUONG_KB}`];
+  } else loiTruoc = [`Bản trước bị agent Soát sự thật trả lại: ${gopY!.join('; ')}. Sửa đúng các câu đó theo bảng sự kiện, giữ phần còn lại.`];
+  for (let n = 0; n < SO_LAN_SUA && !daDat; n++) {
+    truoc = (tot as KichBan | null)?.tho ?? truoc; // sửa tiếp trên bản điểm cao nhất, không trên bản vừa viết
+    c.tien(0.3 + n * 0.16, `Agent Biên kịch sửa bản ${lan.length + 1}`);
+    const loiNhac = loiNhacCT(goc, c.v.deTai, loiTruoc) + (truoc ? `\n\nBẢN TRƯỚC CỦA BẠN (sửa trên bản này, giữ chỗ tốt, làm đúng từng góp ý):\n${kichBanChu(truoc)}` : '') + loiNhacSua(daChi.filter(g => !(loiTruoc ?? []).includes(g)));
+    const b = await vietMotBan(c, he, loiNhac, goc);
+    if (!b.tho) { loiTruoc = b.loi; lan.push({ lan: lan.length + 1, tong: 0, sua: b.loi ?? [], lech: [] }); continue; }
+    c.tien(0.38 + n * 0.16, `Giám khảo chấm bản ${lan.length + 1}`);
+    daChi.push(...(loiTruoc ?? []).filter(g => !daChi.includes(g) && !g.startsWith('Giám khảo chấm') && !g.startsWith('Bản trước bị agent'))); const gopYCu = daChi.slice(-24);
+    const l = await cham(b.tho, b.lech, gopYCu); nhan(b, l);
+    if (b.kq?.ok && dat(l)) daDat = true;
+    loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`];
   }
   if (!tot) { await viet(c.v.id, 'kich-ban-loi.json', lan); throw new Error(`Agent Biên kịch không viết được bản hợp lệ sau ${lan.length} lần: ${(loiTruoc ?? []).slice(0, 3).join('; ')}`); }
-  tot.lan = lan; await viet(c.v.id, 'kich-ban.json', tot); c.v.kq.diemKB = tot.tong; c.v.kq.ten = tot.tho.ten;
-  const lechCuoi = lan.find(l => l.tong === tot!.tong)?.lech ?? [];
-  return { tom: `Kịch bản "${tot.tho.ten}": ${tot.tho.canh.length} cảnh, ${tot.tong}/100 sau ${lan.length} lần viết`, cong: tot.tong >= NGUONG_KB && !lechCuoi.length ? { dat: true, chu: `${tot.tong}/100, từ ${NGUONG_KB} là đạt` } : { dat: false, chu: `Điểm cao nhất ${tot.tong}/100${lechCuoi.length ? `, còn lệch: ${lechCuoi.slice(0, 2).join('; ')}` : ''}, cần từ ${NGUONG_KB}` } };
+  const t = tot as KichBan; t.lan = lan; await viet(c.v.id, 'kich-ban.json', t); c.v.kq.diemKB = t.tong; c.v.kq.ten = t.tho.ten;
+  const lechCuoi = lan.find(l => l.tong === t.tong)?.lech ?? [];
+  return { tom: `Kịch bản "${t.tho.ten}": ${t.tho.canh.length} cảnh, ${t.tong}/100 sau ${lan.length} lần viết`, cong: t.tong >= NGUONG_KB && !lechCuoi.length ? { dat: true, chu: `${t.tong}/100, từ ${NGUONG_KB} là đạt` } : { dat: false, chu: `Điểm cao nhất ${t.tong}/100${lechCuoi.length ? `, còn lệch: ${lechCuoi.slice(0, 2).join('; ')}` : ''}, cần từ ${NGUONG_KB}` } };
 }
 
 async function soatMotLan(c: Ctx, k: number): Promise<{ ds: DongSoat[]; cong: ReturnType<typeof congSoat> }> {
@@ -299,7 +321,7 @@ async function tram8LongTieng(c: Ctx): Promise<KetTram> {
   if (timWhisper()) {
     c.tien(0.85, 'Đang nghe lại từng câu để soát đọc sai');
     try {
-      const ds = p.canh.flatMap((x, i) => (x.tieng ?? []).map((t, j) => ({ k: t.k, goc: x.loi[j]?.[2] ?? '', canh: i + 1 }))), kq = await ngheLai(ds, p.ngon ?? 'vi');
+      const ds = p.canh.flatMap((x, i) => (x.tieng ?? []).map((t, j) => ({ k: t.k, goc: x.loi[j]?.[2] ?? '', dai: t.dai, canh: i + 1 }))), kq = await ngheLai(ds, p.ngon ?? 'vi');
       const sai = kq.map((x, i) => ({ ...x, canh: ds[i].canh })).filter(x => x.khop < NGUONG_KHOP);
       sai.forEach(x => c.ghi(`Cảnh ${x.canh}: nghe lại thành "${x.nghe.slice(0, 60)}" (khớp ${Math.round(x.khop * 100)}%), lời gốc "${x.goc.slice(0, 50)}"`, 'canh'));
       await viet(c.v.id, 'nghe-lai.json', kq);

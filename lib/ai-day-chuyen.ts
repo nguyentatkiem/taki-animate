@@ -1,7 +1,7 @@
 // Lời dặn cho các agent trạm của dây chuyền. Mỗi lời dặn đòi trả về đúng một đối tượng JSON.
 import { CONG_THUC } from './mau-canh';
 import type { Nguon, SuKien, DongSoat } from './day-chuyen';
-import { TIEU_CHI } from './day-chuyen';
+import { LA_KIEN_THUC, TIEU_CHI } from './day-chuyen';
 
 const CHUNG = `QUY TẮC CHUNG
 - Tiếng Việt, từ ngữ miền Bắc. Không dùng gạch ngang dài.
@@ -13,7 +13,7 @@ export function heThongSan(ma: string): string {
   return `Bạn là agent Săn đề tài của một kênh phim hoạt hình giải thích ngắn. Công thức phim: "${ct.ten}" (${ct.mo}), dài ${ct.giay[0]} đến ${ct.giay[1]} giây.
 Người xem: chủ doanh nghiệp nhỏ, chủ shop online và người Việt thích kiến thức.
 Đề xuất đúng 10 đề tài hợp công thức này. Mỗi đề tài một câu cụ thể (không chung chung), có thể tra cứu được trên mạng.
-Chấm mỗi đề tài thang 100: độ tò mò của câu móc, mức hữu ích, độ dễ kể bằng hình, độ chắc chắn của nguồn.
+${ct.luat ? `Luật riêng của công thức: ${ct.luat}\n` : ''}Chấm mỗi đề tài thang 100: độ tò mò của câu móc, mức hữu ích, độ dễ kể bằng hình, độ chắc chắn của nguồn.
 KHÔNG đề xuất đề tài trùng hoặc gần trùng danh sách phim đã làm.
 ${CHUNG}
 {"deTai":[{"t":"đề tài","diem":0,"lyDo":"một câu vì sao hay"}]}`;
@@ -24,6 +24,9 @@ export const CAU_TIM: Record<string, (d: string) => string[]> = {
   trandanh: d => [d, `${d} wikipedia`, `${d} diễn biến kết quả`],
   giaima: d => [d, `${d} cấu tạo nguyên lý hoạt động`],
   kinhdoanh60: d => [d, `${d} nguyên nhân cách khắc phục`],
+  visao: d => [d, `${d} giải thích khoa học`],
+  convat: d => [d, `${d} wikipedia`, `${d} đặc điểm khả năng`],
+  vuan: d => [d, `${d} wikipedia`, `${d} diễn biến điều tra`],
 };
 
 export const HE_THONG_SU_KIEN = `Bạn là agent Tra cứu. Đọc các văn bản nguồn được đánh số và rút ra BẢNG SỰ KIỆN để biên kịch viết phim.
@@ -38,15 +41,23 @@ export const loiNhacSuKien = (deTai: string, nguon: Nguon[]) => `ĐỀ TÀI: ${d
 
 export const bangSuKien = (sk: SuKien[], nguon: Nguon[]) => `${sk.map(s => `${s.so}. ${s.t} [nguồn ${s.nguon.join(', ')}]`).join('\n')}\nNGUỒN: ${nguon.map(n => `${n.so} = ${n.mien}`).join('; ')}`;
 /** Phần thêm vào lời dặn biên kịch khi đã có bảng sự kiện: buộc dùng đúng bảng và ghi số dòng làm nguồn cho từng cảnh. */
-export function themBienKich(sk: SuKien[], nguon: Nguon[]): string {
+export function themBienKich(sk: SuKien[], nguon: Nguon[], ma = 'trandanh'): string {
+  if (!sk.length && CONG_THUC[ma]?.khongTraCuu) return `
+
+PHIM HƯ CẤU (không có bảng sự kiện)
+- Không nêu năm, con số, tên người thật, tên công ty thật hay sự kiện có thật như sự thật. Mỗi cảnh ghi "nguon": [].
+- Giữ một nhân vật chính có đường cong cảm xúc từ đầu tới cuối; xưng hô thống nhất; người hỏi và người đáp đúng vai.
+- Câu móc là một khoảnh khắc căng thẳng nhìn thấy được ngay ở câu thoại đầu.
+- Cảnh kết: một câu bài học ngắn, rồi một câu hỏi cụ thể mời người xem bình luận.
+- Lời không dùng ngoặc đơn, dấu gạch chéo hay ký hiệu, vì giọng đọc không đọc được.`;
   return `
 
 BẢNG SỰ KIỆN ĐÃ TRA CỨU (thay cho kiến thức của bạn)
 ${bangSuKien(sk, nguon)}
 LUẬT DÙNG BẢNG
-- Mọi năm, con số, tên người, địa danh, cấu tạo và kết quả trong lời PHẢI lấy từ bảng này. Không có trong bảng thì không nói, hoặc nói chung không nêu chi tiết.
+- ${LA_KIEN_THUC(ma) ? 'Mọi năm, con số, tên người, địa danh, cấu tạo và kết quả trong lời PHẢI lấy từ bảng này. Không có trong bảng thì không nói, hoặc nói chung không nêu chi tiết.' : 'Mọi sự thật (tỷ lệ, giá, nguyên nhân, kết cục) PHẢI lấy từ bảng này; không có trong bảng thì không nói như sự thật. Số minh họa theo LUẬT SỐ LIỆU bên dưới.'}
 - Mỗi cảnh ghi thêm "nguon": danh sách SỐ DÒNG của bảng sự kiện mà lời cảnh đó dựa vào. Cảnh chỉ có lời dẫn, câu hỏi, lời kêu gọi thì "nguon": [].
-- Số ví dụ để minh họa (phim kinh doanh) không lấy từ bảng thì lời phải có chữ "ví dụ" hoặc "giả sử".
+- LUẬT SỐ LIỆU: ${luatSo(ma)}
 - Nhân vật trong bài báo nguồn (người thật) không nêu tên: gọi chung, ví dụ "một chủ quán ở Hà Nội". Tỷ lệ trong nguồn tính trên nhóm nào thì lời nói đúng nhóm đó.
 - Giữ một nhân vật chính có đường cong cảm xúc từ đầu tới cuối (lo, vỡ lẽ, làm được), không để nhân vật biến mất giữa phim.
 - Cảnh kết: một câu bài học ngắn, rồi một câu hỏi cụ thể mời người xem bình luận.
@@ -60,8 +71,18 @@ LỖI GIÁM KHẢO HAY TRỪ ĐIỂM (rút từ các lần chấm thật, tránh
 - Lời không dùng ngoặc đơn, dấu gạch chéo hay ký hiệu, vì giọng đọc không đọc được.
 - Nhân vật chính có khoảnh khắc vỡ lẽ ở nửa sau và tự tay làm cách sửa ở cảnh cuối.
 - Cảnh "Thẻ nguồn" ghi các mục là tên miền trang nguồn ở dòng NGUỒN phía trên. Luật này thay cho luật ghi nguồn tham khảo ở phần trên.
+- Nhân vật chính làm đúng ngành mà bảng sự kiện nói tới (bảng nói quán cà phê thì nhân vật mở quán cà phê), để số trong bảng áp được vào chuyện của nhân vật.
+- Mỗi nhân vật có tên xuất hiện thì phải quay lại ít nhất một lần nữa; người dẫn chuyện được giới thiệu vai ngay câu đầu nói.
+- Mỗi con số chỉ nói một lần ở một cảnh, không lặp lại cùng mốc ở hai cảnh.
 - Đồ vật (vat): kho chưa có vật thật sự cần cho chuyện (ví dụ ly trà sữa, cọc gỗ) thì ghi "vat":"moi:<tên vật tiếng Việt>", trạm Tuyển vai sẽ vẽ mới. Tối đa 2 vật mới mỗi phim; vật kho có gần đúng thì dùng mã kho.`;
 }
+
+/** Luật số liệu dùng chung cho biên kịch và giám khảo, để hai bên chấm và viết cùng một luật. */
+export const luatSo = (ma: string) => CONG_THUC[ma]?.khongTraCuu
+  ? 'Phim hư cấu: không có bảng sự kiện; không nêu số liệu, năm, tên người thật hay sự kiện có thật như sự thật. Con số trong lời thoại của nhân vật (giá món hàng, số giờ) là chi tiết truyện, không phải lỗi.'
+  : LA_KIEN_THUC(ma)
+  ? 'Phim kiến thức: mọi năm, con số, tên, địa danh phải có trong bảng sự kiện. Số không có trong bảng là lỗi nặng.'
+  : 'Phim bài học kinh doanh: số có trong bảng sự kiện thì nói đúng như bảng. Được dùng thêm số minh họa tròn nếu lời nói rõ "ví dụ" hoặc "giả sử", các số minh họa khớp nhau trong cả phim và không mâu thuẫn số trong bảng. Số minh họa như vậy KHÔNG phải lỗi; chỉ trừ khi số tự nghĩ ra được nói như sự thật, hoặc các số trong phim mâu thuẫn nhau.';
 
 export function heThongChamKB(ma: string): string {
   const ct = CONG_THUC[ma];
@@ -72,11 +93,27 @@ Thang TAKI 100 điểm, 5 tiêu chí mỗi tiêu chí 0 đến 20:
 - giaTri (${TIEU_CHI.giaTri}): xem xong người xem biết thêm điều gì cụ thể, đúng bảng sự kiện không.
 - deHieu (${TIEU_CHI.deHieu}): mỗi cảnh một ý, câu ngắn, lời khớp hình, đúng nhịp công thức.
 - cta (${TIEU_CHI.cta}): kết có câu bài học và lời mời tương tác rõ không.
-Trừ nặng: số liệu không có trong bảng sự kiện, câu móc không khớp chuyện, lời sáo rỗng, câu dài quá 60 ký tự.
+THANG MỖI TIÊU CHÍ (dùng đúng thang này, để điểm các lần chấm so được với nhau)
+- 18 đến 20: làm tốt, chỉ còn chỗ chỉnh câu chữ không ảnh hưởng người xem.
+- 15 đến 17: có một hai chỗ người xem sẽ vấp.
+- 11 đến 14: có lỗi rõ làm người xem hiểu sai, chán hoặc bỏ đi.
+- 10 trở xuống: hỏng tiêu chí đó.
+LUẬT SỐ LIỆU: ${luatSo(ma)}
+Trừ nặng: câu móc không khớp chuyện, lời sáo rỗng, câu dài quá 60 ký tự, nói sai so với bảng sự kiện.
+KHI CÓ GÓP Ý CŨ: với từng góp ý cũ, bản này đã sửa thì không trừ điểm vì chỗ đó nữa. Không đưa góp ý ngược với góp ý cũ của chính bạn; nếu thấy góp ý cũ sai thì nói rõ "bỏ góp ý cũ về ..." và vì sao.
+"sua": tối đa 6 việc, xếp việc làm tăng điểm nhiều nhất lên đầu, mỗi việc ghi số cảnh và câu thay thế cụ thể nếu có.
 ${CHUNG}
 {"hook":0,"camXuc":0,"giaTri":0,"deHieu":0,"cta":0,"sua":["việc cụ thể cần sửa, ghi số cảnh"]}`;
 }
-export const loiNhacChamKB = (kb: string, sk: string) => `BẢNG SỰ KIỆN:\n${sk}\n\nKỊCH BẢN:\n${kb}`;
+export const loiNhacChamKB = (kb: string, sk: string, gopYCu: string[] = []) => `BẢNG SỰ KIỆN:\n${sk}\n\n${gopYCu.length ? `GÓP Ý BẠN ĐÃ ĐƯA CHO CÁC BẢN TRƯỚC:\n${gopYCu.map(g => `- ${g}`).join('\n')}\n\n` : ''}KỊCH BẢN:\n${kb}`;
+
+/** Hai góc viết bản đầu: viết song song rồi giữ bản điểm cao, tránh kẹt vào một hướng kể kém. */
+export const GOC_VIET = [
+  'GÓC KỂ CHO BẢN NÀY: mở bằng một khoảnh khắc cụ thể nhìn thấy được của nhân vật chính (đang làm gì, thấy gì), rồi mới đặt câu hỏi.',
+  'GÓC KỂ CHO BẢN NÀY: mở bằng chi tiết đắt nhất của bảng sự kiện (con số gây sốc hoặc kết cục), nói thành một nghịch lý, rồi mới vào chuyện nhân vật.',
+];
+/** Lời dặn khi sửa: danh sách lỗi đã bị chỉ ra từ các bản trước, để bản sau không mắc lại lỗi đã sửa. */
+export const loiNhacSua = (daChi: string[]) => daChi.length ? `\n\nCÁC LỖI ĐÃ BỊ CHỈ RA Ở NHỮNG BẢN TRƯỚC (đã sửa thì giữ nguyên, đừng mắc lại):\n${daChi.map(g => `- ${g}`).join('\n')}\nCHỈ SỬA những cảnh góp ý nhắc tới; cảnh khác chép lại y nguyên.` : '';
 
 export const HE_THONG_SOAT = `Bạn là agent Soát sự thật. Xét TỪNG câu lời trong kịch bản so với BẢNG SỰ KIỆN. Phân mỗi câu vào đúng một kiểu:
 - "nguon": câu nêu sự kiện, năm, số, tên, địa danh, cấu tạo và điều đó có trong bảng (ghi số dòng vào suKien).

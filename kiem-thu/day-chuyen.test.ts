@@ -52,7 +52,7 @@ vi.mock('../lib/ai', async goc => {
   return { ...that, goiAI: vi.fn(async (he: string, loi: string, _anh?: unknown, model?: string) => {
     if (he.includes('agent Tra cứu')) { goi.push('tracuu'); return JSON.stringify({ suKien: Array.from({ length: 6 }, (_, i) => ({ t: `Sự kiện số ${i + 1} của quán`, nguon: [1] })), mauThuan: [] }); }
     if (he.includes('giám khảo chấm kịch bản')) { goi.push('cham:' + model); const d = Math.round(diemKB / 5); return JSON.stringify({ hook: d, camXuc: d, giaTri: d, deHieu: d, cta: d, sua: ['cảnh 1 cần câu móc mạnh hơn'] }); }
-    if (he.includes('Bạn là biên kịch')) { goi.push('bienkich'); return JSON.stringify(banTho('kinhdoanh60', true)); }
+    if (he.includes('Bạn là biên kịch')) { goi.push('bienkich'); const ma = Object.keys(CONG_THUC).find(k => he.includes(`công thức "${CONG_THUC[k].ten}"`)) ?? 'kinhdoanh60'; return JSON.stringify(banTho(ma, !CONG_THUC[ma].khongTraCuu)); }
     if (he.includes('agent Soát sự thật')) { goi.push('soat'); const cau = [...loi.matchAll(/ (c\d+\.\d+) /g)].map(m => m[1]); return JSON.stringify({ cau: cau.map((ma, i) => ({ ma, kieu: soatSai && i === 0 ? 'sai' : 'nguon', suKien: [1], ghi: '' })) }); }
     throw new Error('lời dặn lạ: ' + he.slice(0, 60));
   }) };
@@ -72,33 +72,40 @@ describe('dây chuyền chạy thật với AI giả lập', () => {
     const v = await dc.themViec({ deTai: 'Vì sao quán trà sữa đông khách mà vẫn lỗ', ma: 'kinhdoanh60', cheDo: 'b', phim: mau });
     let x = await choDen(v.id, y => y.tt === 'dung');
     expect(x.choDuyet).toBe('kb'); expect(x.tram.slice(0, 4).map(t => t.tt)).toEqual(['xong', 'xong', 'xong', 'xong']); expect(x.kq.diemKB).toBe(90);
-    expect(goi).toEqual(['tracuu', 'bienkich', 'cham:opus', 'soat']); // giám khảo dùng model khác model viết
+    expect(goi).toEqual(['tracuu', 'bienkich', 'bienkich', 'cham:opus', 'cham:opus', 'soat']); // 2 bản đầu theo 2 góc kể; giám khảo dùng model khác model viết
     for (const f of ['goc.json', 'nguon.json', 'su-kien.json', 'kich-ban.json', 'soat-su-that.json']) expect(existsSync(path.join(dc.THU_MUC_DC, v.id, f)), f).toBe(true);
     await dc.lenhViec(v.id, 'duyet');
     x = await choDen(v.id, y => y.tt === 'dung');
     expect(x.choDuyet).toBe('xuat'); expect(x.tram.slice(4, 8).map(t => t.tt)).toEqual(['xong', 'xong', 'bo', 'xong']);
     const p = kiemPhim(await dc.doc(v.id, 'phim.json')); expect(p.ok).toBe(true); if (p.ok) { expect(p.phim.canh.every(c => c.tieng?.length === c.loi.length)).toBe(true); expect(p.phim.dongCo).toBe('vieneu'); }
     expect(existsSync(path.join(dc.THU_MUC_DC, v.id, 'nghe-lai.json'))).toBe(true); expect(JSON.stringify(x.tram[7])).toMatch(/1 câu nghi đọc sai/);
-    expect(x.soLanAI).toBe(4);
+    expect(x.soLanAI).toBe(6);
   });
-  it('cổng Biên kịch: dưới 85 điểm thì viết lại tối đa 5 lần rồi dừng chờ người; bấm cho qua thì đi tiếp', async () => {
+  it('cổng Biên kịch: dưới 85 điểm thì viết 2 bản đầu và sửa tối đa 4 lần rồi dừng chờ người; bấm cho qua thì đi tiếp', async () => {
     goi.length = 0; diemKB = 70;
     const v = await dc.themViec({ deTai: 'Tiệm bánh mì cuối tháng không dư tiền', ma: 'kinhdoanh60', cheDo: 'b', phim: mau });
     const x = await choDen(v.id, y => y.tt === 'dung');
-    expect(x.choDuyet).toBe('cong'); expect(x.lyDo).toContain('70/100'); expect(goi.filter(g => g === 'bienkich')).toHaveLength(5);
-    const kb = await dc.doc<{ lan: unknown[] }>(v.id, 'kich-ban.json'); expect(kb?.lan).toHaveLength(5);
+    expect(x.choDuyet).toBe('cong'); expect(x.lyDo).toContain('70/100'); expect(goi.filter(g => g === 'bienkich')).toHaveLength(6);
+    const kb = await dc.doc<{ lan: unknown[] }>(v.id, 'kich-ban.json'); expect(kb?.lan).toHaveLength(6);
     diemKB = 90; await dc.lenhViec(v.id, 'duyet');
     const y = await choDen(v.id, z => z.tram[3].tt === 'xong'); expect(y.tram[2].cong?.dat).toBe(false); expect(y.nhatKy.some(n => n.chu.includes('cho qua'))).toBe(true);
     await dc.lenhViec(v.id, 'huy');
   });
   it('soát sự thật bắt câu sai thì trả biên kịch sửa một lần; trần lần gọi AI chặn việc tốn kém', async () => {
     goi.length = 0; diemKB = 90; soatSai = true;
-    const v = await dc.themViec({ deTai: 'Shop quần áo khách không quay lại', ma: 'kinhdoanh60', cheDo: 'b', tran: 6, phim: mau });
+    const v = await dc.themViec({ deTai: 'Shop quần áo khách không quay lại', ma: 'kinhdoanh60', cheDo: 'b', tran: 8, phim: mau });
     const x = await choDen(v.id, y => y.tt === 'dung');
-    expect(goi).toEqual(['tracuu', 'bienkich', 'cham:opus', 'soat', 'bienkich', 'cham:opus']);
-    expect(x.choDuyet).toBe('tran'); expect(x.soLanAI).toBe(6);
+    expect(goi).toEqual(['tracuu', 'bienkich', 'bienkich', 'cham:opus', 'cham:opus', 'soat', 'bienkich', 'cham:opus']);
+    expect(x.choDuyet).toBe('tran'); expect(x.soLanAI).toBe(8);
     soatSai = false; await dc.lenhViec(v.id, 'duyet');
-    const y = await choDen(v.id, z => z.tram[3].tt === 'xong'); expect(y.tran).toBeGreaterThanOrEqual(10);
+    const y = await choDen(v.id, z => z.tram[3].tt === 'xong'); expect(y.tran).toBeGreaterThanOrEqual(12);
+    await dc.lenhViec(v.id, 'huy');
+  });
+  it('công thức hư cấu (truyện ngắn có thoại) bỏ qua trạm Tra cứu, biên kịch nhận lời dặn hư cấu', async () => {
+    goi.length = 0; diemKB = 90;
+    const v = await dc.themViec({ deTai: 'Hai chị em tranh nhau cái điều khiển ti vi', ma: 'truyenngan', cheDo: 'b', phim: mau });
+    const x = await choDen(v.id, y => y.tt === 'dung');
+    expect(x.tram[1].tt).toBe('bo'); expect(goi).toEqual(['bienkich', 'bienkich', 'cham:opus', 'cham:opus', 'soat']); expect(x.choDuyet).toBe('kb');
     await dc.lenhViec(v.id, 'huy');
   });
   it('máy chủ tắt giữa chừng: nạp lại từ đĩa và chạy tiếp từ trạm dang dở, không làm lại trạm đã xong', async () => {
