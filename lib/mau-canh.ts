@@ -188,6 +188,6 @@ export function dungPhim(p: TPhim, ma: string, tho: TBanTho): { kq: KetQuaKiem; 
   for (const n of ct.nhip) { const so = tho.canh.filter(x => x.nhip === n.ten).length; if (so < n.so[0]) lech.push(`nhịp "${n.ten}" cần ít nhất ${n.so[0]} cảnh, mới có ${so}`); }
   tho.canh.forEach((x, i) => { const n = ct.nhip.find(y => y.ten === x.nhip); if (n && !n.mau.includes(x.mau)) lech.push(`cảnh ${i + 1} thuộc nhịp "${n.ten}" nhưng dùng mẫu "${x.mau}", nhịp này chỉ dùng: ${n.mau.join(', ')}`);
     const m = MAU_CANH[x.mau]; if (m.soMuc && (x.muc?.length ?? 0) < m.soMuc[0]) lech.push(`cảnh ${i + 1} (${x.mau}) cần ít nhất ${m.soMuc[0]} mục trong "muc"`); });
-  return { kq: kiemPhim({ ...goc, ten: tho.ten, nhac: p.nhac ?? ct.nhac, ...(ct.goi && p.goi === 'vien' ? { goi: ct.goi } : {}), canh }), lech };
+  return { kq: kiemPhim({ ...goc, ten: tho.ten, nhac: p.nhac ?? ct.nhac, nhacTheoDoan: p.nhacTheoDoan ?? true, nhanTuKhoa: p.nhanTuKhoa ?? true, ...(ct.goi && p.goi === 'vien' ? { goi: ct.goi } : {}), canh }), lech };
 }
 export const MO_HINH = Object.entries(TEN_HINH).map(([k, v]) => `${k}=${v}`).join(', ');

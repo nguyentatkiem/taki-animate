@@ -49,12 +49,14 @@ export const Canh = z.object({
   /** Âm nền của cảnh: bỏ trống là tự chọn theo bối cảnh, chuỗi rỗng là tắt. dong: tiếng động người dùng đặt (giây tính từ đầu cảnh), bỏ trống là tự đặt. */
   amNen: z.string().refine(v => v === '' || v in AM_NEN, { error: 'âm nền không có trong kho' }).optional(),
   dong: z.array(z.object({ k: trong(TIENG_DONG, 'tiếng động'), t: z.number().min(0).max(40) })).max(8).optional(),
+  /** Đổi nhạc nền bắt đầu từ cảnh này (chuyển mềm 1 giây). Chuỗi rỗng là tắt nhạc từ cảnh này. */
+  nhac: z.string().refine(v => v === '' || v in NHAC, { error: 'nhạc nền không có trong kho' }).optional(),
 });
 export const Phim = z.object({
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
   goi: z.string().refine(v => KHO.goi.some(g => g.k === v), { error: 'gói phong cách không có trong kho' }).default('vien'),
   kieuNV: trong(TEN_KIEU_NV, 'kiểu vẽ nhân vật').default('chibi'), tuy: TuyBien.optional(), cachKe: trong(CACH_KE, 'cách kể').default('kinhdoanh'),
-  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), tiengDong: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(), dienTuDong: z.boolean().optional(),
+  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), tiengDong: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(), dienTuDong: z.boolean().optional(), nhacTheoDoan: z.boolean().optional(), nhanTuKhoa: z.boolean().optional(),
   dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(60),
 }).superRefine((p, ctx) => {
   const co = new Set(p.dienVien.map(d => d.id));

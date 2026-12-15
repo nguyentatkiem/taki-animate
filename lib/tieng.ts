@@ -82,7 +82,12 @@ export const chuDoc = (cau: string) => cau.replace(/\*/g, '').replace(/\s+/g, ' 
 function bam(s: string, hat: number): string { let h = hat >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); }
 /** Khóa của một câu đã lồng tiếng: đổi động cơ, giọng, tốc độ hoặc lời là ra khóa khác, nên tiếng cũ tự bị coi là hết hạn. */
 export const khoaTieng = (dongCo: string, giong: string, toc: number, cau: string) => { const s = `${dongCo}|${giong}|${toc.toFixed(2)}|${chuDoc(cau)}`; return bam(s, 2166136261) + bam(s, 374761393); };
-export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongDoc(p, d), tocCua(p), c.loi[j][2]); };
+/**
+ * Câu đưa cho động cơ giọng. Phim bật nhanTuKhoa thì chèn một nhịp ngắt (dấu phẩy) trước từ khóa *đánh dấu sao* nằm giữa câu,
+ * để giọng dừng nửa nhịp rồi mới nói từ khóa: người nghe kịp chú ý vào chữ quan trọng.
+ */
+export const cauDoc = (p: TPhim, cau: string) => p.nhanTuKhoa ? cau.replace(/(\p{L})\s+\*(?=[^*\s][^*]*\*)/gu, '$1, *') : cau;
+export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongDoc(p, d), tocCua(p), cauDoc(p, c.loi[j][2])); };
 
 export type TrangTieng = 'khong' | 'chua' | 'cu' | 'du';
 const nhoTrang = new WeakMap<TPhim, TrangTieng[]>();
@@ -177,8 +182,28 @@ export function doanAmNen(p: Pick<TPhim, 'canh' | 'tiengDong'>): { k: string; bd
     a += c.dai; }
   return r.map(x => ({ ...x, bd: Math.round(x.bd * 100) / 100, kt: Math.round(x.kt * 100) / 100 }));
 }
+/** Nhạc cao trào theo nhạc mở đầu: cùng tinh thần nhưng dồn hơn. */
+const CAO_TRAO: Record<string, string> = { kinhdoanh: 'hungtrang', vui: 'kinhdoanh', camhung: 'hungtrang', nhe: 'suynghi', hungtrang: 'hungtrang', suynghi: 'camhung' };
+const KET: Record<string, string> = { kinhdoanh: 'camhung', vui: 'vui', camhung: 'camhung', nhe: 'nhe', hungtrang: 'camhung', suynghi: 'camhung' };
+export interface DoanNhac { k: string; bd: number; kt: number }
+/**
+ * Các đoạn nhạc của phim (giây). Cảnh có trường nhac thì đổi nhạc từ cảnh đó. Phim bật nhacTheoDoan mà không cảnh nào tự đặt
+ * thì phần mềm chia 3 đoạn theo cảnh: vào (nhạc phim), cao trào (khoảng 55% đến 85% thời lượng), kết (cảnh cuối).
+ */
+export function doanNhac(p: TPhim): DoanNhac[] {
+  const moc: number[] = []; let a = 0; for (const c of p.canh) { moc.push(a); a += c.dai; } const tong = a, goc = p.nhac && NHAC[p.nhac] ? p.nhac : '';
+  const doi: [number, string][] = p.canh.map((c, i) => [i, c.nhac] as [number, string | undefined]).filter((x): x is [number, string] => x[1] !== undefined);
+  if (!doi.length && p.nhacTheoDoan && goc && p.canh.length >= 4) {
+    const iCao = moc.findIndex(t => t >= tong * 0.55), iKet = p.canh.length - 1;
+    if (iCao > 0 && iCao < iKet) doi.push([iCao, CAO_TRAO[goc] ?? goc]); doi.push([iKet, KET[goc] ?? goc]);
+  }
+  const ds: DoanNhac[] = []; let k = goc, bd = 0;
+  for (const [i, n] of doi.sort((x, y) => x[0] - y[0])) { if (n === k) continue; if (moc[i] > bd && k) ds.push({ k, bd, kt: moc[i] }); k = n; bd = moc[i]; }
+  if (k && tong > bd) ds.push({ k, bd, kt: tong });
+  return ds.map(d => ({ ...d, bd: Math.round(d.bd * 100) / 100, kt: Math.round(d.kt * 100) / 100 }));
+}
 export function chuKyTron(p: TPhim): string {
-  const tr = trangTieng(p); let a = 0; const m: string[] = [p.nhac ?? '', String(p.amNhac ?? AM_NHAC_MAC_DINH), JSON.stringify(dsTiengDong(p)), JSON.stringify(doanAmNen(p))];
+  const tr = trangTieng(p); let a = 0; const m: string[] = [JSON.stringify(doanNhac(p)), String(p.amNhac ?? AM_NHAC_MAC_DINH), JSON.stringify(dsTiengDong(p)), JSON.stringify(doanAmNen(p))];
   p.canh.forEach((c, i) => { if (tr[i] === 'du') c.tieng!.forEach(t => m.push(`${t.k}@${(a + t.bd).toFixed(2)}`)); a += c.dai; }); m.push(a.toFixed(2));
   const s = m.join(','); return bam(s, 2166136261) + bam(s, 374761393);
 }

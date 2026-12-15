@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { AM_NEN, chuDoc, chuKyTron, doanAmNen, dsTiengDong, TIENG_DONG, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
+import { AM_NEN, cauDoc, chuDoc, chuKyTron, doanNhac, doanAmNen, dsTiengDong, TIENG_DONG, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
 import { tongGiay, type TPhim } from '../schema';
 import type { TLenh } from '../ops';
 
@@ -141,7 +141,7 @@ export async function longTieng(p: TPhim, chi?: number[]): Promise<{ lenh: TLenh
   const dc = dongCoCua(p), toc = tocCua(p), lenh: TLenh[] = []; let soCau = 0, soMoi = 0;
   for (const i of ds) {
     const c = p.canh[i], kq: CauTieng[] = [];
-    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongDoc(p, d), toc, l[2], p.ngon ?? 'vi')); }
+    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongDoc(p, d), toc, cauDoc(p, l[2]), p.ngon ?? 'vi')); }
     const { bd, daiCanh } = xepCau(kq.map(x => x.dai));
     lenh.push({ op: 'dat', duong: `canh.${i}.tieng`, giaTri: kq.map((x, j) => ({ k: x.k, bd: bd[j], dai: x.dai, bien: x.bien })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: Math.min(40, daiCanh) });
     soCau += kq.length; soMoi += kq.filter(x => x.moi).length;
@@ -199,18 +199,21 @@ export function tronTieng(p: TPhim): Promise<BanTron> {
     for (let i = 0; i < p.canh.length; i++) { const c = p.canh[i];
       if (tr[i] === 'du') for (const t of c.tieng!) { const m = await docMau(path.join(THU_MUC_TIENG, t.k + '.wav')).catch(() => null); if (!m) continue; coGiong = true; const tu = Math.round((a + t.bd) * TAN_SO); for (let j = 0; j < m.length && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } }
       a += c.dai; }
-    const nhac = p.nhac && NHAC[p.nhac] ? path.join(THU_MUC_NHAC, NHAC[p.nhac].tep) : null, coNhac = !!nhac && (p.amNhac ?? AM_NHAC_MAC_DINH) > 0;
+    const dn = doanNhac(p).filter(d => NHAC[d.k]), coNhac = dn.length > 0 && (p.amNhac ?? AM_NHAC_MAC_DINH) > 0;
     const rd = await ranhDong(p, day.length);
     const giong = path.join(os.tmpdir(), `taki-giong-${ck}.wav`), tDong = path.join(os.tmpdir(), `taki-dong-${ck}.wav`), tNen = path.join(os.tmpdir(), `taki-nen-${ck}.wav`);
     await fs.writeFile(giong, ghiWav(day)); if (rd.dong) await fs.writeFile(tDong, ghiWav(rd.dong)); if (rd.nen) await fs.writeFile(tNen, ghiWav(rd.nen));
     try {
       const T = tong.toFixed(2), hai = 'aformat=channel_layouts=stereo', vao = ['-i', giong], phan: string[] = [];
-      const iNhac = coNhac ? (vao.push('-stream_loop', '-1', '-i', nhac!), 1) : -1, iNen = rd.nen ? (vao.push('-i', tNen), iNhac > 0 ? 2 : 1) : -1, iDong = rd.dong ? (vao.push('-i', tDong), 1 + (iNhac > 0 ? 1 : 0) + (iNen > 0 ? 1 : 0)) : -1;
+      const iNhac = coNhac ? (dn.forEach(d => vao.push('-stream_loop', '-1', '-i', path.join(THU_MUC_NHAC, NHAC[d.k].tep))), 1) : -1, soN = coNhac ? dn.length : 0, iNen = rd.nen ? (vao.push('-i', tNen), 1 + soN) : -1, iDong = rd.dong ? (vao.push('-i', tDong), 1 + soN + (iNen > 0 ? 1 : 0)) : -1;
       // Nhạc và âm nền đứng sau giọng: bộ nén lấy giọng làm tín hiệu điều khiển, có lời thì lùi xuống, hết lời thì trở lại.
       // Nhạc được cân về cùng một mức trước (bài nào cũng to như nhau), rồi mới chỉnh theo độ to người dùng chọn: 0,5 là mức nhạc nền vừa phải.
       // Tiếng động không bị nén theo giọng, vì nó gắn với hình (số hiện ra, đổi cảnh).
       const am = ((p.amNhac ?? AM_NHAC_MAC_DINH) * 1.2).toFixed(3), sau: string[] = [];
-      if (coNhac) { phan.push(`[${iNhac}:a]aresample=48000,${hai},atrim=0:${T},loudnorm=I=-24:TP=-3:LRA=7,volume=${am},afade=t=in:d=0.6,afade=t=out:st=${Math.max(0, tong - 1.2).toFixed(2)}:d=1.2[n]`); sau.push('[n]'); }
+      // Nhạc theo đoạn: mỗi đoạn một bài, đoạn sau chồng lên đoạn trước 1 giây để chuyển mềm.
+      if (coNhac) { dn.forEach((d, j) => { const bd = Math.max(0, d.bd - (j ? 1 : 0)), dai = d.kt - bd, ra = j === dn.length - 1 ? 1.2 : 1, ms = Math.round(bd * 1000);
+          phan.push(`[${iNhac + j}:a]aresample=48000,${hai},atrim=0:${dai.toFixed(2)},asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-3:LRA=7,volume=${am},afade=t=in:d=${j ? 1 : 0.6},afade=t=out:st=${Math.max(0, dai - ra).toFixed(2)}:d=${ra}${ms ? `,adelay=${ms}|${ms}` : ''}[n${j}]`); });
+        phan.push(dn.length > 1 ? `${dn.map((_, j) => `[n${j}]`).join('')}amix=inputs=${dn.length}:normalize=0:duration=longest,atrim=0:${T}[n]` : '[n0]anull[n]'); sau.push('[n]'); }
       if (iNen > 0) { phan.push(`[${iNen}:a]aresample=48000,${hai}[ne]`); sau.push('[ne]'); }
       const coNen = sau.length > 0;
       phan.unshift(`[0:a]aresample=48000,${hai}${coNen ? ',asplit=2[g][dk]' : '[g]'}`);
