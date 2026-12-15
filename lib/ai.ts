@@ -102,6 +102,7 @@ ${Object.entries(CACH_KE).map(([k, v]) => `  ${k} = ${v.ten}: ${v.mo}. Nhịp c�
 - Giọng của một diễn viên: dat dienVien.N.giong bằng một mã (${ds(TEN_GIONG)}). Hai người cùng nói trong một cảnh không được chung giọng. Người dẫn chuyện dùng dan (giọng kể chính); chỉ khi người dẫn là nữ mới dùng ke.
 - Tốc độ nói của cả phim: dat tocNoi (0.8 chậm đến 1.5 nhanh, mặc định 1.15).
 - Nhạc nền: dat nhac (${ds(TEN_NHAC)}); bỏ nhạc: xoa nhac. Độ to của nhạc: dat amNhac (0 đến 1, mặc định 0.5). Nhạc tự hạ nhỏ khi có lời.
+- Diễn theo lời: mặc định nhân vật tự đổi tay, nét mặt, gật lắc theo từng câu và người nghe tự phản ứng (chỉ với vai đang ở động tác nói hoặc đứng thở). Tắt cho cả phim: dat dienTuDong false. Vì vậy hãy ghi cảm xúc từng câu (cột thứ hai của loi) cho đúng: ngạc nhiên, lo lắng, buồn, tức, suy nghĩ, hào hứng, nghiêm túc.
 - Tiếng động và âm nền: phần mềm tự đặt theo hình và bối cảnh. Độ to chung: dat tiengDong (0 là tắt, mặc định 0.5). Âm nền một cảnh: dat canh.N.amNen (${Object.entries(AM_NEN).map(([k, v]) => `${k}=${v.ten}`).join(', ')}; chuỗi rỗng là tắt; xoa canh.N.amNen để về tự chọn). Tiếng động riêng một cảnh: dat canh.N.dong là danh sách {k, t} với t là giây tính từ đầu cảnh (${Object.entries(TIENG_DONG).map(([k, v]) => `${k}=${v.ten}`).join(', ')}); xoa canh.N.dong để về tự đặt.
 - Lồng tiếng: việc "longTieng" đọc mọi cảnh còn thiếu tiếng rồi tự đặt lại độ dài cảnh theo tiếng thật. Đổi lời, đổi giọng hay đổi tốc độ thì tiếng cũ của cảnh đó hết hạn và phải lồng lại.
 - Xuất video MP4: việc "xuat". Không tự ghi trường "tieng" của cảnh.
@@ -121,7 +122,7 @@ Dây chuyền 10 trạm (săn đề tài, tra cứu nguồn, biên kịch, soát
 Ở màn Dây chuyền, lệnh cho việc đang chọn: {"tra":"...","buoc":[],"lenhDC":{"lenh":"duyet"}} (duyệt điểm dừng hoặc cho qua cổng kiểm), "huy", hoặc "chayLai" kèm "tram": số trạm 1 đến 10.
 Vẽ đồ vật mới vào kho khi kho chưa có (Agent Vẽ đồ vật vẽ, giám khảo chấm, từ 7 điểm vào kho): {"tra":"...","buoc":[],"veVat":{"ten":"tên vật","moTa":"màu, hình dáng"}}. Vẽ xong mới dùng mã đó ở lượt sau.
 Ảnh thật có giấy phép mở: người dùng chọn cảnh có mẫu ảnh thật rồi bấm Tìm ở bảng chỉnh cảnh; dây chuyền tự tìm ở trạm 7.
-Hiện phần mềm chưa có: tiếng động, giọng nhân bản từ người thật. Được nhờ các việc đó thì nói thẳng là chưa có.`;
+Hiện phần mềm chưa có: giọng nhân bản từ người thật. Được nhờ các việc đó thì nói thẳng là chưa có.`;
 export const HE_THONG = HE_THONG_GOC.replace('${HO_SO}', HO_SO);
 
 export function loiNhac(phim: TPhim, canh: number, loiNhan: string, loiTruoc?: string[], man?: { ten: string; dienVien?: number; dc?: string }): string {

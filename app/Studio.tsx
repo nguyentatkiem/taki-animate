@@ -192,6 +192,7 @@ export default function Studio() {
             <O nhan="Vị trí ngang"><input type="range" min={3} max={97} value={nvC.x * 100} onChange={e => dat(`${P}.nv.${iC}.x`, +e.target.value / 100, true)} /></O>
             <O nhan="Động tác vào"><Chon gt={nvC.vao ?? 'san'} ds={Object.entries(TEN_VAO)} doi={v => dat(`${P}.nv.${iC}.vao`, v)} /></O>
             <O nhan="Động tác chính"><Chon gt={nvC.dt ?? 'noi'} ds={Object.entries(TEN_DT)} doi={v => dat(`${P}.nv.${iC}.dt`, v)} /></O>
+            <O nhan="Diễn theo lời"><label className="nhoti"><input type="checkbox" checked={phim.dienTuDong !== false} onChange={e => dat('dienTuDong', e.target.checked)} /> tự đổi tay, nét mặt, gật lắc theo từng câu (cả phim)</label></O>
             <O nhan="Cầm vật"><Chon gt={nvC.cam ?? ''} ds={[['', 'Không cầm'], ...Object.entries(KHO.doVat).map(([k, d]) => [k, d.ten] as [string, string])]} doi={v => sua([v ? { op: 'dat', duong: `${P}.nv.${iC}.cam`, giaTri: v } : { op: 'xoa', duong: `${P}.nv.${iC}.cam` }])} /></O>
             <h4>Diễn viên này trong cả phim<button className="nut nho" style={{ float: 'right' }} onClick={() => { datDvChon(phim.dienVien.findIndex(d => d.id === nvC.id)); datPhat(false); datMan('dv'); }}>Mở hồ sơ</button></h4>
             <O nhan="Màu áo"><input type="color" value={dv(nvC.id)?.ao ?? '#F97316'} onChange={e => dat(`dienVien.${phim.dienVien.findIndex(d => d.id === nvC.id)}.ao`, e.target.value, true)} /></O>

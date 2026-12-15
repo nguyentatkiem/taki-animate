@@ -8,6 +8,7 @@ import type { TCanh, TPhim } from '../schema';
 import { coTieng, mocCau } from '../tieng';
 import { veManh, type KieuVe } from './svg';
 import { hinhVai, kieuTheoMa, netNhanVat } from './nhanvat';
+import { dienTheoCau } from './dien';
 
 type Ctx = CanvasRenderingContext2D;
 export interface Hop { k: string; x: number; y: number; w: number; h: number }
@@ -165,7 +166,10 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   // Đã lồng tiếng thì câu, tiến độ câu và độ mở miệng đi theo tiếng thật; chưa lồng thì chia đều thời lượng cảnh cho các câu.
   if (sau) lop(1.2);
   const iC = p.canh.indexOf(c), moc = dong ? mocCau(c, lt, iC >= 0 && coTieng(p, iC)) : null, noi = !moc || moc.noi ? c.loi[cau]?.[0] : undefined, tiLeCau = moc ? moc.tiLe : 1, kvNV = netNhanVat(kv, kieuTheoMa(p.kieuNV));
-  c.nv.forEach((n, i) => {
+  const loiNay = c.loi[Math.min(cau, c.loi.length - 1)], xNoi = c.nv.find(v => v.id === noi)?.x, tuDien = dong && p.dienTuDong !== false && !!loiNay;
+  c.nv.forEach((n0, i) => {
+    // Diễn theo lời: người nói đổi tay, nét mặt, gật lắc theo câu; người nghe quay về phía người nói và phản ứng.
+    const n = tuDien ? dienTheoCau(n0, { cau: loiNay[2], camXuc: loiNay[1], j: cau, tien: tiLeCau, laNguoiNoi: noi === n0.id, xNguoiNoi: noi && noi !== n0.id ? xNoi : undefined }) : n0;
     const d = p.dienVien.find(v => v.id === n.id) ?? p.dienVien[0], hh = ch * (d.cao ?? 1), w = hh * 0.625;
     const dangNoi = dong && noi === n.id ? { cau: c.loi[cau][2], tiLe: tiLeCau, mo: moc?.mo } : null;
     const hinh = hinhVai(d, p.kieuNV, n, dong ? lt : null, { noi: dangNoi, hat: i }), nx = dong && (n.vao ?? 'san') !== 'san' && lt < 0.9 ? (n.vao === 'trai' ? -0.15 : 1.15) + (n.x - (n.vao === 'trai' ? -0.15 : 1.15)) * (lt / 0.9) : n.x;
