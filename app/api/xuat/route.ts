@@ -1,9 +1,9 @@
+import { kiemPhimMoi } from '@/lib/may-chu/kiem-moi';
 import { createReadStream, promises as fs } from 'node:fs';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { NextResponse } from 'next/server';
 import { dongXuat, huyXuat, moXuat, themKhung, THU_MUC_XUAT } from '@/lib/may-chu/xuat';
-import { kiemPhim } from '@/lib/schema';
 import { chepRa, datNoiLuu, docNoiLuu, moThuMuc, thongTinNoiLuu } from '@/lib/may-chu/noi-luu';
 
 export const maxDuration = 600;
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     if (viec === 'datNoiLuu') { const b = await req.json().catch(() => ({})); await datNoiLuu(b?.duong); return NextResponse.json(await thongTinNoiLuu()); }
     if (viec === 'chep') { const b = await req.json().catch(() => ({})); return NextResponse.json({ duong: await chepRa(String(b?.tep ?? '')) }); }
     if (viec === 'huy') { await huyXuat(id); return NextResponse.json({ ok: true }); }
-    if (viec === 'dong') { const k = kiemPhim((await req.json().catch(() => null))?.phim); if (!k.ok) { await huyXuat(id); return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 }); } return NextResponse.json(await dongXuat(id, k.phim)); }
+    if (viec === 'dong') { const k = kiemPhimMoi((await req.json().catch(() => null))?.phim); if (!k.ok) { await huyXuat(id); return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 }); } return NextResponse.json(await dongXuat(id, k.phim)); }
     return NextResponse.json({ loi: ['Không rõ việc cần làm'] }, { status: 400 });
   } catch (e) { return NextResponse.json({ loi: [(e as Error).message] }, { status: 500 }); }
 }

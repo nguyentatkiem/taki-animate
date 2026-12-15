@@ -123,10 +123,10 @@ export function veNut(ctx: CanvasRenderingContext2D, ds: Nut[], kv: KieuVe, dem 
   }
 }
 /** Vẽ một mảnh hình có hệ toạ độ riêng (rongGoc x caoGoc) vào ô (x, y, w, h). cat = phủ kín ô và neo đáy, dùng cho bối cảnh. */
-/** Vẽ một đồ vật theo khung của nó. Hình khung 120 nhiều chi tiết: nét dày thêm 1,4 lần trong toạ độ gốc để sau khi thu về cùng cỡ vẫn rõ, và vẽ to hơn 1,5 lần. */
+/** Vẽ một đồ vật theo khung của nó. Hình khung 120 nhiều chi tiết: viền mảnh hơn hình thường (khoảng 0,7 lần so với cỡ vật) để chi tiết nhỏ không thành vệt đen, và vẽ to hơn 1,5 lần. */
 export const coVat = (d: { khung?: number }) => ((d.khung ?? 60) > 60 ? 1.5 : 1);
 export function veVat(ctx: CanvasRenderingContext2D, d: { ve: string; khung?: number }, kv: KieuVe, x: number, y: number, w: number, h: number) {
-  const k = d.khung ?? 60; veManh(ctx, d.ve, k > 60 ? { ...kv, day: kv.day * 1.4 } : kv, x, y, w, h, k, k);
+  const k = d.khung ?? 60; veManh(ctx, d.ve, k > 60 ? { ...kv, day: kv.day * 1.05 } : kv, x, y, w, h, k, k);
 }
 export function veManh(ctx: CanvasRenderingContext2D, ve: string, kv: KieuVe, x: number, y: number, w: number, h: number, rongGoc: number, caoGoc: number, cat = false) {
   ctx.save();

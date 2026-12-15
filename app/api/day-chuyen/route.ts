@@ -1,8 +1,8 @@
+import { kiemPhimMoi } from '@/lib/may-chu/kiem-moi';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
 import { doc, dsViec, idHopLe, kichHang, layViec, lenhViec, themViec, THU_MUC_DC } from '@/lib/may-chu/day-chuyen';
-import { kiemPhim } from '@/lib/schema';
 import { CONG_THUC } from '@/lib/mau-canh';
 import { KENH } from '@/lib/kenh';
 import type { Nguon } from '@/lib/day-chuyen';
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     }
     const b = await req.json().catch(() => null); if (!b || typeof b !== 'object') return loi('Thiếu nội dung');
     if (b.viec === 'them') {
-      const k = kiemPhim(b.phim); if (!k.ok) return NextResponse.json({ loi: ['Phim gốc không hợp lệ', ...k.loi] }, { status: 422 });
+      const k = kiemPhimMoi(b.phim); if (!k.ok) return NextResponse.json({ loi: ['Phim gốc không hợp lệ', ...k.loi] }, { status: 422 });
       if (!CONG_THUC[b.ma] && !(typeof b.kenh === 'string' && KENH[b.kenh])) return loi('Không có công thức này');
       const v = await themViec({ deTai: typeof b.deTai === 'string' ? b.deTai : '', goiY: typeof b.goiY === 'string' ? b.goiY : undefined, ma: String(b.ma ?? ''), kenh: typeof b.kenh === 'string' && KENH[b.kenh] ? b.kenh : undefined, kho: ['16:9', '9:16', '1:1'].includes(b.kho) ? b.kho : undefined, cheDo: ['a', 'b', 'c'].includes(b.cheDo) ? b.cheDo : 'b', tran: Number(b.tran) || undefined, phim: k.phim });
       return NextResponse.json({ viec: v });

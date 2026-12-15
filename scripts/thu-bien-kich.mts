@@ -11,7 +11,7 @@ const tu = path.join(dc.THU_MUC_DC, goc), den = path.join(dc.THU_MUC_DC, moi);
 mkdirSync(den, { recursive: true });
 for (const f of ['goc.json', 'nguon.json', 'su-kien.json', 'de-tai.json']) copyFileSync(path.join(tu, f), path.join(den, f));
 const v = JSON.parse(readFileSync(path.join(tu, 'viec.json'), 'utf8')) as Viec;
-Object.assign(v, { id: moi, tao: Date.now(), tt: 'cho', cheDo: 'b', choDuyet: undefined, lyDo: undefined, daDuyet: [], soLanAI: 0, tran: 30, kq: {}, nhatKy: [], tienDo: undefined });
+Object.assign(v, { id: moi, tao: Date.now(), tt: 'cho', cheDo: (process.env.CHE_DO ?? 'b') as Viec['cheDo'], choDuyet: undefined, lyDo: undefined, daDuyet: [], soLanAI: 0, tran: 30, kq: {}, nhatKy: [], tienDo: undefined });
 v.tram = v.tram.map((t, i) => (i < 2 ? t : { tt: 'chua', soAI: 0 }));
 await dc.viet(moi, 'viec.json', v);
 dc.kichHang();

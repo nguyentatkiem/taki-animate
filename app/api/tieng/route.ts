@@ -1,9 +1,10 @@
+import { kiemPhimMoi } from '@/lib/may-chu/kiem-moi';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
 import { NGUONG_KHOP, ngheLai } from '@/lib/may-chu/nghe-lai';
 import { docCau, dsDongCo, longTieng, THU_MUC_NHAC, THU_MUC_TIENG, tronTieng } from '@/lib/may-chu/giong';
-import { kiemPhim, TEN_NGON } from '@/lib/schema';
+import { TEN_NGON } from '@/lib/schema';
 import { GIONG, NHAC, TEN_DONG_CO, VIENEU, VIENEU_MAC_DINH } from '@/lib/tieng';
 
 export const maxDuration = 300;
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
       const ten = typeof than.ten === 'string' && than.ten in VIENEU ? than.ten : VIENEU_MAC_DINH[giong]; // nghe thử một giọng VieNeu cụ thể
       const r = await docCau(dc, dc === 'vieneu' ? `${giong}:${ten}` : giong, toc, cau, ngon); return NextResponse.json({ tep: r.k + '.wav', dai: r.dai });
     }
-    const k = kiemPhim(than?.phim); if (!k.ok) return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 });
+    const k = kiemPhimMoi(than?.phim); if (!k.ok) return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 });
     if (viec === 'long') { const chi = Array.isArray(than.chi) ? than.chi.filter((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < k.phim.canh.length) as number[] : undefined, t0 = Date.now(); const r = await longTieng(k.phim, chi); return NextResponse.json({ ...r, giay: Math.round((Date.now() - t0) / 100) / 10 }); }
     if (viec === 'tron') return NextResponse.json(await tronTieng(k.phim));
     if (viec === 'nghe') { // nghe lại các câu đã lồng bằng Whisper, so với lời kịch bản

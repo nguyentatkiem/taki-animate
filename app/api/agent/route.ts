@@ -1,8 +1,9 @@
+import { kiemPhimMoi } from '@/lib/may-chu/kiem-moi';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { goiAI, HE_THONG, loiNhac, nguonAI, rutJson } from '@/lib/ai';
 import { apLenh, Lenh } from '@/lib/ops';
-import { kiemPhim, type TPhim } from '@/lib/schema';
+import { type TPhim } from '@/lib/schema';
 import { dungTuDeTai } from '@/lib/may-chu/cong-thuc';
 import { CONG_THUC } from '@/lib/mau-canh';
 import { veDoVat } from '@/lib/may-chu/ve-do-vat';
@@ -26,13 +27,13 @@ async function motLuot(phim: TPhim, canh: number, loiNhan: string, man: Man, loi
   if (d.lenhDC) { if (!man.viecId) return { tra: 'Chưa có việc nào được chọn ở màn Dây chuyền.', buoc: [] }; const v = await lenhViec(man.viecId, d.lenhDC.lenh, { tram: d.lenhDC.tram ? d.lenhDC.tram - 1 : undefined }); return { tra: d.tra, buoc: [`${d.lenhDC.lenh === 'duyet' ? 'Đã duyệt' : d.lenhDC.lenh === 'huy' ? 'Đã hủy' : `Chạy lại từ trạm ${d.lenhDC.tram ?? ''}`}: ${TEN_TRANG_VIEC[v.tt]}`], hangCho: v.id }; }
   if (d.veVat) { const r = await veDoVat(d.veVat.ten, d.veVat.moTa, { chiTiet: d.veVat.chiTiet }); return r.ma ? { tra: `${d.tra}\nĐã vẽ "${d.veVat.ten}" vào kho, ${r.diem}/10 sau ${r.lan} lần vẽ, mã ${r.ma}. Xem ở Kho đồ vật bên màn Diễn viên.`, buoc: r.ghi, khoVe: true } : { tra: `Chưa vẽ đạt "${d.veVat.ten}" (bản tốt nhất ${r.diem}/10, cần từ 7). ${r.loi.slice(0, 3).join(' ')}`, buoc: r.ghi }; }
   if (d.congThuc) { const r = await dungTuDeTai(phim, d.congThuc.ma, d.congThuc.deTai); if (!r.phim) return { loi: r.loi ?? ['Không dựng được phim'] }; return { tra: d.tra, buoc: [`Dựng ${r.soCanh} cảnh theo công thức ${CONG_THUC[d.congThuc.ma]?.ten}, dài ${r.dai} giây`, ...(r.themDV?.length ? [`Thêm diễn viên: ${r.themDV.join(', ')}`] : []), ...r.lech.map(x => 'Còn lệch: ' + x)], phim: r.phim, viec: d.viec }; }
-  if (d.phimMoi) { const k = kiemPhim({ ...phim, ten: d.phimMoi.ten, canh: d.phimMoi.canh }); return k.ok ? { tra: d.tra, buoc: d.buoc, phim: k.phim, viec: d.viec } : { loi: k.loi }; }
+  if (d.phimMoi) { const k = kiemPhimMoi({ ...phim, ten: d.phimMoi.ten, canh: d.phimMoi.canh }); return k.ok ? { tra: d.tra, buoc: d.buoc, phim: k.phim, viec: d.viec } : { loi: k.loi }; }
   if (d.lenh?.length) { const k = apLenh(phim, d.lenh); return k.ok ? { tra: d.tra, buoc: d.buoc, phim: k.phim, soLenh: d.lenh.length, viec: d.viec } : { loi: k.loi }; }
   return { tra: d.tra, buoc: d.buoc, viec: d.viec };
 }
 export async function POST(req: Request) {
   const than = await req.json().catch(() => null);
-  const k = kiemPhim(than?.phim), loiNhan = typeof than?.loiNhan === 'string' ? than.loiNhan.trim().slice(0, 1000) : '';
+  const k = kiemPhimMoi(than?.phim), loiNhan = typeof than?.loiNhan === 'string' ? than.loiNhan.trim().slice(0, 1000) : '';
   if (!k.ok) return NextResponse.json({ loi: ['Tệp phim gửi lên không hợp lệ', ...k.loi] }, { status: 422 });
   if (!loiNhan) return NextResponse.json({ loi: ['Thiếu lời nhắn'] }, { status: 400 });
   const canh = Math.max(0, Math.min(k.phim.canh.length - 1, Number(than.canh) || 0)), t0 = Date.now();

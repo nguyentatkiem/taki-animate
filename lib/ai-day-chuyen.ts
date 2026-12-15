@@ -100,6 +100,7 @@ THANG MỖI TIÊU CHÍ (dùng đúng thang này, để điểm các lần chấm
 - 10 trở xuống: hỏng tiêu chí đó.
 LUẬT SỐ LIỆU: ${luatSo(ma)}
 Trừ nặng: câu móc không khớp chuyện, lời sáo rỗng, câu dài quá 60 ký tự, nói sai so với bảng sự kiện.
+GIỚI HẠN CỦA PHẦN MỀM (người viết không vượt được, đừng đòi): mỗi cảnh tối đa 3 câu lời; cần thêm ý thì đề nghị thay một câu, gộp câu, hoặc tách thành cảnh mới. Ảnh thật của cảnh nằm ở mục "ảnh thật:" trên dòng đầu cảnh; có mục đó là đã có hình.
 KHI CÓ GÓP Ý CŨ: với từng góp ý cũ, bản này đã sửa thì không trừ điểm vì chỗ đó nữa. Không đưa góp ý ngược với góp ý cũ của chính bạn; nếu thấy góp ý cũ sai thì nói rõ "bỏ góp ý cũ về ..." và vì sao.
 "sua": tối đa 6 việc, xếp việc làm tăng điểm nhiều nhất lên đầu, mỗi việc ghi số cảnh và câu thay thế cụ thể nếu có.
 ${CHUNG}

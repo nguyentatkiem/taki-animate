@@ -23,7 +23,7 @@ export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = []
   const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), nl = docNoLuc()[mo] ?? 'tudong';
   const mot = async (duPhong: boolean) => {
     let ra = '', loiKq = '';
-    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), ...(duPhong ? { env: { ...process.env, ANTHROPIC_API_KEY: process.env.TAKI_KHOA_DU_PHONG! } as Record<string, string> } : {}) } });
+    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), ...(duPhong ? { env: { ...process.env, ANTHROPIC_API_KEY: process.env.TAKI_KHOA_DU_PHONG! } as Record<string, string> } : {}) } });
     for await (const m of q) {
       if (m.type === 'result') { if (m.subtype !== 'success') loiKq = 'AI không trả kết quả: ' + m.subtype; else { ra = m.result; if (m.is_error) loiKq = m.result; } }
     }

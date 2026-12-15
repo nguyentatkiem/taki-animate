@@ -49,7 +49,11 @@ export const viet = (id: string, ten: string, du: unknown) => fs.writeFile(path.
 export async function doc<T>(id: string, ten: string): Promise<T | null> { try { return JSON.parse(await fs.readFile(path.join(thuMuc(id), ten), 'utf8')) as T; } catch { return null; } }
 
 export function dsViec(): Viec[] { napHet(); return [...G.viec.values()].sort((a, b) => b.tao - a.tao); }
-export function layViec(id: string): Viec | undefined { napHet(); return G.viec.get(id); }
+/** Việc do tiến trình khác tạo (lệnh đo chạy riêng, máy chủ khác) chưa có trong bộ nhớ: đọc thẳng từ ổ, không giữ lại để khỏi ghi đè việc của tiến trình kia. */
+export function layViec(id: string): Viec | undefined {
+  napHet(); const v = G.viec.get(id); if (v || !idHopLe(id)) return v;
+  try { return JSON.parse(readFileSync(path.join(THU_MUC_DC, id, 'viec.json'), 'utf8')) as Viec; } catch { return undefined; }
+}
 
 export interface YeuCau { deTai?: string; goiY?: string; ma: string; kenh?: string; kho?: Viec['kho']; cheDo?: CheDo; tran?: number; phim: TPhim }
 export async function themViec(y: YeuCau): Promise<Viec> {
@@ -165,7 +169,7 @@ async function tram2TraCuu(c: Ctx): Promise<KetTram> {
   return { tom: `Bảng sự kiện ${giu.length} dòng từ ${nguon.length} trang (${nguon.map(n => n.mien).join(', ')})${mauThuan.length ? `, ${mauThuan.length} chỗ nguồn mâu thuẫn` : ''}`, cong: giu.length >= 5 ? { dat: true, chu: `Giữ ${giu.length} dòng có nguồn, loại ${loai.length} dòng không nguồn hoặc số không khớp nguồn` } : { dat: false, chu: `Chỉ còn ${giu.length} dòng có nguồn, cần ít nhất 5` } };
 }
 
-export const kichBanChu = (tho: TBanTho) => tho.canh.map((x, i) => `Cảnh ${i + 1} [${x.nhip ?? ''} · ${x.mau}]${x.td ? ` chữ: ${x.td}` : ''}${x.muc?.length ? ` hình: ${x.muc.map(m => m.v ? `${m.v} ${m.t}` : m.t).join(' / ')}` : ''}${x.nguon?.length ? ` (dòng ${x.nguon.join(', ')})` : ''}\n${x.loi.map((l, j) => `  c${i + 1}.${j + 1} ${l[0]}: ${l[2]}`).join('\n')}`).join('\n');
+export const kichBanChu = (tho: TBanTho) => tho.canh.map((x, i) => `Cảnh ${i + 1} [${x.nhip ?? ''} · ${x.mau}]${x.td ? ` chữ: ${x.td}` : ''}${x.muc?.length ? ` hình: ${x.muc.map(m => m.v ? `${m.v} ${m.t}` : m.t).join(' / ')}` : ''}${x.tdHinh ? ` chữ trên hình: ${x.tdHinh}` : ''}${x.vat ? ` vật: ${x.vat}` : ''}${x.anh ? ` ảnh thật: ${x.anh.chu}` : ''}${x.nguon?.length ? ` (dòng ${x.nguon.join(', ')})` : ''}\n${x.loi.map((l, j) => `  c${i + 1}.${j + 1} ${l[0]}: ${l[2]}`).join('\n')}`).join('\n');
 interface LanViet { lan: number; diem?: Diem; tong: number; sua: string[]; lech: string[] }
 interface KichBan { tho: TBanTho; tong: number; diem?: Diem; lan: LanViet[]; gopY?: string[] }
 
