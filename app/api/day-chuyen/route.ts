@@ -7,7 +7,7 @@ import { CONG_THUC } from '@/lib/mau-canh';
 import { KENH } from '@/lib/kenh';
 import type { Nguon } from '@/lib/day-chuyen';
 
-const TEP_JSON = new Set(['phim.json', 'goc.json', 'kich-ban.json', 'su-kien.json', 'soat-su-that.json', 'soat-hinh.json', 'cham-phim.json', 'goi.json', 'de-tai.json', 'nhat-quan.json']);
+const TEP_JSON = new Set(['phim.json', 'goc.json', 'kich-ban.json', 'su-kien.json', 'soat-su-that.json', 'soat-hinh.json', 'cham-phim.json', 'goi.json', 'de-tai.json', 'nhat-quan.json', 'chinh.json']);
 const tenAnh = (s: string | null): s is string => !!s && /^(canh-\d{2}\.png|bang\.jpg|dau\.jpg|anh-bia(-doc)?\.png)$/.test(s);
 const loi = (chu: string, ma = 400) => NextResponse.json({ loi: [chu] }, { status: ma });
 

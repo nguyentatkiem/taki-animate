@@ -24,6 +24,30 @@ function BangPhanCanh({ id, ban }: { id: string; ban: number }) {
   return <div className="khung cot bangpc"><b>Bảng phân cảnh: {p.canh.length} cảnh</b><span className="mo nhoti">Khung giữa mỗi cảnh, vẽ bằng đúng bộ vẽ của phim. Chưa có tiếng; ảnh thật và đồ vật mới hiện sau trạm Tuyển vai.</span>
     <div ref={hop} className={'luoipc' + (p.kho === '9:16' ? ' doc' : '')}>{p.canh.map((c, i) => <figure key={i}><canvas /><figcaption><b>{i + 1}.</b> {c.ten}</figcaption></figure>)}</div></div>;
 }
+type LanChinh = { luc: number; loi: string; tra: string; doiLoi: boolean };
+/** Bước CHỈNH: nói bằng lời điều muốn đổi; gợi ý lấy từ góp ý của giám khảo lần chấm cuối. Chỉnh xong máy lồng lại câu đổi và quay lại. */
+function ChinhBangLoi({ v, noi, baoLoi, doi }: { v: Viec; noi: (t: Tin) => void; baoLoi: (s: string) => void; doi: () => void }) {
+  const [chu, datChu] = useState(''), [canh, datCanh] = useState(0), [cho, datCho] = useState(false), [ls, datLs] = useState<LanChinh[]>([]), [goiY, datGoiY] = useState<string[]>([]);
+  const ban = v.nhatKy.length;
+  useEffect(() => { fetch(`/api/day-chuyen?id=${v.id}&tep=chinh.json`).then(r => (r.ok ? r.json() : [])).then(datLs).catch(() => {});
+    fetch(`/api/day-chuyen?id=${v.id}&tep=cham-phim.json`).then(r => (r.ok ? r.json() : [])).then((d: { sua?: { canh?: number; viec: string }[] }[]) => datGoiY((d[d.length - 1]?.sua ?? []).map(x => `${x.canh ? `Cảnh ${x.canh}: ` : ''}${x.viec}`).slice(0, 4))).catch(() => {}); }, [v.id, ban]);
+  const dangDung = v.tt === 'cho' || v.tt === 'chay';
+  const gui = async (viec: 'chinh' | 'hoanTac') => { if (cho || (viec === 'chinh' && !chu.trim())) return; datCho(true);
+    try { const r = await fetch('/api/mot-cham', { method: 'POST', body: JSON.stringify({ viec, id: v.id, loi: chu, canh }) }), d = await r.json();
+      if (!r.ok) baoLoi((d.loi ?? ['Lỗi']).join('; ')); else { noi({ chu: viec === 'chinh' ? `Đã chỉnh: ${d.lan.tra || chu}. ${d.lan.doiLoi ? 'Lời đổi nên máy lồng tiếng lại câu đổi rồi quay lại.' : 'Lời giữ nguyên nên máy chỉ quay và chấm lại.'}` : 'Đã hoàn tác lần chỉnh cuối, máy đang quay lại.' }); datChu(''); doi(); }
+    } catch { baoLoi('Không nối được máy chủ'); } datCho(false); };
+  return <div className="khung cot chinhmc"><b>Chỉnh bằng lời</b>
+    <span className="mo nhoti">Nói điều muốn đổi, ví dụ "đổi câu mở thành một con số gây sốc", "cảnh 9 cho chị Mai cầm máy tính". Đổi lời thì máy lồng lại đúng câu đổi; mọi lần chỉnh đều hoàn tác được.</span>
+    {goiY.length > 0 && <div className="goiy">{goiY.map(g => <button key={g} className="chip" title={g} disabled={cho || dangDung} onClick={() => datChu(g)}>{g.slice(0, 70)}{g.length > 70 ? '…' : ''}</button>)}</div>}
+    <textarea rows={3} maxLength={600} value={chu} disabled={cho || dangDung} placeholder={dangDung ? 'Phim đang dựng, chờ xong rồi chỉnh tiếp' : 'Bạn muốn đổi gì?'} onChange={e => datChu(e.target.value)} />
+    <div className="hang" style={{ gap: 8, flexWrap: 'wrap' }}>
+      <select value={canh} onChange={e => datCanh(Number(e.target.value))} style={{ width: 'auto' }} disabled={cho || dangDung}><option value={0}>Cả phim</option>{Array.from({ length: 12 }, (_, i) => <option key={i} value={i + 1}>Cảnh {i + 1}</option>)}</select>
+      <button className="nut chinh" disabled={cho || dangDung || !chu.trim()} onClick={() => gui('chinh')}>{cho ? 'Agent Đạo diễn đang chỉnh…' : 'Chỉnh'}</button>
+      {ls.length > 0 && <button className="nut nho" disabled={cho || dangDung} onClick={() => gui('hoanTac')}>Hoàn tác lần chỉnh cuối</button>}
+    </div>
+    {ls.length > 0 && <ol className="nkmc">{ls.map((l, i) => <li key={i}>"{l.loi.slice(0, 90)}": {l.tra.slice(0, 120)}{l.doiLoi ? ' (lồng lại)' : ''}</li>)}</ol>}
+  </div>;
+}
 /** Nhân vật mới Người giữ tuyến đề xuất: nhận vào tuyến hoặc bỏ, ngay trên màn 1 chạm. */
 function ChoDuyetNV({ ma, noi }: { ma: string; noi: (t: Tin) => void }) {
   const [t, datT] = useState<TTuyen | null>(null);
@@ -42,7 +66,7 @@ const GOI_Y = ['Làm tập tiếp của chị Mai', 'Phim 60 giây: vì sao gi�
 
 export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: () => TPhim; moViec: (id: string) => void; noi: (t: Tin) => void; baoLoi: (s: string) => void }) {
   const [s, datS] = useState<Luu>(TRONG), [nhap, datNhap] = useState(''), [cho, datCho] = useState(''), [tuChon, datTuChon] = useState(false), [cheDo, datCheDo] = useState<'a' | 'b'>('a'), [viec, datViec] = useState<Viec | null>(null);
-  const cuon = useRef<HTMLDivElement>(null);
+  const cuon = useRef<HTMLDivElement>(null), [keoLai, datKeoLai] = useState(0);
   useEffect(() => { try { const d = JSON.parse(localStorage.getItem(KHOA) ?? 'null'); if (d?.chat) datS(d); } catch { /* bỏ qua */ } }, []);
   const doi = (f: (x: Luu) => Luu) => datS(x => { const y = f(x); try { localStorage.setItem(KHOA, JSON.stringify(y)); } catch { /* đầy bộ nhớ thì thôi */ } return y; });
   useEffect(() => { cuon.current?.scrollTo({ top: 1e6, behavior: 'smooth' }); }, [s.chat.length, s.ket]);
@@ -50,7 +74,7 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
   useEffect(() => { if (!s.viecId) { datViec(null); return; } let tat = false;
     const keo = async () => { try { const r = await fetch(`/api/day-chuyen?id=${s.viecId}`); if (r.ok) { const d = await r.json(); if (!tat) datViec(d.viec); return d.viec?.tt; } } catch { /* thử lại lượt sau */ } return 'chay'; };
     let h: ReturnType<typeof setTimeout>; const vong = async () => { const tt = await keo(); if (!tat && (tt === 'cho' || tt === 'chay')) h = setTimeout(vong, 4000); }; vong();
-    return () => { tat = true; clearTimeout(h); }; }, [s.viecId]);
+    return () => { tat = true; clearTimeout(h); }; }, [s.viecId, keoLai]);
 
   const giao = async (pa: TPhuongAn, i: number) => { if (cho) return; datCho('giao');
     try { const r = await fetch('/api/mot-cham', { method: 'POST', body: JSON.stringify({ viec: 'giao', phuongAn: pa, phim: layPhim(), cheDo }) }), d = await r.json();
@@ -108,6 +132,8 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
           {viec.tuyen && viec.tt === 'xong' && <ChoDuyetNV ma={viec.tuyen} noi={noi} />}
           <div className="hang"><button className="nut nho" onClick={() => moViec(viec.id)}>{dangLam ? 'Xem chi tiết ở Điều phối AI' : 'Mở ở Điều phối AI'}</button></div>
         </div>}
+        {viec?.kq.mp4 && <div className="khung cot"><b>Phim đã xuất</b><video className={'vidmc' + ((viec.kq.mp4.includes('9x16')) ? ' doc' : '')} src={`/api/xuat?tep=${viec.kq.mp4}`} controls preload="metadata" /></div>}
+        {viec && viec.tram[4]?.tt === 'xong' && <ChinhBangLoi v={viec} noi={noi} baoLoi={baoLoi} doi={() => datKeoLai(k => k + 1)} />}
         {viec && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
         {!s.ket && !viec && <div className="khung cot"><p className="mo nhoti">Phương án sẽ hiện ở đây. Mỗi phương án có tên phim, câu mở 3 giây, kênh, tuyến nhân vật và điểm ước.</p></div>}
       </div>
