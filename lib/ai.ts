@@ -5,10 +5,12 @@ import { AM_NEN, AM_NHAC_MAC_DINH, giongCua, TIENG_DONG, TIENG_DONG_MAC_DINH, TE
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
 import type { TPhim } from './schema';
-import { ghiLanGoi, modelCua } from './may-chu/cau-hinh';
+import { docNoLuc, ghiLanGoi, modelCua } from './may-chu/cau-hinh';
 import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO } from './phongcach';
 
-export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy');
+export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy') + (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG ? ', có khóa API dự phòng' : '');
+/** Lỗi do đăng nhập gói hết hạn hoặc hết hạn mức: đáng thử lại bằng khóa dự phòng. */
+export const loiDangNhap = (e: unknown) => /authenticat|oauth|log ?in|expired|usage limit|rate limit|quota|401|403|429/i.test(String((e as Error)?.message ?? e));
 export interface AnhGui { loai: string; duLieu: string }
 /** Tách ảnh dạng data URL thành loại và dữ liệu base64. Chỉ nhận PNG, JPEG, WEBP dưới khoảng 3 MB. */
 export function tachAnh(u: unknown): AnhGui | null {
@@ -18,16 +20,23 @@ export function tachAnh(u: unknown): AnhGui | null {
 export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = [], model?: string): Promise<string> {
   // Có ảnh thì gửi theo dạng luồng tin nhắn, mỗi ảnh là một khối hình đứng trước phần chữ.
   async function* tinCoAnh() { yield { type: 'user' as const, parent_tool_use_id: null, session_id: '', message: { role: 'user' as const, content: [...anh.map(a => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: a.loai as 'image/png', data: a.duLieu } })), { type: 'text' as const, text: loiNhac }] } }; }
-  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90);
-  let kq = '';
-  try {
-    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], allowedTools: [], maxTurns: 1, persistSession: false } });
+  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), nl = docNoLuc()[mo] ?? 'tudong';
+  const mot = async (duPhong: boolean) => {
+    let ra = '', loiKq = '';
+    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), ...(duPhong ? { env: { ...process.env, ANTHROPIC_API_KEY: process.env.TAKI_KHOA_DU_PHONG! } as Record<string, string> } : {}) } });
     for await (const m of q) {
-      if (m.type === 'result') { if (m.subtype !== 'success') throw new Error('AI không trả kết quả: ' + m.subtype); kq = m.result; }
+      if (m.type === 'result') { if (m.subtype !== 'success') loiKq = 'AI không trả kết quả: ' + m.subtype; else { ra = m.result; if (m.is_error) loiKq = m.result; } }
     }
-    if (!kq) throw new Error('AI trả về rỗng');
-  } catch (e) { ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length }); throw e; }
-  ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length });
+    if (loiKq) throw new Error(loiKq); if (!ra) throw new Error('AI trả về rỗng'); return ra;
+  };
+  let kq = '', duPhong = false;
+  try { kq = await mot(false); }
+  catch (e) {
+    // Gói trên máy hết đăng nhập hoặc hết hạn mức: có khóa dự phòng thì thử lại một lần bằng khóa đó.
+    if (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG && loiDangNhap(e)) { duPhong = true; try { kq = await mot(true); } catch (e2) { ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length, noLuc: nl, duPhong, loi: String((e2 as Error).message).slice(0, 160) }); throw e2; } }
+    else { ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length, noLuc: nl, loi: String((e as Error).message).slice(0, 160) }); throw e; }
+  }
+  ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length, noLuc: nl, ...(duPhong ? { duPhong } : {}) });
   return kq;
 }
 /** Lấy đối tượng JSON đầu tiên trong câu trả lời, kể cả khi AI viết thêm chữ hay một đối tượng nữa ở phía sau. */

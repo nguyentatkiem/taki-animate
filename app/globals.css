@@ -196,3 +196,4 @@ select.nho{font-size:12px;padding:2px 4px}
 .tlzoom{display:flex;align-items:center;padding:0 4px}.tlzoom input{width:100%;height:12px}
 .dk{flex-wrap:wrap;row-gap:4px}.dk>span.hang{flex-wrap:wrap;justify-content:flex-end;gap:4px}.dk .nut.nho{white-space:nowrap;flex:none}
 .dk select.nho{width:auto;flex:none;min-width:0}
+.nolucai .hang{gap:8px;align-items:center}.nolucai input{flex:1}.nolucai b{width:58px;font-size:12px}

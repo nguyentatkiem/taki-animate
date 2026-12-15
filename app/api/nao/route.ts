@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { nguonAI } from '@/lib/ai';
-import { docCauHinh, docNhatKy, ghiCauHinh, MODEL_CHON, VAI_MODEL } from '@/lib/may-chu/cau-hinh';
+import { docCauHinh, docNhatKy, docNoLuc, ghiCauHinh, ghiNoLuc, MODEL_CHON, TEN_NO_LUC, VAI_MODEL } from '@/lib/may-chu/cau-hinh';
 import { soTay } from '@/lib/may-chu/ve-do-vat';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   const nk = docNhatKy(300), homNay = new Date().toDateString(), trongNgay = nk.filter(l => new Date(l.luc).toDateString() === homNay);
   const theoModel: Record<string, { lan: number; giay: number; loi: number }> = {};
   for (const l of nk) { const m = (theoModel[l.model] ??= { lan: 0, giay: 0, loi: 0 }); m.lan++; m.giay += l.giay; if (!l.ok) m.loi++; }
-  return NextResponse.json({ nguon: nguonAI(), model: docCauHinh(), vai: VAI_MODEL, chon: MODEL_CHON, nhatKy: nk.slice(0, 120), homNay: trongNgay.length, theoModel, soTay: await soTay(), mau: dsMauChuan().map(({ loi, ...m }) => ({ ...m, coLoi: !!loi })), congThuc: Object.fromEntries(Object.entries(CONG_THUC).map(([k, c]) => [k, c.ten])) });
+  return NextResponse.json({ nguon: nguonAI(), duPhong: !!process.env.TAKI_KHOA_DU_PHONG && !process.env.ANTHROPIC_API_KEY, noLuc: docNoLuc(), tenNoLuc: TEN_NO_LUC, model: docCauHinh(), vai: VAI_MODEL, chon: MODEL_CHON, nhatKy: nk.slice(0, 120), homNay: trongNgay.length, theoModel, soTay: await soTay(), mau: dsMauChuan().map(({ loi, ...m }) => ({ ...m, coLoi: !!loi })), congThuc: Object.fromEntries(Object.entries(CONG_THUC).map(([k, c]) => [k, c.ten])) });
 }
 export async function POST(req: Request) {
   const viec = new URL(req.url).searchParams.get('viec');
@@ -28,6 +28,7 @@ export async function POST(req: Request) {
     if (viec === 'hieuChinh') return NextResponse.json({ kq: await hieuChinh() });
   } catch (e) { return NextResponse.json({ loi: [(e as Error).message] }, { status: 500 }); }
   const b = await req.json().catch(() => null);
+  if (b && typeof b.noLuc === 'object') return NextResponse.json({ noLuc: ghiNoLuc(b.noLuc) });
   if (!b || typeof b.model !== 'object') return NextResponse.json({ loi: ['Thiếu model'] }, { status: 400 });
   return NextResponse.json({ model: ghiCauHinh(b.model) });
 }
