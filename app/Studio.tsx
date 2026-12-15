@@ -16,6 +16,7 @@ import ManKho from './ManKho';
 import ManNao from './ManNao';
 import ManXuat from './ManXuat';
 import ManKenh from './ManKenh';
+import ManTuyen from './ManTuyen';
 import { MUC, Ray, type Man } from './Ray';
 import { TimAnh } from './TimAnh';
 import { napKhoVeKhach } from './KhoDoVat';
@@ -188,7 +189,8 @@ export default function Studio() {
         <div style={{ width: 132 }} title="Gói phong cách"><Chon gt={phim.goi} ds={KHO.goi.map(g => [g.k, g.ten])} doi={v => dat('goi', v)} /></div>
         <span className="doan">{(['16:9', '9:16', '1:1'] as const).map(k => <button key={k} className={phim.kho === k ? 'chon' : ''} onClick={() => dat('kho', k)}>{k}</button>)}</span>
       </div></div>
-      {man === 'kenh' ? <ManKenh layPhim={() => pr.current ?? phim} giao={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
+      {man === 'tuyen' ? <ManTuyen phim={phim} layPhim={() => pr.current ?? phim} giao={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
+      : man === 'kenh' ? <ManKenh layPhim={() => pr.current ?? phim} giao={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'kb' ? <ManKichBan phim={phim} sua={l => sua(l)} moCanh={j => { datMan('dung'); moCanh(j); }} nhoAgent={g => gui(g)} />
       : man === 'kho' ? <ManKho phim={phim} canh={canh} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} />
       : man === 'nao' ? <ManNao baoLoi={loi} />

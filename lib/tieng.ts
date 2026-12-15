@@ -2,6 +2,7 @@
 // mốc thời gian câu trong cảnh, luật xếp câu. Phần gọi động cơ giọng và ffmpeg nằm ở lib/may-chu.
 import type { TCanh, TDienVien, TPhim } from './schema';
 import { cachKeCua } from './phongcach';
+import { apDocTen } from './doc-ten';
 
 /** Hồ sơ giọng. cao = lệch cao độ tính theo nửa cung so với giọng gốc của động cơ, toc = hệ số nhân thêm vào tốc độ nói của phim. */
 export interface HoSoGiong { ten: string; mo: string; gioi: 'nu' | 'nam' | 'tre'; cao: number; toc: number }
@@ -86,7 +87,7 @@ export const khoaTieng = (dongCo: string, giong: string, toc: number, cau: strin
  * Câu đưa cho động cơ giọng. Phim bật nhanTuKhoa thì chèn một nhịp ngắt (dấu phẩy) trước từ khóa *đánh dấu sao* nằm giữa câu,
  * để giọng dừng nửa nhịp rồi mới nói từ khóa: người nghe kịp chú ý vào chữ quan trọng.
  */
-export const cauDoc = (p: TPhim, cau: string) => p.nhanTuKhoa ? cau.replace(/(\p{L})\s+\*(?=[^*\s][^*]*\*)/gu, '$1, *') : cau;
+export const cauDoc = (p: TPhim, cau: string) => apDocTen(p.nhanTuKhoa ? cau.replace(/(\p{L})\s+\*(?=[^*\s][^*]*\*)/gu, '$1, *') : cau, p.docTen);
 export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongDoc(p, d), tocCua(p), cauDoc(p, c.loi[j][2])); };
 
 export type TrangTieng = 'khong' | 'chua' | 'cu' | 'du';

@@ -22,12 +22,12 @@ function veNV(ctx: CanvasRenderingContext2D, d: TDienVien, kieu: string, goi: Ph
   const hinh = hinhVai(d, kieu, { x: 0.5, mat: vai.mat, tay: vai.tay, dt: vai.dt, h: vai.h, cam: vai.cam || undefined }, lt, { noi: o.noi && lt !== null ? { cau: CAU_THU, tiLe: (lt % 3) / 3 } : null, hienKhop: o.hienKhop });
   veManh(ctx, hinh.ve, netNhanVat(kieuVe(goi, B), kieuTheoMa(kieu)), x0 + (W - w) / 2, H * 0.92 - hh, w, hh, 100, 160);
 }
-function HinhNV({ d, kieu, goi, vai, lt, noi, hienKhop, w, h }: { d: TDienVien; kieu: string; goi: PhongCach; vai: Vai; lt: number | null; noi?: boolean; hienKhop?: boolean; w: number; h: number }) {
+export function HinhNV({ d, kieu, goi, vai, lt, noi, hienKhop, w, h }: { d: TDienVien; kieu: string; goi: PhongCach; vai: Vai; lt: number | null; noi?: boolean; hienKhop?: boolean; w: number; h: number }) {
   const r = useRef<HTMLCanvasElement>(null);
   useEffect(() => { const c = r.current?.getContext('2d'); if (c) { c.clearRect(0, 0, w * 2, h * 2); veNV(c, d, kieu, goi, vai, lt, 0, w * 2, h * 2, { noi, hienKhop }); } }, [d, kieu, goi, vai, lt, noi, hienKhop, w, h]);
   return <canvas ref={r} width={w * 2} height={h * 2} />;
 }
-const DUNG: Vai = { mat: 'vui', tay: 'buong', dt: 'tho', cam: '', h: 1 };
+export const DUNG: Vai = { mat: 'vui', tay: 'buong', dt: 'tho', cam: '', h: 1 };
 /** Chụp nhân vật ở 3 tư thế thành một ảnh PNG để đưa cho AI chấm. Tạo từ ảnh thì chụp ở gói trung tính (không phủ màu),
  * vì gói như giấy dó, mực tàu đổi màu áo và mũ, giám khảo so với ảnh gốc sẽ trừ điểm oan. */
 function chupBaTuThe(d: TDienVien, kieu: string, goi: PhongCach): string {

@@ -1,9 +1,10 @@
 'use client';
 // Thanh menu trái: mỗi mục là một phòng của xưởng. Số cam ở góc là việc đang chờ bạn.
-export type Man = 'day' | 'kenh' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export type Man = 'day' | 'kenh' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
 export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
   { k: 'day', ten: 'Điều phối AI', mo: 'Chạy cả dây chuyền 10 trạm, duyệt ở điểm dừng', ve: 'M4 12a2 2 0 104 0 2 2 0 10-4 0M16 6a2 2 0 104 0 2 2 0 10-4 0M16 18a2 2 0 104 0 2 2 0 10-4 0M8 11l8-4M8 13l8 4' },
   { k: 'kenh', ten: 'Kênh', mo: 'Template kênh: chọn kênh, đưa đề tài, agent làm phần còn lại', ve: 'M4 6h16v12H4ZM9 10l5 2-5 2ZM8 21h8' },
+  { k: 'tuyen', ten: 'Tuyến nhân vật', mo: 'Dàn nhân vật có hồ sơ và trí nhớ qua từng tập, kế hoạch tuyến, sổ tập', ve: 'M7 7a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0M3 19c0-3 2-5 6.5-5M15 10a2 2 0 104 0 2 2 0 10-4 0M13 19c0-2.5 2-4 4-4s4 1.5 4 4M3 4h6M15 4h6' },
   { k: 'kb', ten: 'Kịch bản', mo: 'Lời từng cảnh, người nói, chữ trên hình, tốc độ đọc', ve: 'M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7' },
   { k: 'dung', ten: 'Phòng dựng', mo: 'Xem phim, sửa từng cảnh, timeline', ve: 'M3 5h18v14H3ZM10 9l5 3-5 3Z' },
   { k: 'pc', ten: 'Phong cách', mo: '20 gói phong cách, bộ nét, màu, chữ, chiều sâu 2.5D', ve: 'M12 3a9 9 0 100 18c2 0 2-2 1-3s0-3 2-3h3a3 3 0 003-3c0-5-4-9-9-9ZM7.5 11h.01M10 7h.01M15 7h.01' },

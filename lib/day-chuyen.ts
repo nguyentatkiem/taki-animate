@@ -23,7 +23,9 @@ export const TEN_TRANG_VIEC: Record<TrangThaiViec, string> = { cho: 'Đang xếp
 export interface TramTT { tt: TrangThaiTram; bd?: number; kt?: number; soAI: number; tom?: string; cong?: { dat: boolean; chu: string } }
 export interface DongNhatKy { luc: number; tram: number; chu: string; loai?: 'loi' | 'cong' | 'canh' }
 export interface Viec {
-  id: string; tao: number; deTai: string; tuSan: boolean; goiY?: string; ma: string; kenh?: string; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
+  id: string; tao: number; deTai: string; tuSan: boolean; goiY?: string; ma: string; kenh?: string;
+  /** Tập thuộc tuyến nhân vật nào, ở nấc thứ mấy của kế hoạch tuyến. */
+  tuyen?: string; buoc?: number; kho: '16:9' | '9:16' | '1:1'; cheDo: CheDo; tran: number;
   soLanAI: number; tt: TrangThaiViec; choDuyet?: 'kb' | 'xuat' | 'buoc' | 'cong' | 'tran'; daDuyet: string[]; lyDo?: string;
   tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; mp4Doc?: string; dai?: number; diemKB?: number; diemGoi?: number; diemPhim?: number };
 }
