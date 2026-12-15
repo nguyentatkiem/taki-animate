@@ -1,6 +1,7 @@
 // Âm thanh của phim, phần thuần (chạy được cả ở trình duyệt lẫn máy chủ): hồ sơ giọng, khóa của từng câu đã lồng tiếng,
 // mốc thời gian câu trong cảnh, luật xếp câu. Phần gọi động cơ giọng và ffmpeg nằm ở lib/may-chu.
 import type { TCanh, TDienVien, TPhim } from './schema';
+import { cachKeCua } from './phongcach';
 
 /** Hồ sơ giọng. cao = lệch cao độ tính theo nửa cung so với giọng gốc của động cơ, toc = hệ số nhân thêm vào tốc độ nói của phim. */
 export interface HoSoGiong { ten: string; mo: string; gioi: 'nu' | 'nam' | 'tre'; cao: number; toc: number }
@@ -114,8 +115,70 @@ export function xepCau(dai: number[]): { bd: number[]; daiCanh: number } {
 /** Giây kết thúc câu cuối của một cảnh đã lồng tiếng. */
 export const hetTieng = (c: TCanh) => (c.tieng?.length ? Math.max(...c.tieng.map(t => t.bd + t.dai)) : 0);
 /** Chữ ký của bản trộn tiếng: đổi bất cứ thứ gì nghe được (câu, mốc, nhạc, độ to nhạc) là ra chữ ký khác. */
+// ---------- Tiếng động và âm nền ----------
+// Kho ở du-lieu/tieng-dong (do máy tự tổng hợp, giấy phép MIT của chủ dự án). am: độ to gốc của từng tiếng trước khi nhân với độ to người dùng chọn.
+export const TIENG_DONG: Record<string, { ten: string; am: number }> = {
+  whoosh_soft: { ten: 'Vút nhẹ (đổi cảnh)', am: 0.35 }, whoosh: { ten: 'Vút', am: 0.4 }, swoosh_up: { ten: 'Vút lên', am: 0.4 },
+  pop_soft: { ten: 'Bật nhẹ', am: 0.45 }, pop: { ten: 'Bật', am: 0.45 }, ding: { ten: 'Ding', am: 0.4 }, chime_soft: { ten: 'Chuông nhẹ', am: 0.4 }, tick: { ten: 'Tích', am: 0.5 },
+  cash_ching: { ten: 'Két tiền', am: 0.5 }, coin: { ten: 'Đồng xu', am: 0.45 }, impact: { ten: 'Đập', am: 0.45 }, hit_deep: { ten: 'Đập trầm', am: 0.5 }, hit_metal: { ten: 'Đập kim loại', am: 0.45 }, boom: { ten: 'Bùm', am: 0.45 },
+  stinger_happy: { ten: 'Nhạc chốt vui', am: 0.4 }, stinger_sad: { ten: 'Nhạc chốt buồn', am: 0.4 }, stinger_tension: { ten: 'Nhạc căng', am: 0.4 }, stinger_mystery: { ten: 'Nhạc bí ẩn', am: 0.4 }, stinger_win: { ten: 'Nhạc chiến thắng', am: 0.4 },
+  crowd_cheer: { ten: 'Đám đông reo', am: 0.4 }, crowd_ooh: { ten: 'Đám đông ồ', am: 0.4 }, paper: { ten: 'Lật giấy', am: 0.5 }, pen_scribble: { ten: 'Bút viết', am: 0.5 }, typing_1s: { ten: 'Gõ phím', am: 0.4 }, stamp: { ten: 'Đóng dấu', am: 0.5 },
+  heartbeat: { ten: 'Tim đập', am: 0.5 }, clock_ticking: { ten: 'Đồng hồ', am: 0.4 }, sparkle_soft: { ten: 'Lấp lánh', am: 0.35 }, wrong_buzzer: { ten: 'Còi sai', am: 0.35 }, correct: { ten: 'Đúng rồi', am: 0.4 },
+  footsteps: { ten: 'Bước chân', am: 0.45 }, door_knock: { ten: 'Gõ cửa', am: 0.5 }, phone_ring: { ten: 'Chuông điện thoại', am: 0.35 }, drum_roll: { ten: 'Trống dồn', am: 0.4 },
+};
+export const AM_NEN: Record<string, { ten: string; am: number }> = {
+  bed_cafe: { ten: 'Quán đông khách', am: 0.5 }, bed_city: { ten: 'Phố', am: 0.5 }, bed_fire: { ten: 'Lửa tí tách', am: 0.5 }, bed_forest: { ten: 'Rừng, chim', am: 0.5 }, bed_night: { ten: 'Đêm, côn trùng', am: 0.5 },
+  bed_ocean: { ten: 'Sóng nước', am: 0.45 }, bed_office: { ten: 'Văn phòng', am: 0.5 }, bed_rain_light: { ten: 'Mưa nhẹ', am: 0.45 }, bed_room_tone: { ten: 'Phòng yên', am: 0.6 }, bed_tech_hum: { ten: 'Máy móc chạy', am: 0.45 },
+  bed_wind_soft: { ten: 'Gió nhẹ', am: 0.5 }, crowd_murmur: { ten: 'Đám đông rì rầm', am: 0.45 },
+};
+/** Âm nền theo bối cảnh; cảnh ban đêm ngoài trời chuyển sang tiếng đêm. */
+const NEN_BC: Record<string, string> = { shop: 'bed_cafe', vanphong: 'bed_office', kho: 'bed_room_tone', pho: 'bed_city', studio: 'bed_tech_hum', nha: 'bed_room_tone', cho: 'bed_city', lop: 'bed_room_tone', sankhau: 'crowd_murmur', que: 'bed_wind_soft' };
+const NGOAI_TROI = new Set(['pho', 'cho', 'que']);
+export const TIENG_DONG_MAC_DINH = 0.5;
+/** Âm nền của một cảnh: người dùng đặt (chuỗi rỗng là tắt) thì theo người dùng, chưa đặt thì theo bối cảnh và giờ. */
+export function amNenCua(c: Pick<TCanh, 'bc' | 'gio' | 'amNen' | 'hinh'>): string | null {
+  if (c.amNen !== undefined) return c.amNen && AM_NEN[c.amNen] ? c.amNen : null;
+  if (c.hinh?.k === 'dong') return 'crowd_murmur';
+  if (NGOAI_TROI.has(c.bc) && c.gio === 'dem') return 'bed_night';
+  return NEN_BC[c.bc] ?? null;
+}
+export interface MocDong { k: string; t: number; am: number }
+/** Tiếng động tự đặt cho một cảnh (giây tính từ đầu cảnh), theo mẫu cảnh và hình thông tin. Tối đa 4 tiếng mỗi cảnh, để không ồn. */
+export function dongTuDat(c: TCanh, i: number, chuyenMacDinh = 'Cắt thẳng'): { k: string; t: number }[] {
+  const r: { k: string; t: number }[] = [], so = Math.min(5, c.hinh?.muc.length ?? 0);
+  const chuyen = c.chuyen ?? chuyenMacDinh; if (i > 0 && chuyen !== 'Cắt thẳng') r.push({ k: chuyen === 'Lật trang giấy' ? 'paper' : 'whoosh_soft', t: 0 });
+  if (c.mau === 'Câu hỏi mở đầu' && i === 0) r.push({ k: 'stinger_mystery', t: 0.2 });
+  if (c.mau === 'Cận mặt phản ứng') r.push({ k: 'stinger_tension', t: 0.25 });
+  if (c.mau === 'Cảnh kết') r.push({ k: 'stinger_happy', t: Math.max(0.3, c.dai - 1.8) });
+  const k = c.hinh?.k;
+  if (k === 'so') r.push({ k: 'hit_deep', t: 0.35 });
+  else if (k === 'lai') r.push({ k: 'cash_ching', t: 0.5 });
+  else if (k === 'the') r.push({ k: 'impact', t: 0.3 });
+  else if (k === 'trich') r.push({ k: 'paper', t: 0.3 });
+  else if (k === 'pheu' || k === 'sosanh') r.push({ k: 'swoosh_up', t: 0.4 });
+  else if (k === 'bando') r.push({ k: 'whoosh', t: 0.5 });
+  else if (k === 'moc' || k === 'buoc') for (let j = 0; j < so; j++) r.push({ k: 'tick', t: 0.45 + j * 0.4 });
+  else if (k === 'ds' || k === 'liet' || k === 'chuthich' || k === 'thao' || k === 'lup') for (let j = 0; j < so; j++) r.push({ k: 'pop_soft', t: 0.45 + j * 0.4 });
+  return r.filter(x => x.t < c.dai).slice(0, 4);
+}
+/** Mọi tiếng động của phim theo giây tính từ đầu phim. Cảnh có danh sách "dong" do người dùng đặt thì dùng đúng danh sách đó. */
+export function dsTiengDong(p: Pick<TPhim, 'canh' | 'tiengDong' | 'cachKe'>): MocDong[] {
+  const am = p.tiengDong ?? TIENG_DONG_MAC_DINH; if (am <= 0) return [];
+  const r: MocDong[] = []; let a = 0;
+  p.canh.forEach((c, i) => { for (const d of c.dong ?? dongTuDat(c, i, cachKeCua(p.cachKe).chuyen)) if (TIENG_DONG[d.k]) r.push({ k: d.k, t: Math.round((a + d.t) * 100) / 100, am: TIENG_DONG[d.k].am * am * 2 }); a += c.dai; });
+  return r;
+}
+/** Các đoạn âm nền liền nhau của phim: cảnh kề nhau cùng âm nền thì gộp thành một đoạn. */
+export function doanAmNen(p: Pick<TPhim, 'canh' | 'tiengDong'>): { k: string; bd: number; kt: number; am: number }[] {
+  const am = p.tiengDong ?? TIENG_DONG_MAC_DINH; if (am <= 0) return [];
+  const r: { k: string; bd: number; kt: number; am: number }[] = []; let a = 0;
+  for (const c of p.canh) { const k = amNenCua(c), cuoi = r[r.length - 1];
+    if (k) { if (cuoi && cuoi.k === k && Math.abs(cuoi.kt - a) < 0.01) cuoi.kt = a + c.dai; else r.push({ k, bd: a, kt: a + c.dai, am: AM_NEN[k].am * am * 0.5 }); }
+    a += c.dai; }
+  return r.map(x => ({ ...x, bd: Math.round(x.bd * 100) / 100, kt: Math.round(x.kt * 100) / 100 }));
+}
 export function chuKyTron(p: TPhim): string {
-  const tr = trangTieng(p); let a = 0; const m: string[] = [p.nhac ?? '', String(p.amNhac ?? AM_NHAC_MAC_DINH)];
+  const tr = trangTieng(p); let a = 0; const m: string[] = [p.nhac ?? '', String(p.amNhac ?? AM_NHAC_MAC_DINH), JSON.stringify(dsTiengDong(p)), JSON.stringify(doanAmNen(p))];
   p.canh.forEach((c, i) => { if (tr[i] === 'du') c.tieng!.forEach(t => m.push(`${t.k}@${(a + t.bd).toFixed(2)}`)); a += c.dai; }); m.push(a.toFixed(2));
   const s = m.join(','); return bam(s, 2166136261) + bam(s, 374761393);
 }

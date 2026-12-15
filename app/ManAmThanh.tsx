@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { batDau, tongGiay, type TPhim } from '@/lib/schema';
 import type { TLenh } from '@/lib/ops';
 import { coGoc, veCanh, veKhung } from '@/lib/engine/khung';
-import { AM_NHAC_MAC_DINH, dongCoCua, GIONG, giongCua, NHAC, phanGiong, TEN_GIONG, TEN_NHAC, tocCua, trangTieng, VIENEU, VIENEU_MAC_DINH } from '@/lib/tieng';
+import { AM_NEN, AM_NHAC_MAC_DINH, amNenCua, doanAmNen, dsTiengDong, TIENG_DONG, TIENG_DONG_MAC_DINH, dongCoCua, GIONG, giongCua, NHAC, phanGiong, TEN_GIONG, TEN_NHAC, tocCua, trangTieng, VIENEU, VIENEU_MAC_DINH } from '@/lib/tieng';
 /** Danh sách giọng VieNeu cho ô chọn: giọng Bắc lên trước. */
 const dsVieNeu = Object.entries(VIENEU).sort((a, b) => Number(b[1].vung === 'Bắc') - Number(a[1].vung === 'Bắc')).map(([k, v]) => [k, `${k} (${v.gioi === 'nam' ? 'nam' : 'nữ'}, giọng ${v.vung}, ${v.mo.split(' · ').pop()!.toLowerCase()})`] as [string, string]);
 import { Chon, O, so, type Tin } from './ui';
@@ -99,6 +99,12 @@ export default function ManAmThanh({ phim, layPhim, canh, moCanh, t, phat, bamPh
       {phim.nhac && NHAC[phim.nhac] && <p className="mo nhoti">{NHAC[phim.nhac].bai}. Giấy phép CC0, dùng thương mại được, không cần ghi công.</p>}
       <O nhan="Độ to nhạc"><input type="range" min={0} max={100} step={5} disabled={!phim.nhac} value={Math.round((phim.amNhac ?? AM_NHAC_MAC_DINH) * 100)} onChange={e => sua([{ op: 'dat', duong: 'amNhac', giaTri: +e.target.value / 100 }], 'amNhac')} /></O>
       <p className="mo nhoti">Nhạc tự hạ nhỏ khi có lời và trở lại khi hết lời. Cả bản trộn được kéo về −14 LUFS, mức chuẩn của các nền tảng video.</p>
+      <h3 style={{ marginTop: 12 }}>Tiếng động và âm nền</h3>
+      <O nhan="Độ to"><input type="range" min={0} max={100} step={5} value={Math.round((phim.tiengDong ?? TIENG_DONG_MAC_DINH) * 100)} onChange={e => sua([{ op: 'dat', duong: 'tiengDong', giaTri: +e.target.value / 100 }], 'tiengDong')} /></O>
+      {(() => { const c = phim.canh[canh], tu = amNenCua({ ...c, amNen: undefined }), ds = dsTiengDong(phim), nen = doanAmNen(phim); return <>
+        <O nhan={`Âm nền cảnh ${canh + 1}`}><Chon gt={c.amNen === undefined ? '__tu' : c.amNen} ds={[['__tu', `Tự chọn theo bối cảnh${tu ? ` (${AM_NEN[tu].ten.toLowerCase()})` : ''}`], ['', 'Tắt'], ...Object.entries(AM_NEN).map(([k, v]) => [k, v.ten] as [string, string])]} doi={v => sua([v === '__tu' ? { op: 'xoa', duong: `canh.${canh}.amNen` } : { op: 'dat', duong: `canh.${canh}.amNen`, giaTri: v }])} /></O>
+        <p className="mo nhoti">{(phim.tiengDong ?? TIENG_DONG_MAC_DINH) > 0 ? `${ds.length} tiếng động tự đặt theo hình thông tin và lúc đổi cảnh (cảnh này: ${ds.filter(d => d.t >= batDau(phim, canh) && d.t < batDau(phim, canh) + c.dai).map(d => TIENG_DONG[d.k].ten.toLowerCase()).join(', ') || 'không có'}); ${nen.length} đoạn âm nền. Âm nền cũng tự lùi xuống khi có lời.` : 'Đang tắt tiếng động và âm nền.'} Kho tiếng do máy tự tổng hợp, dùng thương mại được.</p>
+      </>; })()}
       <h3 style={{ marginTop: 12 }}>Xuất video</h3>
       <O nhan="Cỡ hình"><Chon gt={String(co)} ds={[['1080', `1080p (${chan(w * 1080 / Math.min(w, h))}x${chan(h * 1080 / Math.min(w, h))})`], ['720', `720p (${chan(w * 720 / Math.min(w, h))}x${chan(h * 720 / Math.min(w, h))})`]]} doi={v => datCo(+v)} /></O>
       <O nhan="Khung mỗi giây"><Chon gt={String(fps)} ds={[['30', '30'], ['24', '24'], ['60', '60']]} doi={v => datFps(+v)} /></O>

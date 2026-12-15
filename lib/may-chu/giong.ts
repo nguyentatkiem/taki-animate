@@ -4,11 +4,11 @@ import { spawn } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chuDoc, chuKyTron, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
+import { AM_NEN, chuDoc, chuKyTron, doanAmNen, dsTiengDong, TIENG_DONG, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
 import { tongGiay, type TPhim } from '../schema';
 import type { TLenh } from '../ops';
 
-export const THU_MUC_TIENG = path.join(process.cwd(), 'du-lieu', 'tieng'), THU_MUC_NHAC = path.join(process.cwd(), 'du-lieu', 'nhac');
+export const THU_MUC_TIENG = path.join(process.cwd(), 'du-lieu', 'tieng'), THU_MUC_NHAC = path.join(process.cwd(), 'du-lieu', 'nhac'), THU_MUC_DONG = path.join(process.cwd(), 'du-lieu', 'tieng-dong');
 const TAN_SO = 24000, DICH_LUFS = -14;
 
 export function chay(lenh: string, ts: string[], vao?: Buffer): Promise<{ ra: Buffer; loi: string }> {
@@ -169,7 +169,24 @@ async function doLufs(tep: string): Promise<number | null> {
   const m = r?.loi.match(/Integrated loudness:\s+I:\s+(-?[\d.]+) LUFS/); return m ? Number(m[1]) : null;
 }
 export { doLufs };
-export interface BanTron { tep: string; lufs: number | null; dai: number; coGiong: boolean; coNhac: boolean }
+export interface BanTron { tep: string; lufs: number | null; dai: number; coGiong: boolean; coNhac: boolean; soDong?: number; soNen?: number }
+const daGiai = new Map<string, Promise<Int16Array>>();
+/** Giải một tệp trong kho tiếng động ra mẫu mono 24 kHz (giữ trong bộ nhớ, mỗi tệp giải một lần). */
+function mauDong(k: string): Promise<Int16Array> {
+  let v = daGiai.get(k); if (!v) { v = chay('ffmpeg', ['-v', 'error', '-i', path.join(THU_MUC_DONG, k + '.flac'), '-f', 's16le', '-ac', '1', '-ar', String(TAN_SO), '-']).then(r => new Int16Array(r.ra.buffer, r.ra.byteOffset, Math.floor(r.ra.length / 2)).slice()); daGiai.set(k, v); v.catch(() => daGiai.delete(k)); }
+  return v;
+}
+const cong = (day: Int16Array, m: Int16Array, tu: number, am: number, dai = m.length, lap = false, mo = 0) => {
+  for (let j = 0; j < dai && tu + j < day.length; j++) { if (tu + j < 0) continue; const g = mo ? Math.min(1, j / mo, (dai - j) / mo) : 1, v = day[tu + j] + m[lap ? j % m.length : j] * am * g; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; }
+};
+/** Dựng hai rãnh: tiếng động (đặt đúng mốc) và âm nền (lặp cho đủ đoạn, mờ vào ra 0,4 giây ở chỗ đổi). Tệp nào thiếu thì bỏ qua. */
+export async function ranhDong(p: TPhim, n: number): Promise<{ dong: Int16Array | null; nen: Int16Array | null; soDong: number; soNen: number }> {
+  const ds = dsTiengDong(p), doan = doanAmNen(p); let soDong = 0, soNen = 0;
+  const dong = ds.length ? new Int16Array(n) : null, nen = doan.length ? new Int16Array(n) : null;
+  for (const d of ds) { if (!TIENG_DONG[d.k]) continue; const m = await mauDong(d.k).catch(() => null); if (!m) continue; cong(dong!, m, Math.round(d.t * TAN_SO), d.am); soDong++; }
+  for (const d of doan) { if (!AM_NEN[d.k]) continue; const m = await mauDong(d.k).catch(() => null); if (!m?.length) continue; cong(nen!, m, Math.round(d.bd * TAN_SO), d.am, Math.round((d.kt - d.bd) * TAN_SO), true, Math.round(0.4 * TAN_SO)); soNen++; }
+  return { dong: soDong ? dong : null, nen: soNen ? nen : null, soDong, soNen };
+}
 const dangTron = new Map<string, Promise<BanTron>>();
 /** Trộn tiếng cả phim: giọng đặt đúng mốc, nhạc nền lặp cho đủ dài và tự hạ nhỏ khi có giọng, chuẩn hóa về −14 LUFS. */
 export function tronTieng(p: TPhim): Promise<BanTron> {
@@ -183,22 +200,33 @@ export function tronTieng(p: TPhim): Promise<BanTron> {
       if (tr[i] === 'du') for (const t of c.tieng!) { const m = await docMau(path.join(THU_MUC_TIENG, t.k + '.wav')).catch(() => null); if (!m) continue; coGiong = true; const tu = Math.round((a + t.bd) * TAN_SO); for (let j = 0; j < m.length && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } }
       a += c.dai; }
     const nhac = p.nhac && NHAC[p.nhac] ? path.join(THU_MUC_NHAC, NHAC[p.nhac].tep) : null, coNhac = !!nhac && (p.amNhac ?? AM_NHAC_MAC_DINH) > 0;
-    const giong = path.join(os.tmpdir(), `taki-giong-${ck}.wav`); await fs.writeFile(giong, ghiWav(day));
+    const rd = await ranhDong(p, day.length);
+    const giong = path.join(os.tmpdir(), `taki-giong-${ck}.wav`), tDong = path.join(os.tmpdir(), `taki-dong-${ck}.wav`), tNen = path.join(os.tmpdir(), `taki-nen-${ck}.wav`);
+    await fs.writeFile(giong, ghiWav(day)); if (rd.dong) await fs.writeFile(tDong, ghiWav(rd.dong)); if (rd.nen) await fs.writeFile(tNen, ghiWav(rd.nen));
     try {
-      const T = tong.toFixed(2), vao = ['-i', giong, ...(coNhac ? ['-stream_loop', '-1', '-i', nhac!] : [])];
-      // Nhạc đứng sau giọng: bộ nén lấy giọng làm tín hiệu điều khiển, có lời thì nhạc tự lùi xuống, hết lời thì nhạc trở lại.
-      // Nhạc được cân về cùng một mức trước (bài nào cũng to như nhau), rồi mới chỉnh theo độ to người dùng chọn: 0,5 là mức nhạc nền vừa phải, nghe rõ lúc nghỉ và lùi hẳn xuống lúc có lời.
-      const am = ((p.amNhac ?? AM_NHAC_MAC_DINH) * 1.2).toFixed(3), hai = 'aformat=channel_layouts=stereo', tron = coNhac
-        ? `[0:a]aresample=48000,${hai},asplit=2[g][dk];[1:a]aresample=48000,${hai},atrim=0:${T},loudnorm=I=-24:TP=-3:LRA=7,volume=${am},afade=t=in:d=0.6,afade=t=out:st=${Math.max(0, tong - 1.2).toFixed(2)}:d=1.2[n];[n][dk]sidechaincompress=threshold=0.04:ratio=5:attack=40:release=600[nh];[g][nh]amix=inputs=2:normalize=0:duration=first[t]`
-        : `[0:a]aresample=48000,${hai}[t]`;
-      if (!coGiong && !coNhac) { await ffmpeg([...vao, '-filter_complex', tron, '-map', '[t]', '-t', T, '-c:a', 'aac', '-b:a', '128k', tep]); const kq = { tep: ten, lufs: null, dai: tong, coGiong, coNhac }; await fs.writeFile(ghi, JSON.stringify(kq)); return kq; }
+      const T = tong.toFixed(2), hai = 'aformat=channel_layouts=stereo', vao = ['-i', giong], phan: string[] = [];
+      const iNhac = coNhac ? (vao.push('-stream_loop', '-1', '-i', nhac!), 1) : -1, iNen = rd.nen ? (vao.push('-i', tNen), iNhac > 0 ? 2 : 1) : -1, iDong = rd.dong ? (vao.push('-i', tDong), 1 + (iNhac > 0 ? 1 : 0) + (iNen > 0 ? 1 : 0)) : -1;
+      // Nhạc và âm nền đứng sau giọng: bộ nén lấy giọng làm tín hiệu điều khiển, có lời thì lùi xuống, hết lời thì trở lại.
+      // Nhạc được cân về cùng một mức trước (bài nào cũng to như nhau), rồi mới chỉnh theo độ to người dùng chọn: 0,5 là mức nhạc nền vừa phải.
+      // Tiếng động không bị nén theo giọng, vì nó gắn với hình (số hiện ra, đổi cảnh).
+      const am = ((p.amNhac ?? AM_NHAC_MAC_DINH) * 1.2).toFixed(3), sau: string[] = [];
+      if (coNhac) { phan.push(`[${iNhac}:a]aresample=48000,${hai},atrim=0:${T},loudnorm=I=-24:TP=-3:LRA=7,volume=${am},afade=t=in:d=0.6,afade=t=out:st=${Math.max(0, tong - 1.2).toFixed(2)}:d=1.2[n]`); sau.push('[n]'); }
+      if (iNen > 0) { phan.push(`[${iNen}:a]aresample=48000,${hai}[ne]`); sau.push('[ne]'); }
+      const coNen = sau.length > 0;
+      phan.unshift(`[0:a]aresample=48000,${hai}${coNen ? ',asplit=2[g][dk]' : '[g]'}`);
+      const tron: string[] = ['[g]'];
+      if (coNen) { phan.push(`${sau.join('')}${sau.length > 1 ? `amix=inputs=${sau.length}:normalize=0,` : ''}anull[bg]`, '[bg][dk]sidechaincompress=threshold=0.04:ratio=5:attack=40:release=600[bgd]'); tron.push('[bgd]'); }
+      if (iDong > 0) { phan.push(`[${iDong}:a]aresample=48000,${hai}[dg]`); tron.push('[dg]'); }
+      phan.push(tron.length > 1 ? `${tron.join('')}amix=inputs=${tron.length}:normalize=0:duration=first[t]` : '[g]anull[t]');
+      const loc = phan.join(';');
+      if (!coGiong && !coNen && !rd.dong) { await ffmpeg([...vao, '-filter_complex', loc, '-map', '[t]', '-t', T, '-c:a', 'aac', '-b:a', '128k', tep]); const kq = { tep: ten, lufs: null, dai: tong, coGiong, coNhac }; await fs.writeFile(ghi, JSON.stringify(kq)); return kq; }
       // Hai lượt: lượt đầu đo, lượt sau kéo thẳng về đích, nên không bị bơm âm lượng lên xuống giữa chừng.
-      const do1 = await chay('ffmpeg', ['-hide_banner', '-nostats', ...vao, '-filter_complex', `${tron};[t]loudnorm=I=${DICH_LUFS}:TP=-1.5:LRA=11:print_format=json[o]`, '-map', '[o]', '-t', T, '-f', 'null', '-']);
+      const do1 = await chay('ffmpeg', ['-hide_banner', '-nostats', ...vao, '-filter_complex', `${loc};[t]loudnorm=I=${DICH_LUFS}:TP=-1.5:LRA=11:print_format=json[o]`, '-map', '[o]', '-t', T, '-f', 'null', '-']);
       const j = JSON.parse(do1.loi.slice(do1.loi.lastIndexOf('{'), do1.loi.lastIndexOf('}') + 1));
       const chot = `loudnorm=I=${DICH_LUFS}:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
-      await ffmpeg([...vao, '-filter_complex', `${tron};[t]${chot},aresample=48000[o]`, '-map', '[o]', '-t', T, '-c:a', 'aac', '-b:a', '192k', tep]);
-    } finally { fs.unlink(giong).catch(() => {}); }
-    const kq: BanTron = { tep: ten, lufs: await doLufs(tep), dai: tong, coGiong, coNhac }; await fs.writeFile(ghi, JSON.stringify(kq)); return kq;
+      await ffmpeg([...vao, '-filter_complex', `${loc};[t]${chot},aresample=48000[o]`, '-map', '[o]', '-t', T, '-c:a', 'aac', '-b:a', '192k', tep]);
+    } finally { for (const f of [giong, tDong, tNen]) fs.unlink(f).catch(() => {}); }
+    const kq: BanTron = { tep: ten, lufs: await doLufs(tep), dai: tong, coGiong, coNhac, soDong: rd.soDong, soNen: rd.soNen }; await fs.writeFile(ghi, JSON.stringify(kq)); return kq;
   })();
   dangTron.set(ck, viec); viec.finally(() => dangTron.delete(ck)).catch(() => {}); return viec;
 }

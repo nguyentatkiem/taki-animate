@@ -1,5 +1,5 @@
 import { CONG_THUC, MAU_CANH, MO_HINH, soCanhCua } from './mau-canh';
-import { AM_NHAC_MAC_DINH, giongCua, TEN_GIONG, TEN_NHAC, tocCua, trangTieng } from './tieng';
+import { AM_NEN, AM_NHAC_MAC_DINH, giongCua, TIENG_DONG, TIENG_DONG_MAC_DINH, TEN_GIONG, TEN_NHAC, tocCua, trangTieng } from './tieng';
 // Nối AI thật. Không có ANTHROPIC_API_KEY: gọi qua gói Claude đã đăng nhập trên máy (Claude Code).
 // Có key trong .env: bộ SDK tự chuyển sang API. Luôn tắt nạp cấu hình cá nhân và tắt mọi công cụ.
 import { query } from '@anthropic-ai/claude-agent-sdk';
@@ -102,6 +102,7 @@ ${Object.entries(CACH_KE).map(([k, v]) => `  ${k} = ${v.ten}: ${v.mo}. Nhịp c�
 - Giọng của một diễn viên: dat dienVien.N.giong bằng một mã (${ds(TEN_GIONG)}). Hai người cùng nói trong một cảnh không được chung giọng. Người dẫn chuyện dùng dan (giọng kể chính); chỉ khi người dẫn là nữ mới dùng ke.
 - Tốc độ nói của cả phim: dat tocNoi (0.8 chậm đến 1.5 nhanh, mặc định 1.15).
 - Nhạc nền: dat nhac (${ds(TEN_NHAC)}); bỏ nhạc: xoa nhac. Độ to của nhạc: dat amNhac (0 đến 1, mặc định 0.5). Nhạc tự hạ nhỏ khi có lời.
+- Tiếng động và âm nền: phần mềm tự đặt theo hình và bối cảnh. Độ to chung: dat tiengDong (0 là tắt, mặc định 0.5). Âm nền một cảnh: dat canh.N.amNen (${Object.entries(AM_NEN).map(([k, v]) => `${k}=${v.ten}`).join(', ')}; chuỗi rỗng là tắt; xoa canh.N.amNen để về tự chọn). Tiếng động riêng một cảnh: dat canh.N.dong là danh sách {k, t} với t là giây tính từ đầu cảnh (${Object.entries(TIENG_DONG).map(([k, v]) => `${k}=${v.ten}`).join(', ')}); xoa canh.N.dong để về tự đặt.
 - Lồng tiếng: việc "longTieng" đọc mọi cảnh còn thiếu tiếng rồi tự đặt lại độ dài cảnh theo tiếng thật. Đổi lời, đổi giọng hay đổi tốc độ thì tiếng cũ của cảnh đó hết hạn và phải lồng lại.
 - Xuất video MP4: việc "xuat". Không tự ghi trường "tieng" của cảnh.
 
@@ -128,7 +129,7 @@ export function loiNhac(phim: TPhim, canh: number, loiNhan: string, loiTruoc?: s
   return `ĐOÀN DIỄN VIÊN: ${doan}
 NGƯỜI DÙNG ĐANG MỞ CẢNH: ${canh + 1} (chỉ số ${canh})${man?.ten === 'day' ? `\nNGƯỜI DÙNG ĐANG Ở MÀN DÂY CHUYỀN. Ưu tiên hiểu yêu cầu là về hàng chờ và việc đang chọn. Tệp phim dưới đây chỉ là phim gốc lấy đoàn diễn viên và phong cách.\nVIỆC ĐANG CHỌN: ${man.dc ?? 'chưa có'}` : ''}${man?.ten === 'mau' ? '\nNGƯỜI DÙNG ĐANG Ở MÀN MẪU. Ưu tiên hiểu yêu cầu là về mẫu cảnh, hình thông tin (canh.N.hinh), hoặc dựng phim mới theo công thức.' : man?.ten === 'at' ? '\nNGƯỜI DÙNG ĐANG Ở MÀN TIẾNG VÀ XUẤT. Ưu tiên hiểu yêu cầu là về giọng, nhạc, tốc độ nói, lồng tiếng, xuất video.' : man?.ten === 'pc' ? '\nNGƯỜI DÙNG ĐANG Ở MÀN PHONG CÁCH. Ưu tiên hiểu yêu cầu là về phong cách, màu, chữ, cách kể.' : man?.ten === 'dv' ? `\nNGƯỜI DÙNG ĐANG Ở MÀN DIỄN VIÊN${phim.dienVien[man.dienVien ?? -1] ? `, đang chọn ${phim.dienVien[man.dienVien!].ten} (dienVien.${man.dienVien})` : ''}. Ưu tiên hiểu yêu cầu là về diễn viên.` : ''}
 TỆP PHIM HIỆN TẠI:
-${JSON.stringify({ ten: phim.ten, kho: phim.kho, goi: phim.goi, kieuNV: phim.kieuNV, cachKe: phim.cachKe, tuy: phim.tuy ?? null, tocNoi: tocCua(phim), nhac: phim.nhac ?? null, amNhac: phim.amNhac ?? AM_NHAC_MAC_DINH, dienVien: phim.dienVien.map(({ bang: _b, diem: _d, ...d }) => ({ ...d, giong: giongCua(d as TPhim['dienVien'][number]) })), canh: phim.canh.map(({ tieng: _t, ...c }, i) => ({ ...c, daLongTieng: tr[i] === 'du' })) })}
+${JSON.stringify({ ten: phim.ten, kho: phim.kho, goi: phim.goi, kieuNV: phim.kieuNV, cachKe: phim.cachKe, tuy: phim.tuy ?? null, tocNoi: tocCua(phim), nhac: phim.nhac ?? null, amNhac: phim.amNhac ?? AM_NHAC_MAC_DINH, tiengDong: phim.tiengDong ?? TIENG_DONG_MAC_DINH, dienVien: phim.dienVien.map(({ bang: _b, diem: _d, ...d }) => ({ ...d, giong: giongCua(d as TPhim['dienVien'][number]) })), canh: phim.canh.map(({ tieng: _t, ...c }, i) => ({ ...c, daLongTieng: tr[i] === 'du' })) })}
 ${loiTruoc ? `\nLẦN TRẢ LỜI TRƯỚC CỦA BẠN BỊ TỪ CHỐI VÌ: ${loiTruoc.join('; ')}. Hãy sửa và trả lại JSON đúng.\n` : ''}
 YÊU CẦU CỦA NGƯỜI DÙNG: ${loiNhan}`;
 }
