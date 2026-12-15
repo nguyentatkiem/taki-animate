@@ -86,7 +86,8 @@ export function apMau(p: TPhim, i: number, mau: string): KetQuaKiem {
 // ---- Công thức phim ----
 export interface Nhip { ten: string; viec: string; mau: string[]; so: [number, number] }
 /** goc: công thức gốc gần nhất (dùng cụm tra cứu và luật soát của nó); rieng: công thức người dùng tạo, ví dụ sao chép từ video mẫu. */
-export interface CongThuc { ten: string; mo: string; cachKe: string; giay: [number, number]; bc: string; nhac: string; goi?: string; doan: string; nhip: Nhip[]; goc?: string; rieng?: { tuVideo: string; tao: number; soCat: number; giayMau: number } }
+/** luat: lời dặn riêng của công thức cho agent săn đề tài và biên kịch. khongTraCuu: phim hư cấu, bỏ qua trạm Tra cứu. */
+export interface CongThuc { ten: string; mo: string; cachKe: string; giay: [number, number]; bc: string; nhac: string; goi?: string; doan: string; nhip: Nhip[]; goc?: string; luat?: string; khongTraCuu?: boolean; rieng?: { tuVideo: string; tao: number; soCat: number; giayMau: number } }
 export const CONG_THUC: Record<string, CongThuc> = {
   kinhdoanh60: { ten: 'Bài học kinh doanh 60 giây', mo: 'một chủ shop gặp chuyện thật, người dẫn bóc bằng số, kết bằng cách làm', cachKe: 'kinhdoanh', giay: [50, 75], bc: 'shop', nhac: 'kinhdoanh', doan: 'người dẫn chuyện, một chủ shop, một nhân viên',
     nhip: [
@@ -115,6 +116,47 @@ export const CONG_THUC: Record<string, CongThuc> = {
       { ten: 'Cách chạy', viec: 'các bước cỗ máy làm việc', mau: ['Sơ đồ dòng chảy', 'Phóng to chi tiết'], so: [2, 3] },
       { ten: 'Con số', viec: 'các con số đáng nhớ', mau: ['Số liệu lớn', 'Bảng xếp hạng', 'Trước và sau'], so: [1, 2] },
       { ten: 'Kết', viec: 'điều rút ra và lời kêu gọi', mau: ['Cảnh kết'], so: [1, 1] },
+    ] },
+  visao: { ten: 'Vì sao (khoa học đời sống)', mo: 'trả lời một câu hỏi "vì sao" quen thuộc trong đời sống bằng cơ chế khoa học dễ hiểu', cachKe: 'kienthuc', giay: [50, 85], bc: 'studio', nhac: 'suynghi', goi: 'pastel', doan: 'một người dẫn chuyện, một bạn nhỏ hay hỏi',
+    luat: 'Giải thích ở mức phổ thông, đúng như nguồn; không đưa lời khuyên chữa bệnh hay liều dùng cụ thể. Câu hỏi phải là điều người xem tự thấy hằng ngày.',
+    nhip: [
+      { ten: 'Câu móc', viec: 'câu hỏi vì sao về một hiện tượng ai cũng từng thấy', mau: ['Câu hỏi mở đầu', 'Số liệu lớn'], so: [1, 1] },
+      { ten: 'Hiểu lầm', viec: 'điều nhiều người vẫn tưởng, và vì sao chưa đúng', mau: ['Hai người đối thoại', 'Một người dẫn chuyện', 'Trước và sau'], so: [1, 2] },
+      { ten: 'Cơ chế', viec: 'giải thích từng bước điều thật sự xảy ra, mỗi cảnh một bước', mau: ['Sơ đồ dòng chảy', 'Hình cắt lớp đánh số', 'Phóng to chi tiết', 'So sánh kích thước'], so: [2, 3] },
+      { ten: 'Con số', viec: 'một hai con số đáng nhớ có trong nguồn', mau: ['Số liệu lớn', 'Bảng xếp hạng'], so: [1, 2] },
+      { ten: 'Áp dụng', viec: 'điều người xem làm hoặc để ý được ngay trong đời sống', mau: ['Một người dẫn chuyện', 'Trước và sau', 'Sơ đồ dòng chảy'], so: [1, 2] },
+      { ten: 'Kết', viec: 'câu hỏi cho người xem, rồi nguồn tham khảo', mau: ['Cảnh kết', 'Thẻ nguồn'], so: [2, 2] },
+    ] },
+  convat: { ten: 'Chuyện con vật', mo: 'kể một khả năng lạ có thật của một loài vật và giải thích vì sao nó làm được', cachKe: 'kienthuc', giay: [60, 95], bc: 'que', nhac: 'vui', goi: 'xanhla', doan: 'người dẫn chuyện, một bạn nhỏ cùng khám phá',
+    luat: 'Con vật xuất hiện bằng đồ vật trong kho hoặc vật vẽ mới "moi:<tên con vật>" (tối đa 2 con). Không gán cho loài vật suy nghĩ, cảm xúc mà nguồn không nói; số đo phải đúng nguồn.',
+    nhip: [
+      { ten: 'Câu móc', viec: 'khả năng gây bất ngờ nhất của con vật', mau: ['Số liệu lớn', 'Câu hỏi mở đầu'], so: [1, 1] },
+      { ten: 'Làm quen', viec: 'con vật sống ở đâu, to cỡ nào', mau: ['So sánh kích thước', 'Bản đồ có đường đi', 'Một người dẫn chuyện'], so: [1, 2] },
+      { ten: 'Khả năng', viec: 'khả năng đặc biệt, mỗi cảnh một khả năng', mau: ['Phóng to chi tiết', 'Hình cắt lớp đánh số', 'Trước và sau'], so: [2, 3] },
+      { ten: 'Vì sao làm được', viec: 'bộ phận hay cơ chế giúp nó làm được', mau: ['Sơ đồ dòng chảy', 'Hình cắt lớp đánh số', 'Phóng to chi tiết'], so: [1, 2] },
+      { ten: 'Con số', viec: 'các con số đáng nhớ có trong nguồn', mau: ['Số liệu lớn', 'Bảng xếp hạng'], so: [1, 2] },
+      { ten: 'Kết', viec: 'câu hỏi cho người xem, rồi nguồn tham khảo', mau: ['Cảnh kết', 'Thẻ nguồn'], so: [2, 2] },
+    ] },
+  vuan: { ten: 'Vụ án và hồ sơ', mo: 'mở hồ sơ một vụ án lịch sử đã khép lại, đi theo từng manh mối tới lời giải', cachKe: 'taihien', giay: [80, 130], bc: 'vanphong', nhac: 'suynghi', goi: 'baoin', doan: 'người dẫn chuyện trong vai người mở hồ sơ, các nhân vật lịch sử trong vụ án',
+    luat: 'Chỉ chọn vụ án lịch sử đã khép lại từ lâu và có trong sách sử hoặc bách khoa; không nêu tên người còn sống, không tả chi tiết bạo lực, không kết luận ai có tội khi nguồn còn tranh cãi (nói rõ là còn tranh cãi).',
+    nhip: [
+      { ten: 'Câu móc', viec: 'điều bí ẩn nhất của vụ án', mau: ['Câu hỏi mở đầu', 'Số liệu lớn'], so: [1, 1] },
+      { ten: 'Thẻ hồ sơ', viec: 'tên vụ án và năm', mau: ['Thẻ tiêu đề'], so: [1, 1] },
+      { ten: 'Hiện trường', viec: 'chuyện gì, ở đâu, khi nào, những ai liên quan', mau: ['Bản đồ có đường đi', 'Dòng thời gian', 'Một người dẫn chuyện'], so: [2, 3] },
+      { ten: 'Manh mối', viec: 'mỗi cảnh một manh mối có trong nguồn', mau: ['Phóng to chi tiết', 'Trích dẫn', 'Ảnh thật dán kẹp', 'Hai người đối thoại'], so: [3, 4] },
+      { ten: 'Lật ngược', viec: 'điều làm thay đổi cách hiểu vụ án', mau: ['Cận mặt phản ứng', 'Trước và sau'], so: [1, 2] },
+      { ten: 'Khép hồ sơ', viec: 'vụ án kết thúc thế nào, điều gì còn tranh cãi', mau: ['Một người dẫn chuyện', 'Dòng thời gian'], so: [1, 2] },
+      { ten: 'Kết', viec: 'câu hỏi cho người xem, rồi nguồn tham khảo', mau: ['Cảnh kết', 'Thẻ nguồn'], so: [2, 2] },
+    ] },
+  truyenngan: { ten: 'Truyện ngắn có thoại', mo: 'một câu chuyện hư cấu ngắn, hai ba nhân vật nói qua lại, kết bằng một bài học', cachKe: 'cothoai', giay: [45, 80], bc: 'nha', nhac: 'nhe', doan: 'hai đến ba nhân vật có tên, người dẫn chuyện nói ít', khongTraCuu: true,
+    luat: 'Truyện hư cấu: nhân vật tên Việt bình thường, không trùng tên người nổi tiếng; không nêu số liệu hay sự kiện như sự thật. Thoại tự nhiên, giọng Bắc, mỗi lượt thoại một câu ngắn; phần lớn lời là thoại của nhân vật.',
+    nhip: [
+      { ten: 'Mở cảnh', viec: 'nhân vật và tình huống trong một câu', mau: ['Một người dẫn chuyện', 'Hai người đối thoại'], so: [1, 1] },
+      { ten: 'Xung đột', viec: 'hai người nói qua lại, mâu thuẫn rõ', mau: ['Hai người đối thoại', 'Cận mặt phản ứng'], so: [2, 3] },
+      { ten: 'Leo thang', viec: 'chuyện căng hơn, có thêm áp lực', mau: ['Hai người đối thoại', 'Cận mặt phản ứng', 'Đám đông'], so: [1, 2] },
+      { ten: 'Bước ngoặt', viec: 'một câu nói hoặc hành động đổi tình thế', mau: ['Cận mặt phản ứng', 'Trích dẫn'], so: [1, 1] },
+      { ten: 'Giải quyết', viec: 'nhân vật làm gì để gỡ chuyện', mau: ['Hai người đối thoại', 'Trước và sau'], so: [1, 2] },
+      { ten: 'Kết', viec: 'một câu bài học và câu hỏi cho người xem', mau: ['Cảnh kết'], so: [1, 1] },
     ] },
 };
 /** Nạp công thức riêng (sao chép từ video mẫu) vào bảng chung, để mọi màn và dây chuyền dùng như công thức có sẵn. */

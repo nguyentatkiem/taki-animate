@@ -78,7 +78,7 @@ export type KieuCau = 'nguon' | 'vidu' | 'ke' | 'thieu' | 'sai';
 export const TEN_KIEU_CAU: Record<KieuCau, string> = { nguon: 'có nguồn', vidu: 'số ví dụ', ke: 'lời kể, không nêu sự kiện', thieu: 'thiếu nguồn', sai: 'sai so với nguồn' };
 export interface DongSoat { canh: number; cau: number; chu: string; kieu: KieuCau; suKien: number[]; ghi: string }
 /** Phim lịch sử và giải mã cỗ máy là phim kiến thức: không được câu nào thiếu nguồn. Phim kinh doanh dùng số ví dụ nên chỉ chặn câu sai. */
-export const LA_KIEN_THUC = (ma: string) => { const g = CONG_THUC[ma]?.goc ?? ma; return g === 'trandanh' || g === 'giaima'; };
+export const LA_KIEN_THUC = (ma: string) => { const g = CONG_THUC[ma]?.goc ?? ma; return ['trandanh', 'giaima', 'visao', 'convat', 'vuan'].includes(g); };
 export function congSoat(ma: string, ds: DongSoat[]): { dat: boolean; chu: string; xau: DongSoat[] } {
   const sai = ds.filter(d => d.kieu === 'sai'), thieu = ds.filter(d => d.kieu === 'thieu'), xau = LA_KIEN_THUC(ma) ? [...sai, ...thieu] : sai;
   return { dat: !xau.length, xau, chu: `${ds.length} câu: ${ds.filter(d => d.kieu === 'nguon').length} có nguồn, ${ds.filter(d => d.kieu === 'vidu').length} số ví dụ, ${ds.filter(d => d.kieu === 'ke').length} lời kể, ${thieu.length} thiếu nguồn, ${sai.length} sai` };

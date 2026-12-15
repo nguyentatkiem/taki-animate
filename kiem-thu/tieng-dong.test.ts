@@ -33,3 +33,16 @@ describe('tiếng động và âm nền', () => {
     expect(chuKyTron(mau)).not.toBe(chuKyTron({ ...mau, tiengDong: 0.9 }));
   });
 });
+
+describe('7 công thức phim', async () => {
+  const { CONG_THUC, MAU_CANH, soCanhCua } = await import('../lib/mau-canh');
+  const { CACH_KE } = await import('../lib/phongcach'); const { NHAC } = await import('../lib/tieng'); const { KHO } = await import('../lib/kho');
+  it('đủ 7 công thức gốc, mỗi nhịp chỉ dùng mẫu cảnh có thật, cách kể, nhạc, gói, bối cảnh đều có trong kho', () => {
+    const goc = Object.keys(CONG_THUC).filter(k => !k.startsWith('rieng-'));
+    expect(goc).toEqual(expect.arrayContaining(['kinhdoanh60', 'trandanh', 'giaima', 'visao', 'convat', 'vuan', 'truyenngan']));
+    for (const k of goc) { const ct = CONG_THUC[k];
+      expect(CACH_KE[ct.cachKe], k).toBeTruthy(); expect(NHAC[ct.nhac], k).toBeTruthy(); expect(KHO.boiCanh[ct.bc], k).toBeTruthy(); if (ct.goi) expect(KHO.goi.some(g => g.k === ct.goi), k).toBe(true);
+      for (const n of ct.nhip) for (const m of n.mau) expect(MAU_CANH[m], `${k} / ${n.ten} / ${m}`).toBeTruthy();
+      const [a, b] = soCanhCua(ct); expect(a).toBeGreaterThanOrEqual(5); expect(b).toBeLessThanOrEqual(30); }
+  });
+});

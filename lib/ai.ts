@@ -166,7 +166,7 @@ CÁCH TRẢ LỜI: chỉ một đối tượng JSON, không rào mã: {"giong":0
 export function heThongCT(ma: string): string {
   const ct = CONG_THUC[ma], [a, b] = soCanhCua(ct);
   return `Bạn là biên kịch của phần mềm làm phim hoạt hình giải thích. Bạn viết bản dựng thô cho một phim theo công thức "${ct.ten}": ${ct.mo}.
-Bạn KHÔNG xếp bố cục. Mỗi cảnh bạn chọn một mẫu cảnh và điền vào ô trống của mẫu; phần mềm tự đặt nhân vật, hình, máy quay, độ dài.
+${ct.luat ? `LUẬT RIÊNG CỦA CÔNG THỨC NÀY: ${ct.luat}\n` : ''}Bạn KHÔNG xếp bố cục. Mỗi cảnh bạn chọn một mẫu cảnh và điền vào ô trống của mẫu; phần mềm tự đặt nhân vật, hình, máy quay, độ dài.
 
 QUY TẮC NỘI DUNG
 - Tiếng Việt, từ ngữ miền Bắc, câu ngắn, đời thường. Không dùng gạch ngang dài. Gọi người xem là "bạn".
