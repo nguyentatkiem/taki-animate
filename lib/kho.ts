@@ -48,6 +48,39 @@ Object.assign(KHO.toc, {
   roi: ['<path d="M20 50 Q14 30 22 22 L18 14 L30 17 L32 8 L42 14 L50 5 L58 14 L68 8 L70 17 L82 14 L78 22 Q86 30 80 50Z" fill="{T}"/>', '<path d="M21 42 Q22 18 50 17 Q78 18 79 42 L72 33 L66 38 L60 30 L52 36 L45 29 L38 36 L32 30 L27 38Z" fill="{T}"/>'],
 });
 Object.assign(KHO.tenToc, { sat: 'Chải gọn sát đầu', roi: 'Rối bù' });
+// Lô bổ sung 15/12/2026: thêm 17 kiểu tóc và 9 phụ kiện. Mọi hình vẽ trong hệ toạ độ đầu chuẩn như trên.
+Object.assign(KHO.toc, {
+  lech: ['', '<path d="M20 48 Q18 14 50 13 Q82 14 80 44 Q70 26 56 28 Q40 36 24 52Z" fill="{T}"/>'],
+  bob: ['<path d="M18 46 Q15 12 50 12 Q85 12 82 46 L83 72 Q50 78 17 72Z" fill="{T}"/>', '<path d="M19 40 Q19 13 50 13 Q81 13 81 40 L79 38 L21 38Z" fill="{T}"/>'],
+  duoithap: ['<path d="M60 70 Q76 78 71 106 Q62 92 55 74Z" fill="{T}"/>', MAI],
+  buithap: ['<circle cx="75" cy="66" r="9" fill="{T}"/>', MAI],
+  haibui: ['<circle cx="25" cy="18" r="9" fill="{T}"/><circle cx="75" cy="18" r="9" fill="{T}"/>', MAI],
+  xoandai: ['<path d="M18 46 Q14 12 50 12 Q86 12 82 46 L84 98 Q50 106 16 98Z" fill="{T}"/><circle cx="17" cy="62" r="10" fill="{T}"/><circle cx="83" cy="62" r="10" fill="{T}"/><circle cx="16" cy="84" r="10" fill="{T}"/><circle cx="84" cy="84" r="10" fill="{T}"/><circle cx="24" cy="100" r="9" fill="{T}"/><circle cx="76" cy="100" r="9" fill="{T}"/>', '<circle cx="28" cy="28" r="11" fill="{T}"/><circle cx="42" cy="19" r="12" fill="{T}"/><circle cx="58" cy="18" r="12" fill="{T}"/><circle cx="72" cy="27" r="11" fill="{T}"/><circle cx="20" cy="42" r="8" fill="{T}"/><circle cx="80" cy="42" r="8" fill="{T}"/>'],
+  vuot: ['', '<path d="M21 40 Q20 8 50 6 Q80 8 79 40 Q74 24 50 22 Q28 24 21 40Z" fill="{T}"/><path d="M34 20 Q50 12 66 20 M30 28 Q50 18 70 28" fill="none"/>'],
+  mohican: ['', '<path d="M22 48 Q20 36 24 30 L27 46Z M78 48 Q80 36 76 30 L73 46Z" fill="{T}" opacity=".45"/><path d="M40 26 Q37 6 45 -4 L50 8 L56 -3 Q63 8 60 26 Q50 21 40 26Z" fill="{T}"/>'],
+  bimmot: ['', MAI + '<ellipse cx="78.0" cy="58" rx="6" ry="6.5" fill="{T}"/><ellipse cx="78.6" cy="68" rx="6" ry="6.5" fill="{T}"/><ellipse cx="79.2" cy="78" rx="6" ry="6.5" fill="{T}"/><ellipse cx="79.8" cy="88" rx="6" ry="6.5" fill="{T}"/><ellipse cx="80.4" cy="98" rx="6" ry="6.5" fill="{T}"/>'],
+  undercut: ['', '<path d="M20 54 Q18 36 24 30 L30 32 Q24 42 26 56Z M80 54 Q82 36 76 30 L70 32 Q76 42 74 56Z" fill="{T}" opacity=".35"/><path d="M26 32 Q20 2 58 4 Q88 8 78 32 Q70 20 56 22 Q40 22 26 32Z" fill="{T}"/>'],
+  huicua: ['', '<path d="M20 44 Q20 15 50 15 Q80 15 80 44 Q78 26 50 24 Q22 26 20 44Z" fill="{T}" opacity=".6"/>'],
+  hime: ['<path d="M18 46 Q14 10 50 10 Q86 10 82 46 L84 106 L16 106Z" fill="{T}"/>', '<path d="M19 40 Q19 12 50 12 Q81 12 81 40 L80 38 L20 38Z" fill="{T}"/><path d="M19 40 L27 40 L26 76 L18 76Z M81 40 L73 40 L74 76 L82 76Z" fill="{T}"/>'],
+  song: ['<path d="M18 46 Q14 10 50 10 Q86 10 82 46 Q91 60 82 72 Q91 86 82 100 Q50 108 18 100 Q9 86 18 72 Q9 60 18 46Z" fill="{T}"/>', '<path d="M21 46 Q22 15 50 15 Q78 15 79 46 Q70 26 46 30 Q32 32 21 46Z" fill="{T}"/>'],
+  reungoi: ['', '<path d="M20 48 Q18 14 48 14 L50 20 L52 14 Q82 14 80 48 Q74 28 53 25 L50 30 L47 25 Q26 28 20 48Z" fill="{T}"/>'],
+  tem: ['', '<path d="M20 46 Q18 12 52 12 Q84 14 80 40 L72 33 Q56 37 40 30 Q30 38 25 48Z" fill="{T}"/>'],
+  bong: ['', '<path d="M22 40 Q16 4 46 1 Q74 -1 80 20 Q82 30 79 40 Q70 26 50 26 Q32 28 22 40Z" fill="{T}"/>'],
+  cup: ['<path d="M18 46 Q15 12 50 12 Q85 12 82 46 L82 68 Q85 81 71 80 Q50 84 29 80 Q15 81 18 68Z" fill="{T}"/>', '<path d="M21 46 Q20 14 52 14 Q80 15 79 44 Q66 26 44 30 Q30 34 21 46Z" fill="{T}"/>'],
+});
+Object.assign(KHO.tenToc, { lech: 'Mái lệch một bên', bob: 'Bob mái bằng', duoithap: 'Đuôi ngựa thấp', buithap: 'Búi thấp sau gáy', haibui: 'Hai búi tròn', xoandai: 'Xoăn dài', vuot: 'Vuốt ngược', mohican: 'Mào gà', bimmot: 'Bím một bên', undercut: 'Undercut', huicua: 'Húi cua', hime: 'Dài mái bằng', song: 'Dài gợn sóng', reungoi: 'Rẽ ngôi giữa', tem: 'Tóc tém', bong: 'Bồng cao', cup: 'Ngang vai uốn cụp' });
+Object.assign(KHO.phuKien, {
+  kinhram: '<rect x="29" y="44" width="19" height="12" rx="4" fill="#111827"/><rect x="52" y="44" width="19" height="12" rx="4" fill="#111827"/><path d="M48 48h4 M29 47 L20 45 M71 47 L80 45" fill="none"/>',
+  kinhvuong: '<rect x="30" y="43" width="17" height="13" rx="2" fill="rgba(255,255,255,.55)"/><rect x="53" y="43" width="17" height="13" rx="2" fill="rgba(255,255,255,.55)"/><path d="M47 48h6" fill="none"/>',
+  bangdo: '<path d="M20 36 Q50 12 80 36 L78 41 Q50 19 22 41Z" fill="#DB2777"/>',
+  hoacai: '<circle cx="70" cy="21" r="5" fill="#F472B6"/><circle cx="79" cy="21" r="5" fill="#F472B6"/><circle cx="74.5" cy="15" r="5" fill="#F472B6"/><circle cx="74.5" cy="27" r="5" fill="#F472B6"/><circle cx="74.5" cy="21" r="3.2" fill="#FDE047"/>',
+  khautrang: '<path d="M30 54 Q50 50 70 54 L68 70 Q50 78 32 70Z" fill="#E0F2FE"/><path d="M30 56 L20 50 M70 56 L80 50 M34 60 Q50 57 66 60" fill="none"/>',
+  mulen: '<path d="M19 40 Q18 6 50 6 Q82 6 81 40Z" fill="#B45309"/><rect x="17" y="34" width="66" height="9" rx="4" fill="#92400E"/><circle cx="50" cy="4" r="6" fill="#92400E"/>',
+  mubaohiem: '<path d="M16 42 Q14 2 50 2 Q86 2 84 42Z" fill="#F59E0B"/><path d="M50 3 L50 22" fill="none"/><rect x="12" y="38" width="76" height="6" rx="3" fill="#F59E0B"/>',
+  mudaubep: '<rect x="26" y="22" width="48" height="16" rx="2" fill="#fff"/><circle cx="34" cy="14" r="12" fill="#fff"/><circle cx="50" cy="8" r="14" fill="#fff"/><circle cx="66" cy="14" r="12" fill="#fff"/>',
+  mutotnghiep: '<path d="M24 34 L24 22 Q50 16 76 22 L76 34Z" fill="#111827"/><path d="M6 18 L50 4 L94 18 L50 30Z" fill="#111827"/><path d="M84 15 L86 34" fill="none"/><circle cx="86" cy="36" r="3" fill="#F59E0B"/>',
+});
+Object.assign(KHO.tenPhuKien, { kinhram: 'Kính râm', kinhvuong: 'Kính gọng vuông', bangdo: 'Băng đô', hoacai: 'Kẹp hoa', khautrang: 'Khẩu trang', mulen: 'Mũ len', mubaohiem: 'Mũ bảo hộ', mudaubep: 'Mũ đầu bếp', mutotnghiep: 'Mũ tốt nghiệp' });
 /** Đồ đeo ở cổ, vẽ trên ngực dưới cằm, đi cùng mũ hay khăn được. */
 export const TEN_CO: Record<string, string> = { khong: 'Không', hat: 'Chuỗi hạt', coren: 'Cổ áo trắng cao', khanco: 'Khăn quàng cổ', no: 'Nơ cổ' };
 export const MAU_CO: Record<string, string> = { hat: '#D8472F', coren: '#F5F1E6', khanco: '#2563EB', no: '#DC2626' };

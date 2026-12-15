@@ -10,7 +10,7 @@ export interface KieuNV { ten: string; mo: string; tiLe: TiLe; khongVien?: boole
 const f = (n: number) => Math.round(n * 10) / 10, P = (p: Diem) => `${f(p[0])} ${f(p[1])}`;
 const MIENG: Record<string, [string, boolean]> = { A: ['M43 60 Q50 75 57 60Z', true], E: ['M42 62 Q50 69 58 62Z', true], O: ['M46 64 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0Z', true], U: ['M47.5 64 a2.5 3 0 1 0 5 0 a2.5 3 0 1 0 -5 0Z', true], M: ['M44 64 L56 64', false] };
 /** Màu mặc định của các phụ kiện đổi được màu. */
-export const MAU_PK: Record<string, string> = { mu: '#1E40AF', khanvan: '#2F4A7A', mucoi: '#5B7A3A', mutru: '#9CA3AF', non: '#E8D5A3', muvanh: '#B91C1C', munoi: '#1F2937', khantrum: '#F3EFE6', muvai: '#EDE4D3', muchop: '#1F2937' };
+export const MAU_PK: Record<string, string> = { mu: '#1E40AF', khanvan: '#2F4A7A', mucoi: '#5B7A3A', mutru: '#9CA3AF', non: '#E8D5A3', muvanh: '#B91C1C', munoi: '#1F2937', khantrum: '#F3EFE6', muvai: '#EDE4D3', muchop: '#1F2937', bangdo: '#DB2777', mulen: '#B45309', mubaohiem: '#F59E0B' };
 const mauDa = (d: TDienVien) => d.da ?? '#F6C9A2', mauToc = (d: TDienVien) => d.toc ?? '#2B1B12', mauQuan = (d: TDienVien) => d.quan ?? '#0F2A4A';
 const toc = (d: TDienVien) => (KHO.toc[d.kieu ?? 'ngan'] ?? KHO.toc.ngan).map(x => x.replaceAll('{T}', mauToc(d)));
 /** Một đoạn tay hoặc chân đi qua 3 khớp. vien = có nét viền bao ngoài. */
