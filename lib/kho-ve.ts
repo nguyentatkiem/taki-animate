@@ -1,6 +1,6 @@
 // Phần thuần của kho đồ vật AI vẽ: kiểm mã hình, đặt mã đồ vật, gộp vào kho chung, sổ tay tự học.
 // Dùng chung cho máy chủ, giao diện và kiểm thử.
-import { KHO, type DoVat } from './kho';
+import { KHO, type DoVat, type ManhVe } from './kho';
 
 export interface DoVatAI extends DoVat { tu: 'ai'; tao: number; moTa: string; lan: number; loi: string[] }
 export const NHOM_VAT = ['Bán hàng', 'Tiền và số', 'Thiết bị', 'Ý tưởng', 'Lịch sử', 'Máy móc', 'Đồ ăn uống', 'Động vật', 'Kiến trúc', 'Thiên nhiên'] as const;
@@ -30,6 +30,25 @@ export function maDoVat(ten: string, daCo: (k: string) => boolean = k => !!KHO.d
 }
 /** Gộp đồ vật AI vẽ vào kho chung, để mọi màn, agent và bộ kiểm phim nhận như đồ có sẵn. */
 export function gopKhoVe(ds: Record<string, DoVatAI>) { for (const [k, v] of Object.entries(ds)) if (/^ai-[a-z0-9-]{1,40}$/.test(k) && !kiemHinh(v.ve, v.khung).length) KHO.doVat[k] = v; }
+/** Bối cảnh AI vẽ: nền 320x180 dùng biến màu phong cách. */
+export interface BoiCanhAI extends ManhVe { diem: number; tu: 'ai'; tao: number; moTa: string; loi: string[] }
+/** Kiểm mã nền: như kiểm đồ vật nhưng khung 320x180, phải có mảng trời và mảng đất, màu chỉ dùng biến phong cách hoặc none. */
+export function kiemNen(ve: string): string[] {
+  const loi = kiemHinh(ve, 320).filter(l => !l.startsWith('Mã hình quá dài') && !l.startsWith('Có điểm của đường')); // đường tương đối có số âm hợp lệ
+  if (ve.length > 16000) loi.push('Mã hình quá dài, tối đa 16000 ký tự');
+  const so = [...ve.matchAll(/\b(?:y|cy|height|ry)="(-?[\d.]+)"/g)].map(m => Number(m[1])); if (so.some(v => v > 200)) loi.push('Có toạ độ dọc nằm ngoài khung 180');
+  if (!/var\(--t[12]\)/.test(ve)) loi.push('Thiếu mảng trời hoặc tường var(--t1)');
+  if (!/var\(--dat\)/.test(ve)) loi.push('Thiếu mảng đất hoặc sàn var(--dat)');
+  const mauLa = [...ve.matchAll(/fill(?:="|:)\s*(#[0-9a-f]{3,8}|rgb[^;"]*)/gi)].map(m => m[1]); if (mauLa.length) loi.push(`Màu phải dùng biến phong cách, không dùng mã màu cứng (${mauLa.slice(0, 3).join(', ')})`);
+  if (the(ve) < 6) loi.push('Bối cảnh quá sơ sài, cần từ 6 mảnh');
+  return loi;
+}
+const the = (ve: string) => [...ve.matchAll(/<(path|rect|circle|ellipse)\b/g)].length;
+export function maBoiCanh(ten: string, daCo: (k: string) => boolean = k => !!KHO.boiCanh[k]): string { return maDoVat(ten, daCo); }
+/** Gộp bối cảnh AI vẽ vào kho chung, để biên kịch, bộ kiểm phim và bộ vẽ nhận như nền có sẵn. */
+export function gopBoiCanh(ds: Record<string, BoiCanhAI>) { for (const [k, v] of Object.entries(ds)) if (/^ai-[a-z0-9-]{1,40}$/.test(k) && !kiemNen(v.ve).length) KHO.boiCanh[k] = v; }
+/** Biên kịch đặt bc = "moi:<tên nơi>" khi kho chưa có; tách tên ra. */
+export const bcMoi = (v?: string) => vatMoi(v);
 /** Biên kịch được đặt vat = "moi:<tên vật>" khi kho chưa có; tách tên ra. */
 export const vatMoi = (v?: string) => (v && /^moi:/i.test(v) ? v.slice(4).trim().slice(0, 40) : null);
 

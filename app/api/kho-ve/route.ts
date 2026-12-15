@@ -1,9 +1,10 @@
 // Kho đồ vật AI vẽ: GET danh sách và sổ tay tự học; POST {ten, moTa, nhom} để agent vẽ một vật mới; DELETE ?ma để bỏ.
 import { NextResponse } from 'next/server';
 import { dsVatAI, soTay, veDoVat, xoaVatAI } from '@/lib/may-chu/ve-do-vat';
+import { dsBoiCanhAI } from '@/lib/may-chu/ve-boi-canh';
 
 export const maxDuration = 300;
-export async function GET() { return NextResponse.json({ ds: dsVatAI(), soTay: soTay() }); }
+export async function GET() { return NextResponse.json({ ds: dsVatAI(), soTay: soTay(), bc: dsBoiCanhAI() }); }
 export async function POST(req: Request) {
   const b = await req.json().catch(() => null), ten = typeof b?.ten === 'string' ? b.ten.trim().slice(0, 40) : '';
   if (!ten) return NextResponse.json({ loi: ['Thiếu tên đồ vật'] }, { status: 400 });

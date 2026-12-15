@@ -7,6 +7,33 @@ import { LUONG, trangLuong, type KetDeXuat, type TPhuongAn, type TTinChat } from
 import type { Viec } from '@/lib/day-chuyen';
 import type { TPhim } from '@/lib/schema';
 import type { Tin } from './ui';
+import { veKhung } from '@/lib/engine/khung';
+import { napAnh } from '@/lib/engine/anh';
+import { batDau } from '@/lib/schema';
+import { coXuat } from '@/lib/xuat-khach';
+import { napKhoVeKhach } from './KhoDoVat';
+import type { TTuyen } from '@/lib/tuyen';
+
+/** Bảng phân cảnh: vẽ khung giữa từng cảnh bằng đúng bộ vẽ của phim, hiện ngay khi trạm Đạo diễn ra tệp phim, trước khi lồng tiếng và quay. */
+function BangPhanCanh({ id, ban }: { id: string; ban: number }) {
+  const [p, datP] = useState<TPhim | null>(null), hop = useRef<HTMLDivElement>(null);
+  useEffect(() => { let tat = false; (async () => { await napKhoVeKhach(); const r = await fetch(`/api/day-chuyen?id=${id}&tep=phim.json`); if (!r.ok || tat) return; const q = await r.json() as TPhim; await napAnh(q).catch(() => {}); await document.fonts.ready; if (!tat) datP(q); })(); return () => { tat = true; }; }, [id, ban]);
+  useEffect(() => { if (!p || !hop.current) return; const [W, H] = coXuat(p, 360);
+    hop.current.querySelectorAll('canvas').forEach((cv, i) => { const c = cv as HTMLCanvasElement; c.width = W; c.height = H; const x = c.getContext('2d'); if (x && p.canh[i]) veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.7, W, H, { dong: true, phuDe: true, khongMo: true }); }); }, [p]);
+  if (!p) return null;
+  return <div className="khung cot bangpc"><b>Bảng phân cảnh: {p.canh.length} cảnh</b><span className="mo nhoti">Khung giữa mỗi cảnh, vẽ bằng đúng bộ vẽ của phim. Chưa có tiếng; ảnh thật và đồ vật mới hiện sau trạm Tuyển vai.</span>
+    <div ref={hop} className={'luoipc' + (p.kho === '9:16' ? ' doc' : '')}>{p.canh.map((c, i) => <figure key={i}><canvas /><figcaption><b>{i + 1}.</b> {c.ten}</figcaption></figure>)}</div></div>;
+}
+/** Nhân vật mới Người giữ tuyến đề xuất: nhận vào tuyến hoặc bỏ, ngay trên màn 1 chạm. */
+function ChoDuyetNV({ ma, noi }: { ma: string; noi: (t: Tin) => void }) {
+  const [t, datT] = useState<TTuyen | null>(null);
+  const nap = () => fetch('/api/tuyen').then(r => r.json()).then(d => datT((d.ds as TTuyen[]).find(x => x.ma === ma) ?? null)).catch(() => {});
+  useEffect(() => { nap(); }, [ma]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!t?.choDuyet.length) return null;
+  const lam = async (viec: 'duyetNV' | 'boNV', i: number) => { const r = await fetch('/api/tuyen', { method: 'POST', body: JSON.stringify({ viec, ma, id: t.choDuyet[i].hoSo.id }) }); if (r.ok) { noi({ chu: viec === 'duyetNV' ? `Đã nhận ${t.choDuyet[i].hoSo.dienVien.ten} vào tuyến "${t.ten}".` : 'Đã bỏ nhân vật đề xuất.' }); nap(); } };
+  return <div className="khung cot"><b>Nhân vật mới chờ bạn duyệt ({t.choDuyet.length})</b>
+    {t.choDuyet.map((n, i) => <div key={i} className="hang" style={{ justifyContent: 'space-between', gap: 8 }}><span className="nhoti"><b>{n.hoSo.dienVien.ten}</b>: {n.lyDo}</span><span className="hang" style={{ gap: 4 }}><button className="nut nho chinh" onClick={() => lam('duyetNV', i)}>Nhận vào tuyến</button><button className="nut nho" onClick={() => lam('boNV', i)}>Bỏ</button></span></div>)}</div>;
+}
 
 const KHOA = 'taki-mot-cham';
 type Luu = { chat: TTinChat[]; ket: KetDeXuat | null; viecId: string; chon: number };
@@ -78,8 +105,10 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
           <span className="mo nhoti">{viec.tt === 'xong' ? 'Xong, MP4 và gói đăng bài chờ bạn duyệt. Phần mềm không tự đăng.' : viec.tt === 'dung' ? `Đang chờ bạn: ${viec.lyDo ?? ''}` : viec.tt === 'loi' ? `Lỗi: ${viec.lyDo ?? ''}` : viec.tienDo?.chu ?? 'Đang chờ tới lượt'}</span>
           {(viec.kq.diemKB !== undefined || viec.kq.diemPhim !== undefined) && <span className="hang">{viec.kq.diemKB !== undefined && <span className="tem">Kịch bản {viec.kq.diemKB}</span>}{viec.kq.diemPhim !== undefined && <span className="tem">Cả phim {viec.kq.diemPhim}</span>}</span>}
           <ul className="nkmc">{viec.nhatKy.slice(-5).map((n, i) => <li key={i}>{n.chu.slice(0, 220)}</li>)}</ul>
+          {viec.tuyen && viec.tt === 'xong' && <ChoDuyetNV ma={viec.tuyen} noi={noi} />}
           <div className="hang"><button className="nut nho" onClick={() => moViec(viec.id)}>{dangLam ? 'Xem chi tiết ở Điều phối AI' : 'Mở ở Điều phối AI'}</button></div>
         </div>}
+        {viec && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
         {!s.ket && !viec && <div className="khung cot"><p className="mo nhoti">Phương án sẽ hiện ở đây. Mỗi phương án có tên phim, câu mở 3 giây, kênh, tuyến nhân vật và điểm ước.</p></div>}
       </div>
     </div>

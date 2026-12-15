@@ -7,7 +7,7 @@ import path from 'node:path';
 import { goiAI, rutJson } from '../ai';
 import { KENH } from '../kenh';
 import type { TPhim } from '../schema';
-import { ghiTap, kiemTuyen, NAC, NvMoi, type TTuyen } from '../tuyen';
+import { danTuyen, ghiTap, kiemTuyen, NAC, NvMoi, type TTuyen } from '../tuyen';
 import { TUYEN_MAU } from '../tuyen-mau';
 import { modelCua } from './cau-hinh';
 
@@ -37,6 +37,25 @@ export async function xoaTuyen(ma: string) { if (!maHopLe(ma)) throw new Error('
 const kichBanGon = (p: TPhim) => p.canh.map((c, i) => `Cảnh ${i + 1}: ${c.loi.map(l => `${p.dienVien.find(d => d.id === l[0])?.ten ?? l[0]}: ${l[2].replace(/\*/g, '')}`).join(' / ')}`).join('\n');
 
 const LUAT_DIEN_VIEN = `"dienVien" của nhân vật mới: {"id":"trùng mã hồ sơ","ten":"tên gọi có vai vế, ví dụ Chị Hà","vai":"nghề hoặc vai","nhom":"Cửa hàng|Văn phòng|Khách|Gia đình","ao":"#RRGGBB","giong":"một trong: ke, nutre, nugia, namtre, namtram, namgia, trecon"}. Mã chỉ gồm chữ thường không dấu, số, gạch nối. Nhân vật hư cấu: không dùng tên hay hình người thật, người nổi tiếng, nhân vật có bản quyền.`;
+
+const HE_THONG_NHAT_QUAN = `Bạn là người soát tính nhất quán của một tuyến nhân vật phim hoạt hình. Đọc hồ sơ tuyến (nhân vật, các tập đã phát, nấc của tập này) và kịch bản tập mới.
+Bắt các lỗi làm khán giả theo dõi tuyến thấy "sai người":
+- Nhân vật nói hay làm trái tính cách, cách nói, mong muốn, nỗi sợ trong hồ sơ mà kịch bản không cho lý do.
+- Mâu thuẫn với điều đã xảy ra ở tập trước (sự kiện không được mâu thuẫn), hoặc quên mất thay đổi nhân vật đã có (ví dụ đã học được bài học mà lại hành xử như chưa học, không có lý do).
+- Xưng hô giữa hai nhân vật khác với quan hệ trong hồ sơ.
+- Tập không đi đúng nấc được giao.
+Không bắt lỗi văn, nhịp, số liệu; chỉ bắt lỗi nhất quán. Kịch bản đúng hồ sơ thì trả mảng rỗng. Tối đa 4 lỗi, lỗi nặng trước.
+Chỉ trả JSON: {"loi":[{"canh":số cảnh,"viec":"chỗ lệch và cách sửa, một câu"}]}`;
+/** Cổng nhất quán của tuyến: kịch bản tập mới có lệch hồ sơ hay sổ tập không. */
+export async function kiemNhatQuan(t: TTuyen, buoc: number | undefined, kichBan: string, ai: (h: string, l: string) => Promise<string>): Promise<{ loi: { canh?: number; viec: string }[] }> {
+  const r = rutJson(await ai(HE_THONG_NHAT_QUAN, `${danTuyen(t, buoc)}
+
+KỊCH BẢN TẬP MỚI:
+${kichBan}`)) as { loi?: unknown[] };
+  const loi = (Array.isArray(r.loi) ? r.loi : []).flatMap(x => { const o = (x ?? {}) as { canh?: unknown; viec?: unknown }; const viec = String(o.viec ?? '').trim().slice(0, 300);
+    return viec ? [{ ...(Number(o.canh) > 0 ? { canh: Math.round(Number(o.canh)) } : {}), viec }] : []; }).slice(0, 4);
+  return { loi };
+}
 
 const HE_THONG_GIU = `Bạn là Người giữ tuyến của một xưởng phim hoạt hình. Một tập mới của tuyến nhân vật vừa làm xong. Đọc hồ sơ tuyến và kịch bản tập, rồi ghi sổ.
 Việc cần làm:

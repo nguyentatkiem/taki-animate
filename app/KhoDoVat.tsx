@@ -2,7 +2,7 @@
 // Kho đồ vật: xem đồ có sẵn và đồ AI vẽ, nhờ Agent Vẽ đồ vật vẽ thêm, xem sổ tay tay nghề (mẫu học và luật rút từ lỗi).
 import { useEffect, useRef, useState } from 'react';
 import { KHO } from '@/lib/kho';
-import { gopKhoVe, NHOM_VAT, type DoVatAI, type SoTay } from '@/lib/kho-ve';
+import { gopBoiCanh, gopKhoVe, NHOM_VAT, type DoVatAI, type SoTay } from '@/lib/kho-ve';
 import { kieuVe } from '@/lib/engine/khung';
 import { veVat } from '@/lib/engine/svg';
 import type { PhongCach } from '@/lib/phongcach';
@@ -14,7 +14,7 @@ function HinhVat({ ve, goi, co = 52, khung }: { ve: string; goi: PhongCach; co?:
   return <canvas ref={r} width={co * 2} height={co * 2} style={{ width: co, height: co }} />;
 }
 /** Nạp đồ vật AI vẽ vào kho chung phía trình duyệt; gọi một lần khi mở Studio, trước khi mở phim. */
-export async function napKhoVeKhach() { try { const d = await (await fetch('/api/kho-ve')).json(); if (d.ds) gopKhoVe(d.ds); return d as { ds: Record<string, DoVatAI>; soTay: SoTay }; } catch { return null; } }
+export async function napKhoVeKhach() { try { const d = await (await fetch('/api/kho-ve')).json(); if (d.ds) gopKhoVe(d.ds); if (d.bc) gopBoiCanh(d.bc); return d as { ds: Record<string, DoVatAI>; soTay: SoTay }; } catch { return null; } }
 
 export function KhoDoVat({ goi, noi, doi }: { goi: PhongCach; noi: (t: Tin) => void; doi: () => void }) {
   const [chiTiet, datChiTiet] = useState(false), [ten, datTen] = useState(''), [moTa, datMoTa] = useState(''), [nhom, datNhom] = useState(''), [cho, datCho] = useState(0), [so, datSo] = useState<SoTay | null>(null), [ai, datAi] = useState<Record<string, DoVatAI>>({}), [moSo, datMoSo] = useState(false);

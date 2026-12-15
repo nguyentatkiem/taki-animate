@@ -74,7 +74,8 @@ LỖI GIÁM KHẢO HAY TRỪ ĐIỂM (rút từ các lần chấm thật, tránh
 - Nhân vật chính làm đúng ngành mà bảng sự kiện nói tới (bảng nói quán cà phê thì nhân vật mở quán cà phê), để số trong bảng áp được vào chuyện của nhân vật.
 - Mỗi nhân vật có tên xuất hiện thì phải quay lại ít nhất một lần nữa; người dẫn chuyện được giới thiệu vai ngay câu đầu nói.
 - Mỗi con số chỉ nói một lần ở một cảnh, không lặp lại cùng mốc ở hai cảnh.
-- Đồ vật (vat): kho chưa có vật thật sự cần cho chuyện (ví dụ ly trà sữa, cọc gỗ) thì ghi "vat":"moi:<tên vật tiếng Việt>", trạm Tuyển vai sẽ vẽ mới. Tối đa 2 vật mới mỗi phim; vật kho có gần đúng thì dùng mã kho.`;
+- Đồ vật (vat): kho chưa có vật thật sự cần cho chuyện (ví dụ ly trà sữa, cọc gỗ) thì ghi "vat":"moi:<tên vật tiếng Việt>", trạm Tuyển vai sẽ vẽ mới. Tối đa 2 vật mới mỗi phim; vật kho có gần đúng thì dùng mã kho.
+- Bối cảnh (bc): kho chưa có nơi câu chuyện thật sự diễn ra (ví dụ bến sông, ruộng lúa, xưởng may) thì ghi "bc":"moi:<tên nơi tiếng Việt>", trạm Tuyển vai sẽ vẽ mới. Tối đa 1 bối cảnh mới mỗi phim; nơi kho có gần đúng thì dùng mã kho.`;
 }
 
 /** Luật số liệu dùng chung cho biên kịch và giám khảo, để hai bên chấm và viết cùng một luật. */

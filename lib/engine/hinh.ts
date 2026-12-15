@@ -13,15 +13,22 @@ type THinh = NonNullable<TCanh['hinh']>;
 const MUC = '#0F172A', MO = '#64748B', GIAY = '#FFFFFF';
 const soTu = (v?: string) => { const m = (v ?? '').replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? Math.abs(Number(m[0])) : NaN; };
 const am = (v?: string) => /^\s*[-−–]/.test(v ?? '');
+/** Chữ trên hình vẫn phải cắt bớt sau khi đã thu nhỏ hết mức: máy quay đọc danh sách này để báo Đạo diễn rút gọn. */
+export const chuBiCat = (): Set<string> => ((globalThis as { __takiCat?: Set<string> }).__takiCat ??= new Set());
+/** Ngắt chữ thành các dòng vừa bề ngang, không cắt. */
+export function ngatDong(ctx: CanvasRenderingContext2D, t: string, rong: number): string[] { const d: string[] = ['']; for (const w of t.split(/\s+/)) { const thu = d[d.length - 1] ? d[d.length - 1] + ' ' + w : w; if (ctx.measureText(thu).width <= rong || !d[d.length - 1]) d[d.length - 1] = thu; else d.push(w); } return d; }
 
 export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: KieuVe, h: THinh, r: O4, lt: number | null) {
   const font = (dam: number, co: number) => { ctx.font = `${dam} ${co}px ${HO_FONT[pc.chu.font] ?? 'Montserrat'}, Montserrat, Arial, sans-serif`; };
   const nhan = datTuongPhan(B(pc.mau.n1), GIAY, 3.2), nhan2 = datTuongPhan(B(pc.mau.n2), GIAY, 3.2), net = B(pc.net);
   /** Mục thứ k hiện dần: 0 chưa hiện, 1 hiện đủ. Lúc dựng (lt = null) hiện đủ hết. */
   const hien = (k: number) => (lt === null ? 1 : Math.max(0, Math.min(1, (lt - 0.35 - k * 0.32) / 0.25)));
-  const ngat = (t: string, rong: number, toiDa = 3): string[] => { const d: string[] = ['']; for (const w of t.split(/\s+/)) { const thu = d[d.length - 1] ? d[d.length - 1] + ' ' + w : w; if (ctx.measureText(thu).width <= rong || !d[d.length - 1]) d[d.length - 1] = thu; else d.push(w); } if (d.length > toiDa) { d.length = toiDa; d[toiDa - 1] += '…'; } return d; };
+  const ngat = (t: string, rong: number, toiDa = 3): string[] => { const d = ngatDong(ctx, t, rong); if (d.length > toiDa) { d.length = toiDa; d[toiDa - 1] += '…'; } return d; };
   /** Viết chữ gọn trong bề ngang cho phép: xuống dòng trước, vẫn tràn thì bóp ngang. Trả về chiều cao đã dùng. */
-  const viet = (t: string, x: number, y: number, rong: number, co: number, o: { dam?: number; mau?: string; can?: CanvasTextAlign; dong?: number } = {}) => { font(o.dam ?? 600, co); ctx.fillStyle = o.mau ?? MUC; ctx.textAlign = o.can ?? 'left'; const d = ngat(t, rong, o.dong ?? 2); d.forEach((s, i) => ctx.fillText(s, x, y + i * co * 1.18, rong)); return d.length * co * 1.18; };
+  // Chữ dài hơn số dòng cho phép: thu nhỏ dần tới 70 phần trăm trước, vẫn không vừa mới cắt và ghi lại để Đạo diễn rút gọn.
+  const viet = (t: string, x: number, y: number, rong: number, co0: number, o: { dam?: number; mau?: string; can?: CanvasTextAlign; dong?: number } = {}) => { let co = co0; font(o.dam ?? 600, co);
+    for (let k = 0.94; k >= 0.7 && ngatDong(ctx, t, rong).length > (o.dong ?? 2); k -= 0.06) { co = co0 * k; font(o.dam ?? 600, co); }
+    if (ngatDong(ctx, t, rong).length > (o.dong ?? 2)) chuBiCat().add(t); ctx.fillStyle = o.mau ?? MUC; ctx.textAlign = o.can ?? 'left'; const d = ngat(t, rong, o.dong ?? 2); d.forEach((s, i) => ctx.fillText(s, x, y + i * co * 1.18, rong)); return d.length * co * 1.18; };
   const the = (x: number, y: number, w: number, hh: number, to = GIAY, vien = net, bo = 4) => { ctx.fillStyle = to; ctx.strokeStyle = vien; ctx.lineWidth = Math.max(0.8, pc.day * 0.5); ctx.beginPath(); ctx.roundRect(x, y, w, hh, bo); ctx.fill(); ctx.stroke(); };
   const vat = (id: string | undefined, x: number, y: number, z: number) => { const d = KHO.doVat[id ?? ''] ?? KHO.doVat.hop; veVat(ctx, d, kv, x, y, z, z); };
   ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';

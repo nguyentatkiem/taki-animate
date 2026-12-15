@@ -3,6 +3,7 @@
 // bằng đúng bộ vẽ của khung xem trước. Người không cần mở trang này.
 import { useEffect, useState } from 'react';
 import { veKhung } from '@/lib/engine/khung';
+import { chuBiCat } from '@/lib/engine/hinh';
 import { napAnh } from '@/lib/engine/anh';
 import { napKhoVeKhach } from '../KhoDoVat';
 import { HO_FONT } from '@/lib/phongcach';
@@ -26,7 +27,10 @@ export default function MayQuay() {
         const [W, H] = coXuat(p, 720), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')!;
         const cot = p.kho === '9:16' ? 6 : p.kho === '1:1' ? 5 : 4, o = 400, oh = Math.round(o * H / W), nh = 28, hang = Math.ceil(p.canh.length / cot);
         const b = document.createElement('canvas'); b.width = cot * o; b.height = hang * (oh + nh); const bx = b.getContext('2d')!; bx.fillStyle = '#111'; bx.fillRect(0, 0, b.width, b.height);
+        const catChu: { canh: number; chu: string[] }[] = [];
         for (let i = 0; i < p.canh.length; i++) {
+          chuBiCat().clear(); veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.95, W, H, { dong: true, phuDe: true, khongMo: true }); // cuối cảnh: mọi mục đã hiện
+          if (chuBiCat().size) catChu.push({ canh: i + 1, chu: [...chuBiCat()] });
           veKhung(x, p, batDau(p, i) + p.canh[i].dai * 0.7, W, H, { dong: true, phuDe: true, khongMo: true });
           await gui(`canh-${String(i + 1).padStart(2, '0')}.png`, chupKhung(c, 'image/png'));
           // Nhãn số cảnh nằm ở dải tối phía trên ô, không đè lên hình, để model soát không nhầm nhãn là lỗi của phim.
@@ -41,7 +45,7 @@ export default function MayQuay() {
         for (const [k, t] of MOC.entries()) { veKhung(x, p, Math.min(t, p.canh.reduce((a, cc) => a + cc.dai, 0) - 0.05), W, H, { dong: true, phuDe: true, khongMo: true }); dx.drawImage(c, k * o, nh, o, oh); dx.fillStyle = '#fff'; dx.font = '700 18px Montserrat'; dx.fillText(`${String(t).replace('.', ',')} giây`, k * o + 8, 20); }
         await gui('dau.jpg', chupKhung(d, 'image/jpeg', 0.85));
         const mp4 = await xuatMP4(p, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(0.15 + k * 0.85, chu); datChu(chu); } });
-        return { soAnh: p.canh.length, mp4 };
+        return { soAnh: p.canh.length, mp4, catChu };
       };
       // Bản Shorts: cùng phim, bố cục khổ dọc 9:16 do bộ vẽ tự xếp lại (hình lên trên, nhân vật thu nhỏ).
       w.quayDoc = async () => xuatMP4({ ...p, kho: '9:16' }, { co: 1080, fps: 30, phuDe: true, tienDo: (k, chu) => { tien(k, 'Bản Shorts 9:16: ' + chu); datChu(chu); } });

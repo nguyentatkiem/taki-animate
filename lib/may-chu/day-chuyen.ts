@@ -8,7 +8,7 @@ import { bangSuKien, CAU_TIM, dongSoatThanhChu, HE_THONG_CHAM_GOI, HE_THONG_CHON
 import { apKenh, danKenh, KENH } from '../kenh';
 import { danChongLap, moTrung, tomLap, vanTay, type TomLap, type VanTay } from '../chong-lap';
 import { apTuyen, danTuyen, nacKe } from '../tuyen';
-import { docTuyen, giuTuyen } from './tuyen';
+import { docTuyen, giuTuyen, kiemNhatQuan } from './tuyen';
 import { modelCua } from './cau-hinh';
 import { cauBatThuong, chuanHashtag, congSoat, DIEM_DUYET, LA_KIEN_THUC, locSuKien, NGUONG_GOI, NGUONG_KB, tongDiem, tramDo, trungVoi, tuCam, TRAM, TRAN_MAC_DINH, type CheDo, type Diem, type DongSoat, type KieuCau, type Nguon, type SuKien, type Viec } from '../day-chuyen';
 import { KHO } from '../kho';
@@ -27,6 +27,7 @@ import { ghiCong } from '../anh-that';
 import { napCongThucRieng } from './sao-chep';
 import { timChrome } from './chrome';
 import { veDoVat } from './ve-do-vat';
+import { veBoiCanh } from './ve-boi-canh';
 import { vatMoi } from '../kho-ve';
 napCongThucRieng(); // công thức sao chép từ video mẫu nằm trên đĩa, nạp khi máy chủ mở
 
@@ -254,6 +255,11 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
     if (t0) { const m = await nangCauMo(c, t0.tho, goc, bang, lap); await viet(c.v.id, 'cau-mo.json', { kieu: m?.kieu ?? 'goc' });
       if (m) { c.ghi(`Thay câu mở bằng kiểu ${m.kieu} (${m.diem}/20, bản gốc ${m.cu}/20)`); const kq = dungPhim(goc, c.v.ma, m.tho); const l = await cham(m.tho, kq.lech, daChi.slice(-24)); const b: BanViet = { tho: m.tho, kq: kq.kq, lech: kq.lech };
         if (l.tong >= t0.tong) { tot = { tho: m.tho, tong: l.tong, diem: l.diem, lan, gopY }; daDat = !!kq.kq.ok && dat(l); loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`]; } else nhan(b, l); } }
+    // Cổng nhất quán của tuyến: soát bản tốt nhất vòng đầu; lệch hồ sơ hay mâu thuẫn tập trước thì đưa vào vòng sửa cùng góp ý giám khảo.
+    if (tu && tot) { c.tien(0.26, 'Cổng nhất quán: soát nhân vật đúng hồ sơ tuyến');
+      const nq = await kiemNhatQuan(tu, c.v.buoc, kichBanChu((tot as KichBan).tho), c.ai);
+      if (nq.loi.length) { const ds = nq.loi.map(x => `Lệch hồ sơ tuyến${x.canh ? `, cảnh ${x.canh}` : ''}: ${x.viec}`); c.ghi(`Cổng nhất quán: ${ds.length} chỗ lệch hồ sơ, đưa vào vòng sửa (${ds.join('; ').slice(0, 300)})`, 'canh'); loiTruoc = [...ds, ...(loiTruoc ?? [])]; daChi.push(...ds); daDat = false; }
+      else c.ghi('Cổng nhất quán: nhân vật nói và làm đúng hồ sơ tuyến', 'cong'); }
   } else loiTruoc = [`Bản trước bị agent Soát sự thật trả lại: ${gopY!.join('; ')}. Sửa đúng các câu đó theo bảng sự kiện, giữ phần còn lại.`];
   for (let n = 0; n < SO_LAN_SUA && !daDat; n++) {
     truoc = (tot as KichBan | null)?.tho ?? truoc; // sửa tiếp trên bản điểm cao nhất, không trên bản vừa viết
@@ -266,6 +272,11 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
     const l = await cham(b.tho, b.lech, gopYCu); nhan(b, l);
     if (b.kq?.ok && dat(l)) daDat = true;
     loiTruoc = [...l.lech, ...l.sua, `Giám khảo chấm ${l.tong}/100, cần từ ${NGUONG_KB}`];
+  }
+  // Cổng nhất quán của tuyến, lần cuối: ghi lại bản cuối còn lệch hồ sơ không (lệch đã được đưa vào vòng sửa ở trên).
+  if (tu && tot && !gopY) {
+    const nq = await kiemNhatQuan(tu, c.v.buoc, kichBanChu((tot as KichBan).tho), c.ai); await viet(c.v.id, 'nhat-quan.json', nq);
+    c.ghi(nq.loi.length ? `Cổng nhất quán: bản cuối còn ${nq.loi.length} chỗ lệch hồ sơ (${nq.loi.map(x => `${x.canh ? `cảnh ${x.canh}: ` : ''}${x.viec}`).join('; ').slice(0, 300)})` : 'Cổng nhất quán: bản cuối nói và làm đúng hồ sơ tuyến', nq.loi.length ? 'canh' : 'cong');
   }
   if (!tot) { await viet(c.v.id, 'kich-ban-loi.json', lan); throw new Error(`Agent Biên kịch không viết được bản hợp lệ sau ${lan.length} lần: ${(loiTruoc ?? []).slice(0, 3).join('; ')}`); }
   const t = tot as KichBan; t.lan = lan; await viet(c.v.id, 'kich-ban.json', t); c.v.kq.diemKB = t.tong; c.v.kq.ten = t.tho.ten;
@@ -309,6 +320,14 @@ async function tram6TuyenVai(c: Ctx): Promise<KetTram> {
   // Đồ vật kho chưa có: biên kịch ghi "moi:<tên>" (hoặc đặt một mã lạ). Agent Vẽ đồ vật vẽ tối đa 2 vật, đạt từ 7 điểm thì vào kho rồi dựng lại phim.
   const can = [...new Set(kb.tho.canh.map(x => x.vat).filter((x): x is string => !!x && !KHO.doVat[x]))].slice(0, 4);
   const thieuBc = [...new Set(kb.tho.canh.map(x => x.bc).filter((x): x is string => !!x && !KHO.boiCanh[x]))], doiMa: Record<string, string> = {}, khongVe: string[] = [];
+  // Bối cảnh kho chưa có: Agent Vẽ bối cảnh vẽ 1 nơi (nơi dùng nhiều cảnh nhất), đạt từ 7 điểm thì vào kho.
+  const demBc = (x: string) => kb.tho.canh.filter(z => z.bc === x).length, bcVe = [...thieuBc].sort((a, b) => demBc(b) - demBc(a))[0];
+  if (bcVe) {
+    const ten = vatMoi(bcVe) ?? bcVe.replace(/[-_]+/g, ' ').trim(); c.tien(0.05, `Agent Vẽ bối cảnh đang vẽ "${ten}"`);
+    const r = await veBoiCanh(ten, `Bối cảnh trong phim "${kb.tho.ten}"`, { goiAi: c.ai, toiDaLan: 2 }); r.ghi.forEach(g => c.ghi(`Vẽ bối cảnh "${ten}": ${g}`));
+    if (r.ma) { kb.tho.canh.forEach(x => { if (x.bc === bcVe) x.bc = r.ma; }); thieuBc.splice(thieuBc.indexOf(bcVe), 1); doiMa[bcVe] = r.ma; c.ghi(`Đã vẽ bối cảnh "${ten}" vào kho, ${r.diem}/10, mã ${r.ma}`); }
+    else c.ghi(`Vẽ bối cảnh "${ten}" chưa đạt 7 điểm, dùng bối cảnh có sẵn thay`, 'canh');
+  }
   for (const [k, v] of can.entries()) {
     const ten = vatMoi(v) ?? v.replace(/[-_]+/g, ' ').trim();
     if (k >= 2) { khongVe.push(ten); continue; }
@@ -323,7 +342,7 @@ async function tram6TuyenVai(c: Ctx): Promise<KetTram> {
   }
   thieuBc.forEach(x => c.ghi(`Kho chưa có bối cảnh "${x}": đã dùng bối cảnh có sẵn thay`, 'canh'));
   const moi = p.dienVien.filter(d => !goc.dienVien.some(x => x.id === d.id)).map(d => d.ten), vat = new Set(p.canh.flatMap(x => [...x.dv.map(d => d.id), ...(x.hinh?.vat ? [x.hinh.vat] : [])])), bc = new Set(p.canh.map(x => x.bc));
-  const k = kiemPhim(p), soMoi = Object.keys(doiMa).length;
+  const k = kiemPhim(p), soMoi = Object.keys(doiMa).filter(x => x !== bcVe).length;
   return { tom: `Đoàn ${p.dienVien.length} diễn viên${moi.length ? ` (thêm ${moi.join(', ')})` : ''}, ${bc.size} bối cảnh, ${vat.size} đồ vật${soMoi ? `, trong đó ${soMoi} đồ vật agent mới vẽ` : ''}${khongVe.length + thieuBc.length ? `; ${khongVe.length + thieuBc.length} thứ chưa có đã thay bằng đồ có sẵn` : ''}`,
     cong: k.ok ? { dat: true, chu: 'Mọi nhân vật, bối cảnh, đồ vật trong phim đều có trong kho' } : { dat: false, chu: k.loi.slice(0, 3).join('; ') } };
 }
@@ -417,9 +436,17 @@ async function doMay(c: Ctx, p: TPhim, lufs: number | null) {
 }
 async function tram9Dung(c: Ctx): Promise<KetTram> {
   let p = (await doc<TPhim>(c.v.id, 'phim.json'))!;
-  const quay = async (k0: number, k1: number) => (await moMayQuay(c, t => t.evaluate('window.quay()') as Promise<{ soAnh: number; mp4: KqMp4 }>, k0, k1));
+  const quay = async (k0: number, k1: number) => (await moMayQuay(c, t => t.evaluate('window.quay()') as Promise<{ soAnh: number; mp4: KqMp4; catChu?: { canh: number; chu: string[] }[] }>, k0, k1));
   c.tien(0.02, 'Mở trình duyệt không giao diện');
   let kqQuay = await quay(0.04, 0.45), ket: KetChamPhim | null = null;
+  // Cổng chữ: máy quay báo chữ trên hình vẫn bị cắt sau khi đã thu nhỏ; Đạo diễn rút gọn đúng mục đó rồi quay lại một lần, trước khi giám khảo chấm.
+  if (kqQuay.catChu?.length) {
+    const cat = kqQuay.catChu; c.ghi(`Máy soát chữ: ${cat.length} cảnh có chữ trên hình bị cắt (${cat.map(x => `cảnh ${x.canh}: "${x.chu[0].slice(0, 40)}"`).join('; ')})`, 'canh');
+    c.tien(0.45, `Agent Đạo diễn rút gọn chữ bị cắt ở ${cat.length} cảnh`);
+    const s = await suaPhim(c.ai, p, cat.map(x => ({ tc: 'hinh', canh: x.canh, viec: `Chữ trên hình bị cắt cụt vì quá dài so với ô: ${x.chu.map(t => `"${t}"`).join(', ')}. Viết lại các mục đó ngắn hơn một nửa, giữ nguyên ý và con số; nếu nhiều mục quá thì gộp bớt mục.` })));
+    if (s.phim) { p = s.phim; await viet(c.v.id, 'phim.json', p); kqQuay = await quay(0.45, 0.5); c.ghi(kqQuay.catChu?.length ? `Sau khi rút gọn vẫn còn ${kqQuay.catChu.length} cảnh có chữ bị cắt` : 'Đã rút gọn, không còn chữ bị cắt', kqQuay.catChu?.length ? 'canh' : 'cong'); }
+    else c.ghi(`Đạo diễn chưa rút gọn được: ${s.loi.join('; ')}`, 'canh');
+  }
   const lichSu: (KetChamPhim & { lan: number })[] = [], anhDir = path.join(thuMuc(c.v.id), 'anh');
   for (let lan = 0; ; lan++) {
     c.tien(0.46 + lan * 0.12, lan ? `Giám khảo chấm lại cả phim (lần ${lan + 1})` : 'Giám khảo chấm cả phim');
