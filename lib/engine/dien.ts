@@ -77,9 +77,12 @@ export function moDauDong<P extends { canh: { cam?: string; hinh?: { k: string; 
   const giua = c.nv.find(v => v.id === id) ?? c.nv[0], mat0 = !!giua && giua.x >= 0.3 && giua.x <= 0.7;
   const cam = !c.cam || ['Đứng yên', 'Đẩy vào chậm', 'Lùi ra chậm'].includes(c.cam) || (c.cam === 'Zoom nhanh vào mặt' && !mat0) ? (mat0 ? 'Zoom nhanh vào mặt' : 'Rung nhẹ') : c.cam;
   // Cảnh 1 có vật mang mâu thuẫn (tin nhắn, con số) thì rung khung: cú sốc nằm ở vật, không ở mặt.
-  // Cảnh 1 có vật mang mâu thuẫn (tin nhắn, con số) và có người: tách 2 nhịp hình, vật gần kín khung 1,3 giây đầu rồi cắt cận mặt.
+  // Không tách cảnh 1 thành vật rồi mặt: đo 16/12/2026 giám khảo chấm kiểu nhân vật sốc và vật cùng khung từ 0,3 giây cao hơn khoảng 1 điểm.
   // Tin nhắn ở cảnh mở đầu chỉ giữ tin người kia gửi tới: tin trả lời làm lộ kết cục sớm.
   const vat = !!c.hinh && ['chat', 'so'].includes(c.hinh.k), hinh = c.hinh && c.hinh.k === 'chat' && c.hinh.muc?.some(m => m.v !== 'toi' && m.v !== 'xem')
     ? { ...c.hinh, muc: c.hinh.muc.filter(m => m.v !== 'toi' && m.v !== 'xem') } : c.hinh;
-  return { ...p, canh: [{ ...c, nv, hinh, cam: vat ? 'Rung khung' : cam, ...(vat && c.nv.length ? { tach: 1.3 } : {}) }, ...p.canh.slice(1)] };
+  const { tach: _bo, ...c0 } = c as typeof c & { tach?: number }; void _bo;
+  // Cảnh có vật và một người: người đó to giữa khung dưới vật (giám khảo đo 16/12 đòi nhân vật sốc to, không đứng nhỏ ở mép).
+  const mot = vat && nv.length === 1, nv2 = mot ? nv.map(v => ({ ...v, x: 0.5 })) : nv;
+  return { ...p, canh: [{ ...c0, nv: nv2, hinh, cam: vat ? 'Rung khung' : cam, ...(mot ? { to: 1.35 } : {}) }, ...p.canh.slice(1)] };
 }

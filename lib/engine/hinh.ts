@@ -46,11 +46,14 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
     ctx.fillStyle = B(pc.mau.n1); ctx.fillRect(x + w / 2 - w * 0.16 * op, y0 + (d.length - 1) * co * 1.15 + co * 0.35, w * 0.32 * op, co * 0.12);
     if (m[0]?.v) { font(700, u * 1.2); const rw = Math.min(w, ctx.measureText(m[0].v).width + u * 1.6); the(x + w / 2 - rw / 2, y0 + (d.length - 1) * co * 1.15 + co * 0.7, rw, u * 2, GIAY, net, 3); viet(m[0].v, x + w / 2, y0 + (d.length - 1) * co * 1.15 + co * 0.7 + u * 1.42, rw - u, u * 1.2, { dam: 700, can: 'center', dong: 1 }); }
   } else if (h.k === 'so') { // số liệu lớn
-    const v = m[0]?.v ?? m[0]?.t ?? '', op = hien(0), co = Math.min(cao * 0.42, w / Math.max(2.4, v.length) * 1.5) * (0.7 + 0.3 * op); ctx.globalAlpha *= Math.min(1, op * 2); font(800, co); ctx.textAlign = 'center'; // số bật ra: lớn dần tới cỡ thật, không bao giờ vượt bề ngang ô
-    const cy = y + cao * 0.46 + (1 - op) * 6; ctx.lineWidth = co * 0.12; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(v, x + w / 2, cy, w); ctx.fillStyle = pc.chu.c1; ctx.fillText(v, x + w / 2, cy, w);
+    // Cảnh mở đầu (dap): số đập vào rồi rung và nhịp đập tắt dần trong khoảng 2 giây, số âm chuyển đỏ: hình đổi liên tục suốt 3 giây đầu.
+    const dap = !!(h as { dap?: boolean }).dap && lt !== null, tt = lt ?? 0, nhip = dap ? 1 + 0.14 * Math.exp(-tt * 0.9) * Math.abs(Math.sin(tt * 7)) : 1, rung = dap ? Math.sin(tt * 43) * u * 0.5 * Math.exp(-tt * 1.4) : 0;
+    const v = m[0]?.v ?? m[0]?.t ?? '', op = hien(0), co = Math.min(cao * 0.42, w / Math.max(2.4, v.length) * 1.5) * (0.7 + 0.3 * op) * nhip; ctx.globalAlpha *= Math.min(1, op * 2); font(800, co); ctx.textAlign = 'center'; // số bật ra: lớn dần tới cỡ thật, không bao giờ vượt bề ngang ô // fillText có maxWidth w nên phóng nhịp không tràn ô
+    const cy = y + cao * 0.46 + (1 - op) * 6, am = dap && /^[-−]/.test(v.trim()); ctx.lineWidth = co * 0.12; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(v, x + w / 2 + rung, cy, w); ctx.fillStyle = am ? '#DC2626' : pc.chu.c1; ctx.fillText(v, x + w / 2 + rung, cy, w);
     if (m[0]?.v && m[0].t) { font(700, u * 1.25); const d = ngat(m[0].t, w * 0.86, 2), rw = Math.min(w, Math.max(...d.map(s => ctx.measureText(s).width)) + u * 1.8), hh = d.length * u * 1.5 + u * 0.8; the(x + w / 2 - rw / 2, cy + u * 0.8, rw, hh, GIAY, net, 3); viet(m[0].t, x + w / 2, cy + u * 0.8 + u * 1.45, rw - u * 1.2, u * 1.25, { dam: 700, can: 'center' }); }
     m.slice(1, 3).forEach((e, i) => { ctx.globalAlpha = hien(i + 1); viet(`${e.t}${e.v ? ': ' + e.v : ''}`, x + w / 2, y + cao - u * 0.4 - (1 - i) * u * 1.5 * Math.min(1, n - 2), w, u * 1.05, { dam: 600, mau: MUC, can: 'center', dong: 1 }); });
   } else if (h.k === 'chat') { // khung tin nhắn: màn hình chat chiếm cả ô, tin bật ra lần lượt, thiếu chỗ thì giữ các tin mới nhất như điện thoại tự cuộn
+    if ((h as { dap?: boolean }).dap && lt !== null) ctx.translate(Math.sin(lt * 46) * u * 0.6 * Math.max(0, 1 - Math.abs(lt - 0.75) / 0.45), 0); // cảnh mở đầu: điện thoại rung lúc tin bật tới
     const vien = u * 0.5; ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.roundRect(x, y, w, cao, u * 1.2); ctx.fill();
     const sx = x + vien, sy = y + vien, sw = w - vien * 2, sh = cao - vien * 2; ctx.fillStyle = '#F1F5F9'; ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, u * 0.9); ctx.fill();
     const dau = u * 2.6; ctx.fillStyle = GIAY; ctx.fillRect(sx, sy + u * 0.3, sw, dau); ctx.fillStyle = B(pc.mau.n1); ctx.beginPath(); ctx.arc(sx + u * 1.6, sy + u * 0.3 + dau / 2, u * 0.8, 0, Math.PI * 2); ctx.fill();
@@ -80,10 +83,14 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
       if (e.v) viet(e.v, x + w, yy + dong * 0.5 + co * 0.36, rv, co, { dam: 800, can: 'right', dong: 1, mau: h.k === 'lai' && am(e.v) ? '#B91C1C' : cuoi ? '#15803D' : MUC }); });
   } else if (h.k === 'moc' || h.k === 'buoc') { // dòng thời gian, sơ đồ dòng chảy
     const mui = (x1: number, y1: number, x2: number, y2: number) => { ctx.strokeStyle = net; ctx.fillStyle = net; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); const g = Math.atan2(y2 - y1, x2 - x1); ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - Math.cos(g - 0.5) * 3, y2 - Math.sin(g - 0.5) * 3); ctx.lineTo(x2 - Math.cos(g + 0.5) * 3, y2 - Math.sin(g + 0.5) * 3); ctx.fill(); };
-    if (doc || n > 4) { const dong = cao / Math.max(1, n), co = Math.min(u * 1.2, dong * 0.4), cx = x + co * 0.8;
-      ctx.fillStyle = net; ctx.globalAlpha = 0.5; ctx.fillRect(cx - 0.5, y + dong * 0.5, 1, dong * (n - 1) * hien(n - 1)); ctx.globalAlpha = 1;
+    // Ô cao (khổ dọc): xếp dọc thành từng thẻ phủ kín chiều cao, chữ lớn hơn; không để ba ô nhỏ giữa khoảng trắng.
+    // Sau khi hiện đủ, bước đang nói được tô nổi lần lượt để cảnh dài không đứng yên.
+    const cuon = lt === null ? -1 : Math.floor(Math.max(0, lt - 0.6 - n * 0.32) / 1.5) % Math.max(1, n), cao2 = doc || n > 4 || cao > w * 0.75;
+    if (cao2) { const dong = cao / Math.max(1, n), co = Math.min(u * 1.55, dong * 0.3), cx = x + co * 0.9;
+      if (h.k === 'buoc') m.forEach((_, i) => { ctx.globalAlpha = hien(i); const nb = i === cuon; the(x, y + dong * i + dong * 0.07, w, dong * 0.86, nb ? '#FFF7ED' : GIAY, nb ? nhan : net, 4); if (nb) { ctx.lineWidth = 2.2; ctx.strokeStyle = nhan; ctx.stroke(); } });
+      ctx.fillStyle = net; ctx.globalAlpha = 0.5; if (h.k !== 'buoc') ctx.fillRect(cx - 0.5, y + dong * 0.5, 1, dong * (n - 1) * hien(n - 1)); ctx.globalAlpha = 1;
       m.forEach((e, i) => { ctx.globalAlpha = hien(i); const cy = y + dong * (i + 0.5); ctx.fillStyle = i % 2 ? nhan2 : nhan; ctx.beginPath(); ctx.arc(cx, cy, co * 0.55, 0, 7); ctx.fill(); if (h.k === 'buoc') viet(String(i + 1), cx, cy + co * 0.3, co * 1.2, co * 0.8, { dam: 800, mau: GIAY, can: 'center', dong: 1 });
-        const coV = !!e.v; if (coV) viet(e.v!, cx + co * 1.1, cy - co * 0.15, w - co * 2, co * 0.95, { dam: 800, mau: nhan, dong: 1 }); viet(e.t, cx + co * 1.1, cy + (coV ? co * 0.95 : co * 0.36), w - co * 2, co, { dam: 600, dong: coV ? 1 : 2 }); });
+        const coV = !!e.v; if (coV) viet(e.v!, cx + co * 1.1, cy - co * 0.15, w - co * 2, co * 0.95, { dam: 800, mau: nhan, dong: 1 }); viet(e.t, cx + co * 1.1, cy + (coV ? co * 0.95 : co * 0.36), w - co * 2.4, co, { dam: 600, dong: coV ? 1 : 2 }); });
     } else { const o = w / Math.max(1, n), co = Math.min(u * 1.2, o * 0.16 + 3), cy = y + (h.k === 'moc' ? cao * 0.36 : cao * 0.5);
       if (h.k === 'moc') { ctx.fillStyle = net; ctx.fillRect(x + o * 0.5, cy - 0.6, o * (n - 1) * hien(n - 1), 1.2); }
       m.forEach((e, i) => { const op = hien(i), cx = x + o * (i + 0.5); ctx.globalAlpha = op;
@@ -98,8 +105,10 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
     const ngang = !doc, ow = ngang ? (w - u * 2) / 2 : w, oh = ngang ? cao : (cao - u * 2) / 2;
     m.slice(0, 2).forEach((e, i) => { ctx.globalAlpha = hien(i * 2); const ox = ngang ? x + i * (ow + u * 2) : x, oy = ngang ? y : y + i * (oh + u * 2), mau = i ? '#15803D' : '#B91C1C';
       the(ox, oy, ow, oh, i ? '#F0FDF4' : '#FEF2F2', mau, 4); viet(i ? 'SAU' : 'TRƯỚC', ox + ow / 2, oy + u * 1.5, ow, u * 1.05, { dam: 800, mau, can: 'center', dong: 1 });
-      if (e.v) { const co = Math.min(oh * 0.3, ow / Math.max(3, e.v.length) * 1.4); viet(e.v, ox + ow / 2, oy + oh * 0.5 + co * 0.2, ow * 0.92, co, { dam: 800, can: 'center', dong: 1 }); }
-      viet(e.t, ox + ow / 2, oy + (e.v ? oh * 0.72 : oh * 0.5), ow * 0.9, Math.min(u * 1.1, oh * 0.13 + 2), { dam: 600, can: 'center', dong: e.v ? 2 : 4 }); });
+      // Số và mô tả dồn thành một khối giữa ô (không để khoảng trống lớn dưới nhãn), mô tả chữ lớn, tối đa 3 dòng.
+      const coT = Math.min(u * 1.45, oh * 0.12 + 2), coS = e.v ? Math.min(oh * 0.26, ow / Math.max(3, e.v.length) * 1.4) : 0; font(600, coT); const dT = ngat(e.t, ow * 0.88, 3).length, khoi = coS * 1.1 + dT * coT * 1.25, top = oy + u * 2.4 + Math.max(0, (oh - u * 2.4 - khoi) / 2);
+      if (e.v) viet(e.v, ox + ow / 2, top + coS * 0.85, ow * 0.92, coS, { dam: 800, mau: i ? '#15803D' : '#B91C1C', can: 'center', dong: 1 });
+      viet(e.t, ox + ow / 2, top + coS * 1.1 + coT, ow * 0.88, coT, { dam: 600, can: 'center', dong: 3 }); });
     ctx.globalAlpha = hien(1); ctx.fillStyle = net; ctx.beginPath(); const cx = ngang ? x + ow + u : x + w / 2, cy = ngang ? y + cao / 2 : y + oh + u, s = u * 0.7; if (ngang) { ctx.moveTo(cx - s, cy - s); ctx.lineTo(cx + s, cy); ctx.lineTo(cx - s, cy + s); } else { ctx.moveTo(cx - s, cy - s); ctx.lineTo(cx + s, cy - s); ctx.lineTo(cx, cy + s); } ctx.fill();
   } else if (h.k === 'chuthich' || h.k === 'thao' || h.k === 'lup') { // cắt lớp đánh số, tháo rời bộ phận, phóng to chi tiết
     const z = doc ? Math.min(w * 0.7, cao * 0.42) : Math.min(cao, w * 0.44), vx = doc ? x + w / 2 - z / 2 : x, vy = doc ? y : y + cao / 2 - z / 2, lx = doc ? x : x + z + u, ly = doc ? y + z + u * 0.6 : y, lw = doc ? w : w - z - u, lh = doc ? cao - z - u * 0.6 : cao;

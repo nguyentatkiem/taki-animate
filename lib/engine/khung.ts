@@ -159,7 +159,7 @@ function vePhuDe(ctx: Ctx, pc: PhongCach, p: TPhim, cauChu: string, tiLe: number
 export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W: number, H: number, o: TuyChon = {}): Hop[] {
   const pc = phongCachCua(p), gio = GIO[c.gio ?? 'ngay'] ?? GIO.ngay, B = taoBien({ ...pc.loc, ...(gio.loc?.doSang ? { doSang: (pc.loc.doSang ?? 1) * gio.loc.doSang } : {}) }, gio.phu), kv = kieuVe(pc, B);
   const [LW, LH] = coGoc(p.kho), doc = p.kho !== '16:9', dong = !!o.dong, hop: Hop[] = [], s = W / LW;
-  const ch = LH * (p.kho === '9:16' ? 0.38 : p.kho === '1:1' ? 0.54 : 0.62) * heSoNV(p.kho, c.nv.length, !!c.hinh && c.hinh.k !== 'dong'), day = LH * (p.kho === '9:16' ? 0.82 : 0.95), X = (x: number) => (doc ? (0.5 + (x - 0.5) * 0.84) * LW : x * LW);
+  const ch = LH * (p.kho === '9:16' ? 0.38 : p.kho === '1:1' ? 0.54 : 0.62) * heSoNV(p.kho, c.nv.length, !!c.hinh && c.hinh.k !== 'dong') * (c.to ?? 1), day = LH * (p.kho === '9:16' ? 0.82 : 0.95), X = (x: number) => (doc ? (0.5 + (x - 0.5) * 0.84) * LW : x * LW);
   ctx.save(); if (!o.lop) ctx.clearRect(0, 0, W, H); ctx.scale(s, s);
   if (o.lop) { ctx.translate((o.lop.x ?? 0) * LW, (o.lop.y ?? 0) * LH); ctx.globalAlpha = o.lop.alpha ?? 1; }
   ctx.beginPath();
@@ -226,7 +226,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   // Nhịp A: khung tin nhắn cao vừa số tin (không để màn hình trống), con số giữ ô lớn.
   const kA = c.hinh?.k === 'chat' ? Math.min(1, 0.4 + 0.15 * Math.min(4, c.hinh.muc.length)) : 1, hA = (doc ? 0.6 : 0.7) * kA;
   const vungA = doc ? { x: LW * 0.06, y: LH * (0.4 - hA / 2), w: LW * 0.88, h: LH * hA } : { x: LW * 0.2, y: LH * (0.43 - hA / 2), w: LW * 0.6, h: LH * hA };
-  if (c.hinh && c.hinh.k !== 'dong' && !nhipB) veHinh(ctx, pc, B, kv, c.hinh, nhipA ? vungA : vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
+  if (c.hinh && c.hinh.k !== 'dong' && !nhipB) veHinh(ctx, pc, B, kv, iC === 0 ? { ...c.hinh, dap: true } as typeof c.hinh : c.hinh, nhipA ? vungA : vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
   phuGiay(ctx, pc.giay, LW, LH);
   const opc = dong ? Math.min(1, lt / 0.35) : 1;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';

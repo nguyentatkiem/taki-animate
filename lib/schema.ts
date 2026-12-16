@@ -49,6 +49,8 @@ export const Canh = z.object({
   tieng: z.array(Tieng).max(4).optional(), hinh: Hinh.optional(),
   /** Tách cảnh thành 2 nhịp hình: trước giây này chỉ có hình thông tin chiếm gần cả khung, từ giây này cắt sang cận mặt nhân vật chính. */
   tach: z.number().min(0.5).max(3).optional(),
+  /** Phóng nhân vật của cảnh (1 là cỡ thường): cảnh mở đầu cho nhân vật chính to giữa khung. */
+  to: z.number().min(1).max(1.6).optional(),
   /** Âm nền của cảnh: bỏ trống là tự chọn theo bối cảnh, chuỗi rỗng là tắt. dong: tiếng động người dùng đặt (giây tính từ đầu cảnh), bỏ trống là tự đặt. */
   amNen: z.string().refine(v => v === '' || v in AM_NEN, { error: 'âm nền không có trong kho' }).optional(),
   dong: z.array(z.object({ k: trong(TIENG_DONG, 'tiếng động'), t: z.number().min(0).max(40) })).max(8).optional(),

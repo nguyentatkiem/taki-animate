@@ -39,12 +39,14 @@ describe('cảnh mở đầu bằng vật mang mâu thuẫn', () => {
     const r = moDauDong({ canh: [{ ...c, cam: 'Đẩy vào chậm' }] as never });
     expect((r.canh[0] as { cam: string }).cam).toBe('Rung khung');
   });
-  it('cảnh 1 có vật và người thì tách 2 nhịp, tin nhắn chỉ giữ tin người kia gửi tới', () => {
+  it('cảnh 1 có vật và người: không tách nhịp, tin nhắn chỉ giữ tin người kia gửi tới', () => {
     const c = { nv: [{ id: 'mai', x: 0.5, tay: 'buong' }], loi: [['mai', 'sốc', 'Chú Tâm bỏ đi rồi?']], cam: 'Đẩy vào chậm',
       hinh: { k: 'chat', td: 'Chú Tâm', muc: [{ t: 'Thôi, chú không mua nữa' }, { t: 'Cháu xin lỗi chú', v: 'toi' }, { t: 'Chú ơi?', v: 'xem' }] } };
     const r = moDauDong({ canh: [c] as never }).canh[0] as unknown as { tach?: number; hinh: { muc: { t: string }[] } };
-    expect(r.tach).toBe(1.3); expect(r.hinh.muc.map(m => m.t)).toEqual(['Thôi, chú không mua nữa']);
+    expect(r.tach).toBeUndefined(); expect((moDauDong({ canh: [{ ...c, tach: 1.3 }] as never }).canh[0] as unknown as { tach?: number }).tach).toBeUndefined(); expect(r.hinh.muc.map(m => m.t)).toEqual(['Thôi, chú không mua nữa']);
     const khongNguoi = moDauDong({ canh: [{ ...c, nv: [] }] as never }).canh[0] as unknown as { tach?: number };
     expect(khongNguoi.tach).toBeUndefined();
+    const to = moDauDong({ canh: [{ ...c, nv: [{ ...c.nv[0], x: 0.19 }] }] as never }).canh[0] as unknown as { to?: number; nv: { x: number }[] };
+    expect(to.to).toBe(1.35); expect(to.nv[0].x).toBe(0.5); // một người cạnh vật: to giữa khung
   });
 });

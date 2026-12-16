@@ -110,9 +110,9 @@ export const CONG_THUC: Record<string, CongThuc> = {
   kinhdoanh60: { ten: 'Bài học kinh doanh 60 giây', mo: 'một chủ shop gặp chuyện thật, người dẫn bóc bằng số, kết bằng cách làm', cachKe: 'kinhdoanh', giay: [50, 75], bc: 'shop', nhac: 'kinhdoanh', doan: 'người dẫn chuyện, một chủ shop, một nhân viên',
     nhip: [
       { ten: 'Câu móc', viec: 'chủ shop (nhân vật chính, không phải người dẫn) đứng trước vật mang mâu thuẫn của chuyện to trên hình: tin nhắn thật của khách hay nhân viên (mẫu Tin nhắn trên điện thoại, ghi nguyên văn tin) hoặc con số gây sốc (mẫu Số liệu lớn); một câu lời ngắn để cảnh 2 tới trước giây thứ 3', mau: ['Tin nhắn trên điện thoại', 'Số liệu lớn', 'Cận mặt phản ứng'], so: [1, 1] },
-      { ten: 'Tình huống', viec: 'chủ shop gặp chuyện, kể bằng hai người nói qua lại', mau: ['Hai người đối thoại', 'Một người dẫn chuyện', 'Cận mặt phản ứng'], so: [2, 3] },
+      { ten: 'Tình huống', viec: 'chủ shop gặp chuyện, kể bằng hai người nói qua lại', mau: ['Hai người đối thoại', 'Một người dẫn chuyện', 'Cận mặt phản ứng', 'Tin nhắn trên điện thoại'], so: [2, 3] },
       { ten: 'Nguyên nhân', viec: 'bóc vì sao bằng số cụ thể, mỗi cảnh một nguyên nhân', mau: ['Số liệu lớn', 'Bảng lãi lỗ', 'Trước và sau', 'Bảng xếp hạng', 'Phễu khách hàng'], so: [2, 3] },
-      { ten: 'Cách làm', viec: 'các bước làm được ngay', mau: ['Sơ đồ dòng chảy', 'Bảng lãi lỗ', 'Một người dẫn chuyện'], so: [2, 2] },
+      { ten: 'Cách làm', viec: 'các bước làm được ngay', mau: ['Sơ đồ dòng chảy', 'Bảng lãi lỗ', 'Một người dẫn chuyện', 'Tin nhắn trên điện thoại'], so: [2, 2] },
       { ten: 'Kết', viec: 'một câu bài học ngắn và lời kêu gọi theo dõi', mau: ['Cảnh kết'], so: [1, 1] },
     ] },
   trandanh: { ten: 'Trận đánh lịch sử', mo: 'kể một trận đánh có thật theo mốc thời gian, có bản đồ và nguồn', cachKe: 'taihien', giay: [90, 140], bc: 'que', nhac: 'hungtrang', goi: 'giaydo', doan: 'người dẫn chuyện, tướng mỗi bên, quân lính',
