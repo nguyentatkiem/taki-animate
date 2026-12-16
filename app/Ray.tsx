@@ -19,10 +19,12 @@ export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
   { k: 'nao', ten: 'Bộ não AI', mo: 'Model theo vai, nhật ký gọi AI, tay nghề', ve: 'M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
   { k: 'xuat', ten: 'Xuất, đăng', mo: 'Video đã xuất, bản Shorts, gói đăng bài, phim đa ngôn ngữ', ve: 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5' },
 ];
+/** Nhóm của menu: tên nhóm đặt trước mục đầu tiên của nhóm. */
+const NHOM: Partial<Record<Man, string>> = { motcham: 'Làm phim', pc: 'Chất liệu', movie: 'Mở rộng', nao: 'Hệ thống' };
 export function Ray({ man, chon, dem }: { man: Man; chon: (m: Man) => void; dem: Partial<Record<Man, number>> }) {
   return <nav className="ray" aria-label="Các phòng của xưởng">
-    <div className="dauray" title="TAKI Animate">T</div>
-    {MUC.map(m => <button key={m.k} className={'muc' + (man === m.k ? ' chon' : '')} title={m.mo} onClick={() => chon(m.k)} aria-current={man === m.k ? 'page' : undefined}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.ve} /></svg>{m.ten}{dem[m.k] ? <em>{dem[m.k]}</em> : null}</button>)}
+    <div className="dauray" title="TAKI Animate"><i>T</i><span>TAKI Animate<small>Xưởng phim hoạt hình AI</small></span></div>
+    {MUC.map(m => [NHOM[m.k] ? <div key={'n' + m.k} className="nhomray">{NHOM[m.k]}</div> : null, <button key={m.k} className={'muc' + (man === m.k ? ' chon' : '')} title={m.mo} onClick={() => chon(m.k)} aria-current={man === m.k ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.ve} /></svg><span>{m.ten}</span>{dem[m.k] ? <em>{dem[m.k]}</em> : null}</button>])}
   </nav>;
 }
