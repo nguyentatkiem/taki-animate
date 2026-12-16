@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { KENH } from '@/lib/kenh';
 import { CONG_PHIM, LUONG, trangLuong, type KetDeXuat, type SoDo, type TPhuongAn, type TTinChat } from '@/lib/mot-cham';
-import type { Viec } from '@/lib/day-chuyen';
+import { NGUONG_KB, type Viec } from '@/lib/day-chuyen';
 import type { TPhim } from '@/lib/schema';
 import type { Tin } from './ui';
 import { veKhung } from '@/lib/engine/khung';
@@ -104,51 +104,65 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
     } catch { baoLoi('Không nối được máy chủ'); datCho(''); } };
 
   const trang = trangLuong(viec, !!s.ket), dangLam = viec && (viec.tt === 'cho' || viec.tt === 'chay');
+  const NHAN_TT = { xong: 'xong', dang: 'đang làm', cho: '', dung: 'chờ bạn', loi: 'lỗi' } as const;
+  const ttViec = !viec ? null : viec.tt === 'xong' ? ['xanh', 'Xong'] : viec.tt === 'dung' ? ['vang', 'Chờ bạn'] : viec.tt === 'loi' ? ['do', 'Lỗi'] : ['cam', 'Đang làm'];
+  const paChon = s.chon >= 0 ? s.ket?.phuongAn[s.chon] : undefined;
+  const oNhap = (to: boolean) => <div className={'nhapmc2' + (to ? ' to' : '')}>
+    <textarea rows={to ? 3 : 2} value={nhap} maxLength={600} placeholder={to ? 'Ví dụ: làm tập tiếp của chị Mai, chủ đề khách quen bỏ đi' : 'Trả lời hoặc nói thêm điều bạn muốn…'} onChange={e => datNhap(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gui(); } }} disabled={!!cho} />
+    <div className="hang chanmc">
+      <label className="hang congtac"><input type="checkbox" checked={tuChon} onChange={e => datTuChon(e.target.checked)} /> Tự chọn phương án điểm cao nhất</label>
+      <select value={cheDo} onChange={e => datCheDo(e.target.value as 'a' | 'b')}><option value="a">Chạy thẳng tới MP4</option><option value="b">Dừng 2 điểm cho tôi duyệt</option></select>
+      <button className="nut chinh" onClick={() => gui()} disabled={!!cho || !nhap.trim()}>{cho === 'nghi' ? 'Đang nghĩ…' : 'Gửi'}</button>
+    </div>
+  </div>;
+  const thePA = (pa: TPhuongAn, i: number) => <div key={i} className={'thepa' + (s.chon === i ? ' chon' : '')}>
+    <div className="daupa"><span className="sopa">{i + 1}</span><b>{pa.ten}</b><span className="diempa" title="Điểm Agent Điều phối ước trước khi làm, không phải điểm chấm"><b>{pa.diem}</b><small>điểm ước</small></span></div>
+    {pa.cauMo && <p className="caumo">“{pa.cauMo}”</p>}
+    <p className="nhoti">{pa.goiY}</p>
+    <div className="hang" style={{ flexWrap: 'wrap', gap: 4 }}>
+      {pa.kenh && <span className="tem">{KENH[pa.kenh]?.ten}</span>}{pa.tuyen && <span className="tem xanh" title={`Tuyến ${pa.tuyen}${pa.nac ? `, nấc ${pa.nac}` : ''}`}>Tập của tuyến{pa.nac ? ` · ${pa.nac.split(':')[0].slice(0, 20)}` : ''}</span>}
+      {pa.nhanVat.map(n => <span key={n} className="tem">{n}</span>)}</div>
+    {pa.lyDo && <p className="nhoti mo">{pa.lyDo}</p>}
+    {!s.viecId && <button className="nut chinh" disabled={!!cho} onClick={() => giao(pa, i)}>Làm phương án này</button>}
+  </div>;
+  const vidHop = viec?.kq.mp4 ? <div className="khung cot vidbox"><div className="daucot"><b>Phim đã xuất</b><a className="nut nho" href={`/api/xuat?tep=${viec.kq.mp4}&tai=1`}>Tải MP4</a></div><video className={'vidmc' + ((viec.kq.mp4.includes('9x16')) ? ' doc' : '')} src={`/api/xuat?tep=${viec.kq.mp4}#t=1.2`} controls preload="metadata" /></div> : null;
+  const khungChat = <div className="khung cot chatmc">
+    <div className="daucot"><b>Trò chuyện với Agent Điều phối</b><button className="nut nho" disabled={!!cho} onClick={() => doi(() => TRONG)}>Làm phim mới</button></div>
+    <div className="dongchat" ref={cuon}>
+      {s.chat.map((t, i) => <div key={i} className={'tinmc ' + (t.ai ? 'ai' : 'ban')}>{t.chu}</div>)}
+      {cho === 'nghi' && <div className="tinmc ai mo"><span className="cho" />Agent Điều phối đang đọc kênh, tuyến nhân vật và phim gần đây…</div>}
+    </div>
+    {!s.viecId && oNhap(false)}
+  </div>;
   return <section className="mmotcham">
-    <div className="luong">{LUONG.map((b, i) => <div key={b.k} className={'buocl b-' + trang[i]}><b>{i + 1}</b><span>{b.ten}</span><small>{({ xong: 'xong', dang: 'đang làm', cho: '', dung: 'chờ bạn', loi: 'lỗi' })[trang[i]]}</small></div>)}</div>
-    <div className="motcham-than">
-      <div className="khung cot chatmc">
-        <div className="dongchat" ref={cuon}>
-          {!s.chat.length && <div className="mo nhoti">Nói một câu: muốn phim gì, cho ai, kênh nào. Ví dụ:<div className="goiy">{GOI_Y.map(g => <button key={g} className="chip" onClick={() => gui(g)}>{g}</button>)}</div></div>}
-          {s.chat.map((t, i) => <div key={i} className={'tinmc ' + (t.ai ? 'ai' : 'ban')}>{t.chu}</div>)}
-          {cho === 'nghi' && <div className="tinmc ai mo">Agent Điều phối đang đọc kênh, tuyến nhân vật và phim gần đây…</div>}
-        </div>
-        <div className="hang nhapmc">
-          <textarea rows={2} value={nhap} maxLength={600} placeholder="Ví dụ: làm tập tiếp của chị Mai, chủ đề khách quen bỏ đi" onChange={e => datNhap(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gui(); } }} disabled={!!cho} />
-          <button className="nut chinh" onClick={() => gui()} disabled={!!cho || !nhap.trim()}>Gửi</button>
-        </div>
-        <div className="hang nhoti" style={{ gap: 12, flexWrap: 'wrap' }}>
-          <label className="hang" style={{ gap: 4 }}><input type="checkbox" checked={tuChon} onChange={e => datTuChon(e.target.checked)} /> Tự chọn phương án điểm cao nhất (1 chạm)</label>
-          <select value={cheDo} onChange={e => datCheDo(e.target.value as 'a' | 'b')} style={{ width: 'auto' }}><option value="a">Chạy thẳng tới MP4</option><option value="b">Dừng 2 điểm cho tôi duyệt</option></select>
-          {s.chat.length > 0 && <button className="nut nho" disabled={!!cho} onClick={() => doi(() => TRONG)}>Làm phim mới</button>}
-        </div>
-      </div>
+    <ol className="luong">{LUONG.map((b, i) => <li key={b.k} className={'buocl b-' + trang[i]}><b>{trang[i] === 'xong' ? '✓' : i + 1}</b><span>{b.ten}<small>{NHAN_TT[trang[i]]}</small></span></li>)}</ol>
 
-      <div className="cot pamc">
-        {s.ket?.phuongAn.map((pa, i) => <div key={i} className={'thepa' + (s.chon === i ? ' chon' : '')}>
-          <div className="hang" style={{ justifyContent: 'space-between' }}><b>{i + 1}. {pa.ten}</b><span className="tem cam" title="Điểm Agent Điều phối ước trước khi làm, không phải điểm chấm">ước {pa.diem}</span></div>
-          {pa.cauMo && <p className="caumo">“{pa.cauMo}”</p>}
-          <p className="nhoti">{pa.goiY}</p>
-          <div className="hang" style={{ flexWrap: 'wrap', gap: 4 }}>
-            {pa.kenh && <span className="tem">{KENH[pa.kenh]?.ten}</span>}{pa.tuyen && <span className="tem xanh" title={`Tuyến ${pa.tuyen}${pa.nac ? `, nấc ${pa.nac}` : ''}`}>Tập của tuyến{pa.nac ? ` · ${pa.nac.split(':')[0].slice(0, 20)}` : ''}</span>}
-            {pa.nhanVat.map(n => <span key={n} className="tem">{n}</span>)}</div>
-          {pa.lyDo && <p className="nhoti mo">{pa.lyDo}</p>}
-          <button className="nut chinh" disabled={!!cho || !!s.viecId} onClick={() => giao(pa, i)}>{s.chon === i ? 'Đã chọn' : 'Làm phương án này'}</button>
-        </div>)}
+    {!s.chat.length ? <div className="mcrong">
+      <div className="mcchao"><h2>Bạn muốn làm phim gì?</h2><p className="mo">Nói một câu: phim gì, cho ai, kênh nào. Agent Điều phối đọc kênh, tuyến nhân vật và phim gần đây, đưa 3 phương án có câu mở 3 giây và điểm ước. Bạn chạm một phương án, máy làm tới MP4.</p></div>
+      {oNhap(true)}
+      <div className="mcgoiy"><span className="mo nhoti">Hoặc bắt đầu từ một gợi ý</span>{GOI_Y.map(g => <button key={g} className="thegoiy" onClick={() => gui(g)}>{g}<i aria-hidden="true">→</i></button>)}</div>
+    </div> : <div className="motcham-than">
+      {s.viecId ? <div className="cotphim">{vidHop ?? (viec && viec.tram[4]?.tt === 'xong' ? <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} /> : <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">Phim sẽ hiện ở đây khi dây chuyền dựng xong.</p></div>)}<details className="khung cot chatgon"><summary>Trò chuyện với Agent Điều phối ({s.chat.length} tin)</summary>{khungChat}</details></div> : khungChat}
+
+      <div className="pamc">
+        {s.ket && !s.viecId && <><div className="daucot"><b>3 phương án</b><span className="mo nhoti">Chạm một phương án để giao cho dây chuyền</span></div>{s.ket.phuongAn.map(thePA)}</>}
         {viec && <div className="khung cot tdmc">
-          <b>{viec.kq.ten ?? viec.deTai}</b>
-          <span className="mo nhoti">{viec.tt === 'xong' ? 'Xong, MP4 và gói đăng bài chờ bạn duyệt. Phần mềm không tự đăng.' : viec.tt === 'dung' ? `Đang chờ bạn: ${viec.lyDo ?? ''}` : viec.tt === 'loi' ? `Lỗi: ${viec.lyDo ?? ''}` : viec.tienDo?.chu ?? 'Đang chờ tới lượt'}</span>
-          {(viec.kq.diemKB !== undefined || viec.kq.diemPhim !== undefined) && <span className="hang">{viec.kq.diemKB !== undefined && <span className="tem">Kịch bản {viec.kq.diemKB}</span>}{viec.kq.diemPhim !== undefined && <span className="tem">Cả phim {viec.kq.diemPhim}</span>}</span>}
-          <ul className="nkmc">{viec.nhatKy.slice(-5).map((n, i) => <li key={i}>{n.chu.slice(0, 220)}</li>)}</ul>
+          <div className="dautd"><div><small className="mo">{paChon ? `Phương án ${s.chon + 1}` : 'Phim đang làm'}</small><b>{viec.kq.ten ?? viec.deTai}</b></div>{ttViec && <span className={'pilltt ' + ttViec[0]}>{dangLam && <span className="cho" />}{ttViec[1]}</span>}</div>
+          <span className="mo nhoti">{viec.tt === 'xong' ? 'MP4 và gói đăng bài chờ bạn duyệt. Phần mềm không tự đăng.' : viec.tt === 'dung' ? `Đang chờ bạn: ${viec.lyDo ?? ''}` : viec.tt === 'loi' ? `Lỗi: ${viec.lyDo ?? ''}` : viec.tienDo?.chu ?? 'Đang chờ tới lượt'}</span>
+          <div className="diemtd">
+            <div className={viec.kq.diemKB === undefined ? 'chua' : viec.kq.diemKB >= NGUONG_KB ? 'qua' : 'truot'}><small>Kịch bản</small><b>{viec.kq.diemKB ?? '–'}</b><span>cổng {NGUONG_KB}</span></div>
+            <div className={viec.kq.diemPhim === undefined ? 'chua' : viec.kq.diemPhim >= CONG_PHIM ? 'qua' : 'truot'}><small>Cả phim</small><b>{viec.kq.diemPhim ?? '–'}</b><span>cổng {CONG_PHIM}</span></div>
+          </div>
+          <ul className="nkmc">{viec.nhatKy.slice(-3).map((n, i) => <li key={i} title={n.chu}>{n.chu.slice(0, 220)}</li>)}</ul>
           {viec.tuyen && viec.tt === 'xong' && <ChoDuyetNV ma={viec.tuyen} noi={noi} />}
           <div className="hang"><button className="nut nho" onClick={() => moViec(viec.id)}>{dangLam ? 'Xem chi tiết ở Điều phối AI' : 'Mở ở Điều phối AI'}</button></div>
         </div>}
-        {viec?.kq.mp4 && <div className="khung cot"><b>Phim đã xuất</b><video className={'vidmc' + ((viec.kq.mp4.includes('9x16')) ? ' doc' : '')} src={`/api/xuat?tep=${viec.kq.mp4}`} controls preload="metadata" /></div>}
         {viec && viec.tram[4]?.tt === 'xong' && <ChinhBangLoi v={viec} noi={noi} baoLoi={baoLoi} doi={() => datKeoLai(k => k + 1)} />}
-        {viec && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
-        <SoDoMotCham ban={`${viec?.id}-${viec?.tt}-${viec?.kq.diemPhim}`} />
-        {!s.ket && !viec && <div className="khung cot"><p className="mo nhoti">Phương án sẽ hiện ở đây. Mỗi phương án có tên phim, câu mở 3 giây, kênh, tuyến nhân vật và điểm ước.</p></div>}
+        {viec && vidHop && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
+        {paChon && s.ket && <details className="khung cot pacu"><summary>Xem lại các phương án đã đề xuất</summary>{s.ket.phuongAn.map(thePA)}</details>}
+        {!s.ket && !viec && <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">{cho === 'nghi' ? 'Đang soạn 3 phương án…' : 'Trả lời câu hỏi của Agent Điều phối để nhận 3 phương án.'}</p></div>}
       </div>
-    </div>
+    </div>}
+    <SoDoMotCham ban={`${viec?.id}-${viec?.tt}-${viec?.kq.diemPhim}`} />
   </section>;
 }
