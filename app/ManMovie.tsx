@@ -17,7 +17,7 @@ export default function ManMovie({ nhan, noi, baoLoi }: { nhan: (p: TPhim) => vo
       const k = ghepPhim(phim, ten); if (!k.ok) { baoLoi(k.loi.slice(0, 3).join('; ')); datCho(false); return; }
       nhan(k.phim); noi({ chu: `Đã ghép ${chon.length} phim thành "${k.phim.ten}": ${k.phim.canh.length} cảnh. Phim mới đã mở ở Phòng dựng, lồng tiếng lại ở Phòng thu rồi xuất như phim thường.` });
     } catch (e) { baoLoi((e as Error).message); } datCho(false); };
-  return <section className="mkenh">
+  return <section className="mkenh mtrang">
     <div className="khung cot rong">
       <h3>Movie: ghép nhiều phim thành phim dài</h3>
       <p className="mo nhoti">Mỗi phim thành một chương, mở bằng thẻ chương. Phong cách, khổ và giọng theo phim đầu tiên. Tối đa {TOI_DA_CANH} cảnh.</p>

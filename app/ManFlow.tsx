@@ -14,11 +14,11 @@ export default function ManFlow({ phim, sua, noi, baoLoi }: { phim: TPhim; sua: 
       sua([{ op: 'dat', duong: `canh.${i}.clip`, giaTri: d }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: Math.max(1.5, Math.min(40, d.dai)) }]);
       noi({ chu: `Đã nhập clip ${so(d.dai)} giây vào cảnh ${i + 1}${d.tieng ? ', dùng tiếng của clip thay giọng đọc' : ', clip không có tiếng nên giữ giọng đọc'}. Cảnh dài theo clip.` });
     } catch { baoLoi('Không gửi được clip lên máy chủ'); } datCho(null); };
-  return <section className="mkenh">
+  return <section className="mkenh mtrang">
     <div className="khung cot rong">
       <h3>Nhân vật Flow</h3>
       <p className="mo nhoti">Mỗi cảnh có sẵn prompt cho Google Flow (nhân vật @Tôi, giọng Bắc, mặt đủ sáng). Bạn tự tạo clip trên Flow, tải MP4 về máy rồi nhập vào cảnh. Clip tối đa 20 giây, phủ kín khung, phụ đề vẫn chạy trên clip.</p>
-      <ol>{phim.canh.map((c, i) => <li key={i} style={{ marginBottom: 8 }}>
+      <ol className="dsflow">{phim.canh.map((c, i) => <li key={i} className={c.clip ? 'coclip' : ''}>
         <b>{c.ten}</b> <small className="mo">{so(c.dai)} giây{c.clip ? ` · đã có clip ${so(c.clip.dai)} giây${c.clip.tieng ? ' có tiếng' : ''}` : ''}</small>
         <div className="hang">
           <button className="nut nho" onClick={() => datMo(mo === i ? null : i)}>{mo === i ? 'Ẩn prompt' : 'Xem prompt Flow'}</button>
