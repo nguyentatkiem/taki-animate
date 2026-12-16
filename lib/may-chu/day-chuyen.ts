@@ -107,6 +107,8 @@ async function chayHang() {
 }
 
 class VuotTran extends Error {}
+/** Lỗi gói Claude hết hạn mức (tuần, phiên) hoặc bị giới hạn tốc độ. */
+export const HET_MUC = /hit your (weekly |session |usage |5-hour )?limit|usage limit|rate.?limit|quota/i;
 class DaHuy extends Error {}
 interface Ctx { v: Viec; i: number; ai: (heThong: string, loi: string, anh?: AnhGui[], model?: string) => Promise<string>; ghi: (chu: string, loai?: 'loi' | 'cong' | 'canh') => void; tien: (k: number, chu: string) => void }
 interface KetTram { tom: string; cong: { dat: boolean; chu: string }; bo?: boolean }
@@ -131,9 +133,12 @@ async function chayViec(v: Viec) {
     const dung = v.cheDo === 'b' ? (i === DIEM_DUYET.kb && !v.daDuyet.includes('kb') ? 'kb' : i === DIEM_DUYET.xuat && !v.daDuyet.includes('xuat') ? 'xuat' : null) : v.cheDo === 'c' && i > 0 && !v.daDuyet.includes(`t${i}`) ? 'buoc' : null;
     if (dung) { v.tt = 'dung'; v.choDuyet = dung; v.lyDo = dung === 'kb' ? 'Kịch bản và bảng soát sự thật xong, chờ bạn duyệt' : dung === 'xuat' ? 'Phim đã dựng và lồng tiếng, chờ bạn duyệt trước khi xuất MP4' : `Chờ bạn cho chạy trạm ${i + 1}: ${TRAM[i].ten}`; v.tienDo = undefined; await luu(v); return; }
     const t = v.tram[i]; t.tt = 'chay'; t.bd = Date.now(); t.cong = undefined; v.tienDo = { tram: i, k: 0, chu: `Trạm ${i + 1}: ${TRAM[i].ten}` }; await luu(v);
+    let hetMuc = '';
     const ctx: Ctx = {
       v, i,
-      ai: async (heThong, loi, anh, model) => { if (v.tt === 'huy' || cu()) throw new DaHuy(); if (v.soLanAI >= v.tran) throw new VuotTran(); v.soLanAI++; t.soAI++; await luu(v); return goiAI(heThong, loi, anh, model); },
+      ai: async (heThong, loi, anh, model) => { if (v.tt === 'huy' || cu()) throw new DaHuy(); if (hetMuc) throw new Error(hetMuc); if (v.soLanAI >= v.tran) throw new VuotTran(); v.soLanAI++; t.soAI++; await luu(v);
+        // Gói Claude hết hạn mức thì gọi lại cũng hỏng: trả lại lượt vừa trừ, các lần gọi sau trong trạm hỏng ngay không tốn lượt, trạm dừng chờ gói mở lại.
+        try { return await goiAI(heThong, loi, anh, model); } catch (e) { if (HET_MUC.test((e as Error).message)) { hetMuc = (e as Error).message; v.soLanAI--; t.soAI--; await luu(v); } throw e; } },
       ghi: (chu, loai) => { v.nhatKy.push({ luc: Date.now(), tram: i, chu, ...(loai ? { loai } : {}) }); },
       tien: (k, chu) => { v.tienDo = { tram: i, k, chu }; luu(v).catch(() => {}); },
     };
@@ -148,6 +153,7 @@ async function chayViec(v: Viec) {
       if (e instanceof DaHuy || cu()) { if (!cu()) { t.tt = 'chua'; await luu(v); } return; }
       if (e instanceof VuotTran) { t.tt = 'chua'; v.tt = 'dung'; v.choDuyet = 'tran'; v.lyDo = `Đã dùng hết trần ${v.tran} lần gọi AI cho phim này`; ctx.ghi(v.lyDo, 'loi'); await luu(v); return; }
       if ((v.tt as Viec['tt']) === 'huy') { t.tt = 'chua'; await luu(v); return; }
+      if (hetMuc) { t.tt = 'loi'; v.tt = 'loi'; v.lyDo = `Gói Claude đang hết hạn mức, chưa tốn thêm lượt nào. Chạy lại trạm ${i + 1} khi gói mở lại: ${hetMuc.slice(0, 160)}`; ctx.ghi(v.lyDo, 'loi'); await luu(v); return; }
       t.tt = 'loi'; v.tt = 'loi'; v.lyDo = `Trạm ${i + 1} lỗi: ${(e as Error).message}`; ctx.ghi(v.lyDo, 'loi'); await luu(v); return;
     }
   }

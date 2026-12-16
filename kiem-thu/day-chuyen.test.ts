@@ -127,3 +127,11 @@ describe('dây chuyền chạy thật với AI giả lập', () => {
     expect(goi).toEqual([]); expect(x.tram.slice(0, 8).map(t => t.tt)).toEqual(['xong', 'xong', 'xong', 'xong', 'xong', 'xong', 'bo', 'xong']);
   });
 });
+
+describe('gói Claude hết hạn mức', () => {
+  it('nhận ra lỗi hết hạn mức, không nhầm lỗi thường', async () => {
+    const { HET_MUC } = await import('../lib/may-chu/day-chuyen');
+    expect(HET_MUC.test("Claude Code returned an error result: You've hit your weekly limit · resets Dec 19 at 1pm")).toBe(true);
+    expect(HET_MUC.test('AI không trả JSON')).toBe(false);
+  });
+});
