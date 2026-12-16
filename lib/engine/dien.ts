@@ -83,6 +83,8 @@ export function moDauDong<P extends { canh: { cam?: string; hinh?: { k: string; 
     ? { ...c.hinh, muc: c.hinh.muc.filter(m => m.v !== 'toi' && m.v !== 'xem') } : c.hinh;
   const { tach: _bo, ...c0 } = c as typeof c & { tach?: number }; void _bo;
   // Cảnh có vật và một người: người đó to giữa khung dưới vật (giám khảo đo 16/12 đòi nhân vật sốc to, không đứng nhỏ ở mép).
-  const mot = vat && nv.length === 1, nv2 = mot ? nv.map(v => ({ ...v, x: 0.5 })) : nv;
+  // Có vật mang mâu thuẫn thì người sốc cúi nhìn vật nửa giây rồi mới giật mình: có hành động trước phản ứng.
+  const nv1 = vat ? nv.map(v => (v.dt === 'giat' ? { ...v, dt: 'nhingiat' } : v)) : nv;
+  const mot = vat && nv.length === 1, nv2 = mot ? nv1.map(v => ({ ...v, x: 0.5 })) : nv1;
   return { ...p, canh: [{ ...c0, nv: nv2, hinh, cam: vat ? 'Rung khung' : cam, ...(mot ? { to: 1.35 } : {}) }, ...p.canh.slice(1)] };
 }

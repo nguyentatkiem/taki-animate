@@ -50,3 +50,34 @@ describe('cảnh mở đầu bằng vật mang mâu thuẫn', () => {
     expect(to.to).toBe(1.35); expect(to.nv[0].x).toBe(0.5); // một người cạnh vật: to giữa khung
   });
 });
+
+describe('mở đầu: số chạy, tiếng ting, cúi nhìn rồi giật mình', () => {
+  it('số chạy từ 0, giữ dấu và đơn vị', async () => {
+    const { demSo } = await import('../lib/engine/hinh');
+    expect(demSo('-30%', 0)).toBe('-0%');
+    expect(demSo('-30%', 1)).toBe('-30%');
+    expect(demSo('12.000.000đ', 0.5)).toMatch(/^\d{1,2}\.\d{3}\.\d{3}đ$|^\d{1,3}\.\d{3}đ$|^\d+đ$/);
+    expect(demSo('2,5 lần', 1)).toBe('2,5 lần');
+    expect(demSo('2,5 lần', 0)).toBe('0,0 lần');
+    expect(demSo('Năm 2024', 0)).toBe('Năm 2024');
+  });
+  it('tin nhắn có tiếng ting, số liệu có tiếng đập khi số dừng', async () => {
+    const { dongTuDat } = await import('../lib/tieng');
+    const chat = { mau: 'Tin nhắn trên điện thoại', dai: 4, hinh: { k: 'chat', td: 'Chị Hoa', muc: [{ t: 'Chị ơi', v: '' }, { t: 'Em hủy đơn', v: '' }] } } as never;
+    const d = dongTuDat(chat, 0);
+    expect(d.filter(x => x.k === 'ding').length).toBe(2);
+    expect(d[0].t).toBeLessThan(0.3);
+    const so = dongTuDat({ dai: 4, hinh: { k: 'so', muc: [{ t: 'Doanh thu', v: '-30%' }] } } as never, 2);
+    expect(so.map(x => x.k)).toEqual(['tick', 'hit_deep']);
+  });
+  it('cảnh mở đầu có vật: người sốc cúi nhìn rồi mới giật mình', async () => {
+    const { moDauDong } = await import('../lib/engine/dien');
+    const { dienXuat, MOC_GIAT } = await import('../lib/engine/xuong');
+    const p = { canh: [{ cam: 'Đứng yên', hinh: { k: 'so', muc: [{ t: 'Doanh thu', v: '-30%' }] }, nv: [{ id: 'mai', x: 0.3, mat: 'vui', tay: 'buong' }], loi: [['mai', 'sốc', 'Doanh thu tụt ba mươi phần trăm?']] }] } as never;
+    const v = (moDauDong(p) as { canh: { nv: { dt?: string; mat: string; x: number; tay: string }[] }[] }).canh[0].nv[0];
+    expect(v.dt).toBe('nhingiat');
+    expect(dienXuat(v, 0.2).mat).toBe('nghi');
+    expect(dienXuat(v, MOC_GIAT + 0.3).mat).toBe(v.mat);
+    expect(dienXuat(v, 0.2).tuThe.dauY).toBeGreaterThan(dienXuat(v, MOC_GIAT + 0.15).tuThe.dauY);
+  });
+});

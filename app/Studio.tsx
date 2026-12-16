@@ -240,7 +240,7 @@ export default function Studio() {
             <b style={{ fontVariantNumeric: 'tabular-nums' }}>{giay(t)} / {giay(tong)}</b><span className="mo">Cảnh {canh + 1} · {c.ten}</span>
             <span style={{ marginLeft: 'auto' }} className="hang">
               <label className="nut nho mauphude" title="Tiếng động và âm nền môi trường (cả phim)"><input type="checkbox" checked={(phim.tiengDong ?? 0.5) > 0} onChange={e => sua([e.target.checked ? { op: 'xoa', duong: 'tiengDong' } : { op: 'dat', duong: 'tiengDong', giaTri: 0 }])} /> Âm nền</label>
-              <label className="nut nho mauphude" title="Phim hiện dần từ nền đen ở đầu và tối dần ở cuối"><input type="checkbox" checked={!!phim.moMo} onChange={e => dat('moMo', e.target.checked)} /> Hiệu ứng mở</label>
+              <label className="nut nho mauphude" title="Phim hiện nhanh từ nền đen ở đầu và tối dần ở cuối"><input type="checkbox" checked={!!phim.moMo} onChange={e => dat('moMo', e.target.checked)} /> Hiệu ứng mở</label>
               <button className="nut nho" title="Phân giọng, tốc độ đọc, lồng tiếng" onClick={() => doiMan('at')}>Giọng và nhịp</button>
               <select className="nho" title="Kiểu vẽ nhân vật (cả phim)" value={phim.kieuNV} onChange={e => dat('kieuNV', e.target.value)}>{Object.entries(TEN_KIEU_NV).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select><select className="nho" title="Tốc độ phát" value={toc} onChange={e => datToc(+e.target.value)}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(v => <option key={v} value={v}>{String(v).replace('.', ',')}×</option>)}</select>
               <button className={'nut nho' + (lap ? ' bat' : '')} title="Phát lặp cảnh đang xem" onClick={() => datLap(!lap)}>Lặp cảnh</button>

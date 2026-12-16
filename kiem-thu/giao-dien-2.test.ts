@@ -15,7 +15,7 @@ describe('timeline và hiệu ứng mở', () => {
   it('hiệu ứng mở chỉ chạy khi bật, đen ở đầu và cuối', () => {
     expect(doMo(mau, 0)).toBe(0);
     const p = { ...mau, moMo: true }, tong = p.canh.reduce((a, c) => a + c.dai, 0);
-    expect(doMo(p, 0)).toBe(1); expect(doMo(p, 0.35)).toBeCloseTo(0.5); expect(doMo(p, 5)).toBe(0); expect(doMo(p, tong)).toBe(1);
+    expect(doMo(p, 0)).toBe(1); expect(doMo(p, 0.1)).toBeCloseTo(0.5); expect(doMo(p, 0.3)).toBe(0); expect(doMo(p, 5)).toBe(0); expect(doMo(p, tong)).toBe(1);
     expect(kiemPhim({ ...p, ghiChu: 'cảnh 7 cần ảnh thật' }).ok).toBe(true);
   });
 });

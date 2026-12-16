@@ -12,7 +12,7 @@ describe('tiếng động và âm nền', () => {
   });
   it('tự đặt theo hình: số liệu lớn có tiếng đập, dòng thời gian có tiếng tích theo từng mốc, đổi cảnh có tiếng vút', () => {
     const c = (x: object) => ({ ...mau.canh[1], chuyen: 'Mờ dần', ...x }) as TPhim['canh'][number];
-    expect(dongTuDat(c({ hinh: { k: 'so', muc: [] } }), 1).map(d => d.k)).toEqual(['whoosh_soft', 'hit_deep']);
+    expect(dongTuDat(c({ hinh: { k: 'so', muc: [] } }), 1).map(d => d.k)).toEqual(['whoosh_soft', 'tick', 'hit_deep']);
     expect(dongTuDat(c({ hinh: { k: 'moc', muc: [{ t: 'a' }, { t: 'b' }, { t: 'c' }] } }), 0).map(d => d.k)).toEqual(['tick', 'tick', 'tick']);
     expect(dongTuDat(c({ chuyen: 'Cắt thẳng', hinh: undefined }), 2)).toEqual([]);
     expect(dongTuDat(c({ hinh: { k: 'liet', muc: Array.from({ length: 6 }, (_, i) => ({ t: String(i) })) } }), 1)).toHaveLength(4); // tối đa 4 tiếng mỗi cảnh

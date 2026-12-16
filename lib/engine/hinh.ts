@@ -18,6 +18,16 @@ export const chuBiCat = (): Set<string> => ((globalThis as { __takiCat?: Set<str
 /** Ngắt chữ thành các dòng vừa bề ngang, không cắt. */
 export function ngatDong(ctx: CanvasRenderingContext2D, t: string, rong: number): string[] { const d: string[] = ['']; for (const w of t.split(/\s+/)) { const thu = d[d.length - 1] ? d[d.length - 1] + ' ' + w : w; if (ctx.measureText(thu).width <= rong || !d[d.length - 1]) d[d.length - 1] = thu; else d.push(w); } return d; }
 
+/** Số chạy từ 0 tới số thật theo tiến độ p (0 đến 1, chậm dần ở cuối). Giữ nguyên dấu, đơn vị và cách viết dấu chấm hàng nghìn hoặc dấu phẩy thập phân; năm (1900 đến 2099) không chạy. */
+export function demSo(v: string, p: number): string {
+  if (p >= 1) return v; const m = v.match(/\d[\d.,]*/); if (!m || m.index === undefined) return v;
+  const s = m[0].replace(/[.,]+$/, ''); if (/^(19|20)\d{2}$/.test(s)) return v;
+  const e = 1 - Math.pow(1 - Math.max(0, p), 3); let so: string;
+  if (/^\d{1,3}([.,]\d{3})+$/.test(s)) { const ngan = s[s.search(/[.,]/)]; so = Math.round(+s.split(ngan).join('') * e).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ngan); }
+  else if (/[.,]/.test(s)) { const dau = s.match(/[.,]/)![0], le = s.split(dau)[1].length; so = (parseFloat(s.replace(dau, '.')) * e).toFixed(le).replace('.', dau); }
+  else so = String(Math.round(+s * e));
+  return v.slice(0, m.index) + so + v.slice(m.index + s.length);
+}
 export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: KieuVe, h: THinh, r: O4, lt: number | null) {
   const font = (dam: number, co: number) => { ctx.font = `${dam} ${co}px ${HO_FONT[pc.chu.font] ?? 'Montserrat'}, Montserrat, Arial, sans-serif`; };
   const nhan = datTuongPhan(B(pc.mau.n1), GIAY, 3.2), nhan2 = datTuongPhan(B(pc.mau.n2), GIAY, 3.2), net = B(pc.net);
@@ -48,8 +58,9 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
   } else if (h.k === 'so') { // số liệu lớn
     // Cảnh mở đầu (dap): số đập vào rồi rung và nhịp đập tắt dần trong khoảng 2 giây, số âm chuyển đỏ: hình đổi liên tục suốt 3 giây đầu.
     const dap = !!(h as { dap?: boolean }).dap && lt !== null, tt = lt ?? 0, nhip = dap ? 1 + 0.14 * Math.exp(-tt * 0.9) * Math.abs(Math.sin(tt * 7)) : 1, rung = dap ? Math.sin(tt * 43) * u * 0.5 * Math.exp(-tt * 1.4) : 0;
-    const v = m[0]?.v ?? m[0]?.t ?? '', op = hien(0), co = Math.min(cao * 0.42, w / Math.max(2.4, v.length) * 1.5) * (0.7 + 0.3 * op) * nhip; ctx.globalAlpha *= Math.min(1, op * 2); font(800, co); ctx.textAlign = 'center'; // số bật ra: lớn dần tới cỡ thật, không bao giờ vượt bề ngang ô // fillText có maxWidth w nên phóng nhịp không tràn ô
-    const cy = y + cao * 0.46 + (1 - op) * 6, am = dap && /^[-−]/.test(v.trim()); ctx.lineWidth = co * 0.12; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(v, x + w / 2 + rung, cy, w); ctx.fillStyle = am ? '#DC2626' : pc.chu.c1; ctx.fillText(v, x + w / 2 + rung, cy, w);
+    const v = m[0]?.v ?? m[0]?.t ?? '', op = hien(0), vv = lt === null || dap ? v : demSo(v, (lt - 0.35) / 0.9), // cảnh mở đầu không chạy số: giám khảo đo 16/12/2026 chê khung 0,3 giây hiện số sai với lời
+      co = Math.min(cao * 0.42, w / Math.max(2.4, v.length) * 1.5) * (0.7 + 0.3 * op) * nhip; ctx.globalAlpha *= Math.min(1, op * 2); font(800, co); ctx.textAlign = 'center'; // số bật ra: lớn dần tới cỡ thật, không bao giờ vượt bề ngang ô // fillText có maxWidth w nên phóng nhịp không tràn ô
+    const cy = y + cao * 0.46 + (1 - op) * 6, am = dap && /^[-−]/.test(v.trim()); ctx.lineWidth = co * 0.12; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(vv, x + w / 2 + rung, cy, w); ctx.fillStyle = am ? '#DC2626' : pc.chu.c1; ctx.fillText(vv, x + w / 2 + rung, cy, w); // cỡ chữ tính theo số cuối nên số chạy không làm chữ nhảy cỡ
     if (m[0]?.v && m[0].t) { font(700, u * 1.25); const d = ngat(m[0].t, w * 0.86, 2), rw = Math.min(w, Math.max(...d.map(s => ctx.measureText(s).width)) + u * 1.8), hh = d.length * u * 1.5 + u * 0.8; the(x + w / 2 - rw / 2, cy + u * 0.8, rw, hh, GIAY, net, 3); viet(m[0].t, x + w / 2, cy + u * 0.8 + u * 1.45, rw - u * 1.2, u * 1.25, { dam: 700, can: 'center' }); }
     m.slice(1, 3).forEach((e, i) => { ctx.globalAlpha = hien(i + 1); viet(`${e.t}${e.v ? ': ' + e.v : ''}`, x + w / 2, y + cao - u * 0.4 - (1 - i) * u * 1.5 * Math.min(1, n - 2), w, u * 1.05, { dam: 600, mau: MUC, can: 'center', dong: 1 }); });
   } else if (h.k === 'chat') { // khung tin nhắn: màn hình chat chiếm cả ô, tin bật ra lần lượt, thiếu chỗ thì giữ các tin mới nhất như điện thoại tự cuộn

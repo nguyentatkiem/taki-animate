@@ -20,6 +20,8 @@ export const TAY: Record<string, Partial<TuThe>> = {
   om: { vaiT: -100, khuyuT: -80, vaiP: 100, khuyuP: 80 }, xoe: { vaiT: -40, khuyuT: -50, vaiP: 40, khuyuP: 50 }, chong: { vaiT: -18, khuyuT: 112, vaiP: 25, khuyuP: 170 },
   dem: { vaiP: 50, khuyuP: 110 }, nguc: { vaiP: 28, khuyuP: -165 },
 };
+/** Giây nhân vật bật giật mình trong động tác cúi nhìn rồi giật mình. */
+export const MOC_GIAT = 0.5;
 const KHOA = Object.keys(DUNG) as (keyof TuThe)[];
 export const tron = (a: TuThe, b: TuThe, k: number): TuThe => { const r = {} as TuThe, q = Math.max(0, Math.min(1, k)); for (const x of KHOA) r[x] = a[x] + (b[x] - a[x]) * q; return r; };
 const sin = Math.sin, abs = Math.abs;
@@ -39,6 +41,8 @@ export const DONG_TAC: Record<string, (n: TuThe, t: number) => TuThe> = {
   vay: (n, t) => ({ ...n, vaiP: 150, khuyuP: 18 + sin(t * 11) * 28, dy: sin(t * 3) * 0.6 }),
   // Giật mình: bật lùi, hai tay hất lên trong 0,2 giây đầu cảnh rồi dịu dần trong khoảng 3 giây, người hơi run, còn ngả ra sau. Dùng cho cảnh mở đầu có chuyển động ngay giây đầu.
   giat: (n, t) => { const k = Math.min(1, t / 0.18), r = Math.exp(-Math.max(0, t - 0.18) * 0.9), a = k * (0.35 + 0.65 * r), run = sin(t * 19) * 1.2 * a; return { ...n, than: -9 * a + run * 0.4, dy: -6 * a * r, dauY: -2 * a, dau: run, vaiT: n.vaiT - 50 * a * r, vaiP: n.vaiP + 50 * a * r }; },
+  // Cúi nhìn rồi giật mình (cảnh mở đầu có vật): nửa giây đầu cúi đọc, hai tay cầm vật trước ngực, rồi bật giật mình. Giám khảo đo 16/12/2026 đòi nhân vật có hành động trước khi sốc.
+  nhingiat: (n, t) => { const doc: TuThe = { ...n, ...TAY.so, than: 5, dau: 3, dauY: 3.5, dy: sin(t * 3) * 0.5 }; return t < MOC_GIAT ? doc : tron(doc, DONG_TAC.giat(n, t - MOC_GIAT), (t - MOC_GIAT) / 0.1); },
   nhun: (n, t) => { const s = Math.max(0, sin(t * 3.2)); return { ...n, dy: -1.5 * s, dauY: 1.5 * s, vaiT: n.vaiT - 18 * s, vaiP: n.vaiP + 18 * s, dau: sin(t * 1.6) * 3 }; },
   // Cưỡi ngựa: ngồi dạng chân hai bên lưng ngựa, tay cầm cương phía trước, người nhún theo nhịp phi. Con ngựa do lớp ghép vẽ thêm.
   cuoi: (n, t) => { const s = sin(t * 9); return { ...n, than: 6 + s * 2, dau: -s * 1.5, vaiT: 40, khuyuT: 70, vaiP: 52, khuyuP: 62, hangT: -62, goiT: 74, hangP: -48, goiP: 66, dy: abs(s) * -1.4 }; },
@@ -73,7 +77,7 @@ export interface VaiDien { x: number; mat: string; tay: string; vao?: string; dt
 /** lac: góc đung đưa của tóc và vạt váy. ngua: giây của nhịp ngựa phi khi động tác là cưỡi ngựa (không có thì không vẽ ngựa). */
 export interface KetQuaDien { tuThe: TuThe; mat: string; mieng: KhauHinh; nham: boolean; x: number; lac: number; ngua?: number }
 /** Biên độ đung đưa (độ) theo động tác: chạy, nhảy, cưỡi ngựa lắc mạnh; đứng thở chỉ khẽ lay. */
-const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9], giat: [5, 6], nhun: [2.5, 3.2] };
+const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9], giat: [5, 6], nhingiat: [5, 6], nhun: [2.5, 3.2] };
 /** Diễn xuất của một vai tại giây lt của cảnh. lt = null là tư thế tĩnh lúc dựng. Đi vào xong tự trộn sang động tác chính trong 0,2 giây. */
 export function dienXuat(n: VaiDien, lt: number | null, o: { noi?: { cau: string; tiLe: number; mo?: number } | null; hat?: number } = {}): KetQuaDien {
   const nen: TuThe = { ...DUNG, ...(TAY[n.tay] ?? {}) };
@@ -82,5 +86,5 @@ export function dienXuat(n: VaiDien, lt: number | null, o: { noi?: { cau: string
   const [bien, nhip] = LAC[ma] ?? LAC.tho, lac = bien * sin(lt * nhip - 0.6 + (o.hat ?? 0)); // tóc trễ nhịp so với thân một chút
   let tuThe = chinh, x = n.x;
   if (vao !== 'san' && lt < 1.1) { const tu = vao === 'trai' ? -0.15 : 1.15; x = lt < 0.9 ? tu + (n.x - tu) * (lt / 0.9) : n.x; tuThe = tron(DONG_TAC.di(nen, lt), chinh, (lt - 0.9) / 0.2); }
-  return { tuThe, mat: n.mat, mieng: o.noi ? khauHinh(o.noi.cau, o.noi.tiLe, o.noi.mo) : 'nghi', nham: chopMat(lt, o.hat ?? 0), x, lac: vao !== 'san' && lt < 0.9 ? LAC.di[0] * sin(lt * LAC.di[1]) : lac, ...(ma === 'cuoi' ? { ngua: lt } : {}) };
+  return { tuThe, mat: ma === 'nhingiat' && lt < MOC_GIAT ? 'nghi' : n.mat, mieng: o.noi ? khauHinh(o.noi.cau, o.noi.tiLe, o.noi.mo) : 'nghi', nham: chopMat(lt, o.hat ?? 0), x, lac: vao !== 'san' && lt < 0.9 ? LAC.di[0] * sin(lt * LAC.di[1]) : lac, ...(ma === 'cuoi' ? { ngua: lt } : {}) };
 }

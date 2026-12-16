@@ -259,9 +259,10 @@ export function lopChuyen(kieu: string, k: number): [Lop, Lop] {
   return [{}, {}];
 }
 /** Vẽ khung hình tại giây t của cả phim, kể cả đoạn chuyển giữa hai cảnh. */
-/** Hiệu ứng mở: phim hiện dần từ nền đen trong 0,7 giây đầu và tối dần ở 0,7 giây cuối. */
-export const DAI_MO = 0.7;
-export function doMo(p: TPhim, t: number): number { if (!p.moMo) return 0; const tong = p.canh.reduce((a, c) => a + c.dai, 0); return Math.max(0, 1 - t / DAI_MO, 1 - (tong - t) / DAI_MO); }
+/** Hiệu ứng mở: phim hiện nhanh từ nền đen trong 0,2 giây đầu và tối dần ở 0,7 giây cuối.
+ * Đầu phim chỉ 0,2 giây: hiện dần 0,7 giây làm khung ở 0,3 giây còn tối, mất cú móc (đo 16/12/2026). */
+export const DAI_MO = 0.7, DAU_MO = 0.2;
+export function doMo(p: TPhim, t: number): number { if (!p.moMo) return 0; const tong = p.canh.reduce((a, c) => a + c.dai, 0); return Math.max(0, 1 - t / DAU_MO, 1 - (tong - t) / DAI_MO); }
 export function veKhung(ctx: Ctx, p: TPhim, t: number, W: number, H: number, o: TuyChon = {}): { canh: number; hop: Hop[] } {
   const kq = veKhungTho(ctx, p, t, W, H, o), m = o.dong && !o.khongMo ? doMo(p, t) : 0;
   if (m > 0.001) { ctx.save(); ctx.globalAlpha = Math.min(1, m); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); }

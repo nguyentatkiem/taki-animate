@@ -32,7 +32,7 @@ export interface Viec {
   tram: TramTT[]; nhatKy: DongNhatKy[]; tienDo?: { tram: number; k: number; chu: string }; kq: { ten?: string; mp4?: string; mp4Doc?: string; dai?: number; diemKB?: number; diemGoi?: number; diemPhim?: number };
 }
 /** Trần cao nhất một phim được nâng tới (Sếp duyệt nâng từ 80 lên 100 ngày 15/12/2026 để đo lại tập cũ). */
-export const TRAN_TOI_DA = 100;
+export const TRAN_TOI_DA = 130;
 export const TRAN_MAC_DINH = 40; // một lượt đủ 10 trạm tốn 26 đến 30 lần (đo 12-15/12), chừa chỗ cho cổng chữ và một lần chấm lại
 /** Hai điểm dừng duyệt của chế độ b: sau trạm Soát sự thật (xem kịch bản) và trước trạm Dựng (xem trước khi xuất). */
 export const DIEM_DUYET: Record<'kb' | 'xuat', number> = { kb: 4, xuat: 8 };

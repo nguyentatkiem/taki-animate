@@ -156,8 +156,10 @@ export function dongTuDat(c: TCanh, i: number, chuyenMacDinh = 'Cắt thẳng'):
   if (c.mau === 'Câu hỏi mở đầu' && i === 0) r.push({ k: 'stinger_mystery', t: 0.2 });
   if (c.mau === 'Cận mặt phản ứng') r.push({ k: 'stinger_tension', t: 0.25 });
   if (c.mau === 'Cảnh kết') r.push({ k: 'stinger_happy', t: Math.max(0.3, c.dai - 1.8) });
-  const k = c.hinh?.k;
-  if (k === 'so') r.push({ k: 'hit_deep', t: 0.35 });
+  // Cảnh mở đầu: hình hiện sớm hơn 0,3 giây (xem khung.ts), tiếng động khớp theo. Giám khảo đo 16/12/2026 đòi tiếng "ting" khi tin tới và số chạy.
+  const k = c.hinh?.k, som = i === 0 ? 0.3 : 0;
+  if (k === 'so') r.push(...(i === 0 ? [{ k: 'hit_deep', t: 0.1 }] : [{ k: 'tick', t: 0.4 }, { k: 'hit_deep', t: 1.25 }])); // cảnh mở đầu số đập vào ngay; cảnh giữa số chạy rồi đập khi dừng
+  else if (k === 'chat') c.hinh!.muc.slice(0, 3).forEach((e, j) => r.push({ k: e.v === 'toi' || e.v === 'xem' ? 'pop_soft' : 'ding', t: Math.max(0.05, 0.4 - som + j * 0.32) }));
   else if (k === 'lai') r.push({ k: 'cash_ching', t: 0.5 });
   else if (k === 'the') r.push({ k: 'impact', t: 0.3 });
   else if (k === 'trich') r.push({ k: 'paper', t: 0.3 });
