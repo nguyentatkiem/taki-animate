@@ -1,5 +1,6 @@
 // Kho hình, phong cách và diễn viên mẫu. Dữ liệu sinh từ scripts/xuat-kho.mjs.
 import khoJson from './kho.json';
+import { BOI_CANH_THEM } from './kho-boi-canh';
 
 export interface Goi { k: string; ten: string; mo: string; day: number; net: string; t1: string; t2: string; dat: string; go: string; n1: string; n2: string; sang: string; chu1: string; chu2: string; loc?: string; bong?: string; kn?: number | boolean }
 /** khung: cỡ khung toạ độ của hình (60 mặc định, 120 cho đồ vật vẽ chi tiết). */
@@ -88,5 +89,7 @@ export const MAU_CO: Record<string, string> = { hat: '#D8472F', coren: '#F5F1E6'
 Object.assign(KHO.netMat, { nghiem: ['M44 65 L56 65', 0, 'M33 41 L44 42 M56 42 L67 41'], so: ['M45 64 a5 5.5 0 1 0 10 0 a5 5.5 0 1 0 -10 0Z', 1, 'M33 43 L43 38 M57 38 L67 43'] });
 Object.assign(KHO.tenNetMat, { nghiem: 'Nghiêm', so: 'Sợ' });
 Object.assign(KHO.tenTay, { vay: 'Giơ vẫy', om: 'Ôm đầu', xoe: 'Xòe tay', chong: 'Chống cằm', dem: 'Giơ tay đếm', nguc: 'Tay lên ngực' });
+// Lô K1 16/12/2026: 12 bối cảnh vẽ tay (sông, biển, rừng, núi, ruộng, thành cổ, cung điện, xưởng, phòng khám, quán cà phê, bếp, phòng họp).
+Object.assign(KHO.boiCanh, BOI_CANH_THEM);
 export const goiTheoMa = (k: string): Goi => KHO.goi.find(g => g.k === k) ?? KHO.goi[0];
 export const TEN_SP = 'TAKI Animate';

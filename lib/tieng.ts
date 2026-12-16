@@ -138,8 +138,9 @@ export const AM_NEN: Record<string, { ten: string; am: number }> = {
   bed_wind_soft: { ten: 'Gió nhẹ', am: 0.5 }, crowd_murmur: { ten: 'Đám đông rì rầm', am: 0.45 },
 };
 /** Âm nền theo bối cảnh; cảnh ban đêm ngoài trời chuyển sang tiếng đêm. */
-const NEN_BC: Record<string, string> = { shop: 'bed_cafe', vanphong: 'bed_office', kho: 'bed_room_tone', pho: 'bed_city', studio: 'bed_tech_hum', nha: 'bed_room_tone', cho: 'bed_city', lop: 'bed_room_tone', sankhau: 'crowd_murmur', que: 'bed_wind_soft' };
-const NGOAI_TROI = new Set(['pho', 'cho', 'que']);
+const NEN_BC: Record<string, string> = { shop: 'bed_cafe', vanphong: 'bed_office', kho: 'bed_room_tone', pho: 'bed_city', studio: 'bed_tech_hum', nha: 'bed_room_tone', cho: 'bed_city', lop: 'bed_room_tone', sankhau: 'crowd_murmur', que: 'bed_wind_soft',
+  song: 'bed_ocean', bien: 'bed_ocean', rung: 'bed_forest', nui: 'bed_wind_soft', ruong: 'bed_wind_soft', thanhco: 'bed_wind_soft', cungdien: 'bed_room_tone', xuong: 'bed_tech_hum', phongkham: 'bed_room_tone', cafe: 'bed_cafe', bep: 'bed_cafe', phonghop: 'bed_office' };
+const NGOAI_TROI = new Set(['pho', 'cho', 'que', 'song', 'bien', 'rung', 'nui', 'ruong', 'thanhco']);
 export const TIENG_DONG_MAC_DINH = 0.5;
 /** Âm nền của một cảnh: người dùng đặt (chuỗi rỗng là tắt) thì theo người dùng, chưa đặt thì theo bối cảnh và giờ. */
 export function amNenCua(c: Pick<TCanh, 'bc' | 'gio' | 'amNen' | 'hinh'>): string | null {
