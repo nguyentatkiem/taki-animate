@@ -40,10 +40,12 @@ describe('phép kiểm thuần của dây chuyền', () => {
 });
 
 // ---------- Chạy cả dây chuyền với AI, tra cứu và giọng giả lập ----------
+/** Câu móc: câu đầu do nhân vật chính nói, ngắn (luật công thức kinh doanh). */
+function moDauMai(t: TBanTho): TBanTho { const [c, ...r] = t.canh; return { ...t, canh: [{ ...c, loi: [['mai', 'lo lắng', 'Khách quen bỏ đi rồi sao?'], ...c.loi.slice(1)] as never }, ...r] }; }
 function banTho(ma: string, nguon = false): TBanTho {
   const ct = CONG_THUC[ma]; let n = 0;
-  return { ten: 'Phim thử ' + ma, themDV: [], canh: ct.nhip.flatMap(nh => Array.from({ length: nh.so[0] }, (_, j) => { const m = nh.mau[(j + n++) % nh.mau.length], soMuc = MAU_CANH[m].soMuc?.[1] ?? 0;
-    return { nhip: nh.ten, mau: m, ten: `${nh.ten} ${j + 1}`, loi: [['hung', 'điềm đạm', 'Câu lời ví dụ khá dài cho đúng một dòng phụ đề.'] as [string, string, string]], nv: ['hung', 'mai'], td: 'NHÃN NGẮN', muc: Array.from({ length: Math.min(soMuc, 4) }, (_, k) => ({ t: `Mục số ${k + 1}`, v: '2024' })), ...(nguon ? { nguon: [1] } : {}) }; })) };
+  return moDauMai({ ten: 'Phim thử ' + ma, themDV: [], canh: ct.nhip.flatMap(nh => Array.from({ length: nh.so[0] }, (_, j) => { const m = nh.mau[(j + n++) % nh.mau.length], soMuc = MAU_CANH[m].soMuc?.[1] ?? 0;
+    return { nhip: nh.ten, mau: m, ten: `${nh.ten} ${j + 1}`, loi: [['hung', 'điềm đạm', 'Câu lời ví dụ khá dài cho đúng một dòng phụ đề.'] as [string, string, string]], nv: ['hung', 'mai'], td: 'NHÃN NGẮN', muc: Array.from({ length: Math.min(soMuc, 4) }, (_, k) => ({ t: `Mục số ${k + 1}`, v: '2024' })), ...(nguon ? { nguon: [1] } : {}) }; })) });
 }
 const goi: string[] = [];
 let diemKB = 90, soatSai = false;

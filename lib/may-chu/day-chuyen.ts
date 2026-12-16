@@ -11,7 +11,7 @@ import { danChongLap, moTrung, tomLap, vanTay, type TomLap, type VanTay } from '
 import { apTuyen, danTuyen, nacKe } from '../tuyen';
 import { docTuyen, giuTuyen, kiemNhatQuan } from './tuyen';
 import { modelCua } from './cau-hinh';
-import { cauBatThuong, chuanHashtag, congSoat, DIEM_DUYET, LA_KIEN_THUC, locSuKien, NGUONG_GOI, NGUONG_KB, tongDiem, tramDo, trungVoi, tuCam, TRAM, TRAN_MAC_DINH, type CheDo, type Diem, type DongSoat, type KieuCau, type Nguon, type SuKien, type Viec } from '../day-chuyen';
+import { cauBatThuong, chuanHashtag, congSoat, DIEM_DUYET, LA_KIEN_THUC, locSuKien, NGUONG_GOI, NGUONG_KB, tongDiem, tramDo, trungVoi, tuCam, TRAM, TRAN_MAC_DINH, TRAN_TOI_DA, type CheDo, type Diem, type DongSoat, type KieuCau, type Nguon, type SuKien, type Viec } from '../day-chuyen';
 import { KHO } from '../kho';
 import { BanTho, CONG_THUC, dungPhim, nanBanTho, type TBanTho } from '../mau-canh';
 import { apLenh } from '../ops';
@@ -74,7 +74,7 @@ export async function themViec(y: YeuCau): Promise<Viec> {
   if (tu) { y = { ...y, phim: apTuyen(y.phim, tu), deTai: y.deTai?.trim() || (buoc >= 0 ? tu.buoc[buoc].ten : ''), goiY: y.goiY ?? (buoc >= 0 ? tu.buoc[buoc].muc : undefined) }; }
   if (!CONG_THUC[y.ma]) throw new Error('Không có công thức này');
   const deTai = (y.deTai ?? '').trim().slice(0, 300), id = new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8);
-  const v: Viec = { id, tao: Date.now(), deTai, tuSan: !deTai, goiY: y.goiY?.trim().slice(0, 200) || undefined, ma: y.ma, kenh: y.kenh, kho: y.kho ?? y.phim.kho, ...(tu ? { tuyen: tu.ma, ...(buoc >= 0 ? { buoc } : {}) } : {}), ...(y.uoc ? { uoc: y.uoc } : {}), cheDo: y.cheDo ?? 'b', tran: Math.max(6, Math.min(80, y.tran ?? TRAN_MAC_DINH)),
+  const v: Viec = { id, tao: Date.now(), deTai, tuSan: !deTai, goiY: y.goiY?.trim().slice(0, 200) || undefined, ma: y.ma, kenh: y.kenh, kho: y.kho ?? y.phim.kho, ...(tu ? { tuyen: tu.ma, ...(buoc >= 0 ? { buoc } : {}) } : {}), ...(y.uoc ? { uoc: y.uoc } : {}), cheDo: y.cheDo ?? 'b', tran: Math.max(6, Math.min(TRAN_TOI_DA, y.tran ?? TRAN_MAC_DINH)),
     soLanAI: 0, tt: 'cho', daDuyet: [], tram: TRAM.map(() => ({ tt: 'chua', soAI: 0 })), nhatKy: [{ luc: Date.now(), tram: -1, chu: deTai ? `Nhận đề tài: ${deTai}` : `Nhận việc tự săn đề tài${y.goiY ? ` theo hướng: ${y.goiY}` : ''}` }], kq: {} };
   // Phim gốc: lấy đoàn diễn viên, phong cách, giọng của phim đang mở; bỏ cảnh và tiếng.
   const goc = { ...y.phim, kho: v.kho, canh: [{ ...y.phim.canh[0], tieng: undefined }] };
@@ -85,15 +85,15 @@ export async function lenhViec(id: string, lenh: string, o: { tram?: number; tra
   const v = layViec(id); if (!v) throw new Error('Không thấy việc này');
   const ghi = (chu: string) => v.nhatKy.push({ luc: Date.now(), tram: tramDo(v), chu });
   if (lenh === 'duyet') { if (v.tt !== 'dung' || !v.choDuyet) throw new Error('Việc này không chờ duyệt'); const i = tramDo(v);
-    if (v.choDuyet === 'cong') { v.tram[i].tt = 'xong'; v.tram[i].kt = Date.now(); ghi(`Bạn cho qua cổng kiểm trạm ${i + 1} dù chưa đạt`); if (o.tran) v.tran = Math.max(v.soLanAI + 4, Math.min(80, o.tran)); }
-    else if (v.choDuyet === 'tran') { v.tran = Math.max(v.soLanAI + 4, Math.min(80, o.tran ?? v.tran + 8)); ghi(`Bạn nâng trần lên ${v.tran} lần gọi AI`); }
+    if (v.choDuyet === 'cong') { v.tram[i].tt = 'xong'; v.tram[i].kt = Date.now(); ghi(`Bạn cho qua cổng kiểm trạm ${i + 1} dù chưa đạt`); if (o.tran) v.tran = Math.max(v.soLanAI + 4, Math.min(TRAN_TOI_DA, o.tran)); }
+    else if (v.choDuyet === 'tran') { v.tran = Math.max(v.soLanAI + 4, Math.min(TRAN_TOI_DA, o.tran ?? v.tran + 8)); ghi(`Bạn nâng trần lên ${v.tran} lần gọi AI`); }
     else { v.daDuyet.push(v.choDuyet === 'buoc' ? `t${i}` : v.choDuyet); ghi(v.choDuyet === 'kb' ? 'Bạn duyệt kịch bản' : v.choDuyet === 'xuat' ? 'Bạn duyệt cho xuất' : `Bạn cho chạy trạm ${i + 1}`); }
     v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; }
   else if (lenh === 'huy') { if (v.tt === 'xong') throw new Error('Việc đã xong'); v.tt = 'huy'; sangLuot(id); ghi('Bạn hủy việc'); }
   else if (lenh === 'chayLai') { if (v.tt === 'chay') throw new Error('Việc đang chạy: chờ nó dừng ở điểm duyệt hoặc hủy trước'); const k = Math.max(0, Math.min(9, o.tram ?? tramDo(v))); for (let i = k; i < 10; i++) v.tram[i] = { tt: 'chua', soAI: 0 };
     v.daDuyet = v.daDuyet.filter(d => !(d === 'kb' && k <= 3) && !(d === 'xuat' && k <= 7) && !(d.startsWith('t') && Number(d.slice(1)) >= k)); v.tt = 'cho'; v.choDuyet = undefined; v.lyDo = undefined; if (k < 9) v.kq = { ...v.kq, mp4: undefined, diemPhim: undefined }; if (k <= 2) v.kq.diemKB = undefined; sangLuot(id); // điểm cũ không còn đúng với bản sẽ làm lại; tăng lượt để tiến trình cũ (nếu còn) tự dừng
     // Chạy lại vẫn tính vào trần của phim; còn ít hơn 12 lần gọi thì tự nới trần để trạm chạy lại có đủ lượt.
-    v.tran = Math.min(80, Math.max(o.tran ?? v.tran, v.soLanAI + 12)); ghi(`Bạn cho chạy lại từ trạm ${k + 1} (trần ${v.tran} lần gọi AI)`); }
+    v.tran = Math.min(TRAN_TOI_DA, Math.max(o.tran ?? v.tran, v.soLanAI + 12)); ghi(`Bạn cho chạy lại từ trạm ${k + 1} (trần ${v.tran} lần gọi AI)`); }
   else throw new Error('Không rõ lệnh');
   await luu(v); kichHang(); return v;
 }

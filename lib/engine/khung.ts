@@ -169,7 +169,11 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   ctx.clip();
   ctx.fillStyle = B(pc.mau.t1); ctx.fillRect(0, 0, LW, LH);
   // 2.5D: bối cảnh, đồ vật, nhân vật là ba lớp có độ sâu khác nhau; máy quay di chuyển thì lớp xa trôi chậm hơn lớp gần.
-  const may = dong ? tinhMay(c.cam, lt, c.dai, LW, LH) : null, sau = p.sau ?? 0, lop = (k: number) => { ctx.restore(); ctx.save(); if (may) apMay(ctx, may, 1 + (k - 1) * sau); };
+  // Cảnh tách 2 nhịp (cảnh mở đầu): nhịp A chỉ có hình thông tin gần kín khung, nhịp B cắt sang cận mặt nhân vật chính.
+  const coTach = dong && !!c.tach && !!c.hinh && c.hinh.k !== 'dong' && c.nv.length > 0, nhipA = coTach && lt < c.tach!, nhipB = coTach && lt >= c.tach!;
+  const chinh = c.nv.find(v => v.id === c.loi[0]?.[0]) ?? c.nv[0], dvChinh = chinh && (p.dienVien.find(v => v.id === chinh.id) ?? p.dienVien[0]);
+  const fx = chinh ? X(chinh.x) : LW / 2, fy = chinh ? day - ch * (dvChinh?.cao ?? 1) * 0.8 : LH / 2;
+  const may = !dong ? null : nhipB ? { s: 1.65 + 0.1 * Math.min(1, (lt - c.tach!) / 2), dx: LW / 2 - fx, dy: LH * 0.42 - fy, r: 0, ox: fx, oy: fy } : tinhMay(c.cam, lt, c.dai, LW, LH), sau = p.sau ?? 0, lop = (k: number) => { ctx.restore(); ctx.save(); if (may) apMay(ctx, may, 1 + (k - 1) * sau); };
   ctx.save(); if (may) apMay(ctx, may, 1 - 0.55 * sau);
   if (sau && may) { ctx.save(); ctx.translate(LW / 2, LH * 0.6); ctx.scale(1 + 0.04 * sau, 1 + 0.04 * sau); ctx.translate(-LW / 2, -LH * 0.6); }
   if (doc) { // khổ dọc: cắt kín chiều cao chỉ còn dải giữa nên biển hiệu, kệ phóng to thành khối trống. Thu nền thấy 62% bề ngang, sàn nền (y 135) khớp đường chân nhân vật, dưới tô màu đất.
@@ -179,7 +183,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   if (sau && may) ctx.restore();
   if (gio.dai) { const g = ctx.createLinearGradient(0, -LH * 0.1, 0, LH * 0.7); g.addColorStop(0, gio.dai[0]); g.addColorStop(1, gio.dai[0] + '00'); ctx.save(); ctx.globalAlpha *= gio.dai[1] * 2; ctx.fillStyle = g; ctx.fillRect(-LW * 0.1, -LH * 0.1, LW * 1.2, LH * 0.8); ctx.restore(); }
   if (sau) lop(0.85);
-  c.dv.forEach((d, i) => {
+  if (!nhipA) c.dv.forEach((d, i) => {
     const z = d.s * LH * (doc ? 0.14 : 0.22) * coVat(KHO.doVat[d.id]), x = X(d.x) - z / 2; let y = d.y * LH * (p.kho === '9:16' ? 0.86 : 1) - z / 2;
     if (dong) { const q = (lt - 0.15 - i * 0.18) / 0.28; if (q < 0) return; if (q < 1) y -= (1 - q) * (1 - q) * LH * 0.12; }
     veCoBong(ctx, pc, B(pc.net), s, k => veVat(k, KHO.doVat[d.id], kv, x, y, z, z)); hop.push({ k: 'dv' + i, x, y, w: z, h: z });
@@ -208,17 +212,21 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   if (sau) lop(1.2);
   const iC = p.canh.indexOf(c), moc = dong ? mocCau(c, lt, iC >= 0 && coTieng(p, iC)) : null, noi = !moc || moc.noi ? c.loi[cau]?.[0] : undefined, tiLeCau = moc ? moc.tiLe : 1, kvNV = netNhanVat(kv, kieuTheoMa(p.kieuNV));
   const loiNay = c.loi[Math.min(cau, c.loi.length - 1)], xNoi = c.nv.find(v => v.id === noi)?.x, tuDien = dong && p.dienTuDong !== false && !!loiNay;
-  c.nv.forEach((n0, i) => {
+  const ltNV = nhipB ? lt - c.tach! : lt; // nhân vật bắt đầu diễn (giật mình...) đúng lúc cắt sang cận mặt
+  if (!nhipA) c.nv.forEach((n0, i) => {
     // Diễn theo lời: người nói đổi tay, nét mặt, gật lắc theo câu; người nghe quay về phía người nói và phản ứng.
     const n = tuDien ? dienTheoCau(n0, { cau: loiNay[2], camXuc: loiNay[1], j: cau, tien: tiLeCau, laNguoiNoi: noi === n0.id, xNguoiNoi: noi && noi !== n0.id ? xNoi : undefined }) : n0;
     const d = p.dienVien.find(v => v.id === n.id) ?? p.dienVien[0], hh = ch * (d.cao ?? 1), w = hh * 0.625;
     const dangNoi = dong && noi === n.id ? { cau: c.loi[cau][2], tiLe: tiLeCau, mo: moc?.mo } : null;
-    const hinh = hinhVai(d, p.kieuNV, n, dong ? lt : null, { noi: dangNoi, hat: i }), nx = dong && (n.vao ?? 'san') !== 'san' && lt < 0.9 ? (n.vao === 'trai' ? -0.15 : 1.15) + (n.x - (n.vao === 'trai' ? -0.15 : 1.15)) * (lt / 0.9) : n.x;
+    const hinh = hinhVai(d, p.kieuNV, n, dong ? ltNV : null, { noi: dangNoi, hat: i }), nx = dong && (n.vao ?? 'san') !== 'san' && lt < 0.9 ? (n.vao === 'trai' ? -0.15 : 1.15) + (n.x - (n.vao === 'trai' ? -0.15 : 1.15)) * (lt / 0.9) : n.x;
     const x = X(nx) - w / 2, y = day - hh;
     veCoBong(ctx, pc, B(pc.net), s, k => veManh(k, hinh.ve, kvNV, x, y, w, hh, 100, 160)); hop.push({ k: 'nv' + i, x, y, w, h: hh });
   });
   ctx.restore();
-  if (c.hinh && c.hinh.k !== 'dong') veHinh(ctx, pc, B, kv, c.hinh, vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
+  // Nhịp A: khung tin nhắn cao vừa số tin (không để màn hình trống), con số giữ ô lớn.
+  const kA = c.hinh?.k === 'chat' ? Math.min(1, 0.4 + 0.15 * Math.min(4, c.hinh.muc.length)) : 1, hA = (doc ? 0.6 : 0.7) * kA;
+  const vungA = doc ? { x: LW * 0.06, y: LH * (0.4 - hA / 2), w: LW * 0.88, h: LH * hA } : { x: LW * 0.2, y: LH * (0.43 - hA / 2), w: LW * 0.6, h: LH * hA };
+  if (c.hinh && c.hinh.k !== 'dong' && !nhipB) veHinh(ctx, pc, B, kv, c.hinh, nhipA ? vungA : vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
   phuGiay(ctx, pc.giay, LW, LH);
   const opc = dong ? Math.min(1, lt / 0.35) : 1;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';

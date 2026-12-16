@@ -9,10 +9,12 @@ const k0 = kiemPhim(JSON.parse(readFileSync(new URL('../du-lieu/phim/phim-mau.js
 if (!k0.ok) throw new Error(k0.loi.join('; '));
 const mau = k0.phim, KHO3 = ['16:9', '9:16', '1:1'] as const;
 /** Bản thô giả lập agent: mỗi nhịp đủ số cảnh tối thiểu, mẫu đầu tiên của nhịp, mục ví dụ dài vừa phải. */
+/** Câu móc: câu đầu do nhân vật chính nói, ngắn (luật công thức kinh doanh). */
+function moDauMai(t: TBanTho): TBanTho { const [c, ...r] = t.canh; return { ...t, canh: [{ ...c, loi: [['mai', 'lo lắng', 'Khách quen bỏ đi rồi sao?'], ...c.loi.slice(1)] as never }, ...r] }; }
 function banTho(ma: string, them = 0): TBanTho {
   const ct = CONG_THUC[ma]; let n = 0;
-  return { ten: 'Phim thử ' + ma, themDV: [], canh: ct.nhip.flatMap(nh => Array.from({ length: nh.so[0] + (them && nh.so[1] > nh.so[0] ? 1 : 0) }, (_, j) => { const m = nh.mau[(j + n++) % nh.mau.length], soMuc = MAU_CANH[m].soMuc?.[1] ?? 0;
-    return { nhip: nh.ten, mau: m, ten: `${nh.ten} ${j + 1}`, loi: [['hung', 'điềm đạm', 'Câu lời ví dụ khá dài cho đúng một dòng phụ đề.'] as [string, string, string], ['mai', 'lo lắng', 'Câu thứ hai ngắn hơn một chút.'] as [string, string, string]], nv: ['hung', 'mai'], td: 'NHÃN NGẮN', muc: Array.from({ length: Math.min(soMuc, 5) }, (_, k) => ({ t: `Mục số ${k + 1} có chữ dài vừa phải để thử xuống dòng`, v: k % 2 ? '-120.000' : '2024' })) }; })) };
+  return moDauMai({ ten: 'Phim thử ' + ma, themDV: [], canh: ct.nhip.flatMap(nh => Array.from({ length: nh.so[0] + (them && nh.so[1] > nh.so[0] ? 1 : 0) }, (_, j) => { const m = nh.mau[(j + n++) % nh.mau.length], soMuc = MAU_CANH[m].soMuc?.[1] ?? 0;
+    return { nhip: nh.ten, mau: m, ten: `${nh.ten} ${j + 1}`, loi: [['hung', 'điềm đạm', 'Câu lời ví dụ khá dài cho đúng một dòng phụ đề.'] as [string, string, string], ['mai', 'lo lắng', 'Câu thứ hai ngắn hơn một chút.'] as [string, string, string]], nv: ['hung', 'mai'], td: 'NHÃN NGẮN', muc: Array.from({ length: Math.min(soMuc, 5) }, (_, k) => ({ t: `Mục số ${k + 1} có chữ dài vừa phải để thử xuống dòng`, v: k % 2 ? '-120.000' : '2024' })) }; })) });
 }
 
 describe('40 mẫu cảnh', () => {

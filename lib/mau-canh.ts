@@ -234,6 +234,13 @@ export function dungPhim(p: TPhim, ma: string, tho: TBanTho): { kq: KetQuaKiem; 
   for (const n of ct.nhip) { const so = tho.canh.filter(x => x.nhip === n.ten).length; if (so < n.so[0]) lech.push(`nhịp "${n.ten}" cần ít nhất ${n.so[0]} cảnh, mới có ${so}`); }
   tho.canh.forEach((x, i) => { const n = ct.nhip.find(y => y.ten === x.nhip); if (n && !n.mau.includes(x.mau)) lech.push(`cảnh ${i + 1} thuộc nhịp "${n.ten}" nhưng dùng mẫu "${x.mau}", nhịp này chỉ dùng: ${n.mau.join(', ')}`);
     const m = MAU_CANH[x.mau]; if (m.soMuc && (x.muc?.length ?? 0) < m.soMuc[0]) lech.push(`cảnh ${i + 1} (${x.mau}) cần ít nhất ${m.soMuc[0]} mục trong "muc"`); });
+  // Câu móc của công thức có nhân vật chính: câu đầu do nhân vật chính nói (không phải người dẫn) và ngắn để cảnh 2 tới trước giây thứ 3.
+  const c1 = tho.canh[0], l1 = c1?.loi[0];
+  if (l1 && ct.nhip[0]?.ten === 'Câu móc' && ct.nhip[0].viec.includes('không phải người dẫn')) {
+    const vai = [...p.dienVien, ...moi].find(d => d.id === l1[0])?.vai ?? '', tu = demTieng(l1[2]);
+    if (/dẫn chuyện/i.test(vai)) lech.push(`cảnh 1: câu đầu phải do nhân vật chính nói, không phải người dẫn chuyện (${l1[0]})`);
+    if (tu > 13) lech.push(`cảnh 1: câu đầu dài ${tu} tiếng, tối đa 13 tiếng để nói xong trong 3 giây`);
+  }
   return { kq: kiemPhim({ ...goc, ten: tho.ten, nhac: p.nhac ?? ct.nhac, nhacTheoDoan: p.nhacTheoDoan ?? true, nhanTuKhoa: p.nhanTuKhoa ?? true, ...(ct.goi && p.goi === 'vien' ? { goi: ct.goi } : {}), canh }), lech };
 }
 export const MO_HINH = Object.entries(TEN_HINH).map(([k, v]) => `${k}=${v}`).join(', ');
