@@ -29,6 +29,8 @@ import { napCongThucRieng } from './sao-chep';
 import { timChrome } from './chrome';
 import { veDoVat } from './ve-do-vat';
 import { veBoiCanh } from './ve-boi-canh';
+import { docSkill } from './skill';
+import { danSkill } from '../skill';
 import { vatMoi } from '../kho-ve';
 napCongThucRieng(); // công thức sao chép từ video mẫu nằm trên đĩa, nạp khi máy chủ mở
 
@@ -251,6 +253,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   // Mọi góp ý giám khảo đã đưa: đưa lại cho giám khảo để chấm nhất quán giữa các lần, và cho biên kịch để không mắc lại lỗi đã sửa.
   const gopYPhim = cu ? [] : ((await doc<string[]>(c.v.id, 'gop-y-phim.json')) ?? []).map(g => `Giám khảo cả phim: ${g}`);
   const daChi: string[] = [...gopYPhim, ...lan.flatMap(l => l.sua)].slice(-24);
+  const skBk = danSkill(await docSkill(), 'bienkich'); // tab Skill: luật bạn bật cho Biên kịch
   const lap = tomLap(cu ? [] : await phimGan(c)), danLap = danChongLap(lap); if (danLap) c.ghi(`Chống lặp: nhớ ${lap.cauMo.length} phim gần nhất của kênh`);
   if (gopYPhim.length) c.ghi(`Biên kịch nhận ${gopYPhim.length} góp ý từ lần chấm cả phim trước`);
   const cham = async (tho: TBanTho, lech: string[], gopYCu: string[]) => {
@@ -264,7 +267,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   if (!cu) {
     // Vòng đầu: viết song song 2 bản theo 2 góc kể, chấm cả hai, giữ bản cao hơn.
     c.tien(0.08, 'Agent Biên kịch viết 2 bản đầu theo 2 góc kể');
-    const ban = await Promise.all(GOC_VIET.map(g => vietMotBan(c, he, loiNhacCT(goc, c.v.deTai) + '\n\n' + g + (danLap ? `\n\n${danLap}` : '') + (gopYPhim.length ? `\n\nGÓP Ý TỪ LẦN CHẤM CẢ PHIM TRƯỚC (phải sửa được):\n${gopYPhim.map(x => `- ${x}`).join('\n')}` : ''), goc)));
+    const ban = await Promise.all(GOC_VIET.map(g => vietMotBan(c, he, loiNhacCT(goc, c.v.deTai) + skBk + '\n\n' + g + (danLap ? `\n\n${danLap}` : '') + (gopYPhim.length ? `\n\nGÓP Ý TỪ LẦN CHẤM CẢ PHIM TRƯỚC (phải sửa được):\n${gopYPhim.map(x => `- ${x}`).join('\n')}` : ''), goc)));
     c.tien(0.2, 'Giám khảo chấm 2 bản đầu');
     const ls = await Promise.all(ban.map(async b => { if (!b.tho) { const l: LanViet = { lan: lan.length + 1, tong: 0, sua: b.loi ?? [], lech: [] }; lan.push(l); return l; } return cham(b.tho, b.lech, []); }));
     ban.forEach((b, i) => nhan(b, ls[i])); daDat = ban.some((b, i) => !!b.kq?.ok && dat(ls[i]));
@@ -283,7 +286,7 @@ async function vietKichBan(c: Ctx, gopY?: string[]): Promise<KetTram> {
   for (let n = 0; n < SO_LAN_SUA && !daDat; n++) {
     truoc = (tot as KichBan | null)?.tho ?? truoc; // sửa tiếp trên bản điểm cao nhất, không trên bản vừa viết
     c.tien(0.3 + n * 0.16, `Agent Biên kịch sửa bản ${lan.length + 1}`);
-    const loiNhac = loiNhacCT(goc, c.v.deTai, loiTruoc) + (truoc ? `\n\nBẢN TRƯỚC CỦA BẠN (sửa trên bản này, giữ chỗ tốt, làm đúng từng góp ý):\n${kichBanChu(truoc)}` : '') + loiNhacSua(daChi.filter(g => !(loiTruoc ?? []).includes(g)));
+    const loiNhac = loiNhacCT(goc, c.v.deTai, loiTruoc) + skBk + (truoc ? `\n\nBẢN TRƯỚC CỦA BẠN (sửa trên bản này, giữ chỗ tốt, làm đúng từng góp ý):\n${kichBanChu(truoc)}` : '') + loiNhacSua(daChi.filter(g => !(loiTruoc ?? []).includes(g)));
     const b = await vietMotBan(c, he, loiNhac, goc);
     if (!b.tho) { loiTruoc = b.loi; lan.push({ lan: lan.length + 1, tong: 0, sua: b.loi ?? [], lech: [] }); continue; }
     c.tien(0.38 + n * 0.16, `Giám khảo chấm bản ${lan.length + 1}`);
@@ -515,7 +518,7 @@ async function tram10DongGoi(c: Ctx): Promise<KetTram> {
   let goi: { tieuDe: string; moTa: string; hashtag: string[]; chuAnhBia: string } | null = null, tong = 0, diem: Diem | undefined, sua: string[] = [];
   for (let n = 0; n < 2; n++) {
     c.tien(0.1 + n * 0.45, n ? 'Agent viết lại gói đăng bài' : 'Agent viết tiêu đề, mô tả, hashtag');
-    const r = json<{ tieuDe?: string; moTa?: string; hashtag?: unknown[]; chuAnhBia?: string }>(await c.ai(heThongGoi(c.v.ma) + danKenh(c.v.kenh), tom + (n ? `\n\nBẢN TRƯỚC BỊ CHẤM ${tong}/100, CẦN SỬA: ${sua.join('; ')}` : '')));
+    const r = json<{ tieuDe?: string; moTa?: string; hashtag?: unknown[]; chuAnhBia?: string }>(await c.ai(heThongGoi(c.v.ma) + danKenh(c.v.kenh) + danSkill(await docSkill(), 'dangbai'), tom + (n ? `\n\nBẢN TRƯỚC BỊ CHẤM ${tong}/100, CẦN SỬA: ${sua.join('; ')}` : '')));
     const g = { tieuDe: String(r.tieuDe ?? p.ten).slice(0, 100), moTa: String(r.moTa ?? '').slice(0, 1500), hashtag: chuanHashtag([...(c.v.kenh ? KENH[c.v.kenh]?.hashtag ?? [] : []), ...(Array.isArray(r.hashtag) ? r.hashtag : [])]), chuAnhBia: String(r.chuAnhBia ?? '').slice(0, 60) };
     c.tien(0.3 + n * 0.45, 'Giám khảo chấm gói đăng bài');
     const d = json<Partial<Diem> & { sua?: unknown[] }>(await c.ai(HE_THONG_CHAM_GOI, `${tom}\n\nGÓI ĐĂNG BÀI:\nTiêu đề: ${g.tieuDe}\nMô tả: ${g.moTa}\nHashtag: ${g.hashtag.join(' ')}`, [], moHinhCham()));

@@ -1,6 +1,6 @@
 'use client';
 // Thanh menu trái: mỗi mục là một phòng của xưởng. Số cam ở góc là việc đang chờ bạn.
-export type Man = 'motcham' | 'day' | 'kenh' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export type Man = 'motcham' | 'day' | 'kenh' | 'movie' | 'skill' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
 export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
   { k: 'motcham', ten: 'Phim 1 chạm', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm tới MP4', ve: 'M4 5h16v10H9l-5 4ZM9 9h6M9 12h4' },
   { k: 'day', ten: 'Điều phối AI', mo: 'Chạy cả dây chuyền 10 trạm, duyệt ở điểm dừng', ve: 'M4 12a2 2 0 104 0 2 2 0 10-4 0M16 6a2 2 0 104 0 2 2 0 10-4 0M16 18a2 2 0 104 0 2 2 0 10-4 0M8 11l8-4M8 13l8 4' },
@@ -13,6 +13,8 @@ export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
   { k: 'kho', ten: 'Kho hình', mo: 'Đồ vật AI vẽ, bối cảnh, ảnh thật có giấy phép', ve: 'M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z' },
   { k: 'mau', ten: 'Công thức', mo: 'Mẫu cảnh, công thức phim, sao chép từ video mẫu', ve: 'M12 3l9 5-9 5-9-5ZM3 13l9 5 9-5M3 17l9 5 9-5' },
   { k: 'at', ten: 'Phòng thu', mo: 'Phân vai giọng, lồng tiếng, nhạc, xuất MP4', ve: 'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3ZM5 11a7 7 0 0014 0M12 18v3' },
+  { k: 'movie', ten: 'Movie', mo: 'Ghép nhiều phim đã lưu thành một phim dài có chương', ve: 'M3 6h18v12H3ZM3 9h18M3 15h18M7 6v3M11 6v3M15 6v3M7 15v3M11 15v3M15 15v3' },
+  { k: 'skill', ten: 'Skill', mo: 'Luật nạp cho agent Biên kịch và agent viết gói đăng bài', ve: 'M13 3L4 14h7l-1 7 9-11h-7Z' },
   { k: 'nao', ten: 'Bộ não AI', mo: 'Model theo vai, nhật ký gọi AI, tay nghề', ve: 'M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
   { k: 'xuat', ten: 'Xuất, đăng', mo: 'Video đã xuất, bản Shorts, gói đăng bài, phim đa ngôn ngữ', ve: 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5' },
 ];

@@ -18,6 +18,8 @@ import ManXuat from './ManXuat';
 import ManKenh from './ManKenh';
 import ManTuyen from './ManTuyen';
 import ManMotCham from './ManMotCham';
+import ManMovie from './ManMovie';
+import ManSkill from './ManSkill';
 import { MUC, Ray, type Man } from './Ray';
 import { TimAnh } from './TimAnh';
 import { napKhoVeKhach } from './KhoDoVat';
@@ -196,6 +198,8 @@ export default function Studio() {
       : man === 'kb' ? <ManKichBan phim={phim} sua={l => sua(l)} moCanh={j => { datMan('dung'); moCanh(j); }} nhoAgent={g => gui(g)} />
       : man === 'kho' ? <ManKho phim={phim} canh={canh} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} />
       : man === 'nao' ? <ManNao baoLoi={loi} />
+      : man === 'movie' ? <ManMovie nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
+      : man === 'skill' ? <ManSkill noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'xuat' ? <ManXuat phim={phim} nhan={moMoi} moXuat={() => { datPhat(false); datMan('at'); datLenhXuat(n => n + 1); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'day' ? <ManDayChuyen phim={phim} layPhim={() => pr.current ?? phim} nhan={moMoi} baoLoi={loi} noi={m => datTin(x => [...x, m])} chonId={dcId} datChonId={datDcId} /> : man === 'mau' ? <ManMau phim={phim} layPhim={() => pr.current ?? phim} canh={canh} datCanh={i => { datCanh(i); datChon(null); }} sua={sua} nhan={p => { nhan(p); datCanh(0); datChon(null); datT(0.01); }} baoLoi={loi} noi={m => datTin(x => [...x, m])} font={font} moDung={j => { datMan('dung'); moCanh(j, pr.current ?? phim); }} /> : man === 'at' ? <ManAmThanh phim={phim} layPhim={() => pr.current ?? phim} canh={canh} moCanh={moCanh} t={t} phat={phat} bamPhat={() => { if (!phat && t >= tong - 0.1) datT(0); datPhat(!phat); }} tatTieng={tatTieng} datTatTieng={datTatTieng} sua={sua} baoLoi={loi} noi={m => datTin(x => [...x, m])} font={font} longTieng={longTieng} dangLong={dangLong} lufs={coAm ? tron!.lufs : null} lenhXuat={lenhXuat} /> : man === 'pc' ? <ManPhongCach phim={phim} layPhim={() => pr.current ?? phim} canh={canh} datCanh={i => { datCanh(i); datChon(null); }} sua={sua} baoLoi={loi} noi={m => datTin(x => [...x, m])} font={font} /> : man === 'dv' ? <ManDienVien phim={phim} layPhim={() => pr.current ?? phim} sua={sua} chon={dvChon} datChon={datDvChon} baoLoi={loi} noi={m => datTin(x => [...x, m])} moCanh={j => { datMan('dung'); moCanh(j); }} /> : <>
       <div className="than">
