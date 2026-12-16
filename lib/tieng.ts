@@ -208,7 +208,7 @@ export function doanNhac(p: TPhim): DoanNhac[] {
 }
 export function chuKyTron(p: TPhim): string {
   const tr = trangTieng(p); let a = 0; const m: string[] = [JSON.stringify(doanNhac(p)), String(p.amNhac ?? AM_NHAC_MAC_DINH), JSON.stringify(dsTiengDong(p)), JSON.stringify(doanAmNen(p))];
-  p.canh.forEach((c, i) => { if (tr[i] === 'du') c.tieng!.forEach(t => m.push(`${t.k}@${(a + t.bd).toFixed(2)}`)); a += c.dai; }); m.push(a.toFixed(2));
+  p.canh.forEach((c, i) => { if (tr[i] === 'du') c.tieng!.forEach(t => m.push(`${t.k}@${(a + t.bd).toFixed(2)}`)); if (c.clip?.tieng) m.push(`clip:${c.clip.ma}@${a.toFixed(2)}`); a += c.dai; }); m.push(a.toFixed(2));
   const s = m.join(','); return bam(s, 2166136261) + bam(s, 374761393);
 }
 /** Tự phân giọng: người có lời tả thì theo lời tả, hai người cùng một cảnh không được trùng giọng. Trả về mã diễn viên -> mã giọng cho những người cần đổi. */

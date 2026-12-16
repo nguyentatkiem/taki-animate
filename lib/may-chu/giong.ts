@@ -197,7 +197,10 @@ export function tronTieng(p: TPhim): Promise<BanTron> {
     await fs.mkdir(THU_MUC_TIENG, { recursive: true });
     const tong = tongGiay(p), tr = trangTieng(p), day = new Int16Array(Math.ceil(tong * TAN_SO)); let a = 0, coGiong = false;
     for (let i = 0; i < p.canh.length; i++) { const c = p.canh[i];
-      if (tr[i] === 'du') for (const t of c.tieng!) { const m = await docMau(path.join(THU_MUC_TIENG, t.k + '.wav')).catch(() => null); if (!m) continue; coGiong = true; const tu = Math.round((a + t.bd) * TAN_SO); for (let j = 0; j < m.length && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } }
+      // Cảnh có clip Flow có tiếng thì dùng tiếng của clip, bỏ giọng đọc máy.
+      if (tr[i] === 'du' && !c.clip?.tieng) for (const t of c.tieng!) { const m = await docMau(path.join(THU_MUC_TIENG, t.k + '.wav')).catch(() => null); if (!m) continue; coGiong = true; const tu = Math.round((a + t.bd) * TAN_SO); for (let j = 0; j < m.length && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } }
+      // Clip Flow có tiếng (giọng @Tôi): trộn như giọng, để nhạc nền tự lùi khi clip nói.
+      if (c.clip?.tieng) { const m = await docMau(path.join(process.cwd(), 'du-lieu', 'clip', c.clip.ma, 'tieng.wav')).catch(() => null); if (m) { coGiong = true; const tu = Math.round(a * TAN_SO), het = Math.min(m.length, Math.round(c.dai * TAN_SO)); for (let j = 0; j < het && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } } }
       a += c.dai; }
     const dn = doanNhac(p).filter(d => NHAC[d.k]), coNhac = dn.length > 0 && (p.amNhac ?? AM_NHAC_MAC_DINH) > 0;
     const rd = await ranhDong(p, day.length);

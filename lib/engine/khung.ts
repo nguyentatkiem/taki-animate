@@ -17,7 +17,9 @@ export interface Lop { x?: number; y?: number; alpha?: number; tron?: number; ch
 export interface TuyChon { chon?: string | null; phuDe?: boolean; luoi?: boolean; anToan?: boolean; dong?: boolean; lop?: Lop; khongMo?: boolean }
 import { coGoc, heSoNV, vungHinh } from './bocuc';
 import { veHinh } from './hinh';
-import { layAnh, veAnhPhu } from './anh';
+import { layAnh, layKhungClip, veAnhPhu } from './anh';
+import { soKhungClip } from '../flow';
+import { veThe3D } from './the-gioi-3d';
 export { coGoc };
 export const kieuVe = (pc: PhongCach, bien: (h: string) => string = taoBien(pc.loc)): KieuVe => ({ net: pc.net, day: pc.day, chiNet: pc.chiNet, mau: { ...pc.mau, net: pc.net }, bien, rung: pc.rung, to: pc.to, kn: pc.kieuNet });
 export const fontChu = (pc: PhongCach, dam: number, co: number) => `${dam} ${co}px ${HO_FONT[pc.chu.font] ?? 'Montserrat'}, Montserrat, "Helvetica Neue", Arial, sans-serif`;
@@ -176,7 +178,10 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   const may = !dong ? null : nhipB ? { s: 1.65 + 0.1 * Math.min(1, (lt - c.tach!) / 2), dx: LW / 2 - fx, dy: LH * 0.42 - fy, r: 0, ox: fx, oy: fy } : tinhMay(c.cam, lt, c.dai, LW, LH), sau = p.sau ?? 0, lop = (k: number) => { ctx.restore(); ctx.save(); if (may) apMay(ctx, may, 1 + (k - 1) * sau); };
   ctx.save(); if (may) apMay(ctx, may, 1 - 0.55 * sau);
   if (sau && may) { ctx.save(); ctx.translate(LW / 2, LH * 0.6); ctx.scale(1 + 0.04 * sau, 1 + 0.04 * sau); ctx.translate(-LW / 2, -LH * 0.6); }
-  if (doc) { // khổ dọc: cắt kín chiều cao chỉ còn dải giữa nên biển hiệu, kệ phóng to thành khối trống. Thu nền thấy 62% bề ngang, sàn nền (y 135) khớp đường chân nhân vật, dưới tô màu đất.
+  // Thế giới 3D: nền là khối 3D, máy quay bay quanh; không có WebGL (kiểm thử, máy chủ) thì vẽ nền 2D như cũ.
+  const m3 = { t1: B(pc.mau.t1), t2: B(pc.mau.t2), dat: B(pc.mau.dat), go: B(pc.mau.go), n1: B(pc.mau.n1), n2: B(pc.mau.n2), sang: B(pc.mau.sang) };
+  if (p.the3d && veThe3D(ctx, c.bc, m3, Math.max(0, p.canh.indexOf(c)), dong ? lt : 0, -LW * 0.1, -LH * 0.1, LW * 1.2, LH * 1.2)) { /* đã vẽ nền 3D */ }
+  else if (doc) { // khổ dọc: cắt kín chiều cao chỉ còn dải giữa nên biển hiệu, kệ phóng to thành khối trống. Thu nền thấy 62% bề ngang, sàn nền (y 135) khớp đường chân nhân vật, dưới tô màu đất.
     const k = LW / (320 * 0.62), y0 = LH * 0.75 - 135 * k; ctx.fillStyle = B(pc.mau.dat); ctx.fillRect(0, y0 + 178 * k, LW, LH);
     veManh(ctx, KHO.boiCanh[c.bc].ve, kv, (LW - 320 * k) / 2, y0, 320 * k, 180 * k, 320, 180);
   } else veManh(ctx, KHO.boiCanh[c.bc].ve, kv, 0, 0, LW, LH, 320, 180, true);
@@ -227,7 +232,9 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   const kA = c.hinh?.k === 'chat' ? Math.min(1, 0.4 + 0.15 * Math.min(4, c.hinh.muc.length)) : 1, hA = (doc ? 0.6 : 0.7) * kA;
   const vungA = doc ? { x: LW * 0.06, y: LH * (0.4 - hA / 2), w: LW * 0.88, h: LH * hA } : { x: LW * 0.2, y: LH * (0.43 - hA / 2), w: LW * 0.6, h: LH * hA };
   if (c.hinh && c.hinh.k !== 'dong' && !nhipB) veHinh(ctx, pc, B, kv, iC === 0 ? { ...c.hinh, dap: true } as typeof c.hinh : c.hinh, nhipA ? vungA : vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
-  phuGiay(ctx, pc.giay, LW, LH);
+  // Clip Flow phủ kín khung (người thật quay sẵn), chữ và phụ đề vẽ đè lên sau.
+  if (c.clip) { const kc = layKhungClip(c.clip.ma, soKhungClip(c.clip, dong ? lt : 0)); ctx.save(); if (kc) veAnhPhu(ctx, kc, 0, 0, LW, LH, null); else { ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, LW, LH); } ctx.restore(); }
+  else phuGiay(ctx, pc.giay, LW, LH);
   const opc = dong ? Math.min(1, lt / 0.35) : 1;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   c.chu.forEach(u => {

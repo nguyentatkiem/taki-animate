@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start -p 4200",
     "test": "vitest run",
-    "kho": "node scripts/xuat-kho.mjs"
+    "kho": "node scripts/xuat-kho.mjs",
+    "kiem-may": "node scripts/kiem-may.mjs",
+    "giay-phep": "node scripts/ke-giay-phep.mjs"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.346",
@@ -20,6 +22,7 @@
     "playwright-core": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "three": "^0.170.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
