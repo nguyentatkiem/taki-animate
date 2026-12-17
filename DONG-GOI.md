@@ -22,6 +22,20 @@ Tài liệu này tách hai loại việc: phần kỹ thuật đã có sẵn (kh
 6. **Hình thức giao.** Giao mã nguồn (repo riêng tư), giao bản cài đóng sẵn, hay cài hộ trên máy khách.
 7. **Hỗ trợ sau bán.** Ai trả lời khi khách cài lỗi, và kênh nào.
 
+## 2b. Phương án kỹ thuật đề xuất cho từng câu (chưa phải quyết định)
+
+Mỗi câu có một phương án mặc định, chọn theo tiêu chí ít rủi ro pháp lý và ít việc kỹ thuật nhất để bán được sớm. Chủ sản phẩm gạch hoặc sửa trực tiếp dòng nào không đồng ý. Không có giá hay con số kinh doanh nào ở đây.
+
+| Câu | Phương án đề xuất | Vì sao | Việc kỹ thuật kéo theo |
+|---|---|---|---|
+| 1. Tên | Giữ "TAKI Animate" khi bán thử nội bộ; đặt tên chính thức trước khi bán rộng | Đổi tên chỉ là sửa chữ ở giao diện và tài liệu, không chặn việc gì | Khoảng nửa ngày khi có tên |
+| 2. Thu phí | Đi kèm khóa học như một quyền lợi ở giai đoạn đầu | Không cần máy chủ kiểm mã, không xử lý thanh toán; người mua là học viên có người hướng dẫn cài | Gần như không có; sau này muốn thuê bao thì thêm mã kích hoạt |
+| 3. VieNeu | Bản bán ra chỉ dùng giọng Linh của macOS; VieNeu để người dùng tự cài và tự bật | Tránh rủi ro quyền giọng của 24 giọng mẫu cho tới khi tác giả trả lời | Tắt dò VieNeu mặc định, thêm công tắc ở Phòng thu |
+| 4. Agent SDK | Không đóng gói kèm thư viện; người dùng tự cài Claude Code bằng tài khoản của họ | Phần mềm chỉ gọi công cụ người dùng đã cài, không phân phối lại mã của bên thứ ba; vẫn phải đọc điều khoản trước khi bán | Viết trang hướng dẫn cài Claude Code; `npm run kiem-may` đã kiểm mục này |
+| 5. Nền tảng | Chỉ Mac ở bản đầu | Giọng Linh, mlx_whisper đều chỉ có trên Mac; làm Windows là thay cả giọng đọc lẫn nhận lời | Không có |
+| 6. Hình thức giao | Repo riêng tư mời theo tài khoản GitHub, kèm buổi cài hộ | Cập nhật bằng một lệnh, không phải làm bản cài đóng sẵn; buổi cài hộ chặn lỗi máy | Viết tệp CAI-DAT.md từng bước |
+| 7. Hỗ trợ | Một nhóm chat học viên, kèm `npm run kiem-may` dán kết quả vào khi báo lỗi | Kết quả kiểm máy cho biết ngay thiếu gì, giảm hỏi qua lại | Không có |
+
 ## 3. Việc kỹ thuật sẽ làm sau khi có quyết định
 
 - Thu phí thuê bao: thêm màn nhập mã kích hoạt, máy chủ kiểm mã, chế độ dùng thử.

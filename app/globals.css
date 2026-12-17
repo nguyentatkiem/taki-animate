@@ -564,3 +564,9 @@ html.toi .pilltt.xanh{color:#86EFAC}html.toi .pilltt.vang{color:#FACC15}html.toi
 @media (max-width:1499px){.mmau{grid-template-columns:236px minmax(0,1fr) 236px}.mkho{grid-template-columns:240px minmax(0,1fr) 260px}.mnao{grid-template-columns:260px minmax(0,1fr) 270px}.mdv{grid-template-columns:220px minmax(0,1fr) 262px}.mpc{grid-template-columns:230px minmax(0,1fr) 262px}.mat{grid-template-columns:250px minmax(0,1fr) 240px}.mkenh:not(.mtrang){grid-template-columns:260px minmax(0,1fr)}.mtuyen{grid-template-columns:260px minmax(0,1fr)}}
 .thexuat .vid{flex-wrap:wrap}.thexuat .noidung{min-width:0;overflow:hidden}
 html.toi .tdc .xanhc,html.toi .nkdc .cong,html.toi .sodomc tr.qua td{color:#86EFAC}
+/* Ô nhập Phim 1 chạm: chân gọn ở cột hẹp */
+.nhapmc2 .chanmc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:4px 6px 4px}
+.nhapmc2 .chanmc select{flex:1 1 150px;min-width:0;width:auto;font-size:12.5px;padding:5px 8px}
+.nhapmc2 .chanmc .congtac{flex:1 1 auto;min-width:0;font-size:12px;white-space:normal}
+.nhapmc2 .chanmc>.nut{flex:none;margin-left:auto}
+.nhapmc2:not(.to) .chanmc .congtac{flex-basis:100%}
