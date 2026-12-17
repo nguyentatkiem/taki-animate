@@ -2,6 +2,15 @@
 
 Phần mềm làm phim hoạt hình giải thích bằng code và AI agent. Mọi hình vẽ bằng canvas 2D từ mã, không dùng model tạo ảnh hay tạo video, nên phim chạy được trên máy, sửa được từng chi tiết và xuất MP4 đúng như khung xem trước.
 
+![Phim 1 chạm](docs/anh/00-phim-1-cham.jpg)
+
+| | |
+|---|---|
+| ![Điều phối AI](docs/anh/01-dieu-phoi-ai.jpg) | ![Phòng dựng](docs/anh/05-phong-dung.jpg) |
+| ![Diễn viên](docs/anh/07-dien-vien.jpg) | ![Phòng thu](docs/anh/10-phong-thu.jpg) |
+
+Hướng dẫn sử dụng từng màn kèm ảnh: [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
+
 ## Chạy trên máy
 
 Cần: Node 20 trở lên, ffmpeg, máy Mac, trình duyệt không giao diện của Playwright cho trạm dựng tự động.
