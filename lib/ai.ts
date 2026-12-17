@@ -3,14 +3,15 @@ import { AM_NEN, AM_NHAC_MAC_DINH, giongCua, TIENG_DONG, TIENG_DONG_MAC_DINH, TE
 // Nối AI thật. Không có ANTHROPIC_API_KEY: gọi qua gói Claude đã đăng nhập trên máy (Claude Code).
 // Có key trong .env: bộ SDK tự chuyển sang API. Luôn tắt nạp cấu hình cá nhân và tắt mọi công cụ.
 import { query } from '@anthropic-ai/claude-agent-sdk';
+import { coChatGPT, goiChatGPT, modelChatGPT } from './chatgpt';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
 import type { TPhim } from './schema';
 import { docNoLuc, ghiLanGoi, modelCua } from './may-chu/cau-hinh';
 import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO } from './phongcach';
 
-export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy') + (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG ? ', có khóa API dự phòng' : '');
+export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy') + (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG ? ', có khóa API dự phòng' : '') + (coChatGPT() ? `, dự phòng ChatGPT (${modelChatGPT()})` : '');
 /** Lỗi do đăng nhập gói hết hạn hoặc hết hạn mức: đáng thử lại bằng khóa dự phòng. */
-export const loiDangNhap = (e: unknown) => /authenticat|oauth|log ?in|expired|usage limit|rate limit|quota|401|403|429/i.test(String((e as Error)?.message ?? e));
+export const loiDangNhap = (e: unknown) => /authenticat|oauth|log ?in|expired|hit your (weekly |session |usage |5-hour )?limit|usage limit|rate.?limit|quota|401|403|429/i.test(String((e as Error)?.message ?? e));
 export interface AnhGui { loai: string; duLieu: string }
 /** Tách ảnh dạng data URL thành loại và dữ liệu base64. Chỉ nhận PNG, JPEG, WEBP dưới khoảng 3 MB. */
 export function tachAnh(u: unknown): AnhGui | null {
@@ -29,14 +30,18 @@ export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = []
     }
     if (loiKq) throw new Error(loiKq); if (!ra) throw new Error('AI trả về rỗng'); return ra;
   };
-  let kq = '', duPhong = false;
+  let kq = '', duPhong = false, nguon: 'chatgpt' | undefined;
+  const ghiLoi = (e: unknown) => ghiLanGoi({ luc: bd, model: nguon ? modelChatGPT() : mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length, noLuc: nl, ...(duPhong ? { duPhong } : {}), ...(nguon ? { nguon } : {}), loi: String((e as Error).message).slice(0, 160) });
   try { kq = await mot(false); }
   catch (e) {
-    // Gói trên máy hết đăng nhập hoặc hết hạn mức: có khóa dự phòng thì thử lại một lần bằng khóa đó.
-    if (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG && loiDangNhap(e)) { duPhong = true; try { kq = await mot(true); } catch (e2) { ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length, noLuc: nl, duPhong, loi: String((e2 as Error).message).slice(0, 160) }); throw e2; } }
-    else { ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: false, kyTu: 0, anh: anh.length, noLuc: nl, loi: String((e as Error).message).slice(0, 160) }); throw e; }
+    if (!loiDangNhap(e) || process.env.ANTHROPIC_API_KEY) { ghiLoi(e); throw e; }
+    // Gói trên máy hết đăng nhập hoặc hết hạn mức: thử khóa Anthropic dự phòng trước, rồi tới ChatGPT nếu có khóa.
+    let loi: unknown = e;
+    if (process.env.TAKI_KHOA_DU_PHONG) { duPhong = true; try { kq = await mot(true); loi = null; } catch (e2) { loi = e2; } }
+    if (loi && coChatGPT()) { duPhong = true; nguon = 'chatgpt'; try { kq = await goiChatGPT(heThong, loiNhac, anh); loi = null; } catch (e3) { loi = e3; } }
+    if (loi) { ghiLoi(loi); throw loi; }
   }
-  ghiLanGoi({ luc: bd, model: mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length, noLuc: nl, ...(duPhong ? { duPhong } : {}) });
+  ghiLanGoi({ luc: bd, model: nguon ? modelChatGPT() : mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length, noLuc: nl, ...(duPhong ? { duPhong } : {}), ...(nguon ? { nguon } : {}) });
   return kq;
 }
 /** Lấy đối tượng JSON đầu tiên trong câu trả lời, kể cả khi AI viết thêm chữ hay một đối tượng nữa ở phía sau. */
