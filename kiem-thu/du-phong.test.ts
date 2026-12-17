@@ -5,7 +5,7 @@ vi.mock('@anthropic-ai/claude-agent-sdk', () => ({
   query: ({ options }: { options: { env?: Record<string, string>; effort?: string } }) => {
     goi.push({ env: options.env, effort: options.effort });
     return (async function* () {
-      if (!options.env) throw new Error('Claude Code returned an error result: OAuth session expired, please run /login');
+      if (!options.env?.ANTHROPIC_API_KEY) throw new Error('Claude Code returned an error result: OAuth session expired, please run /login');
       yield { type: 'result', subtype: 'success', result: 'xong bằng khóa dự phòng', is_error: false };
     })();
   },
@@ -14,6 +14,7 @@ vi.mock('../lib/may-chu/cau-hinh', () => ({ ghiLanGoi: () => {}, modelCua: () =>
 
 describe('khóa dự phòng và mức nỗ lực', () => {
   afterEach(() => { goi.length = 0; delete process.env.TAKI_KHOA_DU_PHONG; });
+  delete process.env.ANTHROPIC_API_KEY; delete process.env.OPENAI_API_KEY;
   it('đăng nhập hết hạn thì thử lại bằng khóa dự phòng, giữ mức nỗ lực', async () => {
     process.env.TAKI_KHOA_DU_PHONG = 'khoa-thu';
     const { goiAI } = await import('../lib/ai');

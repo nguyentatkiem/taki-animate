@@ -31,3 +31,12 @@ describe('Dự phòng ChatGPT', () => {
     await expect(goiChatGPT('h', 'l', [], traVe({ choices: [{ message: { content: '' }, finish_reason: 'length' }] }))).rejects.toThrow('length');
   });
 });
+
+describe('Môi trường gọi gói Claude', () => {
+  it('bỏ biến phiên Claude cũ, giữ PATH, HOME và khóa', async () => {
+    const { moiTruongSach } = await import('../lib/ai');
+    const r = moiTruongSach({ PATH: '/bin', HOME: '/h', CLAUDECODE: '1', CLAUDE_CODE_OAUTH_TOKEN: 'cu', CLAUDE_CODE_ACCOUNT_UUID: 'x', CLAUDE_AGENT_SDK_VERSION: '1', ANTHROPIC_BASE_URL: 'u', ANTHROPIC_API_KEY: 'k' });
+    expect(r).toEqual({ PATH: '/bin', HOME: '/h', ANTHROPIC_API_KEY: 'k' });
+    expect(moiTruongSach({ PATH: '/bin' }, 'du-phong').ANTHROPIC_API_KEY).toBe('du-phong');
+  });
+});

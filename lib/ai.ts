@@ -12,6 +12,14 @@ import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, T
 export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy') + (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG ? ', có khóa API dự phòng' : '') + (coChatGPT() ? `, dự phòng ChatGPT (${modelChatGPT()})` : '');
 /** Lỗi do đăng nhập gói hết hạn hoặc hết hạn mức: đáng thử lại bằng khóa dự phòng. */
 export const loiDangNhap = (e: unknown) => /authenticat|oauth|log ?in|expired|hit your (weekly |session |usage |5-hour )?limit|usage limit|rate.?limit|quota|401|403|429/i.test(String((e as Error)?.message ?? e));
+/** Môi trường cho Claude Code: bỏ biến của phiên Claude đã khởi động xưởng (tài khoản, token, socket của phiên đó),
+ *  để lần gọi luôn dùng gói Claude đang đăng nhập trên máy, như khi chạy lệnh claude ở Terminal. */
+export function moiTruongSach(goc: Record<string, string | undefined> = process.env, khoa?: string): Record<string, string> {
+  const ra: Record<string, string> = {};
+  for (const [k, v] of Object.entries(goc)) { if (v == null || /^(CLAUDECODE$|CLAUDE_CODE_|CLAUDE_AGENT_SDK_|CLAUDE_PID$|CLAUDE_EFFORT$|ANTHROPIC_BASE_URL$)/.test(k)) continue; ra[k] = v; }
+  if (khoa) ra.ANTHROPIC_API_KEY = khoa;
+  return ra;
+}
 export interface AnhGui { loai: string; duLieu: string }
 /** Tách ảnh dạng data URL thành loại và dữ liệu base64. Chỉ nhận PNG, JPEG, WEBP dưới khoảng 3 MB. */
 export function tachAnh(u: unknown): AnhGui | null {
@@ -24,7 +32,7 @@ export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = []
   const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), nl = docNoLuc()[mo] ?? 'tudong';
   const mot = async (duPhong: boolean) => {
     let ra = '', loiKq = '';
-    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), ...(duPhong ? { env: { ...process.env, ANTHROPIC_API_KEY: process.env.TAKI_KHOA_DU_PHONG! } as Record<string, string> } : {}) } });
+    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), env: moiTruongSach(process.env, duPhong ? process.env.TAKI_KHOA_DU_PHONG : undefined) } });
     for await (const m of q) {
       if (m.type === 'result') { if (m.subtype !== 'success') loiKq = 'AI không trả kết quả: ' + m.subtype; else { ra = m.result; if (m.is_error) loiKq = m.result; } }
     }
