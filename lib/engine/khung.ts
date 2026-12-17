@@ -141,18 +141,38 @@ function veChuThich(ctx: Ctx, pc: PhongCach, B: (h: string) => string, u: { t: s
   ctx.restore();
 }
 /** Phụ đề 4 kiểu: nhấn từ khóa, cả câu một màu, chạy theo lời, hộp nền tối. tiLe = đã đọc được bao nhiêu phần của câu. */
+/** Chia các từ của câu phụ đề thành dòng: không dòng nào rộng quá `rong`, các dòng dài gần bằng nhau, dòng cuối không trơ một chữ ngắn hay một dấu câu ("à?", "ạ."). */
+export function chiaDongPhuDe(tu: string[], rongCua: (s: string) => number, rong: number): number[][] {
+  const n = tu.length; if (!n) return [];
+  const doDong = (a: number, b: number) => rongCua(tu.slice(a, b).join(' '));
+  // Ít dòng nhất có thể, rồi tìm cách chia sao cho dòng dài nhất ngắn nhất (quy hoạch động trên n từ, n nhỏ).
+  for (let soDong = 1; soDong <= n; soDong++) {
+    const tot: number[][] = Array.from({ length: soDong + 1 }, () => Array(n + 1).fill(Infinity)), tu0: number[][] = Array.from({ length: soDong + 1 }, () => Array(n + 1).fill(-1));
+    tot[0][0] = 0;
+    for (let k = 1; k <= soDong; k++) for (let j = 1; j <= n; j++) for (let i = k - 1; i < j; i++) {
+      if (tot[k - 1][i] === Infinity) continue; const w = doDong(i, j); if (w > rong && j - i > 1) continue;
+      const tran = k === soDong && j === n && soDong > 1 && j - i === 1 && tu[i].replace(/[^\p{L}\p{N}]/gu, '').length <= 3 ? rong : 0; // phạt dòng cuối trơ chữ ngắn
+      const v = Math.max(tot[k - 1][i], w + tran); if (v < tot[k][j]) { tot[k][j] = v; tu0[k][j] = i; }
+    }
+    if (tot[soDong][n] < Infinity && tot[soDong][n] <= rong * 1.0001) { const ra: number[][] = []; let j = n; for (let k = soDong; k > 0; k--) { const i = tu0[k][j]; ra.unshift(Array.from({ length: j - i }, (_, q) => i + q)); j = i; } return ra; }
+  }
+  return tu.map((_, i) => [i]);
+}
 function vePhuDe(ctx: Ctx, pc: PhongCach, p: TPhim, cauChu: string, tiLe: number, LW: number, LH: number, doc: boolean, tuNay?: number) {
   const tu: [string, boolean][] = []; cauChu.split('*').forEach((doan, i) => doan.split(' ').filter(Boolean).forEach(w => tu.push([w, i % 2 === 1])));
-  const toiDa = p.kho === '9:16' ? 20 : p.kho === '1:1' ? 26 : 50, dongChu: [string, boolean, number][][] = [[]]; let n = 0;
-  tu.forEach((w, i) => { if (n + w[0].length > toiDa && dongChu[dongChu.length - 1].length) { dongChu.push([]); n = 0; } dongChu[dongChu.length - 1].push([w[0], w[1], i]); n += w[0].length + 1; });
-  const fs = doc ? LW * 0.058 : LH * 0.058, kieu = pc.chu.phuDe, dangDoc = kieu === 'chay' ? Math.min(tu.length - 1, tuNay ?? Math.floor(tiLe * 1.12 * tu.length)) : tu.length;
-  ctx.font = fontChu(pc, 700, fs); ctx.textAlign = 'left'; const cach = ctx.measureText(' ').width;
-  dongChu.forEach((dg, i) => {
-    const rong = dg.reduce((a, w) => a + ctx.measureText(w[0]).width, 0) + cach * (dg.length - 1), y = LH * (p.kho === '9:16' ? 0.9 : 0.955) - (dongChu.length - 1 - i) * fs * 1.25; let x = LW / 2 - rong / 2;
-    if (kieu === 'hop') { ctx.fillStyle = 'rgba(8,12,24,.72)'; ctx.beginPath(); ctx.roundRect(x - fs * 0.4, y - fs * 0.92, rong + fs * 0.8, fs * 1.25, fs * 0.16); ctx.fill(); }
-    dg.forEach(w => {
-      const nhan = kieu === 'cau' ? false : kieu === 'chay' ? w[2] === dangDoc : w[1];
-      if (kieu !== 'chay' || w[2] <= dangDoc) { if (kieu === 'hop') { ctx.fillStyle = nhan ? pc.chu.nhan : '#fff'; ctx.fillText(w[0], x, y); } else chuVien(ctx, w[0], x, y, nhan ? pc.chu.nhan : '#fff', '#000', fs * 0.2); }
+  const kieu = pc.chu.phuDe, dangDoc = kieu === 'chay' ? Math.min(tu.length - 1, tuNay ?? Math.floor(tiLe * 1.12 * tu.length)) : tu.length;
+  const k916 = p.kho === '9:16', rong = LW * (k916 ? 0.86 : p.kho === '1:1' ? 0.82 : 0.72), toiDaDong = k916 ? 3 : 2;
+  // Thu chữ tới 80% để không quá số dòng tối đa; khổ dọc giữ phụ đề trong dải dưới chân nhân vật để không đè lên người.
+  let fs = doc ? LW * 0.058 : LH * 0.058, dongs: number[][] = [];
+  for (let k = 1; k >= 0.8; k -= 0.05) { fs = (doc ? LW : LH) * 0.058 * k; ctx.font = fontChu(pc, 700, fs); dongs = chiaDongPhuDe(tu.map(w => w[0]), t => ctx.measureText(t).width, rong); if (dongs.length <= toiDaDong) break; }
+  ctx.textAlign = 'left'; const cach = ctx.measureText(' ').width, cao = fs * 1.25;
+  const yDau = k916 ? Math.min(LH * 0.855 + fs * 0.92, LH * 0.975 - (dongs.length - 1) * cao) : LH * 0.955 - (dongs.length - 1) * cao;
+  dongs.forEach((dg, i) => {
+    const rongDong = dg.reduce((a, j) => a + ctx.measureText(tu[j][0]).width, 0) + cach * (dg.length - 1), y = yDau + i * cao; let x = LW / 2 - rongDong / 2;
+    if (kieu === 'hop') { ctx.fillStyle = 'rgba(8,12,24,.72)'; ctx.beginPath(); ctx.roundRect(x - fs * 0.4, y - fs * 0.92, rongDong + fs * 0.8, fs * 1.25, fs * 0.16); ctx.fill(); }
+    dg.forEach(j => {
+      const w = tu[j], nhan = kieu === 'cau' ? false : kieu === 'chay' ? j === dangDoc : w[1];
+      if (kieu !== 'chay' || j <= dangDoc) { if (kieu === 'hop') { ctx.fillStyle = nhan ? pc.chu.nhan : '#fff'; ctx.fillText(w[0], x, y); } else chuVien(ctx, w[0], x, y, nhan ? pc.chu.nhan : '#fff', '#000', fs * 0.2); }
       x += ctx.measureText(w[0]).width + cach;
     });
   });

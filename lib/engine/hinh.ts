@@ -35,9 +35,9 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
   const hien = (k: number) => (lt === null ? 1 : Math.max(0, Math.min(1, (lt - 0.35 - k * 0.32) / 0.25)));
   const ngat = (t: string, rong: number, toiDa = 3): string[] => { const d = ngatDong(ctx, t, rong); if (d.length > toiDa) { d.length = toiDa; d[toiDa - 1] += '…'; } return d; };
   /** Viết chữ gọn trong bề ngang cho phép: xuống dòng trước, vẫn tràn thì bóp ngang. Trả về chiều cao đã dùng. */
-  // Chữ dài hơn số dòng cho phép: thu nhỏ dần tới 70 phần trăm trước, vẫn không vừa mới cắt và ghi lại để Đạo diễn rút gọn.
+  // Chữ dài hơn số dòng cho phép: thu nhỏ dần tới 70 phần trăm (tiêu đề đậm tới 50%, giám khảo trừ điểm tiêu đề cụt) trước, vẫn không vừa mới cắt và ghi lại để Đạo diễn rút gọn.
   const viet = (t: string, x: number, y: number, rong: number, co0: number, o: { dam?: number; mau?: string; can?: CanvasTextAlign; dong?: number } = {}) => { let co = co0; font(o.dam ?? 600, co);
-    for (let k = 0.94; k >= 0.7 && ngatDong(ctx, t, rong).length > (o.dong ?? 2); k -= 0.06) { co = co0 * k; font(o.dam ?? 600, co); }
+    for (let k = 0.94, kMin = (o.dam ?? 600) >= 800 ? 0.5 : 0.7; k >= kMin && ngatDong(ctx, t, rong).length > (o.dong ?? 2); k -= 0.04) { co = co0 * k; font(o.dam ?? 600, co); }
     if (ngatDong(ctx, t, rong).length > (o.dong ?? 2)) chuBiCat().add(t); ctx.fillStyle = o.mau ?? MUC; ctx.textAlign = o.can ?? 'left'; const d = ngat(t, rong, o.dong ?? 2); d.forEach((s, i) => ctx.fillText(s, x, y + i * co * 1.18, rong)); return d.length * co * 1.18; };
   const the = (x: number, y: number, w: number, hh: number, to = GIAY, vien = net, bo = 4) => { ctx.fillStyle = to; ctx.strokeStyle = vien; ctx.lineWidth = Math.max(0.8, pc.day * 0.5); ctx.beginPath(); ctx.roundRect(x, y, w, hh, bo); ctx.fill(); ctx.stroke(); };
   const vat = (id: string | undefined, x: number, y: number, z: number) => { const d = KHO.doVat[id ?? ''] ?? KHO.doVat.hop; veVat(ctx, d, kv, x, y, z, z); };
@@ -51,7 +51,9 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
   if (h.td && h.k !== 'the' && h.k !== 'chat') { const c = viet(h.td.toUpperCase(), x, y + u * 1.15, w, u * 1.15, { dam: 800, mau: nhan, dong: 1 }); y += c + u * 0.35; cao -= c + u * 0.35; }
 
   if (h.k === 'the') { // thẻ tiêu đề phim, thẻ chương: chữ lớn giữa ô, gạch nhấn bên dưới
-    const t = (m[0]?.t ?? h.td ?? '').toUpperCase(), co = Math.min(u * 3, w / Math.max(6, Math.min(t.length, 16)) * 1.75); font(800, co); const d = ngat(t, w * 0.94, 3), tong = d.length * co * 1.15, y0 = y + cao / 2 - tong / 2 + co * 0.8, op = hien(0);
+    const t = (m[0]?.t ?? h.td ?? '').toUpperCase(); let co = Math.min(u * 3, w / Math.max(6, Math.min(t.length, 16)) * 1.75); font(800, co);
+    for (let k = 0.92; k >= 0.5 && ngatDong(ctx, t, w * 0.94).length > 4; k -= 0.06) { co *= k / (k + 0.06); font(800, co); } // thu chữ cho đủ câu, không cắt cụt tiêu đề kết
+    const d = ngat(t, w * 0.94, 4), tong = d.length * co * 1.15, y0 = y + cao / 2 - tong / 2 + co * 0.8, op = hien(0);
     ctx.globalAlpha *= op; ctx.textAlign = 'center'; d.forEach((s, i) => { ctx.lineWidth = co * 0.14; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(s, x + w / 2, y0 + i * co * 1.15, w); ctx.fillStyle = pc.chu.c1; ctx.fillText(s, x + w / 2, y0 + i * co * 1.15, w); });
     ctx.fillStyle = B(pc.mau.n1); ctx.fillRect(x + w / 2 - w * 0.16 * op, y0 + (d.length - 1) * co * 1.15 + co * 0.35, w * 0.32 * op, co * 0.12);
     if (m[0]?.v) { font(700, u * 1.2); const rw = Math.min(w, ctx.measureText(m[0].v).width + u * 1.6); the(x + w / 2 - rw / 2, y0 + (d.length - 1) * co * 1.15 + co * 0.7, rw, u * 2, GIAY, net, 3); viet(m[0].v, x + w / 2, y0 + (d.length - 1) * co * 1.15 + co * 0.7 + u * 1.42, rw - u, u * 1.2, { dam: 700, can: 'center', dong: 1 }); }
@@ -69,8 +71,10 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
     const sx = x + vien, sy = y + vien, sw = w - vien * 2, sh = cao - vien * 2; ctx.fillStyle = '#F1F5F9'; ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, u * 0.9); ctx.fill();
     const dau = u * 2.6; ctx.fillStyle = GIAY; ctx.fillRect(sx, sy + u * 0.3, sw, dau); ctx.fillStyle = B(pc.mau.n1); ctx.beginPath(); ctx.arc(sx + u * 1.6, sy + u * 0.3 + dau / 2, u * 0.8, 0, Math.PI * 2); ctx.fill();
     viet(h.td || 'Tin nhắn', sx + u * 2.8, sy + u * 0.3 + dau / 2 + u * 0.42, sw - u * 3.4, u * 1.15, { dam: 700, dong: 1 });
-    const co = u * 1.15, rongTin = sw * 0.84, tren = sy + u * 0.3 + dau + u * 0.7, day = sy + sh - u * 0.5; font(600, co);
-    const ds = m.slice(0, 4).map((e, i) => { const d = ngat(e.t, rongTin - u * 1.6, 3), bw = Math.min(rongTin, Math.max(...d.map(t => ctx.measureText(t).width)) + u * 1.6), bh = d.length * co * 1.22 + u * 0.9; return { e, i, d, bw, bh, cach: bh + (e.v === 'xem' ? u * 1.7 : u * 0.7) }; });
+    const rongTin = sw * 0.84, tren = sy + u * 0.3 + dau + u * 0.7, day = sy + sh - u * 0.5;
+    // Thu cỡ chữ tin (tới 70%) cho vừa mọi tin trước khi phải bỏ tin cũ: giám khảo trừ điểm khi lời nhắc tới tin mà khung chỉ còn tin cuối.
+    const doTin = (co: number) => { font(600, co); return m.slice(0, 4).map((e, i) => { const d = ngat(e.t, rongTin - u * 1.6, 3), bw = Math.min(rongTin, Math.max(...d.map(t => ctx.measureText(t).width)) + u * 1.6), bh = d.length * co * 1.22 + u * 0.9, nhan = e.v === 'xem' || (!!e.v && !['toi'].includes(e.v)); return { e, i, d, bw, bh, cach: bh + (nhan ? u * 1.7 : u * 0.7) }; }); };
+    let co = u * 1.15, ds = doTin(co); for (let k = 0.92; k >= 0.7 && ds.reduce((a, b) => a + b.cach, 0) > day - tren; k -= 0.06) { co = u * 1.15 * k; ds = doTin(co); }
     let bd = 0; while (bd < ds.length - 1 && ds.slice(bd).reduce((a, b) => a + b.cach, 0) > day - tren) bd++;
     let yy = tren;
     ds.slice(bd).forEach(({ e, i, d, bw, bh, cach }) => { const op = hien(i - bd), toi = e.v === 'toi' || e.v === 'xem'; if (op <= 0) return; const bx = toi ? sx + sw - u * 0.6 - bw : sx + u * 0.6;
@@ -78,6 +82,7 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
       ctx.fillStyle = toi ? B(pc.mau.n1) : GIAY; ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(bx, yy, bw, bh, u * 0.9); ctx.fill(); if (!toi) ctx.stroke();
       font(600, co); ctx.fillStyle = toi ? GIAY : MUC; ctx.textAlign = 'left'; d.forEach((t, j) => ctx.fillText(t, bx + u * 0.8, yy + u * 0.45 + co * 0.95 + j * co * 1.22, bw - u * 1.6));
       if (e.v === 'xem') { font(600, u * 0.9); ctx.fillStyle = MO; ctx.textAlign = 'right'; ctx.fillText('Đã xem', bx + bw, yy + bh + u * 1.1); }
+      else if (e.v && e.v !== 'toi') { font(700, u * 0.9); ctx.fillStyle = '#DC2626'; ctx.textAlign = toi ? 'right' : 'left'; ctx.fillText(e.v, toi ? bx + bw : bx + u * 0.3, yy + bh + u * 1.1); } // nhãn như "chưa đọc", giờ gửi
       ctx.restore(); yy += cach; });
   } else if (h.k === 'trich') { // trích dẫn lời nói
     const op = hien(0); ctx.globalAlpha *= op; the(x, y, w, cao, GIAY, net, 6); font(800, u * 5); ctx.fillStyle = nhan; ctx.fillText('“', x + u * 0.6, y + u * 4.3);
