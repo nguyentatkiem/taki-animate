@@ -1,0 +1,335 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Motion polish — PR reel",
+ "mo": "A review reel for the motion-polish work: every fx primitive and the strokes, one beat each, on stand-in footage and theme cards, between numbered chapter cards. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 4.2,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.2,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 2",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.2,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 2",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 2",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 2",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.2,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.2,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.8,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 3.4,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "agentic-pr-video/motion-polish-reel.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/agentic-pr-video/motion-polish-reel.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/agentic-pr-video/motion-polish-reel.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727572937
+ }
+}

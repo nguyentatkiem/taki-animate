@@ -1,0 +1,95 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Footage cleanup",
+ "mo": "The same soft, noisy low-light clip four times: as shot, with grade.denoise, with grade.sharpen, and with both. Runs on a generated clip, so it needs no footage of your own. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 2.5,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.5,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.5,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 2.5,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/footage-cleanup.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/footage-cleanup.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/footage-cleanup.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727575154
+ }
+}

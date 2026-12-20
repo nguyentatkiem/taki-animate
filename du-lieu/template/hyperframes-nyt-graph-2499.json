@@ -1,0 +1,91 @@
+{
+ "phienBan": 1,
+ "ten": "HyperFrames: NYT Graph",
+ "mo": "Animated data chart in print editorial style (4 cảnh, 15 giây) · Nguồn: heygen-com/hyperframes (Apache-2.0)",
+ "the": [
+  "hyperframes"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 3.8,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các mục xếp hạng có thanh dài ngắn",
+   "mau": "Bảng xếp hạng",
+   "dai": 3.8,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các mục xếp hạng có thanh dài ngắn",
+   "mau": "Bảng xếp hạng",
+   "dai": 3.8,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 3.8,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "nyt-graph/registry-item.json",
+  "repo": "heygen-com/hyperframes",
+  "duong": "registry/examples/nyt-graph/registry-item.json",
+  "url": "https://github.com/heygen-com/hyperframes/blob/main/registry/examples/nyt-graph/registry-item.json",
+  "giayPhep": "Apache-2.0",
+  "tacGia": "heygen-com",
+  "tao": 1797727556590
+ }
+}

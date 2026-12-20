@@ -40,6 +40,27 @@ Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch, soát sự th
 
 Mỗi kênh là một khuôn mẫu: phong cách, kiểu vẽ, công thức phim, nhạc, khổ, mẫu tiêu đề, hashtag, lịch đăng. Tạo kênh một lần, các phim sau của kênh tự theo khuôn này.
 
+### Template phim
+
+![Template phim](anh/16-template-phim.jpg)
+
+Template là bộ khung của một tập phim: thứ tự cảnh, mẫu cảnh, độ dài, bối cảnh, máy quay, chuyển cảnh, số người, ai nói, cùng khổ, phong cách và kiểu vẽ. Template không giữ lời, chữ, tên nhân vật của tập gốc.
+
+**Giải mã một tập phim thành template.** Kéo tệp vào ô trên cùng, hoặc bấm vào ô để chọn tệp:
+
+- Tệp phim của xưởng (`.json`, tải ở Tệp phim): giải mã ngay, không gọi AI.
+- Video (MP4, MOV, WebM tới 300 MB): máy cắt cảnh, agent nhìn từng cảnh rồi gán mẫu cảnh, bối cảnh, máy quay. Mất khoảng 20 đến 60 giây. Phim hoạt hình có nền giống nhau giữa các cảnh thì máy tự hạ ngưỡng cắt cảnh để không bỏ sót.
+- Nút "Giải mã phim đang mở": lấy luôn phim đang mở ở Phòng dựng.
+
+**Dùng template.** Chọn template ở cột trái, rồi:
+
+- "Viết theo template": gõ đề tài mới. Biên kịch viết nội dung mới đúng số cảnh và mẫu từng cảnh, xưởng chép khổ, phong cách, máy quay, chuyển cảnh. Phim mới mở ở Phòng dựng.
+- "Mở khung trống": không gọi AI. Ra phim đúng khung, lời và chữ để trong ngoặc vuông chờ điền. "Mở khung, giữ đoàn diễn viên" dùng đoàn diễn viên của phim đang mở.
+
+![Nạp từ repo](anh/17-template-repo.jpg)
+
+**Nạp template từ repo GitHub.** Dán đường dẫn repo hoặc bấm "Nạp" ở danh sách gợi ý. Phần mềm chỉ đọc danh sách cảnh, độ dài, khổ trong các ví dụ của repo, không tải mã hay hình về. Chỉ nhận repo có giấy phép MIT, Apache-2.0, BSD, ISC, CC0; repo khác báo lý do và không nạp. Tệp thử kỹ thuật và bản trình diễn hiệu ứng tự bị bỏ qua. Nguồn và giấy phép của từng template ở [NGUON-TEMPLATE.md](NGUON-TEMPLATE.md).
+
 ### Tuyến nhân vật
 
 ![Tuyến nhân vật](anh/03-tuyen-nhan-vat.jpg)

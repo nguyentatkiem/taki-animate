@@ -1,0 +1,103 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Camera and graphics",
+ "mo": "Motion system effects: designed transitions, a virtual camera with hits and shake, and animated graphics. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.8,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.8,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.6,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "máy quay sát mặt một người",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.4,
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/camera-and-graphics.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/camera-and-graphics.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/camera-and-graphics.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727573438
+ }
+}

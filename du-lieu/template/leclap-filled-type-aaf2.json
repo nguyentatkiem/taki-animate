@@ -1,0 +1,80 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Filled type",
+ "mo": "Kinetic fills: a two-colour gradient headline, a photograph seen through the letters and a shimmer band sweeping across a brand word. Bundled fonts and one bundled photo. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 3,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.2,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 3.4,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/kinetic-fills.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/kinetic-fills.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/kinetic-fills.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727580806
+ }
+}

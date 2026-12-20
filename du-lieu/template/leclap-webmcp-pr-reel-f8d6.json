@@ -1,0 +1,245 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: WebMCP — PR reel",
+ "mo": "A preview reel for the builder's WebMCP tools: chapter cards in kinetic type intercut with real builder footage of a browser agent calling the tools, then the 23 tools by kind. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 4.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.5,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 1",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 2",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.5,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 2",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 9.9,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.5,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 3",
+   "viec": "một câu nói nguyên văn và người nói",
+   "mau": "Trích dẫn",
+   "dai": 7.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.5,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 10.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "một câu nói nguyên văn và người nói",
+   "mau": "Trích dẫn",
+   "dai": 3.8,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 4",
+   "viec": "một câu nói nguyên văn và người nói",
+   "mau": "Trích dẫn",
+   "dai": 4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 5",
+   "viec": "mở một phần mới của phim",
+   "mau": "Thẻ chương",
+   "dai": 2.5,
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Phần 5",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 8,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Phần 5",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 8,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Trượt ngang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "agentic-pr-video/webmcp-reel.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/agentic-pr-video/webmcp-reel.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/agentic-pr-video/webmcp-reel.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727573049
+ }
+}

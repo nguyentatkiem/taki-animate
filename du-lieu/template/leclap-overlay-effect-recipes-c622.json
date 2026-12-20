@@ -1,0 +1,123 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Overlay effect recipes",
+ "mo": "Synthetic review fixture for the six builder recipes: each scene layers two engine primitives (graphics[] fx, frame and corners) anchored to the card. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "máy quay sát mặt một người",
+   "mau": "Cận mặt phản ứng",
+   "dai": 6,
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 4,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "overlay-effects/preview-template.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/overlay-effects/preview-template.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/overlay-effects/preview-template.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727589062
+ }
+}

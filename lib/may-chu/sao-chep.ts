@@ -24,7 +24,7 @@ export function napCongThucRieng(): string[] {
   for (const f of readdirSync(THU_MUC_CT).filter(f => f.endsWith('.json'))) { try { const ma = f.slice(0, -5); if (dangKyCongThuc(ma, JSON.parse(readFileSync(path.join(THU_MUC_CT, f), 'utf8')))) ds.push(ma); } catch { /* tệp hỏng thì bỏ */ } }
   return ds;
 }
-export const dsCongThucRieng = () => { napCongThucRieng(); return Object.entries(CONG_THUC).filter(([k]) => k.startsWith('rieng-')).map(([ma, ct]) => ({ ma, ct })); };
+export const dsCongThucRieng = () => { napCongThucRieng(); return Object.entries(CONG_THUC).filter(([k]) => k.startsWith('rieng-') && !k.startsWith('rieng-tpl-')).map(([ma, ct]) => ({ ma, ct })); };
 export async function xoaCongThuc(ma: string) {
   if (!/^rieng-[a-z0-9-]{1,40}$/.test(ma)) throw new Error('Mã công thức không hợp lệ');
   for (const d of ['.json', '.jpg']) await fs.rm(path.join(THU_MUC_CT, ma + d), { force: true });
@@ -32,10 +32,10 @@ export async function xoaCongThuc(ma: string) {
 }
 
 /** Điểm cắt cảnh: khung hình đổi mạnh (ngưỡng scene 0,3). Trả mốc giây, chỉ xét tối đa 5 phút đầu. */
-function diemCat(tep: string): Promise<number[]> {
+export function diemCat(tep: string, nguong = 0.3): Promise<number[]> {
   // Tự đọc luồng báo lỗi của ffmpeg vì showinfo in mỗi điểm cắt một dòng, hàm chay chung chỉ giữ đoạn cuối.
   return new Promise((xong, hong) => {
-    const p = spawn('ffmpeg', ['-hide_banner', '-t', '300', '-i', tep, '-vf', "select='gt(scene,0.3)',showinfo", '-an', '-f', 'null', '-']), moc: number[] = []; let du = '';
+    const p = spawn('ffmpeg', ['-hide_banner', '-t', '300', '-i', tep, '-vf', `select='gt(scene,${nguong})',showinfo`, '-an', '-f', 'null', '-']), moc: number[] = []; let du = '';
     p.stderr.on('data', d => { du += d; const dong = du.split('\n'); du = dong.pop() ?? ''; for (const l of dong) { const m = /pts_time:([\d.]+)/.exec(l); if (m) moc.push(Number(m[1])); } });
     p.on('error', e => hong(new Error('Không chạy được ffmpeg: ' + e.message)));
     p.on('close', ma => (ma === 0 ? xong(moc.filter(Number.isFinite)) : hong(new Error('ffmpeg không đọc được video này'))));

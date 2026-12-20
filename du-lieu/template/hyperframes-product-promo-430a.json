@@ -1,0 +1,105 @@
+{
+ "phienBan": 1,
+ "ten": "HyperFrames: Product Promo",
+ "mo": "Multi-scene product showcase with SVG assets (5 cảnh, 20 giây) · Nguồn: heygen-com/hyperframes (Apache-2.0)",
+ "the": [
+  "hyperframes"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 4,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các bước nối nhau bằng mũi tên",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các bước nối nhau bằng mũi tên",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các bước nối nhau bằng mũi tên",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 4,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "product-promo/registry-item.json",
+  "repo": "heygen-com/hyperframes",
+  "duong": "registry/examples/product-promo/registry-item.json",
+  "url": "https://github.com/heygen-com/hyperframes/blob/main/registry/examples/product-promo/registry-item.json",
+  "giayPhep": "Apache-2.0",
+  "tacGia": "heygen-com",
+  "tao": 1797727556756
+ }
+}

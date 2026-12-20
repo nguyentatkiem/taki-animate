@@ -1,0 +1,80 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Vector shapes",
+ "mo": "The shape graphic: a star that pops in on a spring, a heart whose outline draws itself before it fills, an arrow sliding in, and a lightning icon from an SVG path over a seeded gradient blob. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 2.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.2,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 2.8,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/vector-shapes.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/vector-shapes.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/vector-shapes.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727587571
+ }
+}

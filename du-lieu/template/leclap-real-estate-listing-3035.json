@@ -1,0 +1,80 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Real-estate listing",
+ "mo": "A three-scene listing reel laid out in HTML and CSS over interior photos: an address card and price tag, a spec panel with a stat row and feature chips, then the agent's contact card under an open-visit badge. Every fact comes from a typed field. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "kính lúp phóng to một chi tiết của vật",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.8,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 3.6,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/html-card.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/html-card.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/html-card.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727578628
+ }
+}

@@ -570,3 +570,25 @@ html.toi .tdc .xanhc,html.toi .nkdc .cong,html.toi .sodomc tr.qua td{color:#86EF
 .nhapmc2 .chanmc .congtac{flex:1 1 auto;min-width:0;font-size:12px;white-space:normal}
 .nhapmc2 .chanmc>.nut{flex:none;margin-left:auto}
 .nhapmc2:not(.to) .chanmc .congtac{flex-basis:100%}
+
+/* Template phim: ô kéo thả trên cùng, danh sách trái, chi tiết phải */
+.mkenh.mtpl{grid-template-columns:320px minmax(0,1fr)}
+.tha{grid-column:1/-1;display:flex;align-items:center;gap:14px;border:2px dashed var(--vien);border-radius:14px;padding:18px 20px;background:var(--mat);cursor:pointer;transition:border-color .15s,background .15s}
+.tha:hover,.tha.dang{border-color:var(--cam);background:var(--camnhat)}.tha.cho{cursor:progress;border-style:solid;border-color:var(--cam)}
+.tha svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--cam2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tha>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.tha b{font-size:14.5px;color:var(--chu)}.tha small{color:var(--mo);font-size:12px;line-height:1.45}
+.tha.cho b::after{content:'';display:inline-block;width:10px;height:10px;margin-left:8px;border:2px solid var(--cam);border-right-color:transparent;border-radius:50%;animation:xoaytpl .8s linear infinite}
+@keyframes xoaytpl{to{transform:rotate(360deg)}}
+.locnguon{display:flex;flex-wrap:wrap;margin-bottom:2px}
+.daitpl{display:flex;gap:1px;height:8px;border-radius:4px;overflow:hidden;width:100%;background:var(--vien2)}.daitpl i{display:block;min-width:2px}.daitpl.to{height:16px;border-radius:6px;margin:4px 0}
+.dautpl{align-items:center;gap:8px}.dautpl h3{flex:1;margin:0}
+.bangtpl{width:100%;border-radius:10px;border:1px solid var(--vien)}
+.bangtplc{display:flex;flex-direction:column;border:1px solid var(--vien);border-radius:10px;overflow:hidden;font-size:12px}
+.bangtplc>div{display:grid;grid-template-columns:32px 110px minmax(0,1.3fr) 50px minmax(0,1fr) 120px;gap:8px;padding:5px 10px;border-top:1px solid var(--vien2);align-items:center}
+.bangtplc>div.dau{border-top:0;background:var(--mat2);font-weight:700;color:var(--mo)}.bangtplc>div:nth-child(odd):not(.dau){background:var(--mat2)}
+.bangtplc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bangtplc .cham{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.goiyrepo{display:flex;flex-direction:column;gap:6px}.goiyrepo>div{display:flex;align-items:center;gap:10px;border:1px solid var(--vien);border-radius:10px;padding:8px 10px;background:var(--mat)}
+.goiyrepo>div>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.goiyrepo small{color:var(--mo);font-size:11.5px}.goiyrepo>div.khong{opacity:.7;background:var(--mat2)}
+.kqrepo{display:flex;flex-direction:column;gap:3px;border-radius:10px;padding:8px 12px;background:var(--xanhnhat);border:1px solid #86EFAC}.kqrepo.khong{background:var(--donhat);border-color:#FCA5A5}.kqrepo small{color:var(--mo)}
+.mtpl .dskenh{position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto;padding-right:4px}
+.locnguon button{padding:5px 9px;font-size:12px}

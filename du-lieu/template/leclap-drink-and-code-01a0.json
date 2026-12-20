@@ -1,0 +1,185 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: drink-and-code",
+ "mo": "Khung 10 cảnh theo ví dụ \"drink-and-code\" của leclap · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mở đầu",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "ảnh thật chiếm cả khung, có nhãn",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 20,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "hai ô trước và sau đặt cạnh nhau",
+   "mau": "Trước và sau",
+   "dai": 3,
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "ảnh thật chiếm cả khung, có nhãn",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 40,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "ảnh thật chiếm cả khung, có nhãn",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 40,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 3,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "drink-and-code/drink-and-code.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/drink-and-code/drink-and-code.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/drink-and-code/drink-and-code.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727573109
+ }
+}

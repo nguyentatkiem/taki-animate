@@ -1,0 +1,110 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Layer keyframes",
+ "mo": "Keyframe tracks on HTML layers: a card pop-in with overshoot, squash and stretch, a card flip, a needle swinging past its target and a three-depth parallax. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 1.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 4.5,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/layer-keyframes.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/layer-keyframes.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/layer-keyframes.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727581553
+ }
+}

@@ -21,6 +21,7 @@ import ManMotCham from './ManMotCham';
 import ManMovie from './ManMovie';
 import ManSkill from './ManSkill';
 import ManFlow from './ManFlow';
+import ManTemplate from './ManTemplate';
 import { MUC, Ray, type Man } from './Ray';
 import { TimAnh } from './TimAnh';
 import { napKhoVeKhach } from './KhoDoVat';
@@ -199,6 +200,7 @@ export default function Studio() {
       : man === 'kb' ? <ManKichBan phim={phim} sua={l => sua(l)} moCanh={j => { datMan('dung'); moCanh(j); }} nhoAgent={g => gui(g)} />
       : man === 'kho' ? <ManKho phim={phim} canh={canh} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} />
       : man === 'nao' ? <ManNao baoLoi={loi} />
+      : man === 'tpl' ? <ManTemplate layPhim={() => pr.current ?? phim} nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'movie' ? <ManMovie nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'flow' ? <ManFlow phim={phim} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'skill' ? <ManSkill noi={m => datTin(x => [...x, m])} baoLoi={loi} />

@@ -1,0 +1,80 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Masks and track mattes",
+ "mo": "Three mask moves from engine primitives: a product card that opens out of a feathered iris while its price tag wipes in, footage seen through the letters of LECLAP (a luma track matte), and the clip inside a star that grows and turns. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 3,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 3,
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "motion-design/masks.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/motion-design/masks.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/motion-design/masks.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727582981
+ }
+}

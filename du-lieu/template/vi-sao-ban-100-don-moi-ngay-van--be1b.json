@@ -1,0 +1,256 @@
+{
+ "phienBan": 1,
+ "ten": "Vì sao bán 100 đơn mỗi ngày vẫn không có lãi",
+ "mo": "12 cảnh, 63 giây, khổ 16:9, 3 phần",
+ "the": [
+  "từ tập phim"
+ ],
+ "kho": "16:9",
+ "goi": "vien",
+ "kieuNV": "chibi",
+ "cachKe": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "Chủ shop online",
+   "nhom": "Cửa hàng",
+   "ao": "#F97316",
+   "kieu": "ngang"
+  },
+  {
+   "vaiTro": "Người dẫn chuyện",
+   "nhom": "Văn phòng",
+   "ao": "#1E40AF",
+   "toc": "#1f2937",
+   "kieu": "ngan"
+  },
+  {
+   "vaiTro": "Nhân viên sale",
+   "nhom": "Cửa hàng",
+   "ao": "#16A34A",
+   "toc": "#5b3a1e",
+   "kieu": "bui"
+  },
+  {
+   "vaiTro": "Kế toán",
+   "nhom": "Văn phòng",
+   "ao": "#DB2777",
+   "toc": "#111827",
+   "kieu": "dai"
+  },
+  {
+   "vaiTro": "Thủ kho",
+   "nhom": "Cửa hàng",
+   "ao": "#64748B",
+   "kieu": "dung"
+  },
+  {
+   "vaiTro": "Chạy quảng cáo",
+   "nhom": "Văn phòng",
+   "ao": "#7C3AED",
+   "toc": "#3f2a14",
+   "kieu": "xoan"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "người dẫn ngạc nhiên, câu hỏi lớn trên đầu",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 4.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "td"
+   ],
+   "soTieng": 11
+  },
+  {
+   "phan": "Mở đầu",
+   "viec": "hai người quay vào nhau nói qua lại",
+   "mau": "Hai người đối thoại",
+   "dai": 5.2,
+   "bc": "shop",
+   "cam": "Lia ngang phải",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    2
+   ],
+   "chu": [
+    "nh"
+   ],
+   "soTieng": 17
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "ảnh thật kẹp cạnh nhân vật",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.4,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    0
+   ],
+   "chu": [
+    "td"
+   ],
+   "coAnh": true,
+   "soTieng": 15
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một con số thật to và chú thích",
+   "mau": "Số liệu lớn",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    3
+   ],
+   "chu": [
+    "td"
+   ],
+   "soTieng": 11
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.6,
+   "bc": "kho",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "td"
+   ],
+   "soTieng": 14
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "một người đứng giữa kể chuyện, có thể kèm đồ vật",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.4,
+   "bc": "vanphong",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": [
+    "td"
+   ],
+   "soTieng": 11
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các bước nối nhau bằng mũi tên",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    3
+   ],
+   "chu": [
+    "nh"
+   ],
+   "soTieng": 10
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "các khoản thu chi và dòng lãi cuối",
+   "mau": "Bảng lãi lỗ",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "td"
+   ],
+   "soTieng": 15
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "ảnh thật kẹp cạnh nhân vật",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.4,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ],
+   "coAnh": true,
+   "soTieng": 10
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "hai người quay vào nhau nói qua lại",
+   "mau": "Hai người đối thoại",
+   "dai": 5.4,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    2
+   ],
+   "chu": [],
+   "soTieng": 18
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5.6,
+   "bc": "pho",
+   "cam": "Nghiêng theo nhân vật",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "td"
+   ],
+   "soTieng": 10
+  },
+  {
+   "phan": "Kết",
+   "viec": "lời chốt và kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 4.4,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ],
+   "soTieng": 9
+  }
+ ],
+ "nguon": {
+  "loai": "phim",
+  "ten": "phim-mau.json",
+  "tao": 1797727595394
+ }
+}

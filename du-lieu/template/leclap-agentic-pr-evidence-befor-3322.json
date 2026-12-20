@@ -1,0 +1,95 @@
+{
+ "phienBan": 1,
+ "ten": "leclap: Agentic PR Evidence — Before / After",
+ "mo": "A short review video an agent renders for a UI change: the change named, the old behavior, a wipe to the new behavior, and what the reviewer should check. · Nguồn: heristop/leclap (MIT)",
+ "the": [
+  "leclap"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện",
+   "nhom": "Dẫn chuyện"
+  },
+  {
+   "vaiTro": "nhân vật chính",
+   "nhom": "Nhân vật"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Mở đầu",
+   "viec": "tên phim chữ lớn giữa khung",
+   "mau": "Thẻ tiêu đề",
+   "dai": 1.6,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "hai ô trước và sau đặt cạnh nhau",
+   "mau": "Trước và sau",
+   "dai": 3.8,
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Thân bài",
+   "viec": "hai ô trước và sau đặt cạnh nhau",
+   "mau": "Trước và sau",
+   "dai": 4.2,
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "một câu nói nguyên văn và người nói",
+   "mau": "Trích dẫn",
+   "dai": 2.4,
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "repo",
+  "ten": "agentic-pr-video/before-after.json",
+  "repo": "heristop/leclap",
+  "duong": "examples/agentic-pr-video/before-after.json",
+  "url": "https://github.com/heristop/leclap/blob/main/examples/agentic-pr-video/before-after.json",
+  "giayPhep": "MIT",
+  "tacGia": "heristop",
+  "tao": 1797727572761
+ }
+}
