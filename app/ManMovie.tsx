@@ -15,11 +15,11 @@ export default function ManMovie({ nhan, noi, baoLoi }: { nhan: (p: TPhim) => vo
   const ghep = async () => { if (cho) return; datCho(true);
     try { const phim = await Promise.all(chon.map(m => fetch(`/api/phim?ma=${m}`).then(r => r.json()).then(d => { if (!d.phim) throw new Error(`Không mở được phim ${theo(m)?.ten}`); return d.phim as TPhim; })));
       const k = ghepPhim(phim, ten); if (!k.ok) { baoLoi(k.loi.slice(0, 3).join('; ')); datCho(false); return; }
-      nhan(k.phim); noi({ chu: `Đã ghép ${chon.length} phim thành "${k.phim.ten}": ${k.phim.canh.length} cảnh. Phim mới đã mở ở Phòng dựng, lồng tiếng lại ở Phòng thu rồi xuất như phim thường.` });
+      nhan(k.phim); noi({ chu: `Đã ghép ${chon.length} phim thành "${k.phim.ten}": ${k.phim.canh.length} cảnh. Phim mới đã mở ở màn Dựng phim, lồng tiếng lại ở nút Tiếng rồi xuất như phim thường.` });
     } catch (e) { baoLoi((e as Error).message); } datCho(false); };
   return <section className="mkenh mtrang">
     <div className="khung cot rong">
-      <h3>Movie: ghép nhiều phim thành phim dài</h3>
+      <h3>Ghép nhiều phim thành phim dài</h3>
       <p className="mo nhoti">Mỗi phim thành một chương, mở bằng thẻ chương. Phong cách, khổ và giọng theo phim đầu tiên. Tối đa {TOI_DA_CANH} cảnh.</p>
       <h4>Thư viện · bấm để chọn</h4>
       <div className="goiy">{ds.map(x => <button key={x.ma} className={'chip' + (chon.includes(x.ma) ? ' chon' : '')} onClick={() => doi(x.ma)} title={`${x.soCanh} cảnh, ${x.dai} giây, khổ ${x.kho}`}>{chon.includes(x.ma) ? `${chon.indexOf(x.ma) + 1}. ` : ''}{x.ten}</button>)}</div>

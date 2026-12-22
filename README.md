@@ -2,12 +2,13 @@
 
 Phần mềm làm phim hoạt hình giải thích bằng code và AI agent. Mọi hình vẽ bằng canvas 2D từ mã, không dùng model tạo ảnh hay tạo video, nên phim chạy được trên máy, sửa được từng chi tiết và xuất MP4 đúng như khung xem trước.
 
-![Phim 1 chạm](docs/anh/00-phim-1-cham.jpg)
+![Nhà](docs/anh/20-nha.jpg)
 
 | | |
 |---|---|
-| ![Điều phối AI](docs/anh/01-dieu-phoi-ai.jpg) | ![Phòng dựng](docs/anh/05-phong-dung.jpg) |
-| ![Diễn viên](docs/anh/07-dien-vien.jpg) | ![Phòng thu](docs/anh/10-phong-thu.jpg) |
+| ![Phim đang làm](docs/anh/01-dieu-phoi-ai.jpg) | ![Dựng phim](docs/anh/05-phong-dung.jpg) |
+| ![Chọn nét mặt bằng hình](docs/anh/21-chon-net-mat.jpg) | ![Nhờ đạo diễn](docs/anh/24-nho-dao-dien.jpg) |
+| ![Diễn viên](docs/anh/07-dien-vien.jpg) | ![Tiếng](docs/anh/10-phong-thu.jpg) |
 
 Hướng dẫn sử dụng từng màn kèm ảnh: [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
 
@@ -27,23 +28,25 @@ Mở http://localhost:4200. Lưu ý: dùng `localhost`, không dùng `127.0.0.1`
 
 AI: để trống `.env` thì phần mềm gọi AI qua gói Claude đã đăng nhập trên máy (Claude Code). Điền `ANTHROPIC_API_KEY` vào `.env` thì chuyển sang API. Chép `.env.example` thành `.env` rồi điền. Không dán khóa vào mã hay vào chat. Khóa dự phòng `TAKI_KHOA_DU_PHONG`: chỉ dùng khi đăng nhập gói hết hạn hoặc hết hạn mức, nhật ký ghi rõ lượt nào chạy bằng khóa này.
 
-## Các phòng (thanh menu trái)
+## Các màn (nút lớn bên trái, tab ở đầu trang)
 
-| Phòng | Làm gì |
+Tám nút lớn: Nhà, Làm phim, Truyện, Nhân vật, Dựng cảnh, Tiếng, Xuất phim, Cài đặt. Người mới đọc mục "Làm phim đầu tiên trong 6 bước" ở [hướng dẫn](docs/HUONG-DAN.md).
+
+| Màn | Làm gì |
 |---|---|
-| Điều phối AI | Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch (viết 2 bản theo 2 góc kể, giữ bản cao hơn, sửa tối đa 4 lần, cổng 85 điểm; 3 phương án câu mở chấm riêng 3 giây đầu; chống lặp câu mở, mẫu cảnh, nhạc theo 10 phim gần nhất của kênh), chấm cả phim thang 100 cổng 90 (AI 73 điểm, máy đo 27 điểm: đa dạng, tiếng, ảnh thật), soát sự thật, đạo diễn, diễn viên và đồ vật, ảnh thật, lồng tiếng, dựng và soát hình, đóng gói. Chạy thẳng hoặc dừng 2 điểm chờ duyệt. |
-| Template phim | Kéo một tập phim (tệp phim hoặc video) vào để giải mã thành template: thứ tự cảnh, mẫu cảnh, độ dài, máy quay, phong cách, không giữ lời và chữ gốc. Nạp template từ repo GitHub có giấy phép mở (HyperFrames, editly, leclap). Viết phim mới theo template bằng Biên kịch, hoặc mở khung trống không cần AI. |
+| Phim đang làm | Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch (viết 2 bản theo 2 góc kể, giữ bản cao hơn, sửa tối đa 4 lần, cổng 85 điểm; 3 phương án câu mở chấm riêng 3 giây đầu; chống lặp câu mở, mẫu cảnh, nhạc theo 10 phim gần nhất của kênh), chấm cả phim thang 100 cổng 90 (AI 73 điểm, máy đo 27 điểm: đa dạng, tiếng, ảnh thật), soát sự thật, đạo diễn, diễn viên và đồ vật, ảnh thật, lồng tiếng, dựng và soát hình, đóng gói. Chạy thẳng hoặc dừng 2 điểm chờ duyệt. |
+| Theo phim mẫu | Kéo một tập phim (tệp phim hoặc video) vào để giải mã thành template: thứ tự cảnh, mẫu cảnh, độ dài, máy quay, phong cách, không giữ lời và chữ gốc. Nạp template từ repo GitHub có giấy phép mở (HyperFrames, editly, leclap). Viết phim mới theo template bằng Biên kịch, hoặc mở khung trống không cần AI. |
 | Phim dài | Phim 3 đến 15 phút: dàn ý theo chương, viết từng chương, giám khảo chỉ nêu cảnh hỏng và chỉ vá cảnh đó, duyệt từng cảnh, quay từng chương rồi ghép. Hiện token thật từng trạm. Cổng kịch bản 85: chưa đạt chỉ ra bản nháp. |
-| Kênh | Template kênh: phong cách, kiểu vẽ, công thức, nhạc, khổ, mẫu tiêu đề, hashtag, lịch đăng. Chọn kênh, đưa đề tài, giao cho dây chuyền. |
-| Kịch bản | Lời cả phim trên một trang: người nói, cảm xúc, chữ trên hình, tốc độ đọc từng cảnh. |
-| Phòng dựng | Thư viện nhiều phim (Tệp phim: phim trống mới, nhân bản, mở, chuyển vào thùng rác), phim tới 400 cảnh chia chương bằng cảnh Thẻ chương. Xem phim với tốc độ 0,5 đến 2 lần, lặp cảnh, xem toàn màn hình, lưu ảnh khung PNG, màu phụ đề; nền tối. Bảng trái 6 tab (Dự án có phim đã lưu, Cảnh, Nhân vật, Bối cảnh, Đồ vật, Chữ và lời); bảng phải 3 tab (Thuộc tính cảnh, Phim, Ghi chú). Timeline có ảnh nhỏ từng cảnh, kéo mép phải để đổi độ dài (hút mép vào nửa giây và chỗ hết tiếng), vừa khung, thu gọn làn, Tách, Nhân bản, Xóa, Thêm cảnh; hiệu ứng mở và kết mờ dần; hoàn tác bằng Ctrl Z. Nhân vật tự diễn theo lời (tay, nét mặt, gật lắc, người nghe quay về người nói). |
-| Phong cách | 20 gói phong cách, 20 chất nét (thêm gạch chéo, sáp màu, mực nho, nét đứt, chấm tròn, nét đôi, cắt giấy, vuông góc, mảnh, đậm truyện tranh, phác nhiều nét, viền màu nước), bảng màu, chữ, cách kể, chiều sâu 2.5D. |
+| Theo kênh | Template kênh: phong cách, kiểu vẽ, công thức, nhạc, khổ, mẫu tiêu đề, hashtag, lịch đăng. Chọn kênh, đưa đề tài, giao cho dây chuyền. |
+| Lời thoại | Lời cả phim trên một trang: người nói, cảm xúc, chữ trên hình, tốc độ đọc từng cảnh. |
+| Dựng phim | Thư viện nhiều phim (nút Phim của tôi: phim trống mới, nhân bản, mở, chuyển vào thùng rác), phim tới 400 cảnh chia chương bằng cảnh Thẻ chương. Xem phim với tốc độ 0,5 đến 2 lần, lặp cảnh, xem toàn màn hình, lưu ảnh khung PNG, màu phụ đề; nền tối. Bảng trái 5 tab (Cảnh, Vai, Nơi, Đồ, Lời), chọn bằng hình; bảng phải 3 tab (Cảnh này, Cả phim, Ghi chú). Timeline có ảnh nhỏ từng cảnh, kéo mép phải để đổi độ dài (hút mép vào nửa giây và chỗ hết tiếng), vừa khung, thu gọn làn, Tách, Nhân bản, Xóa, Thêm cảnh; hiệu ứng mở và kết mờ dần; hoàn tác bằng Ctrl Z. Nhân vật tự diễn theo lời (tay, nét mặt, gật lắc, người nghe quay về người nói). |
+| Kiểu hình | 20 gói phong cách, 20 chất nét (thêm gạch chéo, sáp màu, mực nho, nét đứt, chấm tròn, nét đôi, cắt giấy, vuông góc, mảnh, đậm truyện tranh, phác nhiều nét, viền màu nước), bảng màu, chữ, cách kể, chiều sâu 2.5D. |
 | Diễn viên | Đoàn diễn viên: tạo từ mô tả, từ ảnh, từ cả thư mục ảnh (tên nhóm và ý kiến chung cho cả lô), từ kịch bản; cổng chấm thang 10; 21 kiểu vẽ nhân vật trên một khung xương (kiểu Dẻo biểu cảm có 20 nét mặt, mắt biết liếc, tay cong mềm); 30 kiểu tóc, 24 phụ kiện, đồ đeo cổ; 13 động tác có cưỡi ngựa; tóc dài và váy đung đưa theo động tác. |
-| Kho hình | Đồ vật có sẵn và đồ AI vẽ (thường khung 60, chi tiết khung 120 cho máy móc và công trình; giám khảo chấm, sổ tay tay nghề), chú thích có mũi tên chỉ vào đồ vật, tiêu đề chữ nghệ thuật, bối cảnh, ảnh thật có giấy phép mở. |
-| Công thức | 40 mẫu cảnh, 10 công thức phim (thêm Vì sao, Chuyện con vật, Vụ án và hồ sơ, Truyện ngắn có thoại, Top danh sách, Hai phe tranh luận, Sai lầm và cách đúng), sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
-| Phòng thu | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai và lấy mốc từng từ cho phụ đề chạy theo lời, tiếng động và âm nền tự đặt theo hình và bối cảnh (kho 46 tiếng tự tổng hợp, giấy phép MIT), nhạc nền đổi theo đoạn (mở, cao trào, kết), nhấn từ khóa khi đọc, xuất MP4 chuẩn âm lượng -14 LUFS. |
-| Bộ não AI | Chọn model và mức nỗ lực cho từng vai, khóa dự phòng, nhật ký từng lần gọi AI, luật tay nghề vẽ, video mẫu chuẩn để hiệu chỉnh giám khảo chấm phim. |
-| Xuất, đăng | Nơi lưu và dung lượng trống, mở thư mục, chép bản xong ra thư mục bạn chọn; video đã xuất, bản Shorts 9:16, ảnh bìa có chữ, gói đăng bài, dịch phim sang 6 ngôn ngữ. |
+| Đồ vật, bối cảnh | Đồ vật có sẵn và đồ AI vẽ (thường khung 60, chi tiết khung 120 cho máy móc và công trình; giám khảo chấm, sổ tay tay nghề), chú thích có mũi tên chỉ vào đồ vật, tiêu đề chữ nghệ thuật, bối cảnh, ảnh thật có giấy phép mở. |
+| Mẫu cảnh | 40 mẫu cảnh, 10 công thức phim (thêm Vì sao, Chuyện con vật, Vụ án và hồ sơ, Truyện ngắn có thoại, Top danh sách, Hai phe tranh luận, Sai lầm và cách đúng), sao chép công thức từ video mẫu (chỉ lấy cấu trúc và nhịp). |
+| Tiếng | Phân vai giọng, chọn giọng VieNeu cho từng vai, lồng tiếng, nghe lại bằng Whisper để bắt câu đọc sai và lấy mốc từng từ cho phụ đề chạy theo lời, tiếng động và âm nền tự đặt theo hình và bối cảnh (kho 46 tiếng tự tổng hợp, giấy phép MIT), nhạc nền đổi theo đoạn (mở, cao trào, kết), nhấn từ khóa khi đọc, xuất MP4 chuẩn âm lượng -14 LUFS. |
+| AI | Chọn model và mức nỗ lực cho từng vai, khóa dự phòng, nhật ký từng lần gọi AI, luật tay nghề vẽ, video mẫu chuẩn để hiệu chỉnh giám khảo chấm phim. |
+| Video đã xong | Nơi lưu và dung lượng trống, mở thư mục, chép bản xong ra thư mục bạn chọn; video đã xuất, bản Shorts 9:16, ảnh bìa có chữ, gói đăng bài, dịch phim sang 6 ngôn ngữ. |
 
 Phần mềm không tự đăng lên mạng xã hội. Người dùng tải video, chép gói đăng bài và tự đăng.
 
@@ -60,7 +63,7 @@ Phần mềm không tự đăng lên mạng xã hội. Người dùng tải vide
 ## Giới hạn đang có
 
 - Phim dài: đo ngày 22/12/2026 trên một phim 89 cảnh, dài 6 phút 51 giây, 10 chương. Điểm cổng 85 là điểm chấm có nhớ góp ý cũ; chấm mới hoàn toàn thì cùng kịch bản được 70 đến 77 (hai tập ngắn từng qua cổng được 71 và 75). Vẫn cần người duyệt cảnh, nhất là chỗ có số liệu.
-- Phim dài tự dàn hình bằng luật máy (cỡ cảnh, góc nền, động tác, hiệu ứng), không gọi AI. Luật dựa vào cảm xúc và từ khóa trong lời, nên có thể chọn hiệu ứng chưa trúng ý; chỉnh tay trong Phòng dựng.
+- Phim dài tự dàn hình bằng luật máy (cỡ cảnh, góc nền, động tác, hiệu ứng), không gọi AI. Luật dựa vào cảm xúc và từ khóa trong lời, nên có thể chọn hiệu ứng chưa trúng ý; chỉnh tay trong màn Dựng phim.
 - Kiểu Dẻo biểu cảm, đo ngày 22/12/2026 trên 90 giây của phim thử (lấy 4 hình mỗi giây): mức đổi hình trung vị 3,72, trước đó 3,05; cả hai bản đều 48 lần cắt mạnh. Chưa có giám khảo chấm điểm hình.
 - Phim dài chưa có giám khảo chấm hình như phim ngắn; người duyệt trên lưới cảnh thay cho cổng phim 90.
 - Giấy phép thương mại của model VieNeu v3 Turbo chưa rõ (tài liệu dự án ghi dùng cá nhân trên máy, lệch với Apache 2.0 của mã): hỏi tác giả trước khi đăng video kiếm tiền.

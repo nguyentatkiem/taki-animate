@@ -19,9 +19,9 @@ const AnhCanh = memo(function AnhCanh({ phim, i, font }: { phim: TPhim; i: numbe
   return <canvas ref={r} width={w * 0.6} height={h * 0.6} />;
 });
 
-export default function Timeline({ phim, canh, t, phat, font, zoom, datZoom, tua, moCanh, sua, hoanTac, coHoanTac, coLamLai, tach, nhanBan, xoa, them }: {
+export default function Timeline({ phim, canh, t, phat, font, zoom, datZoom, tua, moCanh, sua, tach, nhanBan, xoa, them }: {
   phim: TPhim; canh: number; t: number; phat: boolean; font: number; zoom: number; datZoom: (z: number) => void; tua: (s: number) => void; moCanh: (i: number) => void;
-  sua: (l: TLenh[], khoa?: string) => boolean; hoanTac: (d: number) => void; coHoanTac: boolean; coLamLai: boolean; tach: () => void; nhanBan: () => void; xoa: () => void; them: () => void;
+  sua: (l: TLenh[], khoa?: string) => boolean; tach: () => void; nhanBan: () => void; xoa: () => void; them: () => void;
 }) {
   const [an, datAn] = useState<Partial<Record<Lan, boolean>>>({}), [hut, datHut] = useState(true), [keo, datKeo] = useState<number | null>(null), [goiY, datGoiY] = useState('');
   const cuon = useRef<HTMLDivElement>(null), Z = zoom, tong = tongGiay(phim), trTieng = trangTieng(phim);
@@ -47,8 +47,6 @@ export default function Timeline({ phim, canh, t, phat, font, zoom, datZoom, tua
 
   return <div className="tl2">
     <div className="tlcc">
-      <button className="nut nho" title="Hoàn tác, Ctrl Z" disabled={!coHoanTac} onClick={() => hoanTac(-1)}>↶</button>
-      <button className="nut nho" title="Làm lại" disabled={!coLamLai} onClick={() => hoanTac(1)}>↷</button>
       <span className="vachdung" />
       <button className="nut nho" title="Tách cảnh đang chọn làm hai tại đầu phát (giữa hai câu lời)" onClick={tach}>Tách</button>
       <button className="nut nho" onClick={nhanBan}>Nhân bản</button>

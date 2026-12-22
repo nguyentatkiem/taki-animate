@@ -47,7 +47,7 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi }: { layPhim: (
     } catch (e) { baoLoi((e as Error).message); } datCho(''); };
   const moKhung = async (giuDoan: boolean) => { if (!t || cho) return; datCho('Đang mở khung');
     try { const d = await fetch('/api/template?viec=khung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma: chon, phim: layPhim(), giuDoan }) }).then(r => r.json());
-      if (d.phim) { nhan(d.phim); noi({ chu: `Đã mở template "${t.ten}" thành phim khung ${d.phim.canh.length} cảnh ở Phòng dựng. Lời và chữ trong ngoặc vuông là ô chờ điền: sửa tay hoặc nhờ agent viết.` }); } else baoLoi((d.loi ?? ['Không mở được']).join('; '));
+      if (d.phim) { nhan(d.phim); noi({ chu: `Đã mở template "${t.ten}" thành phim khung ${d.phim.canh.length} cảnh ở màn Dựng phim. Lời và chữ trong ngoặc vuông là ô chờ điền: sửa tay hoặc nhờ agent viết.` }); } else baoLoi((d.loi ?? ['Không mở được']).join('; '));
     } catch (e) { baoLoi((e as Error).message); } datCho(''); };
   const dung = async () => { if (!t || cho || !deTai.trim()) return; datCho('Biên kịch đang viết theo template, khoảng 1 đến 3 phút');
     try { const d = await fetch('/api/template?viec=dung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma: chon, phim: layPhim(), deTai }) }).then(r => r.json());

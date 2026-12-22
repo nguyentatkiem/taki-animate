@@ -1,0 +1,1219 @@
+{
+ "phienBan": 1,
+ "ten": "Một tiếng alo",
+ "kho": "9:16",
+ "goi": "vien",
+ "kieuNV": "deo",
+ "cachKe": "kienthuc",
+ "tocNoi": 1.15,
+ "nhac": "suynghi",
+ "dongCo": "vieneu",
+ "danHinh": true,
+ "nhanTuKhoa": true,
+ "ghiChu": "Căn cứ: GenK 19/12/2026, cảnh báo của Cục An ninh mạng. Cuộc gọi trong phim là tình huống minh họa. Câu hỏi bí mật là gợi ý của người viết.",
+ "dienVien": [
+  {
+   "id": "dan",
+   "ten": "Người dẫn",
+   "vai": "",
+   "nhom": "Gia đình",
+   "ao": "#F97316",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "giong": "dan",
+   "phuc": "thuong",
+   "co": "khong"
+  },
+  {
+   "id": "khoa",
+   "ten": "Khoa",
+   "vai": "Con trai",
+   "nhom": "dan",
+   "ao": "#F2C230",
+   "quan": "#2F4A6D",
+   "toc": "#1C1C1C",
+   "da": "#E8B98F",
+   "kieu": "roi",
+   "pk": "mu",
+   "rau": 0,
+   "dang": 0.9,
+   "cao": 1,
+   "giong": "namtre",
+   "phuc": "thuong",
+   "mauPk": "#E2462F",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Chàng trai trẻ tóc rối bù, đội mũ lưỡi trai đỏ, áo vàng, quần jean xanh, luôn cầm cuốn sổ nhỏ ghi số",
+   "dauHieu": [
+    "Mũ lưỡi trai đỏ",
+    "Áo vàng",
+    "Tóc rối bù"
+   ]
+  },
+  {
+   "id": "me",
+   "ten": "Mẹ",
+   "vai": "",
+   "nhom": "Gia đình",
+   "ao": "#B4508C",
+   "quan": "#3B2F4A",
+   "toc": "#2B1B12",
+   "da": "#E8B98F",
+   "kieu": "buithap",
+   "pk": "tapde",
+   "rau": 0,
+   "dang": 1.1,
+   "cao": 0.95,
+   "giong": "nugia",
+   "phuc": "thuong",
+   "mauPk": "#F2D5A0",
+   "co": "khong"
+  },
+  {
+   "id": "bo",
+   "ten": "Bố",
+   "vai": "",
+   "nhom": "Gia đình",
+   "ao": "#3E7CB1",
+   "quan": "#333333",
+   "toc": "#2A2A2A",
+   "da": "#D9A37A",
+   "kieu": "sat",
+   "rau": 1,
+   "dang": 1.15,
+   "cao": 1.05,
+   "giong": "namtram",
+   "phuc": "thuong",
+   "co": "khong"
+  },
+  {
+   "id": "gian",
+   "ten": "Kẻ gian",
+   "vai": "",
+   "nhom": "Khác",
+   "ao": "#5B4B8A",
+   "quan": "#2A2A3A",
+   "toc": "#1F2937",
+   "da": "#E0B08A",
+   "kieu": "undercut",
+   "pk": "munoi",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "giong": "namtre",
+   "phuc": "thuong",
+   "mauPk": "#7A2E3A",
+   "co": "khong"
+  }
+ ],
+ "canh": [
+  {
+   "ten": "Chuông một tiếng",
+   "dai": 3.2,
+   "bc": "nha",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "td",
+     "t": "NHÁY MÁY"
+    }
+   ],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.5,
+     "mat": "ngac",
+     "tay": "buong",
+     "h": 1,
+     "dt": "nhingiat"
+    }
+   ],
+   "dv": [
+    {
+     "id": "dt",
+     "x": 0.5,
+     "y": 0.5,
+     "s": 1.1
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "tò mò",
+     "Điện thoại đổ *một tiếng* rồi tắt. Bạn có gọi lại không?"
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "0af27dc758a3e9f3",
+     "bd": 0.3,
+     "dai": 2.46,
+     "bien": "28436269631025107543633920000029621545535510474210",
+     "tu": [
+      0,
+      0.16,
+      0.28,
+      0.62,
+      0.72,
+      0.92,
+      1.04,
+      1.42,
+      1.68,
+      1.82,
+      1.96,
+      2.12
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung",
+   "ban": true,
+   "dong": [
+    {
+     "k": "phone_ring",
+     "t": 0
+    }
+   ]
+  },
+  {
+   "ten": "Khoan đã",
+   "dai": 3,
+   "bc": "nha",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.5,
+     "mat": "nghingo",
+     "tay": "gio",
+     "h": 1,
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "nghiêm túc",
+     "Khoan đã! *Cục An ninh mạng* vừa cảnh báo kiểu gọi này."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "ff590d73d0878fe7",
+     "bd": 0.3,
+     "dai": 2.22,
+     "bien": "397346420000000841354445223232244115423244310",
+     "tu": [
+      0,
+      0.18,
+      0.74,
+      0.88,
+      1,
+      1.12,
+      1.26,
+      1.38,
+      1.5,
+      1.64,
+      1.84,
+      1.96
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "can",
+   "nen": "tia",
+   "dong": [
+    {
+     "k": "impact",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "ten": "Dò số",
+   "dai": 3.1,
+   "bc": "vanphong",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "1. Dò số"
+    }
+   ],
+   "nv": [
+    {
+     "id": "gian",
+     "x": 0.5,
+     "mat": "nghingo",
+     "tay": "buong",
+     "h": 1,
+     "dt": "go"
+    }
+   ],
+   "dv": [
+    {
+     "id": "laptop",
+     "x": 0.5,
+     "y": 0.5,
+     "s": 1.05
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "nghi ngờ",
+     "Có thể họ đang dò xem số của bạn *còn người dùng* không."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "gio": "trongnha",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "51f8d558a286602c",
+     "bd": 0.3,
+     "dai": 2.37,
+     "bien": "363963531532375113113023740000004322354122114310",
+     "tu": [
+      0,
+      0.1,
+      0.2,
+      0.38,
+      0.56,
+      0.72,
+      0.9,
+      1.04,
+      1.12,
+      1.46,
+      1.72,
+      1.92,
+      2.1
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung",
+   "ban": true,
+   "dong": [
+    {
+     "k": "typing_1s",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "ten": "Mất cước",
+   "dai": 2.6,
+   "bc": "nha",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "2. Mất cước"
+    }
+   ],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.5,
+     "mat": "soc",
+     "tay": "xoe",
+     "h": 1,
+     "dt": "ngabat",
+     "cam": "vi"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "lo lắng",
+     "Có thể họ dụ bạn gọi lại để *mất cước*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "d8f371932432a4af",
+     "bd": 0.3,
+     "dai": 1.82,
+     "bien": "3344354213274115345215530001430098310",
+     "tu": [
+      0,
+      0.08,
+      0.18,
+      0.34,
+      0.52,
+      0.66,
+      0.84,
+      0.98,
+      1.16,
+      1.54,
+      1.61
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung",
+   "gag": {
+    "k": "tienbay"
+   },
+   "dong": [
+    {
+     "k": "coin",
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "ten": "Lấy giọng",
+   "dai": 3.6,
+   "bc": "vanphong",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "3. Lấy giọng"
+    }
+   ],
+   "nv": [
+    {
+     "id": "gian",
+     "x": 0.5,
+     "mat": "haha",
+     "tay": "gio",
+     "h": 1,
+     "dt": "cuoirung",
+     "cam": "micro"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "nghiêm trọng",
+     "Và đáng ngại nhất: *lấy mẫu giọng* của bạn, để AI làm giọng giả."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "c7440e2d8fc8dab9",
+     "bd": 0.3,
+     "dai": 2.81,
+     "bien": "199773435640025645542511358400010000275145345343222134310",
+     "tu": [
+      0,
+      0.12,
+      0.22,
+      0.38,
+      0.59,
+      0.8,
+      0.98,
+      1.14,
+      1.22,
+      1.62,
+      1.94,
+      2.2,
+      2.4,
+      2.58
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung",
+   "nen": "toi",
+   "dong": [
+    {
+     "k": "stinger_tension",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "ten": "Mẹ nhận cuộc gọi",
+   "dai": 2.5,
+   "bc": "bep",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Tình huống minh họa, giọng AI"
+    }
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 0.5,
+     "mat": "cuoi",
+     "tay": "nghe",
+     "h": 1,
+     "dt": "goidt",
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "suy tư",
+     "Thử tưởng tượng *mẹ bạn* nhận cuộc gọi này."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "tieng": [
+    {
+     "k": "04fa31bca7399d90",
+     "bd": 0.3,
+     "dai": 1.75,
+     "bien": "19545237421000000324432114254255410",
+     "tu": [
+      0,
+      0.12,
+      0.26,
+      0.82,
+      0.94,
+      1.06,
+      1.18,
+      1.3,
+      1.46
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung"
+  },
+  {
+   "ten": "Giọng giả",
+   "dai": 1.6,
+   "bc": "vanphong",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Giọng giả"
+    }
+   ],
+   "nv": [
+    {
+     "id": "gian",
+     "x": 0.5,
+     "mat": "lo",
+     "tay": "nghe",
+     "h": 1,
+     "dt": "goidt",
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "gian",
+     "lo lắng",
+     "Mẹ ơi, con đang kẹt!"
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "c3137aedb4be43f1",
+     "bd": 0.3,
+     "dai": 0.9,
+     "bien": "256258951363741684",
+     "tu": [
+      0,
+      0.2,
+      0.34,
+      0.56,
+      0.68
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "can",
+   "nen": "toi"
+  },
+  {
+   "ten": "Hai mươi triệu",
+   "dai": 2.1,
+   "bc": "bep",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "Giọng giả"
+    }
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 0.5,
+     "mat": "soc",
+     "tay": "nghe",
+     "h": 1,
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "gian",
+     "lo lắng",
+     "Chuyển gấp cho con *hai mươi triệu*!"
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "d83835e016495444",
+     "bd": 0.3,
+     "dai": 1.4,
+     "bien": "2763170260597430001556127951",
+     "tu": [
+      0,
+      0.18,
+      0.26,
+      0.44,
+      0.68,
+      0.68,
+      1.08,
+      1.18
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "can",
+   "gag": {
+    "k": "than"
+   },
+   "dong": [
+    {
+     "k": "hit_deep",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "ten": "Đúng giọng con",
+   "dai": 1.8,
+   "bc": "bep",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "me",
+     "x": 0.5,
+     "mat": "lo",
+     "tay": "bit",
+     "h": 1,
+     "dt": "run"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "me",
+     "lo lắng",
+     "Đúng giọng thằng Khoa rồi..."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "f7e16d188ab0fde4",
+     "bd": 0.3,
+     "dai": 1.03,
+     "bien": "398727521663067626861",
+     "tu": [
+      0,
+      0.16,
+      0.4,
+      0.56,
+      0.78
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "can",
+   "gag": {
+    "k": "mohoi"
+   },
+   "dong": [
+    {
+     "k": "heartbeat",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "ten": "Nói cho công bằng",
+   "dai": 3,
+   "bc": "pho",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.5,
+     "mat": "nghiem",
+     "tay": "xoe",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "nghiêm túc",
+     "Nói cho công bằng, *không phải* số lạ nào cũng lừa đảo."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Đẩy lên",
+   "tieng": [
+    {
+     "k": "bbe0efed4fbb08f1",
+     "bd": 0.3,
+     "dai": 2.24,
+     "bien": "245233354983100000940641346821354203157744531",
+     "tu": [
+      0,
+      0.18,
+      0.26,
+      0.4,
+      0.84,
+      0.98,
+      1.14,
+      1.28,
+      1.44,
+      1.64,
+      1.84,
+      2.02
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung"
+  },
+  {
+   "ten": "Phòng trước",
+   "dai": 2.2,
+   "bc": "pho",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.5,
+     "mat": "nhay",
+     "tay": "chitroi",
+     "h": 1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "vui",
+     "Nhưng phòng trước thì chẳng mất gì."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "c5fb7e413768a9cd",
+     "bd": 0.3,
+     "dai": 1.45,
+     "bien": "245423731495001202411331145310",
+     "tu": [
+      0,
+      0.22,
+      0.38,
+      0.56,
+      0.8,
+      1,
+      1.16
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "can",
+   "gag": {
+    "k": "den"
+   },
+   "dong": [
+    {
+     "k": "ding",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "ten": "Đừng vội gọi lại",
+   "dai": 4,
+   "bc": "nha",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.5,
+     "mat": "nghiem",
+     "tay": "gio",
+     "h": 1,
+     "dt": "lac",
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "nghiêm túc",
+     "Một. Số lạ cứ nháy máy, *đừng vội gọi lại*. Chặn và báo cuộc gọi rác."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "46aefec6fb416c92",
+     "bd": 0.3,
+     "dai": 3.22,
+     "bien": "38941000001658204343343210155337243474100000000362243520413214520",
+     "tu": [
+      0,
+      0.46,
+      0.6,
+      0.72,
+      0.85,
+      0.98,
+      1.3,
+      1.46,
+      1.62,
+      1.74,
+      2.02,
+      2.3,
+      2.45,
+      2.6,
+      2.72,
+      2.84,
+      2.9
+     ]
+    }
+   ],
+   "hinh": {
+    "k": "so",
+    "muc": [
+     {
+      "t": "Chặn, báo cuộc gọi rác",
+      "v": "1"
+     }
+    ]
+   },
+   "to": 1.2
+  },
+  {
+   "ten": "Tự gọi số đã lưu",
+   "dai": 3.8,
+   "bc": "bep",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "me",
+     "x": 0.5,
+     "mat": "nghi",
+     "tay": "gio",
+     "h": 1,
+     "dt": "chidap",
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "nghiêm túc",
+     "Hai. Ai gọi xin tiền gấp, cúp máy. Tự bấm vào *số đã lưu*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "fad036ce03374eda",
+     "bd": 0.3,
+     "dai": 3.01,
+     "bien": "1686310000036422113214225300314431100000152954985211323478410",
+     "tu": [
+      0,
+      0.52,
+      0.68,
+      0.8,
+      0.98,
+      1.14,
+      1.31,
+      1.48,
+      1.86,
+      2.1,
+      2.26,
+      2.44,
+      2.64,
+      2.74,
+      2.75
+     ]
+    }
+   ],
+   "hinh": {
+    "k": "so",
+    "muc": [
+     {
+      "t": "Cúp máy, gọi số đã lưu",
+      "v": "2"
+     }
+    ]
+   },
+   "to": 1.2
+  },
+  {
+   "ten": "Câu hỏi bí mật",
+   "dai": 2.4,
+   "bc": "bep",
+   "mau": "Một người dẫn chuyện",
+   "chu": [
+    {
+     "k": "nh",
+     "t": "3. Câu hỏi bí mật"
+    }
+   ],
+   "nv": [
+    {
+     "id": "me",
+     "x": 0.5,
+     "mat": "nghi",
+     "tay": "bit",
+     "h": 1
+    },
+    {
+     "id": "khoa",
+     "x": 0.12,
+     "mat": "cuoi",
+     "tay": "nguc",
+     "h": 1
+    },
+    {
+     "id": "bo",
+     "x": 0.88,
+     "mat": "nhay",
+     "tay": "bit",
+     "h": -1
+    }
+   ],
+   "dv": [
+    {
+     "id": "mamcom",
+     "x": 0.5,
+     "y": 0.5,
+     "s": 1.35
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "thú vị",
+     "Ba. Cả nhà hẹn nhau một *câu hỏi bí mật*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "6ba9bcc827a55014",
+     "bd": 0.3,
+     "dai": 1.65,
+     "bien": "279514445331355652000017664265840",
+     "tu": [
+      0,
+      0.16,
+      0.32,
+      0.46,
+      0.58,
+      0.7,
+      1.04,
+      1.24,
+      1.34,
+      1.46,
+      1.49
+     ]
+    }
+   ],
+   "to": 1.2,
+   "co": "toan",
+   "ban": true
+  },
+  {
+   "ten": "Mẹ hỏi khó",
+   "dai": 2.8,
+   "bc": "bep",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "me",
+     "x": 0.5,
+     "mat": "nghingo",
+     "tay": "hong",
+     "h": 1,
+     "dt": "chidap",
+     "cam": "dt"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "me",
+     "nghi ngờ",
+     "Thế con mèo đầu tiên nhà mình *tên gì*?"
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "b4d171908aa4bf94",
+     "bd": 0.3,
+     "dai": 2.09,
+     "bien": "076157566545630585555455510000000079642652",
+     "tu": [
+      0,
+      0.14,
+      0.32,
+      0.54,
+      0.66,
+      0.9,
+      1.04,
+      1.56,
+      1.84,
+      1.88
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung",
+   "gag": {
+    "k": "hoi"
+   }
+  },
+  {
+   "ten": "Kẻ gian tắc",
+   "dai": 1.6,
+   "bc": "vanphong",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [
+    {
+     "id": "gian",
+     "x": 0.5,
+     "mat": "soc",
+     "tay": "om",
+     "h": 1,
+     "dt": "giat"
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "gian",
+     "ngạc nhiên",
+     "Ơ... tút tút tút."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "3a875d3dde702fa1",
+     "bd": 0.3,
+     "dai": 0.9,
+     "bien": "6897406306317406640",
+     "tu": [
+      0,
+      0.21,
+      0.41,
+      0.62
+     ]
+    }
+   ],
+   "to": 1.25,
+   "co": "trung",
+   "nen": "tia",
+   "dong": [
+    {
+     "k": "wrong_buzzer",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "ten": "Con mèo",
+   "dai": 3.7,
+   "bc": "nha",
+   "mau": "Một người dẫn chuyện",
+   "chu": [],
+   "nv": [],
+   "dv": [
+    {
+     "id": "meo",
+     "x": 0.5,
+     "y": 0.68,
+     "s": 2.2
+    }
+   ],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "hài hước",
+     "AI có thể bắt chước giọng bạn. Nhưng nó không biết *tên con mèo*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "150b7fa1d7cca525",
+     "bd": 0.3,
+     "dai": 2.91,
+     "bien": "49776623132521421313630000001232320222560000014321222332100",
+     "tu": [
+      0,
+      0.22,
+      0.42,
+      0.52,
+      0.65,
+      0.78,
+      0.96,
+      1.26,
+      1.54,
+      1.68,
+      1.82,
+      2.02,
+      2.42,
+      2.58,
+      2.63
+     ]
+    }
+   ],
+   "to": 1.2,
+   "dong": [
+    {
+     "k": "pop",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "ten": "Gửi bố mẹ",
+   "dai": 4.3,
+   "bc": "nha",
+   "mau": "So sánh kích thước",
+   "chu": [
+    {
+     "k": "td",
+     "t": "CHỐT CÂU HỎI TỐI NAY"
+    }
+   ],
+   "nv": [
+    {
+     "id": "khoa",
+     "x": 0.24,
+     "mat": "cuoi",
+     "tay": "cao",
+     "h": 1,
+     "dt": "nhunnhay"
+    },
+    {
+     "id": "me",
+     "x": 0.76,
+     "mat": "haha",
+     "tay": "nguc",
+     "h": -1
+    }
+   ],
+   "dv": [],
+   "anh": null,
+   "loi": [
+    [
+     "dan",
+     "vui",
+     "Gửi video này cho bố mẹ, rồi chốt câu hỏi *ngay tối nay*."
+    ]
+   ],
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "tieng": [
+    {
+     "k": "817c18f6967b1652",
+     "bd": 0.3,
+     "dai": 2.72,
+     "bien": "2563549446412242343000000125431501535620000245134345420",
+     "tu": [
+      0,
+      0.18,
+      0.36,
+      0.5,
+      0.64,
+      0.78,
+      1.16,
+      1.37,
+      1.58,
+      1.78,
+      1.96,
+      2.3,
+      2.46,
+      2.48
+     ]
+    }
+   ],
+   "to": 1.2,
+   "co": "toan",
+   "dong": [
+    {
+     "k": "stinger_win",
+     "t": 0.2
+    }
+   ]
+  }
+ ]
+}

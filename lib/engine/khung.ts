@@ -9,7 +9,7 @@ import { coTieng, mocCau } from '../tieng';
 import { coVat, veManh, veVat, type KieuVe } from './svg';
 import { hinhNhanVat, hinhVai, kieuTheoMa, netNhanVat, tiLeCua } from './nhanvat';
 import { dienTheoCau, matTheoCamXuc, matTrongCau } from './dien';
-import { CO_NGUOI_QUA, DAI_NHAN, DT_NHAN, GOC_NEN, huongNhin, MAU_NOI, matDat, NEO_NEN, nhipCat, nhipLuc, phuKin, TREN_BAN, veGag } from './canh-dien';
+import { CO_NGUOI_QUA, DAI_NHAN, DT_NHAN, GOC_NEN, huongNhin, MAU_NOI, matDat, NEO_NEN, nhipCat, nhipLuc, phuKin, TREN_BAN_THEM, veGag } from './canh-dien';
 import { dienXuat, muotTuThe } from './xuong';
 
 type Ctx = CanvasRenderingContext2D;
@@ -207,7 +207,7 @@ function veAnhSang(ctx: Ctx, LW: number, LH: number) {
   for (const [x, w, a] of [[0.2, 0.2, 0.17], [0.62, 0.26, 0.13]]) { const g = ctx.createLinearGradient(0, 0, 0, LH * 0.85); g.addColorStop(0, `rgba(255,248,220,${a})`); g.addColorStop(1, 'rgba(255,248,220,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(LW * x, -4); ctx.lineTo(LW * (x + w * 0.35), -4); ctx.lineTo(LW * (x + w * 0.9), LH * 0.85); ctx.lineTo(LW * (x - w * 0.3), LH * 0.85); ctx.fill(); }
   ctx.restore();
 }
-function veToiGoc(ctx: Ctx, LW: number, LH: number) { const g = ctx.createRadialGradient(LW / 2, LH * 0.5, LH * 0.62, LW / 2, LH * 0.5, LW * 0.66); g.addColorStop(0, 'rgba(30,14,8,0)'); g.addColorStop(1, 'rgba(30,14,8,.42)'); ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH); ctx.restore(); }
+function veToiGoc(ctx: Ctx, LW: number, LH: number) { const doc = LH >= LW, g = doc ? ctx.createRadialGradient(LW / 2, LH * 0.5, LH * 0.42, LW / 2, LH * 0.5, LH * 0.64) : ctx.createRadialGradient(LW / 2, LH * 0.5, LH * 0.62, LW / 2, LH * 0.5, LW * 0.66); g.addColorStop(0, 'rgba(30,14,8,0)'); g.addColorStop(1, doc ? 'rgba(30,14,8,.2)' : 'rgba(30,14,8,.42)'); ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH); ctx.restore(); }
 /** Bàn trước mặt nhân vật: mặt bàn sáng, hai chân. x là tâm, y là mép trên mặt bàn, w bề rộng, day là mặt đất. */
 function veBan(ctx: Ctx, kv: KieuVe, x: number, y: number, w: number, day: number) {
   const h = day - y; veManh(ctx, `<path d="M14 7 L8 100 M106 7 L112 100" fill="none" style="stroke:var(--net);stroke-width:5.4px"/><path d="M14 7 L8 100 M106 7 L112 100" fill="none" style="stroke:#E8DCC8;stroke-width:2px"/><rect x="0" y="0" width="120" height="${(100 * 5.4 / h).toFixed(1)}" rx="1.6" fill="#F6EEDD"/>`, { ...kv, day: 1.1, rung: 0 }, x - w / 2, y, w, h, 120, 100);
@@ -247,7 +247,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   if (p.the3d && veThe3D(ctx, c.bc, m3, Math.max(0, p.canh.indexOf(c)), dong ? lt : 0, -LW * 0.1, -LH * 0.1, LW * 1.2, LH * 1.2)) { /* đã vẽ nền 3D */ }
   else if (doc) { // khổ dọc: cắt kín chiều cao chỉ còn dải giữa nên biển hiệu, kệ phóng to thành khối trống. Thu nền thấy 62% bề ngang, sàn nền (y 135) khớp đường chân nhân vật, dưới tô màu đất.
     const k = LW / (320 * 0.62), y0 = LH * 0.75 - 135 * k; ctx.fillStyle = B(kvN.mau.dat); ctx.fillRect(0, y0 + 178 * k, LW, LH);
-    veManh(ctx, KHO.boiCanh[c.bc].ve, kvN, (LW - 320 * k) / 2, y0, 320 * k, 180 * k, 320, 180);
+    veManh(ctx, KHO.boiCanh[c.bc].ve, p.danHinh ? { ...kvN, day: kvN.day * 0.6 } : kvN, (LW - 320 * k) / 2, y0, 320 * k, 180 * k, 320, 180); if (p.danHinh) veAnhSang(ctx, LW, LH);
   } else { // góc nền: phóng quanh một điểm hơi cao hơn đường chân tường
     const g = GOC_NEN[c.goc ?? 'chinh'] ?? GOC_NEN.chinh, x0 = Math.max(160 / g.s, Math.min(320 - 160 / g.s, g.x));
     ctx.save(); if (g.lat) { ctx.translate(320, 0); ctx.scale(-1, 1); } ctx.translate(160 - x0 * g.s, NEO_NEN - NEO_NEN * g.s); ctx.scale(g.s, g.s); veManh(ctx, KHO.boiCanh[c.bc].ve, p.danHinh ? { ...kvN, day: kv.day * 0.5 / Math.sqrt(g.s) } : g.s > 1.2 ? { ...kv, day: kv.day / Math.sqrt(g.s) } : kv, 0, 0, LW, LH, 320, 180, true); ctx.restore();
@@ -259,10 +259,10 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   if (gio.dai) { const g = ctx.createLinearGradient(0, -LH * 0.1, 0, LH * 0.7); g.addColorStop(0, gio.dai[0]); g.addColorStop(1, gio.dai[0] + '00'); ctx.save(); ctx.globalAlpha *= gio.dai[1] * 2; ctx.fillStyle = g; ctx.fillRect(-LW * 0.1, -LH * 0.1, LW * 1.2, LH * 0.8); ctx.restore(); }
   if (nhipMay && may) { ctx.restore(); ctx.save(); apMay(ctx, may); } else if (sau) lop(0.85);
   // Có bàn: bàn đứng trước người, vật nhỏ xếp trên mặt bàn, vẽ sau nhân vật.
-  const nguoiBan = c.ban && !doc ? chinh : undefined, banW = LW * (c.nv.length > 1 ? 0.3 : 0.36), banX = nguoiBan ? X(nguoiBan.x) + (nguoiBan.h ?? 1) * LW * (c.nv.length > 1 ? 0.13 : 0.1) : 0, banY = day - ch * 0.36, trenBan = nguoiBan ? c.dv.map((d, i) => (TREN_BAN.has(d.id) ? i : -1)).filter(i => i >= 0) : [];
+  const nguoiBan = c.ban && (!doc || p.danHinh) ? chinh : undefined, banW = LW * (doc ? 0.7 : c.nv.length > 1 ? 0.3 : 0.36), banX = nguoiBan ? X(nguoiBan.x) + (doc ? 0 : nguoiBan.h ?? 1) * LW * (c.nv.length > 1 ? 0.13 : 0.1) : 0, banY = day - ch * (doc ? 0.3 : 0.36), trenBan = nguoiBan ? c.dv.map((d, i) => (TREN_BAN_THEM.has(d.id) ? i : -1)).filter(i => i >= 0) : [];
   const veDoVat = (sauNguoi: boolean) => c.dv.forEach((d, i) => {
     const o0 = trenBan.indexOf(i); if (sauNguoi !== (o0 >= 0)) return;
-    if (o0 >= 0) { const z = LH * 0.17 * (d.id === 'laptop' || d.id === 'pc' ? 1.2 : 1), q = dong ? Math.min(1, Math.max(0, (lt - 0.1 - o0 * 0.14) / 0.22)) : 1, x = banX + (nguoiBan!.h ?? 1) * banW * (0.02 + o0 * 0.27) - z / 2, y = banY - z * 0.86 - (1 - q) * LH * 0.1; if (q > 0) veVat(ctx, KHO.doVat[d.id], kv, x, y, z, z); hop.push({ k: 'dv' + i, x, y, w: z, h: z }); return; }
+    if (o0 >= 0) { const z = (doc ? ch * 0.25 * d.s : LH * 0.17) * (d.id === 'laptop' || d.id === 'pc' ? 1.2 : 1), reo = d.id === 'dt' && !!dong && !!c.dong?.some(k => k.k === 'phone_ring' && lt >= k.t && lt < k.t + 1.1), q = dong ? Math.min(1, Math.max(0, (lt - 0.1 - o0 * 0.14) / 0.22)) : 1, x = banX + (doc ? banW * (o0 - (trenBan.length - 1) / 2) * 0.42 : (nguoiBan!.h ?? 1) * banW * (0.02 + o0 * 0.27)) - z / 2 + (reo ? sinR(lt * 95) * LW * 0.009 : 0), y = banY - z * 0.86 - (reo ? Math.abs(sinR(lt * 60)) * LH * 0.008 : 0) - (1 - q) * LH * 0.1; if (q > 0) veVat(ctx, KHO.doVat[d.id], kv, x, y, z, z); hop.push({ k: 'dv' + i, x, y, w: z, h: z }); return; }
     const z = d.s * LH * (doc ? 0.14 : 0.22) * coVat(KHO.doVat[d.id]), x = X(d.x) - z / 2; let y = d.y * LH * (p.kho === '9:16' ? 0.86 : 1) - z / 2;
     let xe = 0;
     if (dong && p.danHinh && d.id === 'xe') { const q = Math.min(1, lt / 0.8); xe = (1 - q) ** 3 * -LW * 0.8; y += q >= 1 ? sinR(lt * 26) * 0.35 : 0; } // xe chạy vào rồi nổ máy rung nhẹ
@@ -309,7 +309,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
     const hinh = hinhNhanVat(d, p.kieuNV, dx, { h: n.h, tay: n.tay, cam: n.cam, ...(kieuNay.deo ? (dong ? huongNhin(lt, i, c.nv.length > 1 || (!!c.hinh && c.hinh.k !== 'dong') || !!c.ban, noi === n0.id) : { nhin: 0.4 }) : {}) }), nx = dong && (n.vao ?? 'san') !== 'san' && lt < 0.9 ? (n.vao === 'trai' ? -0.15 : 1.15) + (n.x - (n.vao === 'trai' ? -0.15 : 1.15)) * (lt / 0.9) : n.x;
     const x = X(nx) - w / 2, y = day - hh;
     veCoBong(ctx, pc, B(pc.net), s, k => veManh(k, hinh.ve, kvNV, x, y, w, hh, 100, 160)); hop.push({ k: 'nv' + i, x, y, w, h: hh });
-    if (c.gag && n0.id === (c.loi[0]?.[0] ?? c.nv[0].id)) { const tl = tiLeCua(kieuTheoMa(p.kieuNV), d); veManh(ctx, veGag(c.gag.k, dong ? lt - 0.2 : 1, hinh.khop.dau[0], hinh.khop.dau[1] + dx.tuThe.dy, tl.dauR, KHO.doVat[c.gag.vat ?? 'hop']?.ve), kv, x, y, w, hh, 100, 160); }
+    if (c.gag && n0.id === chinh?.id) { const tl = tiLeCua(kieuTheoMa(p.kieuNV), d); veManh(ctx, veGag(c.gag.k, dong ? lt - 0.2 : 1, hinh.khop.dau[0], hinh.khop.dau[1] + dx.tuThe.dy, tl.dauR, KHO.doVat[c.gag.vat ?? 'hop']?.ve), kv, x, y, w, hh, 100, 160); }
   });
   if (!nhipA && nguoiBan) { veBan(ctx, kv, banX, banY, banW, day + LH * 0.01); veDoVat(true); }
   ctx.restore();

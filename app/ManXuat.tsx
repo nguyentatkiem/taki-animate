@@ -47,7 +47,7 @@ export default function ManXuat({ phim, nhan, moXuat, noi, baoLoi }: { phim: TPh
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const dichPhim = async () => { if (dich) return; datDich(true); noi({ toi: true, chu: `Dịch phim "${phim.ten}" sang ${TEN_NGON[ngon]}` });
     try { const r = await fetch('/api/dich', { method: 'POST', body: JSON.stringify({ phim, ngon }) }), d = await r.json();
-      if (!r.ok) baoLoi((d.loi ?? ['Dịch lỗi']).join('; ')); else { const k = kiemPhim(d.phim); if (k.ok) { nhan(k.phim); noi({ chu: `Đã dịch ${d.soDong} dòng sang ${TEN_NGON[ngon]}. Tiếng cũ đã bỏ: vào Phòng thu bấm Lồng tiếng để đọc bằng giọng ${TEN_NGON[ngon].toLowerCase()}, rồi Xuất MP4. Hoàn tác bằng Ctrl Z nếu muốn quay lại bản gốc.` }); } }
+      if (!r.ok) baoLoi((d.loi ?? ['Dịch lỗi']).join('; ')); else { const k = kiemPhim(d.phim); if (k.ok) { nhan(k.phim); noi({ chu: `Đã dịch ${d.soDong} dòng sang ${TEN_NGON[ngon]}. Tiếng cũ đã bỏ: ở nút Tiếng bấm Lồng tiếng để đọc bằng giọng ${TEN_NGON[ngon].toLowerCase()}, rồi Xuất MP4. Hoàn tác bằng Ctrl Z nếu muốn quay lại bản gốc.` }); } }
     } catch { baoLoi('Không nối được máy chủ'); } datDich(false); };
   const viecTep = new Set(ds.flatMap(v => [v.kq.mp4, v.kq.mp4Doc]));
   return <section className="mxuat">

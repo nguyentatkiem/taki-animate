@@ -1,32 +1,66 @@
 'use client';
-// Thanh menu trái: mỗi mục là một phòng của xưởng. Số cam ở góc là việc đang chờ bạn.
-export type Man = 'motcham' | 'dai' | 'day' | 'kenh' | 'tpl' | 'movie' | 'skill' | 'flow' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
-export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
-  { k: 'motcham', ten: 'Phim 1 chạm', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm tới MP4', ve: 'M4 5h16v10H9l-5 4ZM9 9h6M9 12h4' },
-  { k: 'dai', ten: 'Phim dài', mo: 'Phim 3 đến 15 phút: dàn ý, viết từng chương, duyệt từng cảnh, chỉ sửa cảnh bị chê', ve: 'M3 5h18v6H3ZM3 14h5v5H3ZM10 14h5v5h-5ZM17 14h4v5h-4Z' },
-  { k: 'day', ten: 'Điều phối AI', mo: 'Chạy cả dây chuyền 10 trạm, duyệt ở điểm dừng', ve: 'M4 12a2 2 0 104 0 2 2 0 10-4 0M16 6a2 2 0 104 0 2 2 0 10-4 0M16 18a2 2 0 104 0 2 2 0 10-4 0M8 11l8-4M8 13l8 4' },
-  { k: 'kenh', ten: 'Kênh', mo: 'Template kênh: chọn kênh, đưa đề tài, agent làm phần còn lại', ve: 'M4 6h16v12H4ZM9 10l5 2-5 2ZM8 21h8' },
-  { k: 'tpl', ten: 'Template phim', mo: 'Kéo một tập phim vào để giải mã thành template, nạp template từ repo, dựng phim theo khung', ve: 'M4 4h16v5H4ZM4 11h7v9H4ZM13 11h7v4h-7ZM13 17h7v3h-7Z' },
-  { k: 'tuyen', ten: 'Tuyến nhân vật', mo: 'Dàn nhân vật có hồ sơ và trí nhớ qua từng tập, kế hoạch tuyến, sổ tập', ve: 'M7 7a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0M3 19c0-3 2-5 6.5-5M15 10a2 2 0 104 0 2 2 0 10-4 0M13 19c0-2.5 2-4 4-4s4 1.5 4 4M3 4h6M15 4h6' },
-  { k: 'kb', ten: 'Kịch bản', mo: 'Lời từng cảnh, người nói, chữ trên hình, tốc độ đọc', ve: 'M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7' },
-  { k: 'dung', ten: 'Phòng dựng', mo: 'Xem phim, sửa từng cảnh, timeline', ve: 'M3 5h18v14H3ZM10 9l5 3-5 3Z' },
-  { k: 'pc', ten: 'Phong cách', mo: '20 gói phong cách, bộ nét, màu, chữ, chiều sâu 2.5D', ve: 'M12 3a9 9 0 100 18c2 0 2-2 1-3s0-3 2-3h3a3 3 0 003-3c0-5-4-9-9-9ZM7.5 11h.01M10 7h.01M15 7h.01' },
-  { k: 'dv', ten: 'Diễn viên', mo: 'Đoàn diễn viên, tạo từ mô tả, từ ảnh, từ kịch bản', ve: 'M12 4a4 4 0 100 8 4 4 0 000-8ZM4 21c0-4 4-6 8-6s8 2 8 6' },
-  { k: 'kho', ten: 'Kho hình', mo: 'Đồ vật AI vẽ, bối cảnh, ảnh thật có giấy phép', ve: 'M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z' },
-  { k: 'mau', ten: 'Công thức', mo: 'Mẫu cảnh, công thức phim, sao chép từ video mẫu', ve: 'M12 3l9 5-9 5-9-5ZM3 13l9 5 9-5M3 17l9 5 9-5' },
-  { k: 'at', ten: 'Phòng thu', mo: 'Phân vai giọng, lồng tiếng, nhạc, xuất MP4', ve: 'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3ZM5 11a7 7 0 0014 0M12 18v3' },
-  { k: 'movie', ten: 'Movie', mo: 'Ghép nhiều phim đã lưu thành một phim dài có chương', ve: 'M3 6h18v12H3ZM3 9h18M3 15h18M7 6v3M11 6v3M15 6v3M7 15v3M11 15v3M15 15v3' },
-  { k: 'flow', ten: 'Nhân vật Flow', mo: 'Prompt Google Flow cho từng cảnh, nhập clip người thật vào phim', ve: 'M4 6h12v12H4ZM16 10l4-2v8l-4-2M8 10a2 2 0 104 0 2 2 0 10-4 0' },
-  { k: 'skill', ten: 'Skill', mo: 'Luật nạp cho agent Biên kịch và agent viết gói đăng bài', ve: 'M13 3L4 14h7l-1 7 9-11h-7Z' },
-  { k: 'nao', ten: 'Bộ não AI', mo: 'Model theo vai, nhật ký gọi AI, tay nghề', ve: 'M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
-  { k: 'xuat', ten: 'Xuất, đăng', mo: 'Video đã xuất, bản Shorts, gói đăng bài, phim đa ngôn ngữ', ve: 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5' },
+// Thanh nút lớn bên trái: 7 nút theo đúng thứ tự làm một bộ phim, cộng nút Cài đặt. Mỗi nút gom vài màn, chuyển qua lại bằng tab ở đầu trang.
+export type Man = 'nha' | 'motcham' | 'dai' | 'day' | 'kenh' | 'tpl' | 'movie' | 'skill' | 'flow' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export const MUC: Record<Man, { ten: string; mo: string }> = {
+  nha: { ten: 'Nhà', mo: 'Làm phim mới hoặc mở phim đã có' },
+  motcham: { ten: 'Phim ngắn', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm ra video' },
+  dai: { ten: 'Phim dài', mo: 'Phim 3 đến 15 phút, bạn duyệt từng cảnh' },
+  tpl: { ten: 'Theo phim mẫu', mo: 'Thả một phim vào, máy lấy khung để làm phim mới của bạn' },
+  kenh: { ten: 'Theo kênh', mo: 'Chọn kênh, đưa đề tài, máy làm đúng kiểu của kênh' },
+  day: { ten: 'Phim đang làm', mo: 'Các phim máy đang làm và phim đang chờ bạn duyệt' },
+  kb: { ten: 'Lời thoại', mo: 'Ai nói gì ở từng cảnh, chữ nào hiện trên hình' },
+  mau: { ten: 'Mẫu cảnh', mo: 'Chọn kiểu cảnh và công thức kể chuyện có sẵn' },
+  dv: { ten: 'Diễn viên', mo: 'Tạo, sửa và thử diễn các nhân vật' },
+  tuyen: { ten: 'Phim nhiều tập', mo: 'Dàn nhân vật nhớ chuyện qua từng tập' },
+  flow: { ten: 'Người thật', mo: 'Ghép clip người thật quay bằng Google Flow vào phim' },
+  dung: { ten: 'Dựng phim', mo: 'Bấm vào hình để sửa, kéo để dời chỗ' },
+  pc: { ten: 'Kiểu hình', mo: 'Đổi nét vẽ, màu và chữ cho cả phim' },
+  kho: { ten: 'Đồ vật, bối cảnh', mo: 'Bấm một hình để đưa vào cảnh đang mở' },
+  at: { ten: 'Lồng tiếng', mo: 'Chọn giọng cho từng vai, nhạc nền, rồi xuất video' },
+  xuat: { ten: 'Video đã xong', mo: 'Xem lại, tải về, lấy ảnh bìa và bài đăng' },
+  movie: { ten: 'Ghép phim', mo: 'Nối nhiều phim ngắn thành một phim dài' },
+  nao: { ten: 'AI', mo: 'Chọn AI cho từng việc, xem nhật ký' },
+  skill: { ten: 'Luật cho AI', mo: 'Điều AI phải theo khi viết phim và viết bài đăng' },
+};
+export type Nut = 'nha' | 'lam' | 'truyen' | 'nv' | 'canh' | 'tieng' | 'xuat' | 'dat';
+export const NUT: { k: Nut; ten: string; mau: string; man: Man[] }[] = [
+  { k: 'nha', ten: 'Nhà', mau: '#5BC0F8', man: ['nha'] },
+  { k: 'lam', ten: 'Làm phim', mau: '#FF9A3D', man: ['motcham', 'dai', 'tpl', 'kenh', 'day'] },
+  { k: 'truyen', ten: 'Truyện', mau: '#FF8FAB', man: ['kb', 'mau'] },
+  { k: 'nv', ten: 'Nhân vật', mau: '#6FD08C', man: ['dv', 'tuyen', 'flow'] },
+  { k: 'canh', ten: 'Dựng cảnh', mau: '#B79CF5', man: ['dung', 'pc', 'kho'] },
+  { k: 'tieng', ten: 'Tiếng', mau: '#4FD1C5', man: ['at'] },
+  { k: 'xuat', ten: 'Xuất phim', mau: '#FF7461', man: ['xuat', 'movie'] },
+  { k: 'dat', ten: 'Cài đặt', mau: '#C3CEDB', man: ['nao', 'skill'] },
 ];
-/** Nhóm của menu: tên nhóm đặt trước mục đầu tiên của nhóm. */
-const NHOM: Partial<Record<Man, string>> = { motcham: 'Làm phim', pc: 'Chất liệu', movie: 'Mở rộng', nao: 'Hệ thống' };
+export const nutCua = (m: Man) => NUT.find(n => n.man.includes(m)) ?? NUT[0];
+/** Các nút sửa một phim đang mở: đầu trang hiện tên phim, hoàn tác, xuất. */
+export const LA_SUA_PHIM = (m: Man) => ['truyen', 'nv', 'canh', 'tieng', 'xuat'].includes(nutCua(m).k);
+
+/** Hình vẽ của từng nút, nét viền đậm và tô màu như đồ vật trong phim. */
+export function BieuTuong({ k }: { k: Nut | 'dai' | 'tpl' | 'trong' }) {
+  return <svg className="bt" viewBox="0 0 48 48" aria-hidden="true">{{
+    nha: <><path d="M10 22v18h28V22" fill="#FFF6DC" /><path d="M5 24 24 7l19 17" fill="#FF7461" /><path d="M20 40V28h8v12Z" fill="#8A5A3B" /></>,
+    lam: <><rect x="6" y="19" width="36" height="22" rx="3" fill="#FFFFFF" /><path d="M6 19 4.5 11 39 4l2 8Z" fill="#33415C" /><path d="m13 9 5 7M23 7l5 7" stroke="#FFFFFF" /><path d="m20 25 10 5-10 5Z" fill="#FF9A3D" /></>,
+    truyen: <><path d="M24 12Q15 6 5 9v29q10-3 19 3Z" fill="#FFFFFF" /><path d="M24 12q9-6 19-3v29q-10-3-19 3Z" fill="#FFE3EA" /><path d="M10 17q5-1 9 1M10 24q5-1 9 1M29 18q5-2 9-1M29 25q5-2 9-1" /></>,
+    nv: <><path d="M9 43q0-14 15-14t15 14Z" fill="#F2C230" /><circle cx="24" cy="19" r="13" fill="#F0C39A" /><path d="M10 18Q10 4 24 4t14 14l6 2H10Z" fill="#E2462F" /><path d="M19 22v2M29 22v2M20 28q4 3 8 0" /></>,
+    canh: <><rect x="4" y="8" width="40" height="32" rx="4" fill="#BFE7FF" /><circle cx="34" cy="17" r="4.5" fill="#FFD23F" /><path d="m5 36 11-15 9 11 6-6 12 11q0 3-3 3H8q-3 0-3-4Z" fill="#6FD08C" /></>,
+    tieng: <><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16" fill="none" /><rect x="16" y="4" width="16" height="26" rx="8" fill="#FFD23F" /><path d="M17 13h7M17 20h7" /></>,
+    xuat: <><rect x="4" y="9" width="40" height="28" rx="5" fill="#FFFFFF" /><path d="m19 16 13 7-13 7Z" fill="#FF7461" /><path d="M15 43h18" /></>,
+    dat: <><path d="m20 5 8 0 1 6 5 2 5-3 5 7-4 4v6l4 4-5 7-5-3-5 2-1 6h-8l-1-6-5-2-5 3-5-7 4-4v-6l-4-4 5-7 5 3 5-2Z" transform="translate(0 -.5)" fill="#DDE5EE" /><circle cx="24" cy="24" r="6" fill="#FFFFFF" /></>,
+    dai: <><rect x="3" y="12" width="42" height="24" rx="3" fill="#33415C" /><path d="M9 18h9v12H9ZM20 18h9v12h-9ZM31 18h9v12h-9Z" fill="#FFFFFF" /><path d="M9 15h.1M17 15h.1M25 15h.1M33 15h.1M40 15h.1M9 33h.1M17 33h.1M25 33h.1M33 33h.1M40 33h.1" stroke="#FFFFFF" /></>,
+    tpl: <><rect x="14" y="4" width="28" height="30" rx="4" fill="#D9CCFF" /><rect x="6" y="13" width="28" height="30" rx="4" fill="#FFFFFF" /><path d="m16 21 10 7-10 7Z" fill="#B79CF5" /></>,
+    trong: <><path d="M8 5h23l9 9v29H8Z" fill="#FFFFFF" /><path d="M31 5v9h9" fill="#D7F3DF" /><path d="M24 20v14M17 27h14" /></>,
+  }[k]}</svg>;
+}
 export function Ray({ man, chon, dem }: { man: Man; chon: (m: Man) => void; dem: Partial<Record<Man, number>> }) {
-  return <nav className="ray" aria-label="Các phòng của xưởng">
-    <div className="dauray" title="TAKI Animate"><i>T</i><span>TAKI Animate<small>Xưởng phim hoạt hình AI</small></span></div>
-    {MUC.map(m => [NHOM[m.k] ? <div key={'n' + m.k} className="nhomray">{NHOM[m.k]}</div> : null, <button key={m.k} className={'muc' + (man === m.k ? ' chon' : '')} title={m.mo} onClick={() => chon(m.k)} aria-current={man === m.k ? 'page' : undefined}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.ve} /></svg><span>{m.ten}</span>{dem[m.k] ? <em>{dem[m.k]}</em> : null}</button>])}
-  </nav>;
+  const nay = nutCua(man);
+  return <nav className="ray" aria-label="Các bước làm phim">{NUT.map(n => { const so = n.man.reduce((a, m) => a + (dem[m] ?? 0), 0);
+    return <button key={n.k} data-nut={n.k} className={'muc' + (nay.k === n.k ? ' chon' : '')} style={{ '--mm': n.mau } as React.CSSProperties} onClick={() => { if (nay.k !== n.k) chon(n.man[0]); }} aria-current={nay.k === n.k ? 'page' : undefined}>
+      <BieuTuong k={n.k} /><span>{n.ten}</span>{so ? <em title={`${so} phim đang chờ bạn duyệt`}>{so}</em> : null}</button>; })}</nav>;
+}
+/** Tab các màn trong cùng một nút lớn. Nút chỉ có một màn thì không cần tab. */
+export function TabMan({ man, chon, dem }: { man: Man; chon: (m: Man) => void; dem: Partial<Record<Man, number>> }) {
+  const n = nutCua(man); if (n.man.length < 2) return null;
+  return <div className="tabman" style={{ '--mm': n.mau } as React.CSSProperties}>{n.man.map(m => <button key={m} data-man={m} className={m === man ? 'chon' : ''} title={MUC[m].mo} onClick={() => chon(m)}>{MUC[m].ten}{dem[m] ? <em>{dem[m]}</em> : null}</button>)}</div>;
 }

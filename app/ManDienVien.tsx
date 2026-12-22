@@ -119,7 +119,7 @@ export default function ManDienVien({ phim, layPhim, sua, chon, datChon, baoLoi,
       </div>
       <div className="lotao"><input placeholder="Tên nhóm cho lô ảnh (ví dụ: Nhân viên quán)" value={loNhom} onChange={e => datLoNhom(e.target.value)} maxLength={40} /><input placeholder="Ý kiến khi vẽ lại (ví dụ: giữ màu áo, vẽ trẻ hơn)" value={loYKien} onChange={e => datLoYKien(e.target.value)} maxLength={300} /></div>
       {khoMau.length > 0 && <select value="" onChange={e => { const m = khoMau.find(x => x.id === e.target.value); if (m) them(m); }}><option value="">+ Lấy từ kho mẫu</option>{khoMau.map(m => <option key={m.id} value={m.id}>{m.ten} · {m.vai}</option>)}</select>}
-      <p className="mo nhoti">Tạo từ mô tả hoặc lập cả đoàn từ kịch bản: nói với agent ở cột bên phải.</p>
+      <p className="mo nhoti">Tạo từ mô tả hoặc lập cả đoàn từ kịch bản: bấm Nhờ đạo diễn ở góc trên.</p>
       {viec && <p className="nhoti"><span className="cho" />{viec}…</p>}
       <KhoDoVat goi={goi} noi={noi} doi={() => datBanKho(k => k + 1)} />
     </div>

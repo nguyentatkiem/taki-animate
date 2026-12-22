@@ -22,7 +22,7 @@ export default function ManKichBan({ phim, sua, moCanh, nhoAgent }: { phim: TPhi
         return <article key={i} className="kbcanh">
           <header><span className="socanh">{i + 1}</span><Nhap gt={c.ten} ghi={v => sua([{ op: 'dat', duong: `canh.${i}.ten`, giaTri: v.slice(0, 60) }])} />
             <span className={'tem' + (tocDo > NHANH ? ' cam' : '')} title="Tiếng mỗi giây">{so(c.dai)} giây · {so(tocDo)} tiếng/giây</span>
-            <span className="mo">{c.mau}</span><button className="nut nho" onClick={() => moCanh(i)}>Mở trong phòng dựng</button></header>
+            <span className="mo">{c.mau}</span><button className="nut nho" onClick={() => moCanh(i)}>Mở cảnh này</button></header>
           {c.chu.map((u, j) => <div className="kbchu" key={'c' + j}><span className="mo">{u.k === 'td' ? 'Tiêu đề' : 'Nhãn'}</span><Nhap gt={u.t} ghi={v => sua([{ op: 'dat', duong: `canh.${i}.chu.${j}.t`, giaTri: v.slice(0, 60) }])} /></div>)}
           {c.loi.map((l, j) => <div className="kbloi" key={j}>
             <select value={l[0]} onChange={e => sua([{ op: 'dat', duong: `canh.${i}.loi.${j}.0`, giaTri: e.target.value }])} aria-label="Người nói">{nguoi.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>

@@ -1,5 +1,5 @@
 'use client';
-// Màn Phim 1 chạm: bạn nói một câu, Agent Điều phối đề xuất 3 phương án (hỏi lại tối đa một lượt nếu thiếu), bạn chạm một phương án
+// Màn Phim 1 chạm: bạn nói một câu, Đạo diễn AI đề xuất 3 phương án (hỏi lại tối đa một lượt nếu thiếu), bạn chạm một phương án
 // hoặc bật "tự chọn" để máy lấy phương án điểm ước cao nhất; dây chuyền chạy tiếp Thiết kế, Dựng, Chỉnh, Xuất. Thanh 6 bước theo dõi luồng.
 import { useEffect, useRef, useState } from 'react';
 import { KENH } from '@/lib/kenh';
@@ -24,12 +24,12 @@ function BangPhanCanh({ id, ban }: { id: string; ban: number }) {
   return <div className="khung cot bangpc"><b>Bảng phân cảnh: {p.canh.length} cảnh</b><span className="mo nhoti">Khung giữa mỗi cảnh, vẽ bằng đúng bộ vẽ của phim. Chưa có tiếng; ảnh thật và đồ vật mới hiện sau trạm Tuyển vai.</span>
     <div ref={hop} className={'luoipc' + (p.kho === '9:16' ? ' doc' : '')}>{p.canh.map((c, i) => <figure key={i}><canvas /><figcaption><b>{i + 1}.</b> {c.ten}</figcaption></figure>)}</div></div>;
 }
-/** Sổ đo: điểm Agent Điều phối ước lúc đề xuất so với điểm giám khảo chấm thật, để biết lời ước có đáng tin không. */
+/** Sổ đo: điểm Đạo diễn AI ước lúc đề xuất so với điểm giám khảo chấm thật, để biết lời ước có đáng tin không. */
 function SoDoMotCham({ ban }: { ban: string }) {
   const [d, datD] = useState<SoDo | null>(null);
   useEffect(() => { fetch('/api/mot-cham').then(r => r.json()).then(datD).catch(() => {}); }, [ban]);
   if (!d?.soPhim) return null;
-  return <div className="khung cot sodomc"><b>Sổ đo phim 1 chạm</b>
+  return <div className="khung cot sodomc"><b>Sổ điểm phim ngắn</b>
     <span className="nhoti mo">{d.soXong} trên {d.soPhim} phim đã chấm, {d.soQua} phim qua cổng {CONG_PHIM}{d.lechTB !== undefined ? `, điểm ước lệch trung bình ${d.lechTB > 0 ? '+' : ''}${String(d.lechTB).replace('.', ',')}` : ''}{d.aiTB !== undefined ? `, ${String(d.aiTB).replace('.', ',')} lượt AI mỗi phim` : ''}{d.phutTB !== undefined ? `, ${String(d.phutTB).replace('.', ',')} phút mỗi phim` : ''}.</span>
     <table><thead><tr><th>Phim</th><th>Ước</th><th>Kịch bản</th><th>Phim</th><th>Lệch</th><th>Lượt AI</th><th>Chỉnh</th></tr></thead>
       <tbody>{d.dong.map(x => <tr key={x.id} className={x.quaCong ? 'qua' : ''}><td title={x.id}>{x.ten.slice(0, 40)}</td><td>{x.uoc ?? ''}</td><td>{x.kb ?? ''}</td><td>{x.phim ?? (x.tt === 'chay' || x.tt === 'cho' ? 'đang làm' : '')}</td><td>{x.lech === undefined ? '' : (x.lech > 0 ? '+' : '') + x.lech}</td><td>{x.soAI}</td><td>{x.soChinh || ''}</td></tr>)}</tbody></table>
@@ -90,7 +90,7 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
   const giao = async (pa: TPhuongAn, i: number) => { if (cho) return; datCho('giao');
     try { const r = await fetch('/api/mot-cham', { method: 'POST', body: JSON.stringify({ viec: 'giao', phuongAn: pa, phim: layPhim(), cheDo }) }), d = await r.json();
       if (!r.ok) baoLoi((d.loi ?? ['Lỗi']).join('; '));
-      else { doi(x => ({ ...x, viecId: d.viec.id, chon: i, chat: [...x.chat, { ai: true, chu: `Đã giao phương án ${i + 1} "${pa.ten}" cho dây chuyền (${cheDo === 'a' ? 'chạy thẳng tới MP4, chỉ dừng khi một cổng chấm không qua' : 'dừng sau kịch bản và trước khi xuất cho bạn duyệt'}).` }] })); noi({ chu: `Phim 1 chạm: đã giao "${pa.ten}".` }); }
+      else { doi(x => ({ ...x, viecId: d.viec.id, chon: i, chat: [...x.chat, { ai: true, chu: `Đã giao phương án ${i + 1} "${pa.ten}" cho dây chuyền (${cheDo === 'a' ? 'chạy thẳng tới MP4, chỉ dừng khi một cổng chấm không qua' : 'dừng sau kịch bản và trước khi xuất cho bạn duyệt'}).` }] })); noi({ chu: `Phim ngắn: đã giao "${pa.ten}".` }); }
     } catch { baoLoi('Không nối được máy chủ'); } datCho(''); };
 
   const gui = async (cau?: string) => { const chu = (cau ?? nhap).trim(); if (!chu || cho) return;
@@ -116,7 +116,7 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
     </div>
   </div>;
   const thePA = (pa: TPhuongAn, i: number) => <div key={i} className={'thepa' + (s.chon === i ? ' chon' : '')}>
-    <div className="daupa"><span className="sopa">{i + 1}</span><b>{pa.ten}</b><span className="diempa" title="Điểm Agent Điều phối ước trước khi làm, không phải điểm chấm"><b>{pa.diem}</b><small>điểm ước</small></span></div>
+    <div className="daupa"><span className="sopa">{i + 1}</span><b>{pa.ten}</b><span className="diempa" title="Điểm Đạo diễn AI ước trước khi làm, không phải điểm chấm"><b>{pa.diem}</b><small>điểm ước</small></span></div>
     {pa.cauMo && <p className="caumo">“{pa.cauMo}”</p>}
     <p className="nhoti">{pa.goiY}</p>
     <div className="hang" style={{ flexWrap: 'wrap', gap: 4 }}>
@@ -127,10 +127,10 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
   </div>;
   const vidHop = viec?.kq.mp4 ? <div className="khung cot vidbox"><div className="daucot"><b>Phim đã xuất</b><a className="nut nho" href={`/api/xuat?tep=${viec.kq.mp4}&tai=1`}>Tải MP4</a></div><video className={'vidmc' + ((viec.kq.mp4.includes('9x16')) ? ' doc' : '')} src={`/api/xuat?tep=${viec.kq.mp4}#t=1.2`} controls preload="metadata" /></div> : null;
   const khungChat = <div className="khung cot chatmc">
-    <div className="daucot"><b>Trò chuyện với Agent Điều phối</b><button className="nut nho" disabled={!!cho} onClick={() => doi(() => TRONG)}>Làm phim mới</button></div>
+    <div className="daucot"><b>Trò chuyện với đạo diễn</b><button className="nut nho" disabled={!!cho} onClick={() => doi(() => TRONG)}>Làm phim mới</button></div>
     <div className="dongchat" ref={cuon}>
       {s.chat.map((t, i) => <div key={i} className={'tinmc ' + (t.ai ? 'ai' : 'ban')}>{t.chu}</div>)}
-      {cho === 'nghi' && <div className="tinmc ai mo"><span className="cho" />Agent Điều phối đang đọc kênh, tuyến nhân vật và phim gần đây…</div>}
+      {cho === 'nghi' && <div className="tinmc ai mo"><span className="cho" />Đạo diễn AI đang đọc kênh, tuyến nhân vật và phim gần đây…</div>}
     </div>
     {!s.viecId && oNhap(false)}
   </div>;
@@ -138,11 +138,11 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
     <ol className="luong">{LUONG.map((b, i) => <li key={b.k} className={'buocl b-' + trang[i]}><b>{trang[i] === 'xong' ? '✓' : i + 1}</b><span>{b.ten}<small>{NHAN_TT[trang[i]]}</small></span></li>)}</ol>
 
     {!s.chat.length ? <div className="mcrong">
-      <div className="mcchao"><h2>Bạn muốn làm phim gì?</h2><p className="mo">Nói một câu: phim gì, cho ai, kênh nào. Agent Điều phối đọc kênh, tuyến nhân vật và phim gần đây, đưa 3 phương án có câu mở 3 giây và điểm ước. Bạn chạm một phương án, máy làm tới MP4.</p></div>
+      <div className="mcchao"><h2>Bạn muốn làm phim gì?</h2><p className="mo">Nói một câu: phim gì, cho ai, kênh nào. Đạo diễn AI đọc kênh, tuyến nhân vật và phim gần đây, đưa 3 phương án có câu mở 3 giây và điểm ước. Bạn chạm một phương án, máy làm tới MP4.</p></div>
       {oNhap(true)}
       <div className="mcgoiy"><span className="mo nhoti">Hoặc bắt đầu từ một gợi ý</span>{GOI_Y.map(g => <button key={g} className="thegoiy" onClick={() => gui(g)}>{g}<i aria-hidden="true">→</i></button>)}</div>
     </div> : <div className="motcham-than">
-      {s.viecId ? <div className="cotphim">{vidHop ?? (viec && viec.tram[4]?.tt === 'xong' ? <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} /> : <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">Phim sẽ hiện ở đây khi dây chuyền dựng xong.</p></div>)}<details className="khung cot chatgon"><summary>Trò chuyện với Agent Điều phối ({s.chat.length} tin)</summary>{khungChat}</details></div> : khungChat}
+      {s.viecId ? <div className="cotphim">{vidHop ?? (viec && viec.tram[4]?.tt === 'xong' ? <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} /> : <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">Phim sẽ hiện ở đây khi dây chuyền dựng xong.</p></div>)}<details className="khung cot chatgon"><summary>Trò chuyện với đạo diễn ({s.chat.length} tin)</summary>{khungChat}</details></div> : khungChat}
 
       <div className="pamc">
         {s.ket && !s.viecId && <><div className="daucot"><b>3 phương án</b><span className="mo nhoti">Chạm một phương án để giao cho dây chuyền</span></div>{s.ket.phuongAn.map(thePA)}</>}
@@ -155,12 +155,12 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
           </div>
           <ul className="nkmc">{viec.nhatKy.slice(-3).map((n, i) => <li key={i} title={n.chu}>{n.chu.slice(0, 220)}</li>)}</ul>
           {viec.tuyen && viec.tt === 'xong' && <ChoDuyetNV ma={viec.tuyen} noi={noi} />}
-          <div className="hang"><button className="nut nho" onClick={() => moViec(viec.id)}>{dangLam ? 'Xem chi tiết ở Điều phối AI' : 'Mở ở Điều phối AI'}</button></div>
+          <div className="hang"><button className="nut nho" onClick={() => moViec(viec.id)}>{dangLam ? 'Xem chi tiết ở tab Phim đang làm' : 'Mở ở tab Phim đang làm'}</button></div>
         </div>}
         {viec && viec.tram[4]?.tt === 'xong' && <ChinhBangLoi v={viec} noi={noi} baoLoi={baoLoi} doi={() => datKeoLai(k => k + 1)} />}
         {viec && vidHop && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
         {paChon && s.ket && <details className="khung cot pacu"><summary>Xem lại các phương án đã đề xuất</summary>{s.ket.phuongAn.map(thePA)}</details>}
-        {!s.ket && !viec && <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">{cho === 'nghi' ? 'Đang soạn 3 phương án…' : 'Trả lời câu hỏi của Agent Điều phối để nhận 3 phương án.'}</p></div>}
+        {!s.ket && !viec && <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">{cho === 'nghi' ? 'Đang soạn 3 phương án…' : 'Trả lời câu hỏi của Đạo diễn AI để nhận 3 phương án.'}</p></div>}
       </div>
     </div>}
     <SoDoMotCham ban={`${viec?.id}-${viec?.tt}-${viec?.kq.diemPhim}`} />

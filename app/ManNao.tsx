@@ -50,9 +50,9 @@ export default function ManNao({ baoLoi }: { baoLoi: (s: string) => void }) {
         <select name="loai" defaultValue="chung"><option value="chung">Dùng cho mọi công thức</option>{Object.entries(d.congThuc).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
         <label className="o"><span>Điểm bạn đặt</span><input name="diem" type="number" min={60} max={100} defaultValue={92} /></label>
         <input name="lyDo" placeholder="Vì sao video này tốt (nhịp, câu mở, hình...)" maxLength={300} />
-        <button type="submit" disabled={!!ban}>Nạp video mẫu</button>
+        <button type="submit" className="nut" disabled={!!ban}>Nạp video mẫu</button>
       </form>
-      {d.mau.length ? <button onClick={chamMau} disabled={!!ban}>Cho giám khảo chấm thử các mẫu</button> : null}
+      {d.mau.length ? <button className="nut" onClick={chamMau} disabled={!!ban}>Cho giám khảo chấm thử các mẫu</button> : null}
       {ban ? <p className="mo nhoti">{ban}…</p> : null}
       {hc ? <div className="nhoti">{hc.map((x, i) => <p key={i}>{x.ten}: bạn {x.nguoi}, giám khảo {x.giamKhao} ({x.lech > 0 ? '+' : ''}{x.lech}){Math.abs(x.lech) > 6 ? ' · lệch nhiều, chưa nên tin điểm 90' : ' · khớp'}</p>)}</div> : null}
     </div>

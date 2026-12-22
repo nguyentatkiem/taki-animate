@@ -24,7 +24,10 @@ import ManSkill from './ManSkill';
 import ManFlow from './ManFlow';
 import ManTemplate from './ManTemplate';
 import ManPhimDai from './ManPhimDai';
-import { MUC, Ray, type Man } from './Ray';
+import { LA_SUA_PHIM, MUC, nutCua, Ray, TabMan, type Man } from './Ray';
+import ManNha, { KHOA, type PhimLuu } from './ManNha';
+import { BangDang, HinhDo, HinhNoi, MatNV } from './HinhNho';
+import { phongCachCua } from '@/lib/phongcach';
 import { TimAnh } from './TimAnh';
 import { napKhoVeKhach } from './KhoDoVat';
 import { khiCoAnh } from '@/lib/engine/anh';
@@ -42,7 +45,6 @@ import { TEN_NHAC } from '@/lib/tieng';
 
 const MA_MAU = 'phim-mau', MA = 'ban-lam-viec'; // phim mẫu chỉ đọc; mỗi phim trong thư viện là một tệp du-lieu/phim/<mã>.json
 const maMoi = () => 'p' + Date.now().toString(36);
-interface PhimLuu { ma: string; ten: string; soCanh: number; dai: number; kho: string; sua: number }
 const giay = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 const GOI_Y_DV = ['Tạo vai: chú thợ sửa xe, áo xanh công nhân, đội mũ lưỡi trai', 'Tạo một tướng quân thời xưa: giáp sắt, mũ trụ, râu dài', 'Lập đoàn diễn viên cho phim về một quán cà phê nhỏ: chủ quán, bạn pha chế, khách quen', 'Cho diễn viên đang chọn mặc áo vest, tóc ngắn, đeo kính', 'Đổi cả phim sang kiểu vẽ người que'];
 const GOI_Y_PC = ['Làm cả phim trông như tranh dân gian trên giấy dó, nét run tay', 'Cho cảnh này thành ban đêm', 'Chữ tiêu đề kiểu hộp màu vàng chữ đen, font tròn vui', 'Đổi cách kể sang giải thích kiến thức rồi áp nhịp cho cả phim', 'Phụ đề chạy theo lời, từ khóa màu xanh lá sáng'];
@@ -62,15 +64,19 @@ export default function Studio() {
   const [phim, datPhim] = useState<TPhim | null>(null), [canh, datCanh] = useState(0), [chon, datChon] = useState<string | null>(null);
   const [t, datT] = useState(0.01), [phat, datPhat] = useState(false), [phuDe, datPhuDe] = useState(true), [luoi, datLuoi] = useState(false), [anToan, datAnToan] = useState(false);
   const [bao, datBao] = useState(''), [luu, datLuu] = useState('đã lưu'), [tin, datTin] = useState<Tin[]>([{ chu: 'Chào bạn. Tôi là đội agent của xưởng, đã nối AI thật. Bạn nói việc cần làm bằng lời thường, tôi sửa thẳng vào phim và bạn hoàn tác được bằng Ctrl Z.\n\nHiện tôi làm được: sửa cảnh, lời, đồ vật, phong cách, viết phim mới theo đề tài, tạo diễn viên từ mô tả và lập cả đoàn từ kịch bản, phân giọng, chọn nhạc, lồng tiếng và xuất MP4. Tạo diễn viên từ ảnh và chấm điểm nằm ở màn Diễn viên. Tìm ảnh thật có giấy phép mở và vẽ đồ vật mới vào kho cũng làm được. Tôi cũng tự đặt tiếng động và âm nền theo hình. Chưa có: giọng nhân bản.' }]);
-  const [nhap, datNhap] = useState(''), [cho, datCho] = useState(false), [vt, datVt] = useState(0), [man, datMan] = useState<Man>('dung'), [dcId, datDcId] = useState(''), [tatTieng, datTatTieng] = useState(false), [dangLong, datDangLong] = useState(false), [tron, datTron] = useState<{ ck: string; tep: string; lufs: number | null } | null>(null), [lenhXuat, datLenhXuat] = useState(0), [font, datFont] = useState(0), [dvChon, datDvChon] = useState(0);
-  const [ma, datMa] = useState(MA), maR = useRef(MA), [thuVien, datThuVien] = useState<PhimLuu[]>([]), [zoom, datZoom] = useState(16), ZOOM = zoom, [toc, datToc] = useState(1), [lap, datLap] = useState(false), [toi, datToi] = useState(false), canhR = useRef(0), [tabTrai, datTabTrai] = useState<'du' | 'canh' | 'nv' | 'bc' | 'dv' | 'loi'>('canh'), [tabPhai, datTabPhai] = useState<'canh' | 'phim' | 'ghichu'>('canh');
+  const [nhap, datNhap] = useState(''), [cho, datCho] = useState(false), [vt, datVt] = useState(0), [man, datMan] = useState<Man>('nha'), [dcId, datDcId] = useState(''), [tatTieng, datTatTieng] = useState(false), [dangLong, datDangLong] = useState(false), [tron, datTron] = useState<{ ck: string; tep: string; lufs: number | null } | null>(null), [lenhXuat, datLenhXuat] = useState(0), [font, datFont] = useState(0), [dvChon, datDvChon] = useState(0);
+  const [ma, datMa] = useState(MA), maR = useRef(MA), [thuVien, datThuVien] = useState<PhimLuu[]>([]), [zoom, datZoom] = useState(16), ZOOM = zoom, [toc, datToc] = useState(1), [lap, datLap] = useState(false), [toi, datToi] = useState(false), canhR = useRef(0), [tabTrai, datTabTrai] = useState<'canh' | 'nv' | 'bc' | 'dv' | 'loi'>('canh'), [tabPhai, datTabPhai] = useState<'canh' | 'phim' | 'ghichu'>('canh');
   useEffect(() => { if (chon) datTabPhai('canh'); }, [chon]);
   useEffect(() => { tepRef.current?.removeAttribute('open'); }, [ma]);
-  const nhapRef = useRef<HTMLTextAreaElement>(null), tepRef = useRef<HTMLDetailsElement>(null), [choDuyet, datChoDuyet] = useState(0), mucMan = MUC.find(m => m.k === man) ?? MUC[0];
+  const nhapRef = useRef<HTMLTextAreaElement>(null), tepRef = useRef<HTMLDetailsElement>(null), [choDuyet, datChoDuyet] = useState(0), mucMan = MUC[man], dem = { day: choDuyet };
+  // Đạo diễn AI gấp lại cho rộng chỗ. Gấp mà có tin mới thì tin hiện thành bong bóng dưới nút.
+  const [moAgent, datMoAgent] = useState(false), [bong, datBong] = useState<Tin | null>(null), soTin = useRef(1), moAgentR = useRef(false); moAgentR.current = moAgent;
+  const goiAgent = useCallback(() => { datMoAgent(true); datBong(null); setTimeout(() => nhapRef.current?.focus(), 60); }, []);
+  useEffect(() => { if (tin.length <= soTin.current) return; soTin.current = tin.length; const m = tin[tin.length - 1]; if (moAgentR.current || m.toi) return; datBong(m); const h = setTimeout(() => datBong(null), m.loi ? 20000 : 9000); return () => clearTimeout(h); }, [tin]);
   const doiMan = (m: Man) => { if (m !== 'dung') datPhat(false); datMan(m); };
   // Số việc dây chuyền đang dừng chờ bạn duyệt, hiện ở mục Điều phối AI của thanh menu trái.
   useEffect(() => { const dem = () => fetch('/api/day-chuyen').then(r => r.json()).then(d => datChoDuyet((d.ds ?? []).filter((v: { tt: string }) => v.tt === 'dung').length)).catch(() => {}); dem(); const h = setInterval(dem, 20000); return () => clearInterval(h); }, []);
-  useEffect(() => { const phim = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); nhapRef.current?.focus(); } }; window.addEventListener('keydown', phim); return () => window.removeEventListener('keydown', phim); }, []);
+  useEffect(() => { const phim = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); goiAgent(); } }; window.addEventListener('keydown', phim); return () => window.removeEventListener('keydown', phim); }, [goiAgent]);
   const pr = useRef<TPhim | null>(null); // bản phim mới nhất, để các việc chạy nền (tạo vai, chấm điểm) không sửa đè lên bản cũ
   const ls = useRef<{ ds: TPhim[]; vt: number; khoa: string; luc: number }>({ ds: [], vt: -1, khoa: '', luc: 0 });
   const am = useRef<HTMLAudioElement>(null), tR = useRef(0.01); tR.current = t;
@@ -129,7 +135,7 @@ export default function Studio() {
     if (phat) hop.current = veKhung(c, phim, t, W, H, { phuDe, dong: true }).hop;
     else { const st = trangThai(phim, t), ca = phim.canh[canh]; if (ca) hop.current = veCanh(c, phim, ca, 0, st.i === canh ? st.cau : 0, W, H, { phuDe, luoi, anToan, chon }); }
   }, [phim, t, phat, canh, chon, phuDe, luoi, anToan, W, H, man, font]);
-  useEffect(() => { chat.current?.scrollTo(0, 1e9); }, [tin, cho]);
+  useEffect(() => { chat.current?.scrollTo(0, 1e9); }, [tin, cho, moAgent]);
   // Chữ trên canvas chỉ vẽ đúng font khi font đã nạp xong: nạp hết 5 font rồi vẽ lại.
   useEffect(() => { khiCoAnh(() => datFont(f => f + 1)); return () => khiCoAnh(null); }, []);
   useEffect(() => { Promise.all(Object.values(HO_FONT).flatMap(f => [400, 700, 800].map(d => document.fonts.load(`${d} 20px ${f}`, 'Tiếng Việt ắ').catch(() => null)))).then(() => datFont(1)); }, []);
@@ -141,7 +147,7 @@ export default function Studio() {
     if (e.key === ' ') { e.preventDefault(); datPhat(p => !p); } if (e.key === 'ArrowRight') moCanh(canh + 1); if (e.key === 'ArrowLeft') moCanh(canh - 1); if (e.key === 'Delete' || e.key === 'Backspace') xoaChon(); };
     window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, [hoanTac, moCanh, canh, xoaChon, man]);
 
-  const gui = async (s: string) => { const loiNhan = s.trim(); if (!loiNhan || !phim || cho) return; datNhap(''); datTin(x => [...x, { toi: true, chu: loiNhan }]); datCho(true);
+  const gui = async (s: string) => { const loiNhan = s.trim(); if (!loiNhan || !phim || cho) return; datMoAgent(true); datBong(null); datNhap(''); datTin(x => [...x, { toi: true, chu: loiNhan }]); datCho(true);
     try { const r = await fetch('/api/agent', { method: 'POST', body: JSON.stringify({ phim: pr.current ?? phim, canh, loiNhan, man, dienVien: dvChon, viecId: dcId }) }), d = await r.json(), ghi = d.nguon ? `${d.nguon} · ${so(d.giay)} giây${d.lan > 1 ? ' · thử lại 1 lần' : ''}` : undefined;
       if (!r.ok || d.loi) datTin(x => [...x, { loi: true, chu: 'Tôi chưa làm được việc này. Phim của bạn giữ nguyên.\n' + (d.loi ?? []).join('\n'), ghi }]);
       else { if (d.phim) { const k = kiemPhim(d.phim); if (k.ok) { const cu = new Set((pr.current ?? phim).dienVien.map(x => x.id)), moi = k.phim.dienVien.findIndex(x => !cu.has(x.id)); nhan(k.phim); datCanh(i => Math.min(i, k.phim.canh.length - 1)); datChon(null); if (moi >= 0) { datDvChon(moi); datMan('dv'); datPhat(false); } } } datTin(x => [...x, { chu: d.tra, buoc: d.buoc, ghi: ghi + (d.phim ? ' · đã sửa phim' : ' · không sửa phim') }]);
@@ -158,45 +164,45 @@ export default function Studio() {
     if (k.k.startsWith('nv')) sua([{ op: 'dat', duong: `canh.${canh}.nv.${i}.x`, giaTri: r2(nx) }], 'keo' + k.k);
     else sua([{ op: 'dat', duong: `canh.${canh}.dv.${i}.x`, giaTri: r2(nx) }, { op: 'dat', duong: `canh.${canh}.dv.${i}.y`, giaTri: r2(Math.max(0.05, Math.min(0.95, (y - k.dy) / (lh * (phim.kho === '9:16' ? 0.86 : 1))))) }], 'keo' + k.k); };
 
+  const pcCua = useMemo(() => (phim ? phongCachCua(phim) : null), [phim])!, pcMau = useMemo(() => (phim ? phongCachCua({ ...phim, goi: 'vien', tuy: undefined }) : null), [!phim])!; // eslint-disable-line react-hooks/exhaustive-deps
   if (!phim || !c) return <div style={{ padding: 40 }}>{bao || 'Đang mở phim…'}</div>;
   const trTieng = trangTieng(phim), tong = tongGiay(phim), goi = goiTheoMa(phim.goi), P = `canh.${canh}`, dv = (id: string) => phim.dienVien.find(d => d.id === id), dsDV: [string, string][] = phim.dienVien.map(d => [d.id, d.ten]);
   const taiVe = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(phim, null, 1)], { type: 'application/json' })); a.download = 'phim.json'; a.click(); };
   const napTep = async (f?: File) => { if (!f) return; try { const k = kiemPhim(JSON.parse(await f.text())); if (k.ok) moMoi(k.phim); else loi('Tệp không đúng cấu trúc phim: ' + k.loi.slice(0, 3).join('; ')); } catch { loi('Tệp không phải JSON'); } };
-  const chg = chuongCua(phim, canh);
   const phimTrong = () => { datPhat(false); const p0 = pr.current ?? phim, nv = p0.dienVien[0].id; const k = kiemPhim({ ...p0, ten: 'Phim mới', canh: [{ ...structuredClone(p0.canh[0]), ten: 'Cảnh 1', mau: 'Một người dẫn chuyện', loi: [[nv, 'điềm đạm', 'Câu đầu tiên của phim.']], tieng: undefined, chu: [], dv: [], anh: null, hinh: undefined, nv: [{ id: nv, x: 0.5, mat: 'vui', tay: 'buong', h: 1 }] }] }); if (k.ok) moMoi(k.phim); };
   const dsPhimLuu = <div className="thuvien"><b>Phim đã lưu · {thuVien.length}</b>{thuVien.map(x => <div key={x.ma} className={x.ma === ma ? 'chon' : ''}><button onClick={() => { datPhat(false); moTep(x.ma); }}>{x.ten}<small>{x.soCanh} cảnh · {giay(x.dai).slice(0, 5)} · {x.kho} · {new Date(x.sua).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}</small></button>{x.ma !== ma && <button className="xoa" title="Chuyển vào thùng rác (du-lieu/phim/thung-rac)" onClick={async () => { await fetch(`/api/phim?ma=${x.ma}`, { method: 'DELETE' }); napThuVien(); }}>✕</button>}</div>)}</div>;
   const nvC = chon?.startsWith('nv') ? c.nv[+chon.slice(2)] : null, dvC = chon?.startsWith('dv') ? c.dv[+chon.slice(2)] : null, iC = chon ? chon.slice(2) : '';
   const canhMoi = { ...structuredClone(c), ten: 'Cảnh mới', chu: [], anh: null, dv: [] };
 
-  return (<div className="app">
-    <Ray man={man} chon={doiMan} dem={{ day: choDuyet }} />
+  const pcGoi = pcCua, suaPhim = LA_SUA_PHIM(man);
+  const dongTep = () => tepRef.current?.removeAttribute('open');
+  return (<div className={'app' + (moAgent ? ' codock' : '')} style={{ '--mm': nutCua(man).mau } as React.CSSProperties}>
+    <Ray man={man} chon={doiMan} dem={dem} />
     <main className="giua">
-      <div className="daugiua"><header className="dinh">
-        <div className="tieude"><b>{mucMan.ten}</b><small>{mucMan.mo}</small></div>
-        <div className="nutto">
-          <button className="nut to" onClick={() => doiMan('kenh')} title="Chọn kênh, đưa đề tài, dây chuyền làm phần còn lại">Làm phim mới</button>
-          <details className="tepphim" ref={tepRef}><summary className="nut to" onClick={() => napThuVien()}>Tệp phim</summary><div className="menu">
-            <button onClick={() => { tepRef.current?.removeAttribute('open'); phimTrong(); }}>Phim trống mới <small>giữ đoàn diễn viên và phong cách</small></button>
-            <button onClick={() => { tepRef.current?.removeAttribute('open'); moMoi({ ...(pr.current ?? phim), ten: (pr.current ?? phim).ten.slice(0, 50) + ' (bản sao)' }); }}>Nhân bản phim này <small>thành phim mới trong thư viện</small></button>
-            <button onClick={() => { tepRef.current?.removeAttribute('open'); datPhat(false); moTep(MA_MAU, true); }}>Mở lại phim mẫu <small>vào phim đang mở, hoàn tác được</small></button>
-            <button onClick={() => { tepRef.current?.removeAttribute('open'); taiVe(); }}>Tải tệp phim về máy <small>phim.json</small></button>
-            <label>Nạp một tệp phim từ máy<input type="file" accept=".json,application/json" hidden onChange={e => { tepRef.current?.removeAttribute('open'); napTep(e.target.files?.[0]); e.target.value = ''; }} /></label>
+      <header className="daugiua">
+        <div className="dinh">
+          <details className="tepphim" ref={tepRef}><summary className="nut to" onClick={() => napThuVien()}>Phim của tôi</summary><div className="menu">
+            <button onClick={() => { dongTep(); phimTrong(); doiMan('dung'); }}>Phim trống mới <small>giữ nhân vật và kiểu hình</small></button>
+            <button onClick={() => { dongTep(); moMoi({ ...(pr.current ?? phim), ten: (pr.current ?? phim).ten.slice(0, 50) + ' (bản sao)' }); }}>Nhân bản phim này</button>
+            <button onClick={() => { dongTep(); datPhat(false); moTep(MA_MAU, true); }}>Nạp phim mẫu <small>vào phim đang mở, hoàn tác được</small></button>
+            <button onClick={() => { dongTep(); taiVe(); }}>Tải tệp phim về máy</button>
+            <label>Mở tệp phim từ máy<input type="file" accept=".json,application/json" hidden onChange={e => { dongTep(); napTep(e.target.files?.[0]); e.target.value = ''; }} /></label>
             {dsPhimLuu}
           </div></details>
-          <button className="nut to" onClick={() => nhapRef.current?.focus()} title="Gõ việc cần làm cho agent">Ra lệnh cho agent <kbd>Ctrl K</kbd></button>
-          <button className="nut to chinh" onClick={() => { datPhat(false); datMan('at'); datLenhXuat(n => n + 1); }}>Xuất phim</button>
-          <button className="nut to" title={toi ? 'Chuyển nền sáng' : 'Chuyển nền tối'} onClick={() => { const v = !toi; datToi(v); try { localStorage.setItem('taki-toi', v ? '1' : '0'); } catch { /* */ } }}>{toi ? 'Nền sáng' : 'Nền tối'}</button>
+          {suaPhim ? <>
+            <Nhap className="ten" gt={phim.ten} ghi={v => dat('ten', v)} />
+            <span className={'tluu' + (luu === 'lưu lỗi' ? ' hong' : '')} title={`${phim.canh.length} cảnh, dài ${giay(tong)}`}>{luu}</span>
+            <button className="nut vuong" title="Hoàn tác, Ctrl Z" aria-label="Hoàn tác" disabled={vt <= 0} onClick={() => hoanTac(-1)}>↶</button>
+            <button className="nut vuong" title="Làm lại" aria-label="Làm lại" disabled={vt >= ls.current.ds.length - 1} onClick={() => hoanTac(1)}>↷</button>
+          </> : <span className="dem" />}
+          <button className={'nut to nutdd' + (moAgent ? ' bat' : '')} aria-expanded={moAgent} title="Gõ việc cần làm bằng lời thường (Ctrl K)" onClick={() => (moAgent ? datMoAgent(false) : goiAgent())}><MatNV d={KHOA} kieu="deo" goi={pcMau} mat={cho ? 'nghi' : 'vui'} co={32} />{cho ? 'Đang làm…' : 'Nhờ đạo diễn'}{suaPhim && !moAgent && diem.length ? <em title={`${diem.length} chỗ nên sửa`}>{diem.length}</em> : null}</button>
+          {suaPhim && <button className="nut to chinh" onClick={() => { datPhat(false); datMan('at'); datLenhXuat(n => n + 1); }}>Xuất phim</button>}
+          {bong && !moAgent && <div className={'bong' + (bong.loi ? ' loi' : '')} role="status"><span onClick={goiAgent}>{bong.chu}</span><button aria-label="Đóng" onClick={() => datBong(null)}>✕</button></div>}
         </div>
+        {man !== 'nha' && <div className="hangtab"><TabMan man={man} chon={doiMan} dem={dem} /><small>{mucMan.mo}</small>{man === 'nao' && <button className="nut nho" onClick={() => { const v = !toi; datToi(v); try { localStorage.setItem('taki-toi', v ? '1' : '0'); } catch { /* */ } }}>{toi ? 'Chuyển nền sáng' : 'Chuyển nền tối'}</button>}</div>}
       </header>
-      <div className="congcu">
-        <Nhap className="ten" gt={phim.ten} ghi={v => dat('ten', v)} />
-        <span className="mo" style={{ whiteSpace: 'nowrap' }} title={`${phim.canh.length} cảnh, dài ${giay(tong)}`}>{phim.canh.length} cảnh · {giay(tong)} · {luu}</span>{chg && <span className="tem chuong" title="Chương: mỗi cảnh mẫu Thẻ chương mở một phần mới">Phần {chg.so} · cảnh {chg.tu + 1} đến {chg.den + 1} · {chg.ten}</span>}
-        <button className="nut" title="Hoàn tác, Ctrl Z" disabled={vt <= 0} onClick={() => hoanTac(-1)}>↶</button>
-        <button className="nut" title="Làm lại" disabled={vt >= ls.current.ds.length - 1} onClick={() => hoanTac(1)}>↷</button>
-        <div style={{ width: 132 }} title="Gói phong cách"><Chon gt={phim.goi} ds={KHO.goi.map(g => [g.k, g.ten])} doi={v => dat('goi', v)} /></div>
-        <span className="doan">{(['16:9', '9:16', '1:1'] as const).map(k => <button key={k} className={phim.kho === k ? 'chon' : ''} onClick={() => dat('kho', k)}>{k}</button>)}</span>
-      </div></div>
-      {man === 'motcham' ? <ManMotCham layPhim={() => pr.current ?? phim} moViec={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
+      {man === 'nha' ? <ManNha phim={phim} ma={ma} ds={thuVien} sang={doiMan} trong={() => { phimTrong(); doiMan('dung'); }} mo={async m => { datPhat(false); if (m !== ma) await moTep(m); doiMan('dung'); }} />
+      : man === 'motcham' ? <ManMotCham layPhim={() => pr.current ?? phim} moViec={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'tuyen' ? <ManTuyen phim={phim} layPhim={() => pr.current ?? phim} giao={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'kenh' ? <ManKenh layPhim={() => pr.current ?? phim} giao={id => { datDcId(id); datMan('day'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'kb' ? <ManKichBan phim={phim} sua={l => sua(l)} moCanh={j => { datMan('dung'); moCanh(j); }} nhoAgent={g => gui(g)} />
@@ -211,30 +217,18 @@ export default function Studio() {
       : man === 'day' ? <ManDayChuyen phim={phim} layPhim={() => pr.current ?? phim} nhan={moMoi} baoLoi={loi} noi={m => datTin(x => [...x, m])} chonId={dcId} datChonId={datDcId} /> : man === 'mau' ? <ManMau phim={phim} layPhim={() => pr.current ?? phim} canh={canh} datCanh={i => { datCanh(i); datChon(null); }} sua={sua} nhan={p => { nhan(p); datCanh(0); datChon(null); datT(0.01); }} baoLoi={loi} noi={m => datTin(x => [...x, m])} font={font} moDung={j => { datMan('dung'); moCanh(j, pr.current ?? phim); }} /> : man === 'at' ? <ManAmThanh phim={phim} layPhim={() => pr.current ?? phim} canh={canh} moCanh={moCanh} t={t} phat={phat} bamPhat={() => { if (!phat && t >= tong - 0.1) datT(0); datPhat(!phat); }} tatTieng={tatTieng} datTatTieng={datTatTieng} sua={sua} baoLoi={loi} noi={m => datTin(x => [...x, m])} font={font} longTieng={longTieng} dangLong={dangLong} lufs={coAm ? tron!.lufs : null} lenhXuat={lenhXuat} /> : man === 'pc' ? <ManPhongCach phim={phim} layPhim={() => pr.current ?? phim} canh={canh} datCanh={i => { datCanh(i); datChon(null); }} sua={sua} baoLoi={loi} noi={m => datTin(x => [...x, m])} font={font} /> : man === 'dv' ? <ManDienVien phim={phim} layPhim={() => pr.current ?? phim} sua={sua} chon={dvChon} datChon={datDvChon} baoLoi={loi} noi={m => datTin(x => [...x, m])} moCanh={j => { datMan('dung'); moCanh(j); }} /> : <>
       <div className="than">
         <div className="cot trai">
-          <div className="tabtr">{([['du', 'Dự án'], ['canh', 'Cảnh'], ['nv', 'Nhân vật'], ['bc', 'Bối cảnh'], ['dv', 'Đồ vật'], ['loi', 'Chữ, lời']] as const).map(([k, tt]) => <button key={k} className={tabTrai === k ? 'chon' : ''} onClick={() => datTabTrai(k)}>{tt}</button>)}</div>
-          {tabTrai === 'du' ? <>
-            <O nhan="Tên phim"><Nhap gt={phim.ten} ghi={v => dat('ten', v)} /></O>
-            <div className="hang" style={{ flexWrap: 'wrap' }}>
-              <button className="nut nho" onClick={phimTrong}>+ Phim trống</button>
-              <button className="nut nho" onClick={() => { datNhap('Viết phim 60 giây về '); nhapRef.current?.focus(); }}>AI viết</button>
-              <button className="nut nho" onClick={() => doiMan('kenh')}>Các kênh</button>
-              <button className="nut nho" onClick={() => moMoi({ ...(pr.current ?? phim), ten: (pr.current ?? phim).ten.slice(0, 50) + ' (bản sao)' })}>Nhân bản phim</button>
-              <button className="nut nho" onClick={taiVe}>Tải JSON</button>
-              <label className="nut nho">Mở tệp JSON<input type="file" accept=".json,application/json" hidden onChange={e => { napTep(e.target.files?.[0]); e.target.value = ''; }} /></label>
-              <button className="nut nho" title="Nạp phim mẫu vào phim đang mở, hoàn tác được" onClick={() => { datPhat(false); moTep(MA_MAU, true); }}>Phim mẫu</button>
-            </div>
-            {dsPhimLuu}
-          </> : tabTrai === 'nv' ? <>
-            <p className="mo nhoti">Bấm một diễn viên để đưa vào cảnh {canh + 1}.</p>
-            {phim.dienVien.map((x, j) => { const co = c.nv.some(n => n.id === x.id); return <div key={x.id} className={'dongds' + (co ? ' chon' : '')}><span className="cham" style={{ background: x.ao }} /><span onClick={() => { if (!co && c.nv.length < 3 && sua([{ op: 'chen', duong: `${P}.nv`, giaTri: { id: x.id, x: [0.3, 0.7, 0.5][c.nv.length] ?? 0.5, mat: 'vui', tay: 'buong', h: 1 } }])) datChon('nv' + c.nv.length); }}><b>{x.ten}</b><small>{x.vai || x.nhom}{co ? ' · đang trong cảnh' : ''}</small></span><button className="nut nho" onClick={() => { datDvChon(j); doiMan('dv'); }}>Hồ sơ</button></div>; })}
-            <button className="nut nho" onClick={() => doiMan('dv')}>Mở phòng Diễn viên</button>
+          <div className="tabtr">{([['canh', 'Cảnh'], ['nv', 'Vai'], ['bc', 'Nơi'], ['dv', 'Đồ'], ['loi', 'Lời']] as const).map(([k, tt]) => <button key={k} className={tabTrai === k ? 'chon' : ''} onClick={() => datTabTrai(k)}>{tt}</button>)}</div>
+          {tabTrai === 'nv' ? <>
+            <p className="mo nhoti">Bấm để đưa vào cảnh {canh + 1}, bấm lần nữa để sửa nét mặt, dáng tay.</p>
+            {phim.dienVien.map((x, j) => { const co = c.nv.some(n => n.id === x.id); return <div key={x.id} className={'dongds' + (co ? ' chon' : '')}><span className="matnho"><MatNV d={x} kieu={phim.kieuNV} goi={pcGoi} co={44} /></span><span onClick={() => { if (co) datChon('nv' + c.nv.findIndex(n => n.id === x.id)); else if (c.nv.length < 3 && sua([{ op: 'chen', duong: `${P}.nv`, giaTri: { id: x.id, x: [0.3, 0.7, 0.5][c.nv.length] ?? 0.5, mat: 'vui', tay: 'buong', h: 1 } }])) datChon('nv' + c.nv.length); }}><b>{x.ten}</b><small>{x.vai || x.nhom}{co ? ' · đang trong cảnh' : ''}</small></span><button className="nut nho" onClick={() => { datDvChon(j); doiMan('dv'); }}>Sửa</button></div>; })}
+            <button className="nut nho" onClick={() => doiMan('dv')}>Tạo nhân vật mới</button>
           </> : tabTrai === 'bc' ? <>
             <p className="mo nhoti">Bấm để đổi bối cảnh cảnh {canh + 1}.</p>
-            {Object.entries(KHO.boiCanh).map(([k, b]) => <div key={k} className={'dongds' + (c.bc === k ? ' chon' : '')} onClick={() => dat(`${P}.bc`, k)}><span><b>{b.ten}</b></span></div>)}
+            <div className="luoihinh">{Object.entries(KHO.boiCanh).map(([k, b]) => <button key={k} className={c.bc === k ? 'chon' : ''} onClick={() => dat(`${P}.bc`, k)}><HinhNoi ma={k} goi={pcGoi} /><small>{b.ten}</small></button>)}</div>
           </> : tabTrai === 'dv' ? <>
             <p className="mo nhoti">Bấm để thêm đồ vật vào cảnh {canh + 1} (tối đa 6).</p>
-            <div className="luoidovat">{Object.entries(KHO.doVat).map(([k, d]) => <button key={k} disabled={c.dv.length >= 6} onClick={() => { if (sua([{ op: 'chen', duong: `${P}.dv`, giaTri: { id: k, x: 0.5, y: 0.4, s: 1 } }])) datChon('dv' + c.dv.length); }}>{d.ten}</button>)}</div>
-            <button className="nut nho" onClick={() => doiMan('kho')}>Mở Kho hình</button>
+            <div className="luoihinh ba">{Object.entries(KHO.doVat).map(([k, d]) => <button key={k} disabled={c.dv.length >= 6} onClick={() => { if (sua([{ op: 'chen', duong: `${P}.dv`, giaTri: { id: k, x: 0.5, y: 0.4, s: 1 } }])) datChon('dv' + c.dv.length); }}><HinhDo ma={k} goi={pcGoi} /><small>{d.ten}</small></button>)}</div>
+            <button className="nut nho" onClick={() => doiMan('kho')}>Vẽ đồ mới, tìm ảnh thật</button>
           </> : tabTrai === 'loi' ? <>
             {phim.canh.map((x, i) => <div key={i} className={'dongloi' + (i === canh ? ' chon' : '')} onClick={() => moCanh(i)}><b>{i + 1}. {x.ten}</b>{x.chu.map((u, j) => <small key={'u' + j} className="chuhinh">{u.t}</small>)}{x.loi.map((l, j) => <small key={j}><i>{dv(l[0])?.ten}:</i> {l[2].replace(/\*/g, '')}</small>)}</div>)}
           </> : <>
@@ -244,25 +238,31 @@ export default function Studio() {
         <div className="san">
           <div className="khung"><canvas ref={cv} width={W} height={H} onPointerDown={xuong} onPointerMove={di} onPointerUp={() => { keo.current = null; ls.current.khoa = ''; }} /></div>
           <div className="dk">
-            <button className="nut nho" title="Về đầu phim" onClick={() => { datPhat(false); moCanh(0); }}>⏮</button>
-            <button className="tron" title="Phát hoặc dừng, phím cách" onClick={() => { if (!phat && t >= tong - 0.1) datT(0); datPhat(!phat); }}>{phat ? '■' : '▶'}</button>
-            <button className="nut nho" title="Về cuối phim" onClick={() => { datPhat(false); moCanh(phim.canh.length - 1); }}>⏭</button>
-            <button className="nut nho" onClick={() => moCanh(canh - 1)}>◀</button><button className="nut nho" onClick={() => moCanh(canh + 1)}>▶</button>
-            <b style={{ fontVariantNumeric: 'tabular-nums' }}>{giay(t)} / {giay(tong)}</b><span className="mo">Cảnh {canh + 1} · {c.ten}</span>
-            <span style={{ marginLeft: 'auto' }} className="hang">
-              <label className="nut nho mauphude" title="Tiếng động và âm nền môi trường (cả phim)"><input type="checkbox" checked={(phim.tiengDong ?? 0.5) > 0} onChange={e => sua([e.target.checked ? { op: 'xoa', duong: 'tiengDong' } : { op: 'dat', duong: 'tiengDong', giaTri: 0 }])} /> Âm nền</label>
-              <label className="nut nho mauphude" title="Phim hiện nhanh từ nền đen ở đầu và tối dần ở cuối"><input type="checkbox" checked={!!phim.moMo} onChange={e => dat('moMo', e.target.checked)} /> Hiệu ứng mở</label>
-              <button className="nut nho" title="Phân giọng, tốc độ đọc, lồng tiếng" onClick={() => doiMan('at')}>Giọng và nhịp</button>
-              <select className="nho" title="Kiểu vẽ nhân vật (cả phim)" value={phim.kieuNV} onChange={e => dat('kieuNV', e.target.value)}>{Object.entries(TEN_KIEU_NV).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select><select className="nho" title="Tốc độ phát" value={toc} onChange={e => datToc(+e.target.value)}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(v => <option key={v} value={v}>{String(v).replace('.', ',')}×</option>)}</select>
-              <button className={'nut nho' + (lap ? ' bat' : '')} title="Phát lặp cảnh đang xem" onClick={() => datLap(!lap)}>Lặp cảnh</button>
-              <button className="nut nho" title="Lưu khung đang xem thành ảnh PNG" onClick={() => cv.current?.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${phim.ten.slice(0, 40).replace(/[^\p{L}\p{N}]+/gu, '-')}-canh-${canh + 1}-${t.toFixed(1)}s.png`; a.click(); }, 'image/png')}>Lưu ảnh khung</button>
-              <button className="nut nho" title="Xem toàn màn hình (Esc để thoát)" onClick={() => cv.current?.parentElement?.requestFullscreen?.()}>Xem to</button>
-              <label className="nut nho mauphude" title="Màu từ khóa trên phụ đề (cả phim)">Màu phụ đề<input type="color" value={phim.tuy?.nhan ?? '#FACC15'} onChange={e => dat('tuy', { ...(phim.tuy ?? {}), nhan: e.target.value }, true)} /></label>
-              <button className={'nut nho' + (luoi ? ' bat' : '')} onClick={() => datLuoi(!luoi)}>Lưới</button><button className={'nut nho' + (anToan ? ' bat' : '')} onClick={() => datAnToan(!anToan)}>Vùng an toàn</button><button className={'nut nho' + (phuDe ? ' bat' : '')} onClick={() => datPhuDe(!phuDe)}>Phụ đề</button>{coAm && <button className={'nut nho' + (tatTieng ? ' bat' : '')} onClick={() => datTatTieng(!tatTieng)}>{tatTieng ? 'Đang tắt tiếng' : 'Tắt tiếng'}</button>}</span>
+            <button className="nut vuong" title="Cảnh trước, phím mũi tên trái" aria-label="Cảnh trước" onClick={() => moCanh(canh - 1)}>◀</button>
+            <button className="tron" title="Phát hoặc dừng, phím cách" aria-label={phat ? 'Dừng' : 'Phát'} onClick={() => { if (!phat && t >= tong - 0.1) datT(0); datPhat(!phat); }}>{phat ? '■' : '▶'}</button>
+            <button className="nut vuong" title="Cảnh sau, phím mũi tên phải" aria-label="Cảnh sau" onClick={() => moCanh(canh + 1)}>▶</button>
+            <b className="gio">{giay(t)} / {giay(tong)}</b>
+            <span className="phaidk">
+              <button className={'nut' + (lap ? ' bat' : '')} aria-pressed={lap} title="Phát lặp cảnh đang xem" onClick={() => datLap(!lap)}>Lặp cảnh</button>
+              <button className={'nut' + (phuDe ? ' bat' : '')} aria-pressed={phuDe} onClick={() => datPhuDe(!phuDe)}>Phụ đề</button>
+              {coAm && <button className={'nut' + (tatTieng ? '' : ' bat')} aria-pressed={!tatTieng} onClick={() => datTatTieng(!tatTieng)}>Tiếng</button>}
+              <button className="nut" title="Xem toàn màn hình (Esc để thoát)" onClick={() => cv.current?.parentElement?.requestFullscreen?.()}>Xem to</button>
+              <details className="them"><summary className="nut">Thêm</summary><div className="menuthem">
+                <button className="nut nho" onClick={() => { datPhat(false); moCanh(0); }}>Về đầu phim</button><button className="nut nho" onClick={() => { datPhat(false); moCanh(phim.canh.length - 1); }}>Về cuối phim</button>
+                <O nhan="Tốc độ xem"><select className="nho" title="Tốc độ phát" value={toc} onChange={e => datToc(+e.target.value)}>{[0.5, 0.75, 1, 1.25, 1.5, 2].map(v => <option key={v} value={v}>{String(v).replace('.', ',')}×</option>)}</select></O>
+                <O nhan="Kiểu vẽ nhân vật"><select className="nho" title="Kiểu vẽ nhân vật (cả phim)" value={phim.kieuNV} onChange={e => dat('kieuNV', e.target.value)}>{Object.entries(TEN_KIEU_NV).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></O>
+                <label className="congtac" title="Màu từ khóa trên phụ đề (cả phim)">Màu phụ đề<input type="color" value={phim.tuy?.nhan ?? '#FACC15'} onChange={e => dat('tuy', { ...(phim.tuy ?? {}), nhan: e.target.value }, true)} /></label>
+                <label className="congtac" title="Tiếng động và âm nền môi trường (cả phim)"><input type="checkbox" checked={(phim.tiengDong ?? 0.5) > 0} onChange={e => sua([e.target.checked ? { op: 'xoa', duong: 'tiengDong' } : { op: 'dat', duong: 'tiengDong', giaTri: 0 }])} /> Âm nền</label>
+                <label className="congtac" title="Phim hiện nhanh từ nền đen ở đầu và tối dần ở cuối"><input type="checkbox" checked={!!phim.moMo} onChange={e => dat('moMo', e.target.checked)} /> Hiệu ứng mở</label>
+                <label className="congtac"><input type="checkbox" checked={luoi} onChange={e => datLuoi(e.target.checked)} /> Hiện lưới căn hình</label>
+                <label className="congtac"><input type="checkbox" checked={anToan} onChange={e => datAnToan(e.target.checked)} /> Hiện vùng an toàn</label>
+                <button className="nut nho" title="Lưu khung đang xem thành ảnh PNG" onClick={() => cv.current?.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${phim.ten.slice(0, 40).replace(/[^\p{L}\p{N}]+/gu, '-')}-canh-${canh + 1}-${t.toFixed(1)}s.png`; a.click(); }, 'image/png')}>Lưu ảnh khung</button>
+              </div></details>
+            </span>
           </div>
         </div>
         <div className="cot phai">
-          <div className="tabtr">{([['canh', 'Thuộc tính cảnh'], ['phim', 'Phim'], ['ghichu', 'Ghi chú']] as const).map(([k, tt]) => <button key={k} className={tabPhai === k ? 'chon' : ''} onClick={() => datTabPhai(k)}>{tt}</button>)}</div>
+          <div className="tabtr">{([['canh', 'Cảnh này'], ['phim', 'Cả phim'], ['ghichu', 'Ghi chú']] as const).map(([k, tt]) => <button key={k} className={tabPhai === k ? 'chon' : ''} onClick={() => datTabPhai(k)}>{tt}</button>)}</div>
           {tabPhai === 'phim' ? (<>
             <h3>Phim · {phim.canh.length} cảnh · {giay(tong).slice(0, 5)}</h3>
             <O nhan="Tên phim"><Nhap gt={phim.ten} ghi={v => dat('ten', v)} /></O>
@@ -286,18 +286,18 @@ export default function Studio() {
           </>) : nvC ? (<>
             <h3>Vai: {dv(nvC.id)?.ten}<button className="nut nho" style={{ marginLeft: 'auto' }} onClick={xoaChon}>Bỏ khỏi cảnh</button></h3>
             <O nhan="Diễn viên"><Chon gt={nvC.id} ds={dsDV} doi={v => dat(`${P}.nv.${iC}.id`, v)} /></O>
-            <O nhan="Nét mặt"><Chon gt={nvC.mat} ds={Object.entries(KHO.tenNetMat)} doi={v => dat(`${P}.nv.${iC}.mat`, v)} /></O>
-            <O nhan="Tư thế tay"><Chon gt={nvC.tay} ds={Object.entries(KHO.tenTay)} doi={v => dat(`${P}.nv.${iC}.tay`, v)} /></O>
+            <h4>Nét mặt: {KHO.tenNetMat[nvC.mat]}</h4><BangDang loai="mat" d={dv(nvC.id) ?? phim.dienVien[0]} kieu={phim.kieuNV} goi={pcGoi} dang={nvC.mat} chon={v => dat(`${P}.nv.${iC}.mat`, v)} />
+            <h4>Tay: {KHO.tenTay[nvC.tay]}</h4><BangDang loai="tay" d={dv(nvC.id) ?? phim.dienVien[0]} kieu={phim.kieuNV} goi={pcGoi} dang={nvC.tay} chon={v => dat(`${P}.nv.${iC}.tay`, v)} />
             <O nhan="Hướng nhìn"><Chon gt={String(nvC.h)} ds={[['1', 'Nhìn phải'], ['-1', 'Nhìn trái']]} doi={v => dat(`${P}.nv.${iC}.h`, +v)} /></O>
             <O nhan="Vị trí ngang"><input type="range" min={3} max={97} value={nvC.x * 100} onChange={e => dat(`${P}.nv.${iC}.x`, +e.target.value / 100, true)} /></O>
             <O nhan="Động tác vào"><Chon gt={nvC.vao ?? 'san'} ds={Object.entries(TEN_VAO)} doi={v => dat(`${P}.nv.${iC}.vao`, v)} /></O>
             <O nhan="Động tác chính"><Chon gt={nvC.dt ?? 'noi'} ds={Object.entries(TEN_DT)} doi={v => dat(`${P}.nv.${iC}.dt`, v)} /></O>
             <O nhan="Diễn theo lời"><label className="nhoti"><input type="checkbox" checked={phim.dienTuDong !== false} onChange={e => dat('dienTuDong', e.target.checked)} /> tự đổi tay, nét mặt, gật lắc theo từng câu (cả phim)</label></O>
             <O nhan="Cầm vật"><Chon gt={nvC.cam ?? ''} ds={[['', 'Không cầm'], ...Object.entries(KHO.doVat).map(([k, d]) => [k, d.ten] as [string, string])]} doi={v => sua([v ? { op: 'dat', duong: `${P}.nv.${iC}.cam`, giaTri: v } : { op: 'xoa', duong: `${P}.nv.${iC}.cam` }])} /></O>
-            <h4>Diễn viên này trong cả phim<button className="nut nho" style={{ float: 'right' }} onClick={() => { datDvChon(phim.dienVien.findIndex(d => d.id === nvC.id)); datPhat(false); datMan('dv'); }}>Mở hồ sơ</button></h4>
+            <details className="gap"><summary>Áo, tóc, phụ kiện (cả phim)</summary><h4><button className="nut nho" style={{ float: 'right' }} onClick={() => { datDvChon(phim.dienVien.findIndex(d => d.id === nvC.id)); datPhat(false); datMan('dv'); }}>Mở hồ sơ</button></h4>
             <O nhan="Màu áo"><input type="color" value={dv(nvC.id)?.ao ?? '#F97316'} onChange={e => dat(`dienVien.${phim.dienVien.findIndex(d => d.id === nvC.id)}.ao`, e.target.value, true)} /></O>
             <O nhan="Kiểu tóc"><Chon gt={dv(nvC.id)?.kieu ?? 'ngan'} ds={Object.entries(KHO.tenToc)} doi={v => dat(`dienVien.${phim.dienVien.findIndex(d => d.id === nvC.id)}.kieu`, v)} /></O>
-            <O nhan="Phụ kiện"><Chon gt={dv(nvC.id)?.pk ?? 'khong'} ds={Object.entries(KHO.tenPhuKien)} doi={v => dat(`dienVien.${phim.dienVien.findIndex(d => d.id === nvC.id)}.pk`, v)} /></O>
+            <O nhan="Phụ kiện"><Chon gt={dv(nvC.id)?.pk ?? 'khong'} ds={Object.entries(KHO.tenPhuKien)} doi={v => dat(`dienVien.${phim.dienVien.findIndex(d => d.id === nvC.id)}.pk`, v)} /></O></details>
           </>) : dvC ? (<>
             <h3>Đồ vật: {KHO.doVat[dvC.id].ten}<button className="nut nho" style={{ marginLeft: 'auto' }} onClick={xoaChon}>Bỏ</button></h3>
             <O nhan="Hình"><Chon gt={dvC.id} ds={Object.entries(KHO.doVat).map(([k, d]) => [k, d.ten])} doi={v => dat(`${P}.dv.${iC}.id`, v)} /></O>
@@ -314,14 +314,6 @@ export default function Studio() {
             <O nhan="Tên cảnh"><Nhap gt={c.ten} ghi={v => dat(`${P}.ten`, v)} /></O>
             <O nhan={`Dài ${so(c.dai)} giây`}><input type="range" min={20} max={Math.max(120, Math.ceil(c.dai * 10))} value={c.dai * 10} onChange={e => dat(`${P}.dai`, +e.target.value / 10, true)} /></O>
             <O nhan="Bối cảnh"><Chon gt={c.bc} ds={Object.entries(KHO.boiCanh).map(([k, b]) => [k, b.ten])} doi={v => dat(`${P}.bc`, v)} /></O>
-            <O nhan="Mẫu cảnh"><Chon gt={c.mau} ds={[...new Set([c.mau, ...Object.keys(MAU_CANH)])].map(m => [m, m])} doi={v => { const r = apMau(pr.current ?? phim, canh, v); if (r.ok) sua([{ op: 'dat', duong: P, giaTri: r.phim.canh[canh] }]); else loi('Không áp được mẫu: ' + r.loi.join('; ')); }} /></O>
-            <O nhan="Máy quay"><Chon gt={c.cam} ds={[...new Set([c.cam, ...KHO.mayQuay])].map(m => [m, m])} doi={v => dat(`${P}.cam`, v)} /></O>
-            <O nhan="Giờ"><Chon gt={c.gio ?? 'ngay'} ds={Object.entries(TEN_GIO)} doi={v => dat(`${P}.gio`, v)} /></O>
-            <O nhan="Chuyển vào"><Chon gt={c.chuyen ?? ''} ds={[['', 'Theo cách kể'], ...TEN_CHUYEN.map(x => [x, x] as [string, string])]} doi={v => sua([v ? { op: 'dat', duong: `${P}.chuyen`, giaTri: v } : { op: 'xoa', duong: `${P}.chuyen` }])} /></O>
-            <O nhan="Cỡ cảnh"><Chon gt={c.co ?? ''} ds={[['', 'Theo máy quay'], ...Object.entries(TEN_CO_CANH)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.co`, giaTri: v } : { op: 'xoa', duong: `${P}.co` }])} /></O>
-            <O nhan="Góc nền"><Chon gt={c.goc ?? 'chinh'} ds={Object.entries(GOC_NEN).map(([k, g]) => [k, g.ten])} doi={v => dat(`${P}.goc`, v)} /></O>
-            <O nhan="Nền nhấn"><Chon gt={c.nen ?? ''} ds={[['', 'Không'], ...Object.entries(TEN_NEN)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.nen`, giaTri: v } : { op: 'xoa', duong: `${P}.nen` }])} /></O>
-            <O nhan="Hiệu ứng"><Chon gt={c.gag?.k ?? ''} ds={[['', 'Không'], ...Object.entries(TEN_GAG)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.gag`, giaTri: { k: v } } : { op: 'xoa', duong: `${P}.gag` }])} /></O>
             <h4>Lời · {c.loi.reduce((a, l) => a + demTieng(l[2]), 0)} tiếng</h4>
             {c.loi.map((l, j) => <div className="loi" key={j}><div className="hang"><Chon gt={l[0]} ds={dsDV} doi={v => dat(`${P}.loi.${j}.0`, v)} /><Nhap gt={l[1]} ghi={v => dat(`${P}.loi.${j}.1`, v)} /><button className="nut nho" onClick={() => sua([{ op: 'xoa', duong: `${P}.loi.${j}` }])}>✕</button></div><Nhap nhieuDong gt={l[2]} ghi={v => dat(`${P}.loi.${j}.2`, v)} /></div>)}
             <button className="nut nho" disabled={c.loi.length >= 4} onClick={() => sua([{ op: 'chen', duong: `${P}.loi`, giaTri: [c.nv[0]?.id ?? phim.dienVien[0].id, 'điềm đạm', 'Câu mới'] }])}>+ câu</button>
@@ -344,28 +336,38 @@ export default function Studio() {
               <select value="" disabled={c.nv.length >= 3} onChange={e => { if (e.target.value && sua([{ op: 'chen', duong: `${P}.nv`, giaTri: { id: e.target.value, x: [0.3, 0.7, 0.5][c.nv.length] ?? 0.5, mat: 'vui', tay: 'buong', h: 1 } }])) datChon('nv' + c.nv.length); }}><option value="">+ Thêm vai</option>{dsDV.filter(([k]) => !c.nv.some(n => n.id === k)).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
               <select value="" disabled={c.dv.length >= 6} onChange={e => { if (e.target.value && sua([{ op: 'chen', duong: `${P}.dv`, giaTri: { id: e.target.value, x: 0.5, y: 0.4, s: 1 } }])) datChon('dv' + c.dv.length); }}><option value="">+ Thêm đồ vật</option>{Object.entries(KHO.doVat).map(([k, d]) => <option key={k} value={k}>{d.ten}</option>)}</select>
             </div>
+            <details className="gap"><summary>Máy quay và hiệu ứng</summary>
+            <O nhan="Mẫu cảnh"><Chon gt={c.mau} ds={[...new Set([c.mau, ...Object.keys(MAU_CANH)])].map(m => [m, m])} doi={v => { const r = apMau(pr.current ?? phim, canh, v); if (r.ok) sua([{ op: 'dat', duong: P, giaTri: r.phim.canh[canh] }]); else loi('Không áp được mẫu: ' + r.loi.join('; ')); }} /></O>
+            <O nhan="Máy quay"><Chon gt={c.cam} ds={[...new Set([c.cam, ...KHO.mayQuay])].map(m => [m, m])} doi={v => dat(`${P}.cam`, v)} /></O>
+            <O nhan="Giờ"><Chon gt={c.gio ?? 'ngay'} ds={Object.entries(TEN_GIO)} doi={v => dat(`${P}.gio`, v)} /></O>
+            <O nhan="Chuyển vào"><Chon gt={c.chuyen ?? ''} ds={[['', 'Theo cách kể'], ...TEN_CHUYEN.map(x => [x, x] as [string, string])]} doi={v => sua([v ? { op: 'dat', duong: `${P}.chuyen`, giaTri: v } : { op: 'xoa', duong: `${P}.chuyen` }])} /></O>
+            <O nhan="Cỡ cảnh"><Chon gt={c.co ?? ''} ds={[['', 'Theo máy quay'], ...Object.entries(TEN_CO_CANH)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.co`, giaTri: v } : { op: 'xoa', duong: `${P}.co` }])} /></O>
+            <O nhan="Góc nền"><Chon gt={c.goc ?? 'chinh'} ds={Object.entries(GOC_NEN).map(([k, g]) => [k, g.ten])} doi={v => dat(`${P}.goc`, v)} /></O>
+            <O nhan="Nền nhấn"><Chon gt={c.nen ?? ''} ds={[['', 'Không'], ...Object.entries(TEN_NEN)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.nen`, giaTri: v } : { op: 'xoa', duong: `${P}.nen` }])} /></O>
+            <O nhan="Hiệu ứng"><Chon gt={c.gag?.k ?? ''} ds={[['', 'Không'], ...Object.entries(TEN_GAG)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.gag`, giaTri: { k: v } } : { op: 'xoa', duong: `${P}.gag` }])} /></O>
+            </details>
           </>)}
         </div>
       </div>
-      <Timeline phim={phim} canh={canh} t={t} phat={phat} font={font} zoom={zoom} datZoom={datZoom} tua={s => { datPhat(false); datT(s); datCanh(trangThai(phim, s).i); datChon(null); }} moCanh={i => moCanh(i)} sua={sua} hoanTac={hoanTac} coHoanTac={vt > 0} coLamLai={vt < ls.current.ds.length - 1}
+      <Timeline phim={phim} canh={canh} t={t} phat={phat} font={font} zoom={zoom} datZoom={datZoom} tua={s => { datPhat(false); datT(s); datCanh(trangThai(phim, s).i); datChon(null); }} moCanh={i => moCanh(i)} sua={sua}
         tach={() => { const r = tachCanh(pr.current ?? phim, canh, t - batDau(phim, canh)); if ('loi' in r) loi(r.loi); else if (sua(r.lenh)) datChon(null); }}
         nhanBan={() => { if (sua([{ op: 'chen', duong: 'canh', viTri: canh + 1, giaTri: structuredClone(c) }])) moCanh(canh + 1, { ...phim, canh: [...phim.canh, c] }); }}
         xoa={() => { if (sua([{ op: 'xoa', duong: P }])) { datCanh(Math.max(0, Math.min(canh, phim.canh.length - 2))); datChon(null); } }}
         them={() => { if (sua([{ op: 'chen', duong: 'canh', viTri: canh + 1, giaTri: canhMoi }])) moCanh(canh + 1, { ...phim, canh: [...phim.canh, c] }); }} />
       </>}
     </main>
-    <aside className="dock">
-      <div className="dh"><b>{man === 'dv' ? 'Agent Tạo vai' : man === 'pc' ? 'Agent Phong cách' : man === 'at' ? 'Agent Âm thanh' : man === 'mau' || man === 'kb' ? 'Agent Biên kịch' : man === 'day' || man === 'kenh' ? 'Agent Điều phối' : man === 'kho' ? 'Agent Vẽ đồ vật' : man === 'xuat' ? 'Agent Xuất bản' : man === 'nao' ? 'Agent Bộ não' : 'Agent Đạo diễn'}</b><small>AI thật · nói việc bằng lời thường</small></div>
-      {man === 'day' || man === 'kenh' || man === 'nao' || man === 'xuat' || man === 'kho' ? <div className="dx"><b>Agent Điều phối</b><div className="mo" style={{ marginTop: 3 }}>Nhận đề tài vào hàng chờ, đọc trạng thái 10 trạm, duyệt hoặc chạy lại trạm giúp bạn.</div></div> : man === 'dv' ? <div className="dx"><b>Agent soát đoàn {doanGiong.length ? <span className="tem cam">{doanGiong.length}</span> : <span className="tem xanh">sạch</span>}</b>
+    {moAgent && <aside className="dock">
+      <div className="dh"><button className="dongdd" aria-label="Đóng" title="Đóng" onClick={() => datMoAgent(false)}>✕</button><b>Đạo diễn AI</b><small>AI thật · nói việc bằng lời thường</small></div>
+      {man === 'day' || man === 'kenh' || man === 'nao' || man === 'xuat' || man === 'kho' ? <div className="dx"><b>Đạo diễn AI</b><div className="mo" style={{ marginTop: 3 }}>Nhận đề tài vào hàng chờ, đọc trạng thái 10 trạm, duyệt hoặc chạy lại trạm giúp bạn.</div></div> : man === 'dv' ? <div className="dx"><b>Agent soát đoàn {doanGiong.length ? <span className="tem cam">{doanGiong.length}</span> : <span className="tem xanh">sạch</span>}</b>
         {doanGiong.slice(0, 4).map((d, i) => <div className="dxi" key={i}><span onClick={() => datDvChon(d.b)}>{d.moTa}</span></div>)}
         {!doanGiong.length && <div className="mo" style={{ marginTop: 3 }}>{phim.dienVien.length} diễn viên đều khác nhau rõ.</div>}</div> :
-      <div className="dx"><b>{man === 'pc' ? 'Agent soát phong cách' : man === 'at' ? 'Agent soát tiếng' : man === 'mau' ? 'Agent soát bố cục' : 'Agent soát'} {diem.length ? <span className="tem cam">{diem.length}</span> : <span className="tem xanh">sạch</span>}</b>{diem.length > 1 && <button className="nut nho" style={{ float: 'right' }} onClick={() => { let p = phim; for (let v = 0; v < 5; v++) { const d = soat(p); if (!d.length) break; let doi = false; for (const x of d) { if (!x.sua.length) continue; const k = apLenh(p, x.sua); if (k.ok) { p = k.phim; doi = true; break; } } if (!doi) break; } if (p !== phim) nhan(p); }}>Sửa hết</button>}
+      <div className="dx"><b>Nên sửa {diem.length ? <span className="tem cam">{diem.length}</span> : <span className="tem xanh">sạch</span>}</b>{diem.length > 1 && <button className="nut nho" style={{ float: 'right' }} onClick={() => { let p = phim; for (let v = 0; v < 5; v++) { const d = soat(p); if (!d.length) break; let doi = false; for (const x of d) { if (!x.sua.length) continue; const k = apLenh(p, x.sua); if (k.ok) { p = k.phim; doi = true; break; } } if (!doi) break; } if (p !== phim) nhan(p); }}>Sửa hết</button>}
         {diem.slice(0, 4).map((d, i) => <div className="dxi" key={i}><span onClick={() => { if (man === 'pc') { datCanh(d.canh); datChon(null); } else moCanh(d.canh); }}>{d.moTa}</span><button className="nut nho" disabled={!d.sua.length && dangLong} onClick={() => { if (d.sua.length) sua(d.sua); else longTieng([d.canh]); }}>{d.sua.length ? 'Sửa' : 'Lồng lại'}</button></div>)}
         {!diem.length && <div className="mo" style={{ marginTop: 3 }}>Không thấy lỗi nào trong {phim.canh.length} cảnh.</div>}</div>}
       <div className="chat" ref={chat}>{tin.map((m, i) => <div key={i} className={'tin' + (m.toi ? ' toi' : '') + (m.loi ? ' loi' : '')}>{!m.toi && <i>AGENT</i>}{m.chu}{m.buoc?.length ? <ul>{m.buoc.map((b, j) => <li key={j}>{b}</li>)}</ul> : null}{m.ghi && <em>{m.ghi}</em>}</div>)}{cho && <div className="tin"><span className="cho" />Agent đang làm việc, thường mất 10 đến 40 giây…</div>}</div>
       <div className="goiy">{(man === 'dv' ? GOI_Y_DV : man === 'pc' ? GOI_Y_PC : man === 'at' || man === 'xuat' ? GOI_Y_AT : man === 'mau' || man === 'kb' ? GOI_Y_MAU : man === 'day' || man === 'kenh' ? GOI_Y_DAY : man === 'kho' ? GOI_Y_KHO : GOI_Y).map(g => <button key={g} className="chip" disabled={cho} onClick={() => gui(g)}>{g}</button>)}</div>
       <div className="nhap"><textarea ref={nhapRef} rows={2} placeholder="Nói việc cần làm bằng lời thường…" value={nhap} onChange={e => datNhap(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gui(nhap); } }} /><button className="nut chinh" disabled={cho || !nhap.trim()} onClick={() => gui(nhap)}>Gửi</button></div>
-    </aside>
+    </aside>}
     <audio ref={am} src={coAm ? `/api/tieng?tep=${tron!.tep}` : undefined} preload="auto" />
     {bao && <div className="bao">{bao}</div>}
   </div>);

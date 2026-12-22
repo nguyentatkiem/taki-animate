@@ -14,7 +14,7 @@ export default function ManSkill({ noi, baoLoi }: { noi: (t: Tin) => void; baoLo
     luu([...ds, { ma, ten: moi.ten.trim(), mo: 'bạn tự thêm', vai: moi.vai, luat: luat.slice(0, 12), bat: true }], `Đã thêm skill "${moi.ten.trim()}" cho ${VAI_SKILL[moi.vai]}.`); datMoi({ ten: '', vai: moi.vai, luat: '' }); };
   return <section className="mkenh mtrang">
     <div className="khung cot rong">
-      <h3>Skill: luật nạp cho agent</h3>
+      <h3>Luật cho AI</h3>
       <p className="mo nhoti">Skill bật được nối vào lời nhắc của agent ở mọi phim chạy sau đó. Tắt là agent không còn nhận luật đó.</p>
       {(Object.keys(VAI_SKILL) as VaiSkill[]).map(v => <div key={v}><h4>{VAI_SKILL[v]}</h4><div className="luoithe">
         {ds.filter(s => s.vai === v).map(s => <div key={s.ma} className={'thekenh theskill' + (s.bat ? '' : ' tat')}>

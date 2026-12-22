@@ -107,3 +107,5 @@ export const MAU_NOI: Record<string, string[]> = {
   nha: ['#F0A8A0', '#FAD9CC', '#C58F6C', '#8C5638', '#E5734F', '#6BA38C', '#FFF5E6'], cafe: ['#A9744F', '#DDB68F', '#8D5B3E', '#5F3A26', '#E9A23B', '#5E8C6A', '#FFEFD0'],
   lop: ['#8CCB9B', '#CDE9CF', '#C99F74', '#8B5E3C', '#F2994A', '#3E8E7E', '#FFFBE6'], que: ['#8FD3EC', '#D3EFF0', '#B9A45E', '#8A5A34', '#EF8E4E', '#58A862', '#FFFBE0'], sankhau: ['#7A2238', '#A63A4A', '#8A4B2A', '#5F2A20', '#F2B134', '#4C6FA8', '#FFE9B8'],
 };
+/** Đồ vật chỉ nằm trên bàn khi người viết phim tự đặt cảnh có bàn, máy không tự chọn. */
+export const TREN_BAN_THEM = new Set([...TREN_BAN, 'dt', 'meo', 'mamcom', 'loa', 'dongho']);
