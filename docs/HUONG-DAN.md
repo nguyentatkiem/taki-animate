@@ -52,6 +52,15 @@ Phần mềm tự dàn hình cho phim dài theo lời và cảm xúc của từn
 - Hiệu ứng quanh người nói: vã mồ hôi, dấu hỏi, chấm than, xì khói, mây mưa, lấp lánh, bóng đèn, tiền mọc cánh bay, sao quay, vật rơi trúng đầu. Mỗi hiệu ứng có tiếng động riêng.
 - Vật nhỏ nằm trong tay người nói, vật lớn đặt dưới đất, xe chạy vào khung.
 
+Kiểu vẽ "Dẻo biểu cảm" là mặc định của phim dài mới, dựng để diễn được nhiều hơn:
+
+- 20 nét mặt, nét mặt đổi giữa câu; người nghe cũng có phản ứng riêng.
+- Mắt có lòng trắng nên liếc được; hai người nói chuyện thì quay mặt vào nhau; cận mặt thì thấy lưng người nghe ở mép khung.
+- Bê thùng, đếm tiền, gõ máy, gọi điện theo đồ vật nhắc trong lời; có bàn đặt đồ trước mặt nhân vật.
+- Mỗi nơi một bảng màu riêng, có luồng sáng; số lớn màu vàng nổi khối; thẻ chương nền đen chữ hiện từng tiếng.
+
+Phim dài làm từ trước: mở phim, chọn "Dẻo biểu cảm" ở ô kiểu vẽ cạnh nút "Mở ở Phòng dựng", rồi bấm xuất. Phần mềm chỉ dựng lại hình, không gọi AI, không đổi lời và giọng.
+
 Muốn chỉnh tay: bấm "Mở ở Phòng dựng", chọn cảnh rồi đổi "Cỡ cảnh", "Góc nền", "Nền nhấn", "Hiệu ứng". Phòng dựng mở một bản sao, không đổi bản phim dài. Phim dài làm trước bản này: bấm "Lồng tiếng và xuất" là được dàn hình lại.
 
 ## 3. Làm phim theo dây chuyền

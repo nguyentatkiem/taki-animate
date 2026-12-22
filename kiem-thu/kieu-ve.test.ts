@@ -7,9 +7,9 @@ import { KHO, TEN_CO, TEN_KIEU_NV } from '../lib/kho';
 const vai = (x: Partial<TDienVien> = {}): TDienVien => DienVien.parse({ id: 'thu', ten: 'Thử', ao: '#C2412D', kieu: 'dai', toc: '#2A1A10', pk: 'khantrum', co: 'hat', ...x });
 const DUNG: { x: number; mat: string; tay: string; dt?: string } = { x: 0.5, mat: 'vui', tay: 'buong' };
 
-describe('20 kiểu vẽ nhân vật', () => {
-  it('đủ 20 kiểu, tên trong kho khớp bộ vẽ', () => {
-    expect(Object.keys(KIEU_NV)).toHaveLength(20);
+describe('21 kiểu vẽ nhân vật', () => {
+  it('đủ 21 kiểu, tên trong kho khớp bộ vẽ', () => {
+    expect(Object.keys(KIEU_NV)).toHaveLength(21);
     expect(Object.keys(TEN_KIEU_NV).sort()).toEqual(Object.keys(KIEU_NV).sort());
   });
   it('mọi kiểu vẽ ra hình hợp lệ ở 3 tư thế, không có số hỏng, giữ màu áo', () => {

@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
-import { chamLai, chiTiet, docPhim, doiTenChuong, dsDuAn, dungLai, duyetDan, gopYCanh, guiSua, lamLaiDan, layDuAn, maHopLe, suaLoi, taoDuAn, THU_MUC_PD, tiepTuc, ungCanh, xoaDuAn, xuatPhim } from '@/lib/may-chu/phim-dai';
+import { chamLai, chiTiet, docPhim, doiKieuNV, doiTenChuong, dsDuAn, dungLai, duyetDan, gopYCanh, guiSua, lamLaiDan, layDuAn, maHopLe, suaLoi, taoDuAn, THU_MUC_PD, tiepTuc, ungCanh, xoaDuAn, xuatPhim } from '@/lib/may-chu/phim-dai';
 import { dongDoan } from '@/lib/may-chu/xuat';
 import { demDuyet, KIEU_DAI, type KieuDai } from '@/lib/phim-dai';
 import { DienVien } from '@/lib/schema';
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   try {
     if (viec === 'tao') {
       const b = await req.json(); const dv = Array.isArray(b.dienVien) ? b.dienVien.map((x: unknown) => DienVien.safeParse(x)).filter((k: { success: boolean }) => k.success).map((k: { data: unknown }) => k.data).slice(0, 6) : undefined;
-      const d = await taoDuAn({ deTai: String(b.deTai ?? ''), kieu: (b.kieu in KIEU_DAI ? b.kieu : 'khampha') as KieuDai, phut: Number(b.phut), kho: ['16:9', '9:16', '1:1'].includes(b.kho) ? b.kho : '16:9', goi: String(b.goi || 'vien'), kieuNV: String(b.kieuNV || 'chibi'), muc: b.muc === 'tiet' ? 'tiet' : 'can', duyetDan: b.duyetDan !== false, dienVien: dv });
+      const d = await taoDuAn({ deTai: String(b.deTai ?? ''), kieu: (b.kieu in KIEU_DAI ? b.kieu : 'khampha') as KieuDai, phut: Number(b.phut), kho: ['16:9', '9:16', '1:1'].includes(b.kho) ? b.kho : '16:9', goi: String(b.goi || 'vien'), kieuNV: String(b.kieuNV || 'deo'), muc: b.muc === 'tiet' ? 'tiet' : 'can', duyetDan: b.duyetDan !== false, dienVien: dv });
       return NextResponse.json({ id: d.id });
     }
     if (!maHopLe(id)) return loi('Mã không hợp lệ'); layDuAn(id);
@@ -41,6 +41,7 @@ export async function POST(req: Request) {
     else if (viec === 'lamLaiDan') lamLaiDan(id);
     else if (viec === 'chamLai') chamLai(id);
     else if (viec === 'tenChuong') doiTenChuong(id, Number(b.so), String(b.ten ?? ''));
+    else if (viec === 'kieuNV') doiKieuNV(id, String(b.kieuNV ?? ''));
     else if (viec === 'xuat') xuatPhim(id);
     else if (viec === 'tiep') tiepTuc(id);
     else if (viec === 'dung') dungLai(id);

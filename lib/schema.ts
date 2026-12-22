@@ -55,6 +55,8 @@ export const Canh = z.object({
   /** Dàn hình: cỡ cảnh lúc mở, góc nền, nền nhấn, hiệu ứng gây cười quanh người nói (vat: đồ vật rơi). Phim dài tự điền theo lời, sửa tay được. */
   co: trong(TEN_CO_CANH, 'cỡ cảnh').optional(), goc: trong(GOC_NEN, 'góc nền').optional(), nen: trong(TEN_NEN, 'nền nhấn').optional(),
   gag: z.object({ k: trong(TEN_GAG, 'hiệu ứng'), vat: trong(KHO.doVat, 'đồ vật').optional() }).optional(),
+  /** Bàn trước mặt nhân vật: đồ vật nhỏ của cảnh đặt trên bàn, người đứng sau bàn. */
+  ban: z.boolean().optional(),
   /** Clip quay bằng Google Flow đã nhập (du-lieu/clip/<ma>): phủ kín khung cảnh, chữ và phụ đề vẫn vẽ trên clip. tieng: clip có tiếng thì trộn vào như giọng. */
   clip: z.object({ ma: z.string().regex(/^[0-9a-f]{16}$/), dai: z.number().min(0.3).max(20), so: z.number().int().min(1).max(400), tieng: z.boolean() }).optional(),
   /** Âm nền của cảnh: bỏ trống là tự chọn theo bối cảnh, chuỗi rỗng là tắt. dong: tiếng động người dùng đặt (giây tính từ đầu cảnh), bỏ trống là tự đặt. */

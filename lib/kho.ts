@@ -14,10 +14,10 @@ export interface Kho {
 }
 export const KHO = khoJson as unknown as Kho;
 export const TEN_VAO: Record<string, string> = { san: 'Đứng sẵn', trai: 'Đi vào từ trái', phai: 'Đi vào từ phải' };
-export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', giat: 'Giật mình', nhingiat: 'Cúi nhìn rồi giật mình', nhun: 'Nhún vai', nga: 'Ngã', cuoi: 'Cưỡi ngựa', dam: 'Đấm tay giận', run: 'Run sợ', ru: 'Rũ người buồn', cuoirung: 'Rung vai cười', trungvat: 'Bị vật rơi trúng' };
+export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', giat: 'Giật mình', nhingiat: 'Cúi nhìn rồi giật mình', nhun: 'Nhún vai', nga: 'Ngã', cuoi: 'Cưỡi ngựa', dam: 'Đấm tay giận', run: 'Run sợ', ru: 'Rũ người buồn', cuoirung: 'Rung vai cười', trungvat: 'Bị vật rơi trúng', be: 'Bê vật nặng', go: 'Gõ máy', demtien: 'Đếm tiền', dapban: 'Đập bàn', chidap: 'Chỉ dứt khoát', nguong: 'Ghé nhìn', ngabat: 'Bật ngửa', vuot: 'Vuốt mồ hôi', nhunnhay: 'Nhún nhảy', day: 'Đẩy vật nặng', goidt: 'Gọi điện' };
 export const TEN_KIEU_NV: Record<string, string> = { chibi: 'Chibi đầy đặn', anime: 'Anime viền đậm', que: 'Người que', giay: 'Cắt giấy dán', phang: 'Phẳng tối giản',
   tron: 'Tròn mũm mĩm', cao: 'Dáng cao thanh', tamgiac: 'Thân tam giác', khoi: 'Khối vuông', bot: 'Đất nặn', icon: 'Biểu tượng', tre: 'Đầu to trẻ thơ', ongcaosu: 'Tay ống mềm',
-  vienrong: 'Nét viền nhạt màu', bongtoi: 'Bóng đen', kawaii: 'Dễ thương', dauduoi: 'Đầu dẹt ngang', bupbego: 'Búp bê gỗ', khacgo: 'Tranh khắc gỗ', manocanh: 'Ma-nơ-canh' };
+  vienrong: 'Nét viền nhạt màu', bongtoi: 'Bóng đen', kawaii: 'Dễ thương', dauduoi: 'Đầu dẹt ngang', bupbego: 'Búp bê gỗ', khacgo: 'Tranh khắc gỗ', manocanh: 'Ma-nơ-canh', deo: 'Dẻo biểu cảm' };
 export const TEN_PHUC: Record<string, string> = { thuong: 'Áo thường', vest: 'Áo vest', vay: 'Váy', giaolinh: 'Áo giao lĩnh', giap: 'Giáp sắt' };
 export const TEN_RAU: Record<string, string> = { '0': 'Không', '1': 'Ria mép', '2': 'Râu dài' };
 // Bộ phận thêm ở Lô 2. Tóc và phụ kiện vẽ trong hệ toạ độ đầu chuẩn (tâm 50,48, bán kính 30); {T} là màu tóc.
@@ -88,7 +88,10 @@ export const TEN_CO: Record<string, string> = { khong: 'Không', hat: 'Chuỗi h
 export const MAU_CO: Record<string, string> = { hat: '#D8472F', coren: '#F5F1E6', khanco: '#2563EB', no: '#DC2626' };
 Object.assign(KHO.netMat, { nghiem: ['M44 65 L56 65', 0, 'M33 41 L44 42 M56 42 L67 41'], so: ['M45 64 a5 5.5 0 1 0 10 0 a5 5.5 0 1 0 -10 0Z', 1, 'M33 43 L43 38 M57 38 L67 43'] });
 Object.assign(KHO.tenNetMat, { nghiem: 'Nghiêm', so: 'Sợ' });
-Object.assign(KHO.tenTay, { vay: 'Giơ vẫy', om: 'Ôm đầu', xoe: 'Xòe tay', chong: 'Chống cằm', dem: 'Giơ tay đếm', nguc: 'Tay lên ngực' });
+// 10 nét mặt chi tiết của kiểu Dẻo. Kiểu vẽ khác tự lấy nét gần nhất (MAT_NEN ở engine/da.ts).
+for (const [k, nen] of Object.entries({ soc: 'ngac', haha: 'cuoi', khoc: 'buon', nghingo: 'nghi', chiu: 'tuc', tien: 'cuoi', sao: 'cuoi', nhay: 'vui', met: 'buon', ngo: 'nghiem' })) KHO.netMat[k] = KHO.netMat[nen];
+Object.assign(KHO.tenNetMat, { soc: 'Sốc há miệng', haha: 'Cười híp mắt', khoc: 'Khóc', nghingo: 'Nghi ngờ', chiu: 'Nhăn mặt chịu đựng', tien: 'Mắt hình tiền', sao: 'Mắt sáng sao', nhay: 'Nháy mắt', met: 'Mệt mỏi', ngo: 'Ngơ ngác' });
+Object.assign(KHO.tenTay, { vay: 'Giơ vẫy', om: 'Ôm đầu', xoe: 'Xòe tay', chong: 'Chống cằm', dem: 'Giơ tay đếm', nguc: 'Tay lên ngực', be: 'Bê bằng hai tay', bit: 'Bịt miệng', vuot: 'Vuốt trán', cao: 'Giơ hai tay', chitroi: 'Chỉ lên trời', giang: 'Dang tay', nghe: 'Nghe điện thoại', day: 'Đẩy về trước' });
 // Lô K1 16/12/2026: 12 bối cảnh vẽ tay (sông, biển, rừng, núi, ruộng, thành cổ, cung điện, xưởng, phòng khám, quán cà phê, bếp, phòng họp).
 Object.assign(KHO.boiCanh, BOI_CANH_THEM);
 export const goiTheoMa = (k: string): Goi => KHO.goi.find(g => g.k === k) ?? KHO.goi[0];

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { goiAI, HO_SO, rutJson } from '../ai';
 import { bangSuKien, HE_THONG_SU_KIEN, loiNhacSuKien } from '../ai-day-chuyen';
 import { locSuKien, NGUONG_KB, tongDiem, type Diem } from '../day-chuyen';
-import { KHO } from '../kho';
+import { KHO, TEN_KIEU_NV } from '../kho';
 import { apLenh } from '../ops';
 import { bangMau, chiaKhung, congTok, demDuyet, docGon, dungPhimDai, khoangChuong, KIEU_DAI, quaCong, soatMay, tokRong, TRAM_DAI, vaCanh, vietGon, type CanhDai, type Chuong, type DuAnDai, type KieuDai } from '../phim-dai';
 import { DienVien, tongGiay, type TDienVien, type TPhim } from '../schema';
@@ -285,6 +285,8 @@ export async function suaLoi(id: string, ma: string, loi: string[]) {
 }
 /** Đổi tên chương: chỉ thẻ chương đó phải vẽ lại, không gọi AI. */
 export function doiTenChuong(id: string, so: number, ten: string) { const d = layDuAn(id), c = d.chuong[so - 1]; if (!c || !ten.trim()) throw new Error('Tên chương trống hoặc không có chương này'); if (G.chay.has(id)) throw new Error('Phim đang chạy'); c.ten = ten.trim().slice(0, 60); d.mp4 = undefined; chayNen(d, async () => { await tramDung(d); d.tram = 5; d.chu = `Đã đổi tên chương ${so}`; }); }
+/** Đổi kiểu vẽ người của phim đã viết: chỉ dựng lại hình, không gọi AI, không đổi lời. */
+export function doiKieuNV(id: string, ma: string) { const d = layDuAn(id); if (!TEN_KIEU_NV[ma]) throw new Error('Không có kiểu vẽ này'); if (G.chay.has(id)) throw new Error('Phim đang chạy'); if (d.kieuNV === ma) return; if (!d.chuong.length || d.chuong.some(c => !c.canh.length)) throw new Error('Kịch bản chưa xong'); d.kieuNV = ma; d.mp4 = undefined; chayNen(d, async () => { await tramDung(d); d.tram = 5; d.chu = `Đã đổi sang kiểu ${TEN_KIEU_NV[ma]}`; }); }
 export function xuatPhim(id: string) { const d = layDuAn(id); if (!d.chuong.length || d.chuong.some(c => !c.canh.length)) throw new Error('Kịch bản chưa xong'); chayNen(d, async () => { await tramDung(d); d.tram = 6; await tramTieng(d); await tramXuat(d); d.tt = 'xong'; d.chu = 'Phim đã xuất'; }); }
 export async function xoaDuAn(id: string) { if (!maHopLe(id)) throw new Error('Mã không hợp lệ'); layDuAn(id); if (G.chay.has(id)) throw new Error('Phim đang chạy, bấm Dừng trước'); G.da.delete(id); await fs.rm(thuMuc(id), { recursive: true, force: true }); }
 export async function chiTiet(id: string) { const d = layDuAn(id), p = await docPhim(id); let anh: Record<string, string> = {}; if (p) { const { noi } = dungPhimDai(d, p); if (noi.length === p.canh.length) anh = anhCua(p, noi); } for (const [k, f] of Object.entries(anh)) if (!existsSync(path.join(thuMuc(id), 'anh', f))) delete anh[k]; return { d, anh, dangChay: G.chay.has(id) }; }

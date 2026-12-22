@@ -87,3 +87,23 @@ export function phuKin(m: { s: number; dx: number; dy: number; r: number; ox: nu
 }
 /** Bối cảnh có người qua lại phía sau. */
 export const CO_NGUOI_QUA = new Set(['shop', 'pho', 'cho', 'cafe', 'que']);
+
+/** Đồ vật nằm trên bàn khi cảnh có bàn; vật khác vẫn đứng dưới đất hoặc treo như thường. */
+export const TREN_BAN = new Set(['laptop', 'pc', 'mt', 'mayin', 'can', 'ket', 'heo', 'tag', 'hopqua', 'bill', 'so', 'tien', 'vi', 'xu', 'hop', 'chia', 'loa', 'the', 'cup']);
+/** Động tác nhấn chỉ diễn trong vài giây đầu rồi trở lại nói bình thường; hành động với đồ vật thì giữ cả cảnh. */
+export const DT_NHAN = new Set(['giat', 'ngabat', 'dam', 'dapban', 'chidap', 'run', 'vuot', 'nhay', 'nhunnhay', 'cuoirung', 'nguong']), DAI_NHAN = 2.3;
+/** Hướng mặt và con ngươi của kiểu Dẻo tại giây lt: nhìn người đối diện hoặc bảng, thỉnh thoảng liếc về người xem. */
+export function huongNhin(lt: number, hat: number, coDich: boolean, noi: boolean): { nhin: number; liec?: [number, number] } {
+  const nhip = lt * 0.62 + hat * 0.37, pha = nhip - Math.floor(nhip), raNgoai = noi ? pha > 0.6 && pha < 0.88 : pha > 0.85, mem = (a: number, b: number) => { const d = Math.min(1, Math.min(Math.abs(pha - 0.6), Math.abs(pha - 0.88)) / 0.05); return raNgoai ? b + (a - b) * (1 - d) * 0.5 : a + (b - a) * (1 - d) * 0.5; };
+  return { nhin: coDich ? mem(0.85, 0.1) : mem(0.3, -0.12) };
+}
+
+/** Màu riêng của từng nơi trong phim dài, để người xem nhận ra đã đổi chỗ: [tường trên, tường dưới, sàn, gỗ, nhấn 1, nhấn 2, sáng]. Nơi không có trong bảng thì theo gói phong cách. */
+export const MAU_NOI: Record<string, string[]> = {
+  shop: ['#F2B66D', '#FBE3B5', '#D9925A', '#8A4B2A', '#E2553D', '#2F9C95', '#FFF4D2'], kho: ['#7FA3B5', '#A9C3CC', '#B9A58C', '#A8703C', '#E08A3C', '#4F7F93', '#E8F1EE'],
+  song: ['#8FD0E8', '#C9ECF2', '#D8B98A', '#8A5A34', '#F08A4B', '#5DAE6B', '#FFFDEB'], pho: ['#6FB7DC', '#B9E0EE', '#8D93A3', '#7A5238', '#EE7B4D', '#3E9C86', '#FFF1BF'],
+  cho: ['#F7C66B', '#FCE4A8', '#C98A5C', '#9A5A32', '#E4573D', '#2E9E78', '#FFF6D8'], vanphong: ['#7CC4BC', '#BFE3DA', '#C7A07A', '#8B5E3C', '#F2994A', '#3E8E7E', '#F2FBF6'],
+  phonghop: ['#8C9AD0', '#C3CCEA', '#A88B78', '#6E4A3A', '#F2A65A', '#4F67B0', '#F7F6FF'], xuong: ['#D98A6A', '#F0C2A2', '#A97255', '#7B4630', '#E8B04A', '#5F8F8B', '#FFF0DC'],
+  nha: ['#F0A8A0', '#FAD9CC', '#C58F6C', '#8C5638', '#E5734F', '#6BA38C', '#FFF5E6'], cafe: ['#A9744F', '#DDB68F', '#8D5B3E', '#5F3A26', '#E9A23B', '#5E8C6A', '#FFEFD0'],
+  lop: ['#8CCB9B', '#CDE9CF', '#C99F74', '#8B5E3C', '#F2994A', '#3E8E7E', '#FFFBE6'], que: ['#8FD3EC', '#D3EFF0', '#B9A45E', '#8A5A34', '#EF8E4E', '#58A862', '#FFFBE0'], sankhau: ['#7A2238', '#A63A4A', '#8A4B2A', '#5F2A20', '#F2B134', '#4C6FA8', '#FFE9B8'],
+};

@@ -1,7 +1,7 @@
 // Đạo diễn hình của phim dài: luật máy chọn cỡ cảnh, góc nền, động tác nhấn, hiệu ứng gây cười, vật cầm tay cho từng cảnh theo lời và cảm xúc.
 // Không gọi AI. Chỉ nhìn các cảnh trong cùng chương, nên sửa một chương không làm chương khác phải quay lại.
 import { bo, kieuCau, matTheoCamXuc } from './engine/dien';
-import { matDat } from './engine/canh-dien';
+import { matDat, TREN_BAN } from './engine/canh-dien';
 import { KHO } from './kho';
 import type { TCanh } from './schema';
 
@@ -28,12 +28,18 @@ export function gagTheoLoi(camXuc: string, cau: string): string[] {
   if (/haohung|phankhoi|tuhao/.test(c)) r.push('laplanh');
   return [...new Set(r)];
 }
-/** Động tác nhấn của người nói câu đầu. Chỉ dùng khi cảm xúc rõ, còn lại để bộ diễn theo lời lo. */
-function dongTac(camXuc: string, cau: string): string | undefined {
-  const cx = matTheoCamXuc(camXuc), k = kieuCau(cau);
-  if (cx === 'ngac') return 'giat'; if (cx === 'tuc') return 'dam'; if (cx === 'lo') return 'run'; if (cx === 'buon') return 'ru';
-  if (cx === 'cuoi') return k === 'cam' ? 'nhay' : 'cuoirung'; return undefined;
+/** Động tác nhấn của người nói câu đầu. Mỗi cảm xúc có nhiều cách diễn, xoay vòng theo số cảnh. Cảm xúc không rõ thì để bộ diễn theo lời lo. */
+const NHAN: Record<string, string[]> = { ngac: ['giat', 'ngabat'], tuc: ['dam', 'dapban', 'chidap'], lo: ['run', 'vuot'], buon: ['ru'], cuoi: ['cuoirung', 'nhunnhay', 'nhay'], nghi: ['nguong'], nghiem: ['chidap'] };
+function dongTac(camXuc: string, cau: string, i: number): string | undefined {
+  const cx = matTheoCamXuc(camXuc) ?? '', ds = NHAN[cx]; if (!ds) return undefined;
+  if ((cx === 'nghi' || cx === 'nghiem') && i % 3) return undefined; // hai cảm xúc hay gặp: chỉ nhấn một phần ba số lần cho khỏi nhàm
+  if (cx === 'cuoi' && kieuCau(cau) === 'cam') return 'nhay'; return ds[i % ds.length];
 }
+/** Hành động làm với đồ vật: bê thùng, đếm tiền, gọi điện, gõ máy. ban = vật nằm trên bàn thay vì trong tay. */
+const HANH_DONG: Record<string, { dt: string; ban?: boolean }> = { hop: { dt: 'be' }, thung: { dt: 'be' }, hopqua: { dt: 'be' }, gio: { dt: 'be' }, tien: { dt: 'demtien' }, dt: { dt: 'goidt' }, laptop: { dt: 'go', ban: true }, mt: { dt: 'go', ban: true }, pc: { dt: 'go', ban: true } };
+
+/** Đồ bày trên bàn theo nơi, chỉ để trang trí. */
+const BAY_BAN: Record<string, string[][]> = { shop: [['hopqua', 'tag'], ['mt', 'bill']], vanphong: [['laptop', 'bill'], ['mt', 'so']], phonghop: [['laptop', 'so'], ['bill', 'mt']], xuong: [['hop', 'tag'], ['can', 'so']], nha: [['laptop', 'bill'], ['heo', 'mt']], kho: [['can', 'hop'], ['hop', 'bill']] };
 
 /** Dàn hình cho các cảnh của một chương (gồm cả thẻ chương ở đầu nếu có). Giữ nguyên lời, tiếng, thời lượng, hình thông tin. */
 export function daoDienHinh(canh: TCanh[], dau = 0): TCanh[] {
@@ -60,14 +66,32 @@ export function daoDienHinh(canh: TCanh[], dau = 0): TCanh[] {
     for (const n of r.nv) { if (truoc?.nv.some(x => x.id === n.id)) delete n.vao; }
     const noi = r.nv.find(n => n.id === id);
     if (noi) {
-      const dt = gag === 'roi' ? 'trungvat' : dongTac(camXuc, cau); if (dt && !coHinh && (!noi.dt || noi.dt === 'noi')) { noi.dt = dt as never; noi.mat = (cx ?? noi.mat) as never; if (['chi', 'hong'].includes(noi.tay)) noi.tay = (dt === 'giat' || dt === 'run' ? 'om' : 'buong') as never; }
+      const dt = gag === 'roi' ? 'trungvat' : dongTac(camXuc, cau, i + dau); if (dt && !coHinh && (!noi.dt || noi.dt === 'noi')) { noi.dt = dt as never; noi.mat = (cx ?? noi.mat) as never; if (['chi', 'hong'].includes(noi.tay)) noi.tay = (dt === 'giat' || dt === 'run' ? 'om' : 'buong') as never; }
       const v = cau.replace(/\*/g, '').toLowerCase(), cam = VAT_THEO_LOI.find(([re]) => re.test(v))?.[1]; if (cam && !noi.cam && !coHinh && !dt && KHO.doVat[cam] && !c.dv.some(d => d.id === cam)) noi.cam = cam as never;
     }
     // Đã có dấu hỏi quanh đầu thì bỏ biểu tượng dấu hỏi treo bên cạnh. Vật nhỏ thì đưa vào tay người nói.
     if (gag === 'hoi') r.dv = r.dv.filter(d => d.id !== 'hoi');
     if (noi && !coHinh && c.mau !== 'So sánh kích thước' && !c.chu.some(u => u.k === 'cg')) { const j = r.dv.findIndex(d => CAM_TAY.has(d.id)); if (j >= 0) { noi.cam = r.dv[j].id; r.dv.splice(j, 1); if (['om', 'khoanh', 'hong'].includes(noi.tay)) noi.tay = 'dem' as never; } }
+    // Có đồ vật thì làm việc với nó thay vì cầm cho có. Cảm xúc mạnh thì giữ động tác cảm xúc.
+    if (noi && !coHinh && !r.nen && !c.tach && gag !== 'roi' && c.mau !== 'So sánh kích thước') {
+      const oDat = r.dv.findIndex(d => HANH_DONG[d.id]), ma = noi.cam && HANH_DONG[noi.cam] ? noi.cam : oDat >= 0 ? r.dv[oDat].id : '', hd = HANH_DONG[ma], manh = ['ngac', 'tuc', 'buon'].includes(cx ?? '');
+      if (hd && (!manh || hd.dt === 'be') && (ma !== 'dt' || /gọi|nghe máy|điện thoại|alo/.test(cau.toLowerCase()))) {
+        if (hd.ban) { r.ban = true; if (noi.cam === ma) { delete noi.cam; r.dv.push({ id: ma, x: 0.5, y: 0.5, s: 1 } as never); } }
+        else { if (oDat >= 0 && noi.cam !== ma) r.dv.splice(oDat, 1); noi.cam = ma as never; }
+        if (r.co === 'can') r.co = 'trung'; // phải thấy hai tay đang làm gì
+        noi.dt = hd.dt as never; noi.tay = (hd.dt === 'be' ? 'be' : hd.dt === 'goidt' ? 'nghe' : 'buong') as never;
+      } else if (!manh && r.nv.length <= 2 && noi.cam && TREN_BAN.has(noi.cam) && i % 2 === 0) { r.dv.push({ id: noi.cam, x: 0.5, y: 0.5, s: 1 } as never); delete noi.cam; r.ban = true; }
+      else if (r.nv.length === 1 && r.dv.some(d => TREN_BAN.has(d.id))) r.ban = true;
+      else if (BAY_BAN[c.bc] && !r.dv.length && !noi.cam && !noi.dt && i % 3 === 1) { r.ban = true; r.dv = BAY_BAN[c.bc][(i + dau) % BAY_BAN[c.bc].length].map(id => ({ id, x: 0.5, y: 0.5, s: 1 })) as never; } // bày đồ trong phòng cho cảnh khỏi trống
+      if (r.ban && r.co === 'can') r.co = 'trung';
+    }
+    // Hai người thì quay mặt vào nhau; có bảng thông tin thì quay về phía bảng.
+    if (r.nv.length === 2) { const [a, b] = r.nv; a.h = a.x <= b.x ? 1 : -1; b.h = a.h === 1 ? -1 : 1; } else if (coHinh) for (const n of r.nv) n.h = n.x < 0.5 ? 1 : -1;
+    // Vật trên bàn: đứng thẳng hàng trên mặt bàn, trước mặt người nói. Chỗ đặt do bộ dựng khung tính theo bàn.
+    const voi = r.ban ? r.dv.filter(d => TREN_BAN.has(d.id)) : [];
     // Đồ vật thật đặt xuống đất và to lên, không treo giữa trời.
-    r.dv = r.dv.map(d => { if (!DUOI_DAT.has(d.id)) return d; const s = d.id === 'xe' ? (r.nv.length >= 2 ? 1.5 : 2.1) : r.nv.length >= 2 ? 1.1 : 1.35, x = r.nv.length >= 2 ? 0.5 : (r.nv[0]?.x ?? 0.5) < 0.4 ? 0.76 : co === 'can' ? (i % 2 ? 0.28 : 0.72) : i % 2 ? 0.2 : 0.8; return { ...d, x, y: Math.round((matDat(r.goc) + 0.06 - s * 0.11) * 1000) / 1000, s }; });
+    r.dv = r.dv.map(d => { if (voi.includes(d) || !DUOI_DAT.has(d.id)) return d; const s = d.id === 'xe' ? (r.nv.length >= 2 ? 1.5 : 2.1) : r.nv.length >= 2 ? 1.1 : 1.35, x = r.nv.length >= 2 ? 0.5 : (r.nv[0]?.x ?? 0.5) < 0.4 ? 0.76 : co === 'can' ? (i % 2 ? 0.28 : 0.72) : i % 2 ? 0.2 : 0.8; return { ...d, x, y: Math.round((matDat(r.goc) + 0.06 - s * 0.11) * 1000) / 1000, s }; });
+    if (r.ban && !voi.length) delete r.ban;
     truoc = r; return r;
   });
 }

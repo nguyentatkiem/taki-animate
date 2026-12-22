@@ -1,12 +1,15 @@
-// 20 kiểu vẽ nhân vật (5 kiểu gốc viết tay, 15 kiểu ghép từ bộ khung dáng ở cuối tệp). Mỗi kiểu là một hàm "mặc da" lên cùng bộ khớp: nhận hồ sơ diễn viên và vị trí khớp, trả mô tả hình.
+// 21 kiểu vẽ nhân vật (5 kiểu gốc viết tay, 15 kiểu ghép từ bộ khung dáng ở cuối tệp). Mỗi kiểu là một hàm "mặc da" lên cùng bộ khớp: nhận hồ sơ diễn viên và vị trí khớp, trả mô tả hình.
 // Dấu hiệu nhận dạng (kiểu tóc, màu tóc, màu áo, phụ kiện) được giữ ở mọi kiểu vẽ.
 import { KHO, MAU_CO } from '../kho';
 import type { TDienVien } from '../schema';
+import { VE_DEO } from './deo';
 import type { Diem, KhauHinh, Khop, TiLe } from './xuong';
 
 /** lac: góc đung đưa (độ) của tóc dài và vạt váy, do động tác tạo ra. */
-export interface Mat { mat: string; mieng: KhauHinh; nham: boolean; dau: number; tay: string; lac?: number }
-export interface KieuNV { ten: string; mo: string; tiLe: TiLe; khongVien?: boolean; heSoNet?: number; ve: (d: TDienVien, k: Khop, m: Mat, tl: TiLe) => string }
+export interface Mat { mat: string; mieng: KhauHinh; nham: boolean; dau: number; tay: string; lac?: number; /** Chỉ kiểu Dẻo dùng: nhin là mặt xoay (-1 đến 1), liec là hướng con ngươi, lung là quay lưng. */ nhin?: number; liec?: [number, number]; lung?: boolean }
+/** Nét mặt chi tiết chỉ kiểu Dẻo vẽ được; các kiểu khác dùng nét gần nhất. */
+export const MAT_NEN: Record<string, string> = { soc: 'ngac', haha: 'cuoi', khoc: 'buon', nghingo: 'nghi', chiu: 'tuc', tien: 'cuoi', sao: 'cuoi', nhay: 'vui', met: 'buon', ngo: 'nghiem' };
+export interface KieuNV { ten: string; mo: string; tiLe: TiLe; khongVien?: boolean; deo?: boolean; heSoNet?: number; ve: (d: TDienVien, k: Khop, m: Mat, tl: TiLe) => string }
 const f = (n: number) => Math.round(n * 10) / 10, P = (p: Diem) => `${f(p[0])} ${f(p[1])}`;
 const MIENG_TRON: Record<string, [string, boolean]> = { A: ['M44.5 66 a5.5 6.5 0 1 0 11 0 a5.5 6.5 0 1 0 -11 0Z', true], E: ['M45 65 a5 3.5 0 1 0 10 0 a5 3.5 0 1 0 -10 0Z', true] };
 const MIENG: Record<string, [string, boolean]> = { A: ['M43 60 Q50 75 57 60Z', true], E: ['M42 62 Q50 69 58 62Z', true], O: ['M46 64 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0Z', true], U: ['M47.5 64 a2.5 3 0 1 0 5 0 a2.5 3 0 1 0 -5 0Z', true], M: ['M44 64 L56 64', false] };
@@ -21,7 +24,8 @@ const truoc = (k: Khop, tl: TiLe, ben: 'T' | 'P') => Math.abs((ben === 'T' ? k.c
 const TACH = '\u0001';
 interface TuyDau { net?: number; mat?: 'cham' | 'to' | 'nho'; ma?: boolean; mieng?: boolean; sx?: number; khongMat?: boolean }
 /** Đầu: tóc, mặt, phụ kiện vẽ trong hệ toạ độ đầu chuẩn (tâm 50,48, bán kính 30) rồi co theo cỡ đầu của từng kiểu vẽ. */
-function dau(d: TDienVien, k: Khop, m: Mat, tl: TiLe, o: TuyDau = {}) {
+function dau(d: TDienVien, k: Khop, m0: Mat, tl: TiLe, o: TuyDau = {}) {
+  const m = MAT_NEN[m0.mat] ? { ...m0, mat: MAT_NEN[m0.mat] } : m0;
   const [sau, tr] = toc(d), nm = KHO.netMat[m.mat] ?? KHO.netMat.vui, n = o.net ? ` style="stroke-width:${o.net}px"` : '', r = m.mat === 'ngac' ? 1.3 : 1;
   const mat = m.nham ? `<path d="M35 50h8 M57 50h8" fill="none"${n}/>` : m.mat === 'cuoi' ? `<path d="M35 51 Q39 46 43 51 M57 51 Q61 46 65 51" fill="none"${n}/>`
     : o.mat === 'to' ? `<ellipse class="ko" cx="39" cy="50" rx="${4.2 * r}" ry="${5.8 * r}" fill="#1b2433"/><ellipse class="ko" cx="61" cy="50" rx="${4.2 * r}" ry="${5.8 * r}" fill="#1b2433"/><circle class="ko" cx="40.5" cy="47.5" r="1.7" fill="#fff"/><circle class="ko" cx="62.5" cy="47.5" r="1.7" fill="#fff"/>`
@@ -43,7 +47,7 @@ const doCam = (d: TDienVien, k: Khop, tay: string, co = 1) => tay === 'so' ? `<r
 /** Thân mềm: vai bo tròn xuống hông. */
 const thanMem = (d: TDienVien, k: Khop, rv: number, rh: number, vong = 12) => `<path d="M${f(k.vaiT[0] - rv)} ${f(k.vaiT[1] - 2)} Q${P([k.than[0], k.than[1] - vong])} ${f(k.vaiP[0] + rv)} ${f(k.vaiP[1] - 2)} L${f(k.hangP[0] + rh)} ${f(k.hong[1] + 4)} Q${f(k.hong[0])} ${f(k.hong[1] + 11)} ${f(k.hangT[0] - rh)} ${f(k.hong[1] + 4)}Z" fill="${d.ao}"/>`;
 /** Chi tiết trên thân: cà vạt, tạp dề và trang phục (vest, váy, giao lĩnh, giáp). hw = nửa bề ngang thân của kiểu vẽ. */
-const doThan = (d: TDienVien, k: Khop, tl: TiLe, co = 1, lac = 0) => {
+export const doThan = (d: TDienVien, k: Khop, tl: TiLe, co = 1, lac = 0) => {
   const [x, y] = k.than, h = k.hong[1] - y, hw = Math.max(5, tl.vaiRong + 2), q = (a: number, b: number) => `${f(x + a * hw)} ${f(y + b * h)}`;
   const phuc: Record<string, string> = {
     vest: `<path d="M${q(-0.42, -0.04)} L${q(0.42, -0.04)} L${q(0, 0.55)}Z" fill="#fff"/><path d="M${q(-0.42, -0.04)} L${q(0, 0.55)} L${q(0.42, -0.04)}" fill="none"/>`,
@@ -140,3 +144,5 @@ Object.assign(KIEU_NV, {
   manocanh: taoKieu({ ten: 'Ma-nơ-canh', mo: 'người mẫu khớp tròn, thấy rõ khớp vai, khuỷu, gối, hợp phim hướng dẫn động tác', tiLe: T(18, 62, 106, 14, 7, 7, [20, 19], [22, 22]), chi: 7, tayR: 3.6, than: 'ong', dau: { mat: 'nho', ma: false, mieng: false },
     loc: (s, d, k) => { const i = s.lastIndexOf('<g transform="translate('), khop = [k.vaiT, k.vaiP, k.khuyuT, k.khuyuP, k.goiT, k.goiP, k.hangT, k.hangP].map(p => tron(p, 3.4, pha(d.ao, 0.45, 0))).join(''); return s.slice(0, i) + khop + s.slice(i); } }),
 });
+
+Object.defineProperty(KIEU_NV, 'deo', { enumerable: true, get: () => VE_DEO }); // da.ts và deo.ts gọi nhau: lấy muộn để thứ tự nạp không làm mất kiểu này

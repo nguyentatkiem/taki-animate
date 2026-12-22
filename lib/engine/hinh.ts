@@ -47,10 +47,25 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
   // Hình dạng danh sách ít mục thì thu chiều cao theo số mục, khỏi để một khung trống lớn.
   if (['ds', 'liet', 'lai', 'pheu'].includes(h.k) || (h.k === 'moc' && (doc || n > 4))) { const vua = n * u * 3.6 + (h.td ? u * 1.6 : 0) + u * 1.8; if (vua < cao) cao = vua; }
   const nen = !['the', 'so', 'trich', 'dong', 'chat'].includes(h.k);
-  if (nen) { ctx.save(); ctx.globalAlpha *= 0.94; the(x, y, w, cao, GIAY, net, 5); ctx.restore(); x += u * 0.9; y += u * 0.9; w -= u * 1.8; cao -= u * 1.8; }
+  const that = !!(h as { that?: boolean }).that;
+  if (that && nen) { // phim dài: bảng gỗ có giấy kẹp, hạ xuống từ trên rồi đung đưa nhẹ; hai chân bảng cắm xuống sàn
+    const q = lt === null ? 9 : lt, roi = Math.max(0, 1 - q / 0.28), lac = Math.exp(-q * 3) * Math.sin(q * 15) * 0.022, gx = x + w / 2; ctx.translate(gx, y); ctx.rotate(lac); ctx.translate(-gx, -y - roi * roi * u * 16);
+    const go = B(pc.mau.go), v = u * 0.62; ctx.strokeStyle = net; ctx.lineWidth = Math.max(1, pc.day * 0.7);
+    for (const k of [0.16, 0.84]) { ctx.fillStyle = go; ctx.beginPath(); ctx.rect(x + w * k - u * 0.35, y + cao, u * 0.7, u * 5); ctx.fill(); ctx.stroke(); }
+    ctx.save(); ctx.shadowColor = 'rgba(40,20,5,.35)'; ctx.shadowBlur = u * 3; ctx.shadowOffsetY = u * 1.2; ctx.fillStyle = go; ctx.beginPath(); ctx.roundRect(x - v, y - v, w + 2 * v, cao + 2 * v, u * 0.7); ctx.fill(); ctx.restore(); ctx.stroke();
+    ctx.fillStyle = '#FFFBEF'; ctx.lineWidth = Math.max(0.8, pc.day * 0.45); ctx.beginPath(); ctx.roundRect(x, y, w, cao, u * 0.25); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(30,64,175,.10)'; ctx.lineWidth = 0.6; for (let yy = y + u * 2; yy < y + cao - u * 0.5; yy += u * 1.5) { ctx.beginPath(); ctx.moveTo(x + u * 0.4, yy); ctx.lineTo(x + w - u * 0.4, yy); ctx.stroke(); }
+    ctx.strokeStyle = net; ctx.lineWidth = Math.max(0.8, pc.day * 0.5); ctx.fillStyle = B(pc.mau.n1); ctx.beginPath(); ctx.roundRect(x + w / 2 - u * 1.6, y - v * 1.5, u * 3.2, u * 1.15, u * 0.3); ctx.fill(); ctx.stroke();
+    x += u * 0.9; y += u * 0.9; w -= u * 1.8; cao -= u * 1.8;
+  } else if (nen) { ctx.save(); ctx.globalAlpha *= 0.94; the(x, y, w, cao, GIAY, net, 5); ctx.restore(); x += u * 0.9; y += u * 0.9; w -= u * 1.8; cao -= u * 1.8; }
   if (h.td && h.k !== 'the' && h.k !== 'chat') { const c = viet(h.td.toUpperCase(), x, y + u * 1.15, w, u * 1.15, { dam: 800, mau: nhan, dong: 1 }); y += c + u * 0.35; cao -= c + u * 0.35; }
 
-  if (h.k === 'the') { // thẻ tiêu đề phim, thẻ chương: chữ lớn giữa ô, gạch nhấn bên dưới
+  if (h.k === 'the' && (h as { den?: boolean }).den) { // thẻ chương phim dài: từng tiếng hiện ra, tiếng vừa hiện còn mờ, tiếng cuối màu vàng
+    const t = (m[0]?.t ?? '').toUpperCase(); let co = u * 2.5; font(800, co); while (co > u && ngatDong(ctx, t, w * 0.9).length > 2) { co *= 0.94; font(800, co); }
+    const ds = ngatDong(ctx, t, w * 0.9), tong = t.split(/\s+/).length, cach = ctx.measureText(' ').width; let so = 0; ctx.textAlign = 'left';
+    ds.forEach((dg, i) => { const yy = y + cao / 2 + (i - (ds.length - 1) / 2) * co * 1.3; let xx = x + w / 2 - ctx.measureText(dg).width / 2; for (const tu of dg.split(' ')) { ctx.globalAlpha = lt === null ? 1 : Math.max(0, Math.min(1, (lt - 0.2 - so * 0.16) / 0.28)); so++; ctx.fillStyle = so === tong ? '#FACC15' : '#FFFFFF'; ctx.fillText(tu, xx, yy); xx += ctx.measureText(tu).width + cach; } });
+    ctx.globalAlpha = 1; if (m[0]?.v) viet(m[0].v, x + w / 2, y + cao / 2 - (ds.length / 2 + 0.75) * co * 1.3, w, u * 1.1, { dam: 700, mau: '#F2A65A', can: 'center', dong: 1 });
+  } else if (h.k === 'the') { // thẻ tiêu đề phim, thẻ chương: chữ lớn giữa ô, gạch nhấn bên dưới
     const t = (m[0]?.t ?? h.td ?? '').toUpperCase(); let co = Math.min(u * 3, w / Math.max(6, Math.min(t.length, 16)) * 1.75); font(800, co);
     for (let k = 0.92; k >= 0.5 && ngatDong(ctx, t, w * 0.94).length > 4; k -= 0.06) { co *= k / (k + 0.06); font(800, co); } // thu chữ cho đủ câu, không cắt cụt tiêu đề kết
     const d = ngat(t, w * 0.94, 4), tong = d.length * co * 1.15, y0 = y + cao / 2 - tong / 2 + co * 0.8, op = hien(0);
@@ -62,7 +77,10 @@ export function veHinh(ctx: Ctx, pc: PhongCach, B: (h: string) => string, kv: Ki
     const dap = !!(h as { dap?: boolean }).dap && lt !== null, tt = lt ?? 0, nhip = dap ? 1 + 0.14 * Math.exp(-tt * 0.9) * Math.abs(Math.sin(tt * 7)) : 1, rung = dap ? Math.sin(tt * 43) * u * 0.5 * Math.exp(-tt * 1.4) : 0;
     const v = m[0]?.v ?? m[0]?.t ?? '', op = hien(0), vv = lt === null || dap ? v : demSo(v, (lt - 0.35) / 0.9), // cảnh mở đầu không chạy số: giám khảo đo 16/12/2026 chê khung 0,3 giây hiện số sai với lời
       co = Math.min(cao * 0.42, w / Math.max(2.4, v.length) * 1.5) * (0.7 + 0.3 * op) * nhip; ctx.globalAlpha *= Math.min(1, op * 2); font(800, co); ctx.textAlign = 'center'; // số bật ra: lớn dần tới cỡ thật, không bao giờ vượt bề ngang ô // fillText có maxWidth w nên phóng nhịp không tràn ô
-    const cy = y + cao * 0.46 + (1 - op) * 6, am = dap && /^[-−]/.test(v.trim()); ctx.lineWidth = co * 0.12; ctx.strokeStyle = pc.chu.c2; ctx.strokeText(vv, x + w / 2 + rung, cy, w); ctx.fillStyle = am ? '#DC2626' : pc.chu.c1; ctx.fillText(vv, x + w / 2 + rung, cy, w); // cỡ chữ tính theo số cuối nên số chạy không làm chữ nhảy cỡ
+    const cy = y + cao * 0.46 + (1 - op) * 6, am = dap && /^[-−]/.test(v.trim()); if (that) { // số vàng nổi khối, có tia bật ra lúc số chạy xong
+      const q = lt === null ? 9 : lt - 1.25; if (q > 0 && q < 0.7) { ctx.save(); ctx.strokeStyle = '#FFF7D6'; ctx.lineCap = 'round'; ctx.lineWidth = co * 0.05; ctx.globalAlpha = 1 - q / 0.7; const rw = Math.min(w, ctx.measureText(vv).width) / 2; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r1 = 1 + q * 0.7, r2 = r1 + 0.16; ctx.beginPath(); ctx.moveTo(x + w / 2 + Math.cos(a) * rw * 1.12 * r1, cy - co * 0.35 + Math.sin(a) * co * 0.62 * r1); ctx.lineTo(x + w / 2 + Math.cos(a) * rw * 1.12 * r2, cy - co * 0.35 + Math.sin(a) * co * 0.62 * r2); ctx.stroke(); } ctx.restore(); }
+      ctx.lineJoin = 'round'; ctx.strokeStyle = net; ctx.lineWidth = co * 0.2; ctx.strokeText(vv, x + w / 2 + rung, cy + co * 0.05, w); }
+    ctx.lineWidth = co * 0.12; ctx.strokeStyle = that ? net : pc.chu.c2; ctx.strokeText(vv, x + w / 2 + rung, cy, w); ctx.fillStyle = am ? '#DC2626' : that ? '#FACC15' : pc.chu.c1; ctx.fillText(vv, x + w / 2 + rung, cy, w); // cỡ chữ tính theo số cuối nên số chạy không làm chữ nhảy cỡ
     if (m[0]?.v && m[0].t) { font(700, u * 1.25); const d = ngat(m[0].t, w * 0.86, 2), rw = Math.min(w, Math.max(...d.map(s => ctx.measureText(s).width)) + u * 1.8), hh = d.length * u * 1.5 + u * 0.8; the(x + w / 2 - rw / 2, cy + u * 0.8, rw, hh, GIAY, net, 3); viet(m[0].t, x + w / 2, cy + u * 0.8 + u * 1.45, rw - u * 1.2, u * 1.25, { dam: 700, can: 'center' }); }
     m.slice(1, 3).forEach((e, i) => { ctx.globalAlpha = hien(i + 1); viet(`${e.t}${e.v ? ': ' + e.v : ''}`, x + w / 2, y + cao - u * 0.4 - (1 - i) * u * 1.5 * Math.min(1, n - 2), w, u * 1.05, { dam: 600, mau: MUC, can: 'center', dong: 1 }); });
   } else if (h.k === 'chat') { // khung tin nhắn: màn hình chat chiếm cả ô, tin bật ra lần lượt, thiếu chỗ thì giữ các tin mới nhất như điện thoại tự cuộn

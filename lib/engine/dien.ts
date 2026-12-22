@@ -37,19 +37,27 @@ export function kieuCau(cau: string): KieuCau {
   if (/\d|\*/.test(cau)) return 'so';
   return 'thuong';
 }
-export interface NgCanh { cau: string; camXuc: string; j: number; tien: number; laNguoiNoi: boolean; xNguoiNoi?: number }
+export interface NgCanh { cau: string; camXuc: string; j: number; tien: number; laNguoiNoi: boolean; xNguoiNoi?: number; /** Phim dài: nét mặt đổi giữa câu, người nghe phản ứng theo cảm xúc. */ giau?: boolean }
+/** Hai nét mặt nối nhau trong một câu theo cảm xúc: nửa đầu và nửa sau, để mặt không đứng yên suốt câu. */
+const CAP_MAT: Record<string, [string, string][]> = { ngac: [['soc', 'ngac'], ['ngac', 'nghingo']], cuoi: [['cuoi', 'vui'], ['haha', 'cuoi'], ['sao', 'cuoi']], lo: [['lo', 'so'], ['chiu', 'lo']], buon: [['buon', 'met'], ['met', 'buon']], tuc: [['tuc', 'chiu'], ['chiu', 'tuc']], nghi: [['nghi', 'nghingo'], ['nghingo', 'nghi']], nghiem: [['nghiem', 'noi'], ['nghiem', 'nghingo']], vui: [['vui', 'nhay'], ['cuoi', 'vui']], thuong: [['noi', 'nghiem'], ['vui', 'nghi'], ['noi', 'nhay'], ['nghiem', 'noi']] };
+export function matTrongCau(cx: string | null, cau: string, hat: number, tien: number): string {
+  const v = cau.replace(/\*/g, '').toLowerCase();
+  if (cx !== 'buon' && cx !== 'lo' && /có lãi|lời to|tiền về|kiếm được/.test(v)) return tien < 0.6 ? 'tien' : 'cuoi';
+  if (cx === 'buon' && /mất hết|khóc|trắng tay|lỗ/.test(v)) return tien < 0.6 ? 'khoc' : 'buon';
+  const ds = CAP_MAT[cx ?? 'thuong'] ?? CAP_MAT.thuong; return ds[hat % ds.length][tien < 0.55 ? 0 : 1];
+}
 /**
  * Vai diễn đã chỉnh theo câu đang nói. j = số thứ tự câu trong cảnh, tien = tiến độ câu 0 đến 1.
  * Người nói: tay và đầu theo kiểu câu, nét mặt theo cảm xúc. Người nghe: quay về phía người nói, gật nhẹ, ngạc nhiên khi câu cảm thán.
  */
-export function dienTheoCau<T extends VaiDien & { h?: number; id?: string }>(n: T, o: NgCanh): T {
+export function dienTheoCau<T extends VaiDien & { h?: number; id?: string; cam?: string }>(n: T, o: NgCanh): T {
   if (n.dt && n.dt !== 'noi' && n.dt !== 'tho') return n;
   // Chống nạnh, buông, chỉ là tư thế mặc định: được đổi theo câu. Khoanh tay, cầm sổ... do Đạo diễn chọn riêng thì giữ.
   const tayTuDo = !n.tay || n.tay === 'buong' || n.tay === 'chi' || n.tay === 'hong';
   // Xoay vòng tư thế theo câu và theo người, để hai nhân vật không cùng một dáng và một người không giữ một dáng suốt phim.
   const chon = (ds: string[]) => ds[(o.j + soCua(n.id)) % ds.length];
   if (o.laNguoiNoi) {
-    const k = kieuCau(o.cau), cx = matTheoCamXuc(o.camXuc), mat = cx ?? n.mat, dau = o.tien < 0.65; // động tác nhấn ở phần đầu câu, cuối câu về tư thế nói
+    const k = kieuCau(o.cau), cx = matTheoCamXuc(o.camXuc), mat = o.giau ? matTrongCau(cx, o.cau, o.j + soCua(n.id) + o.cau.length, o.tien) : cx ?? n.mat, dau = o.tien < 0.65; // động tác nhấn ở phần đầu câu, cuối câu về tư thế nói
     const r: T = { ...n, mat, dt: 'noi' };
     if (k === 'phu' && dau) r.dt = 'lac';
     else if (k === 'dong' && dau) r.dt = 'gat';
@@ -58,10 +66,19 @@ export function dienTheoCau<T extends VaiDien & { h?: number; id?: string }>(n: 
     if (tayTuDo) r.tay = cx === 'lo' ? 'om' : cx === 'nghi' ? 'chong' : cx === 'buon' ? 'nguc'
       : k === 'cam' ? (dau ? chon(['gio', 'xoe']) : 'xoe') : k === 'hoi' ? chon(['hong', 'xoe', 'chong']) : k === 'so' ? (dau ? chon(['dem', 'chi']) : 'dem')
       : k === 'phu' ? chon(['xoe', 'buong']) : k === 'dong' ? chon(['nguc', 'buong']) : k === 'thuong' ? chon(['buong', 'xoe', 'dem', 'nguc', 'chi']) : n.tay ?? 'buong';
+    // Phim dài: tay đổi hai lần trong câu, mỗi cảnh một cặp khác, hai cảnh liền nhau ít khi trùng dáng.
+    if (o.giau && tayTuDo) { const h = soCua(n.id) + o.cau.length + o.j, cap = (k === 'so' ? [['chi', 'xoe'], ['chitroi', 'dem'], ['xoe', 'chi'], ['dem', 'nguc'], ['giang', 'chi']] : cx === 'lo' ? [['om', 'bit'], ['bit', 'om'], ['vuot', 'xoe']] : cx === 'nghi' || k === 'hoi' ? [['chong', 'chitroi'], ['xoe', 'chong'], ['hong', 'chong'], ['chong', 'xoe']]
+      : cx === 'cuoi' || k === 'cam' ? [['cao', 'xoe'], ['giang', 'nguc'], ['gio', 'giang'], ['xoe', 'cao']] : cx === 'buon' ? [['nguc', 'buong'], ['buong', 'xoe']] : k === 'phu' ? [['khoanh', 'xoe'], ['xoe', 'khoanh']] : [['xoe', 'nguc'], ['chi', 'hong'], ['hong', 'xoe'], ['nguc', 'chi'], ['khoanh', 'dem'], ['chitroi', 'buong']]); r.tay = cap[h % cap.length][o.tien < 0.5 ? 0 : 1]; }
     return r;
   }
   if (o.xNguoiNoi === undefined) return n;
   const k = kieuCau(o.cau), r: T = { ...n, h: o.xNguoiNoi >= n.x ? 1 : -1 };
+  if (o.giau) { // người nghe có thái độ riêng: hoảng theo, ngờ vực, cười theo, bịt miệng; đổi ở giữa câu
+    const cx = matTheoCamXuc(o.camXuc), h = soCua(n.id) + o.cau.length, sau = o.tien > 0.4, tu = !n.tay || ['buong', 'chi', 'hong'].includes(n.tay);
+    const [m, tay, dt] = cx === 'ngac' || cx === 'lo' ? (sau ? [h % 2 ? 'soc' : 'so', h % 2 ? 'bit' : 'om', 'tho'] : ['nghi', 'buong', 'tho']) : cx === 'cuoi' ? (sau ? [h % 2 ? 'cuoi' : 'haha', 'nguc', h % 2 ? 'gat' : 'cuoirung'] : ['vui', 'buong', 'tho'])
+      : cx === 'buon' ? ['buon', 'nguc', 'tho'] : cx === 'tuc' ? (sau ? ['so', 'be', 'run'] : ['ngac', 'buong', 'tho']) : k === 'hoi' ? [sau ? 'nghi' : 'nghingo', 'chong', 'tho'] : sau ? [['nghingo', 'khoanh', 'lac'], ['vui', 'nguc', 'gat'], ['ngo', 'buong', 'tho'], ['nghi', 'chong', 'gat']][h % 4] : ['vui', 'buong', 'tho'];
+    return { ...r, mat: m, tay: n.cam || !tu ? n.tay : tay, dt };
+  }
   if (n.tay === 'chi' || n.tay === 'hong') r.tay = 'buong'; // người nghe không chỉ tay hay chống nạnh suốt câu của người khác
   if ((k === 'cam' || matTheoCamXuc(o.camXuc) === 'ngac') && o.tien > 0.4) r.mat = 'ngac';
   else if (k === 'hoi') { r.mat = 'nghi'; if (tayTuDo) r.tay = 'chong'; }

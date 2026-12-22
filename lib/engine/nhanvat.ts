@@ -2,6 +2,7 @@
 import { KHO, TEN_CO } from '../kho';
 import type { TDienVien } from '../schema';
 import { bong, KIEU_NV, type KieuNV } from './da';
+import { banTay } from './deo';
 import type { KieuVe } from './svg';
 import { DAT, dienXuat, tinhKhop, type KetQuaDien, type Khop, type TiLe, type VaiDien } from './xuong';
 
@@ -31,20 +32,26 @@ export function veNgua(t: number): { ve: string; lung: number } {
     + chan(24, 5.5, '#9A6332') + chan(90, 4, '#9A6332');
   return { ve, lung: 76 - nhun };
 }
-export interface TuyChonHinh { h?: number; tay?: string; cam?: string; hienKhop?: boolean }
+export interface TuyChonHinh { h?: number; tay?: string; cam?: string; hienKhop?: boolean; nhin?: number; liec?: [number, number]; lung?: boolean }
 export function hinhNhanVat(d: TDienVien, maKieu: string | undefined, dx: KetQuaDien, o: TuyChonHinh = {}): { ve: string; khop: Khop } {
   const kieu = kieuTheoMa(maKieu), tl = tiLeCua(kieu, d), k = tinhKhop(dx.tuThe, tl), t = dx.tuThe;
-  let s = kieu.ve(d, k, { mat: dx.mat, mieng: dx.mieng, nham: dx.nham, dau: t.dau, tay: o.tay ?? 'buong', lac: dx.lac }, tl);
-  if (o.cam && KHO.doVat[o.cam]) s += `<g transform="translate(${k.coTayP[0].toFixed(1)} ${k.coTayP[1].toFixed(1)}) scale(.46) translate(-30 -36)">${KHO.doVat[o.cam].ve}</g>`;
+  let s = kieu.ve(d, k, { mat: dx.mat, mieng: dx.mieng, nham: dx.nham, dau: t.dau, tay: o.tay ?? 'buong', lac: dx.lac, nhin: o.nhin, liec: o.liec, lung: o.lung }, tl);
+  if (kieu.deo && o.cam && KHO.doVat[o.cam] && !o.lung) { // đồ vật to vừa tay, bàn tay vẽ đè lên vật cho ra dáng đang cầm; bê thì vật nằm giữa hai tay
+    const v = KHO.doVat[o.cam], kh = v.khung ?? 60, hai = Math.hypot(k.coTayP[0] - k.coTayT[0], k.coTayP[1] - k.coTayT[1]) < 32 && k.coTayT[1] > k.than[1] + 6 && k.coTayP[1] > k.than[1] + 6, co = (hai ? 0.72 : 0.5) * 60 / kh, da = d.da ?? '#F6C9A2';
+    const [px, py] = hai ? [(k.coTayT[0] + k.coTayP[0]) / 2, (k.coTayT[1] + k.coTayP[1]) / 2 - 5] : [k.coTayP[0] + 1, k.coTayP[1] - 7];
+    s += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(t.than * 0.5).toFixed(1)}) scale(${co.toFixed(3)}) translate(${-kh / 2} ${-kh / 2})">${v.ve}</g>${hai ? banTay(k.coTayT, da) : ''}${banTay(k.coTayP, da)}`;
+  } else if (o.cam && KHO.doVat[o.cam] && !o.lung) s += `<g transform="translate(${k.coTayP[0].toFixed(1)} ${k.coTayP[1].toFixed(1)}) scale(.46) translate(-30 -36)">${KHO.doVat[o.cam].ve}</g>`;
   if (o.hienKhop) s += Object.entries(k).filter(([ten]) => !ten.startsWith('hang')).map(([, p]) => `<circle class="ko" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="#22D3EE"/>`).join('');
   const lat = (o.h ?? 1) * (Math.abs(t.xoay) < 0.08 ? 0.08 : t.xoay), cao = Math.max(0.35, 1 + t.dy / 40);
+  // Kiểu Dẻo co giãn theo đà: bật lên thì vươn dài, hạ xuống thì lùn lại.
+  const ep = kieu.deo ? Math.max(-0.07, Math.min(0.09, t.dy * -0.007 - t.dauY * 0.006)) : 0;
   const b = bong(k).replace(/rx="([\d.]+)" ry="([\d.]+)"/, (_, a, c) => `rx="${(a * cao).toFixed(1)}" ry="${(c * cao).toFixed(1)}"`);
   if (dx.ngua !== undefined) { // cưỡi ngựa: hông người đặt lên yên, ngựa và người lật cùng chiều
     // Người thu nhỏ 0,72 quanh hông rồi đặt hông lên yên, để tỉ lệ người và ngựa trông hợp lý ở mọi kiểu vẽ.
     const ng = veNgua(dx.ngua), so = 0.78, nguoi = 0.72;
     return { ve: `<ellipse class="ko" cx="50" cy="153" rx="52" ry="5" fill="rgba(0,0,0,.16)"/><g transform="translate(50 ${DAT}) scale(${((o.h ?? 1) * so).toFixed(3)} ${so}) translate(-50 -${DAT})">${ng.ve}<g transform="translate(44 ${(ng.lung + 4).toFixed(1)}) scale(${nguoi}) translate(${(-k.hong[0]).toFixed(1)} ${(-k.hong[1]).toFixed(1)})">${s}</g></g>`, khop: k };
   }
-  return { ve: `${b}<g transform="translate(50 ${DAT}) rotate(${t.nghieng.toFixed(1)}) translate(${t.dx.toFixed(1)} ${t.dy.toFixed(1)}) scale(${lat.toFixed(3)} 1) translate(-50 -${DAT})">${s}</g>`, khop: k };
+  return { ve: `${b}<g transform="translate(50 ${DAT}) rotate(${t.nghieng.toFixed(1)}) translate(${t.dx.toFixed(1)} ${t.dy.toFixed(1)}) scale(${(lat * (1 - ep * 0.6)).toFixed(3)} ${ep ? (1 + ep).toFixed(3) : 1}) translate(-50 -${DAT})">${s}</g>`, khop: k };
 }
 /** Hình tĩnh hoặc động của một vai, dùng chung cho khung dựng, hình thu nhỏ và màn Diễn viên. */
 export const hinhVai = (d: TDienVien, maKieu: string | undefined, n: VaiDien & { h?: number; cam?: string }, lt: number | null, o: Parameters<typeof dienXuat>[2] & { hienKhop?: boolean } = {}) =>

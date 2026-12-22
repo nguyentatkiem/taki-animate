@@ -1,5 +1,5 @@
 'use client';
-// Màn Diễn viên: đoàn diễn viên của phim, 20 kiểu vẽ trên cùng một khung xương, sân thử diễn xuất, hồ sơ, bảng điểm.
+// Màn Diễn viên: đoàn diễn viên của phim, 21 kiểu vẽ trên cùng một khung xương, sân thử diễn xuất, hồ sơ, bảng điểm.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KHO, MAU_CO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU } from '@/lib/kho';
 import { phongCachCua, type PhongCach } from '@/lib/phongcach';
