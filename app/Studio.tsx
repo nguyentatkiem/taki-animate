@@ -1,4 +1,5 @@
 'use client';
+import { GOC_NEN, TEN_CO_CANH, TEN_GAG, TEN_NEN } from '@/lib/engine/canh-dien';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { goiTheoMa, KHO, TEN_DT, TEN_SP, TEN_VAO } from '@/lib/kho';
 import { batDau, demTieng, kiemPhim, tongGiay, type TPhim } from '@/lib/schema';
@@ -317,6 +318,10 @@ export default function Studio() {
             <O nhan="Máy quay"><Chon gt={c.cam} ds={[...new Set([c.cam, ...KHO.mayQuay])].map(m => [m, m])} doi={v => dat(`${P}.cam`, v)} /></O>
             <O nhan="Giờ"><Chon gt={c.gio ?? 'ngay'} ds={Object.entries(TEN_GIO)} doi={v => dat(`${P}.gio`, v)} /></O>
             <O nhan="Chuyển vào"><Chon gt={c.chuyen ?? ''} ds={[['', 'Theo cách kể'], ...TEN_CHUYEN.map(x => [x, x] as [string, string])]} doi={v => sua([v ? { op: 'dat', duong: `${P}.chuyen`, giaTri: v } : { op: 'xoa', duong: `${P}.chuyen` }])} /></O>
+            <O nhan="Cỡ cảnh"><Chon gt={c.co ?? ''} ds={[['', 'Theo máy quay'], ...Object.entries(TEN_CO_CANH)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.co`, giaTri: v } : { op: 'xoa', duong: `${P}.co` }])} /></O>
+            <O nhan="Góc nền"><Chon gt={c.goc ?? 'chinh'} ds={Object.entries(GOC_NEN).map(([k, g]) => [k, g.ten])} doi={v => dat(`${P}.goc`, v)} /></O>
+            <O nhan="Nền nhấn"><Chon gt={c.nen ?? ''} ds={[['', 'Không'], ...Object.entries(TEN_NEN)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.nen`, giaTri: v } : { op: 'xoa', duong: `${P}.nen` }])} /></O>
+            <O nhan="Hiệu ứng"><Chon gt={c.gag?.k ?? ''} ds={[['', 'Không'], ...Object.entries(TEN_GAG)]} doi={v => sua([v ? { op: 'dat', duong: `${P}.gag`, giaTri: { k: v } } : { op: 'xoa', duong: `${P}.gag` }])} /></O>
             <h4>Lời · {c.loi.reduce((a, l) => a + demTieng(l[2]), 0)} tiếng</h4>
             {c.loi.map((l, j) => <div className="loi" key={j}><div className="hang"><Chon gt={l[0]} ds={dsDV} doi={v => dat(`${P}.loi.${j}.0`, v)} /><Nhap gt={l[1]} ghi={v => dat(`${P}.loi.${j}.1`, v)} /><button className="nut nho" onClick={() => sua([{ op: 'xoa', duong: `${P}.loi.${j}` }])}>✕</button></div><Nhap nhieuDong gt={l[2]} ghi={v => dat(`${P}.loi.${j}.2`, v)} /></div>)}
             <button className="nut nho" disabled={c.loi.length >= 4} onClick={() => sua([{ op: 'chen', duong: `${P}.loi`, giaTri: [c.nv[0]?.id ?? phim.dienVien[0].id, 'điềm đạm', 'Câu mới'] }])}>+ câu</button>

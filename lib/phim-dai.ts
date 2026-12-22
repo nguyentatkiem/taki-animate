@@ -1,5 +1,6 @@
 // Phim dài: phần thuần (không gọi AI, không đụng tệp). Phim chia thành chương, chương chia thành cảnh.
 // Agent viết từng chương bằng khuôn dòng gọn thay cho JSON; giám khảo chỉ nêu cảnh hỏng; chỉ cảnh đó được viết lại.
+import { daoDienHinh } from './dao-dien-hinh';
 import { KHO } from './kho';
 import { CanhTho, dungCanh, MAU_CANH, type TCanhTho } from './mau-canh';
 import { demTieng, kiemPhim, type KetQuaKiem, type TCanh, type TDienVien, type TPhim } from './schema';
@@ -86,17 +87,21 @@ export function catGoc(x: TCanhTho): TCanhTho[] {
   return [{ ...x, nv, loi: [x.loi[0]] }, ...sau.map(l => ({ mau: 'Cận mặt phản ứng', ten: x.ten, bc: x.bc, loi: [l], nv: [l[0]], nguon: x.nguon }) as TCanhTho)];
 }
 /** Phim đầy đủ và bảng nối từng cảnh dựng về mã cảnh kịch bản. cu: bản dựng trước, cảnh giữ nguyên lời thì giữ luôn tiếng đã lồng. */
+/** Phông dữ liệu chỉ là tường trơn, để cả chương thì hình trống: chương phim dài dùng phòng họp có bảng và cửa sổ thay vào. */
+export const nenChuong = (bc: string) => (KHO.boiCanh[bc] && bc !== 'studio' ? bc : 'phonghop');
 export function dungPhimDai(d: DuAnDai, cu?: TPhim | null): { kq: KetQuaKiem; noi: string[] } {
   const k = KIEU_DAI[d.kieu], goc = { dienVien: d.dienVien, cachKe: k.cachKe }, canh: TCanh[] = [], noi: string[] = [];
   const tiengCu = new Map((cu?.canh ?? []).filter(c => c.tieng?.length).map(c => [JSON.stringify(c.loi), c]));
   d.chuong.forEach((ch, j) => {
-    if (j && ch.canh.length) { canh.push({ ten: ch.ten.slice(0, 60), dai: 2.6, bc: KHO.boiCanh[ch.bc] ? ch.bc : 'studio', mau: 'Thẻ chương', chu: [], nv: [], dv: [], anh: null, loi: [], cam: 'Đứng yên', hinh: { k: 'the', muc: [{ t: ch.ten.slice(0, 70), v: `Phần ${j + 1}` }] } } as TCanh); noi.push(`c${j + 1}.0`); }
+    if (j && ch.canh.length) { canh.push({ ten: ch.ten.slice(0, 60), dai: 2.6, bc: nenChuong(ch.bc), mau: 'Thẻ chương', chu: [], nv: [], dv: [], anh: null, loi: [], cam: 'Đứng yên', hinh: { k: 'the', muc: [{ t: ch.ten.slice(0, 70), v: `Phần ${j + 1}` }] } } as TCanh); noi.push(`c${j + 1}.0`); }
     for (const c of ch.canh) for (const x of catGoc(c.tho)) {
-      const moi = dungCanh(goc, x, canh.length, KHO.boiCanh[ch.bc] ? ch.bc : 'studio'), t = tiengCu.get(JSON.stringify(moi.loi));
+      const moi = dungCanh(goc, x.bc === 'studio' ? { ...x, bc: undefined } : x, canh.length, nenChuong(ch.bc)), t = tiengCu.get(JSON.stringify(moi.loi));
       canh.push(t ? { ...moi, tieng: t.tieng, dai: t.dai } : moi); noi.push(c.id);
     }
   });
-  return { kq: kiemPhim({ phienBan: 1, ten: d.ten.slice(0, 120), kho: d.kho, goi: d.goi, kieuNV: d.kieuNV, cachKe: k.cachKe, nhac: cu?.nhac ?? k.nhac, nhacTheoDoan: true, nhanTuKhoa: true, dongCo: cu?.dongCo, dienVien: d.dienVien, canh }), noi };
+  // Dàn hình từng chương riêng rẽ, để sửa một chương không làm chương khác đổi hình.
+  const dan = khoangChuong(noi).flatMap(k => daoDienHinh(canh.slice(k.tu, k.den), k.chuong));
+  return { kq: kiemPhim({ phienBan: 1, ten: d.ten.slice(0, 120), kho: d.kho, goi: d.goi, kieuNV: d.kieuNV, cachKe: k.cachKe, nhac: cu?.nhac ?? k.nhac, nhacTheoDoan: true, nhanTuKhoa: true, danHinh: true, dongCo: cu?.dongCo, dienVien: d.dienVien, canh: dan }), noi };
 }
 /** Khoảng cảnh dựng của từng chương, để xuất từng đoạn và chỉ quay lại chương có thay đổi. */
 export function khoangChuong(noi: string[]): { chuong: number; tu: number; den: number }[] {

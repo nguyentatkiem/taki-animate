@@ -60,6 +60,7 @@ Phần mềm không tự đăng lên mạng xã hội. Người dùng tải vide
 ## Giới hạn đang có
 
 - Phim dài: đo ngày 22/12/2026 trên một phim 89 cảnh, dài 6 phút 51 giây, 10 chương. Điểm cổng 85 là điểm chấm có nhớ góp ý cũ; chấm mới hoàn toàn thì cùng kịch bản được 70 đến 77 (hai tập ngắn từng qua cổng được 71 và 75). Vẫn cần người duyệt cảnh, nhất là chỗ có số liệu.
+- Phim dài tự dàn hình bằng luật máy (cỡ cảnh, góc nền, động tác, hiệu ứng), không gọi AI. Luật dựa vào cảm xúc và từ khóa trong lời, nên có thể chọn hiệu ứng chưa trúng ý; chỉnh tay trong Phòng dựng.
 - Phim dài chưa có giám khảo chấm hình như phim ngắn; người duyệt trên lưới cảnh thay cho cổng phim 90.
 - Giấy phép thương mại của model VieNeu v3 Turbo chưa rõ (tài liệu dự án ghi dùng cá nhân trên máy, lệch với Apache 2.0 của mã): hỏi tác giả trước khi đăng video kiếm tiền.
 - Soát lời bằng Whisper chỉ bắt câu lệch nhiều (ngưỡng khớp 75%); Whisper cũng nghe nhầm, nên câu bị đánh dấu cần người nghe lại, không tự sửa.

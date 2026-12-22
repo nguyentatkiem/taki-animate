@@ -1,5 +1,6 @@
 // Âm thanh của phim, phần thuần (chạy được cả ở trình duyệt lẫn máy chủ): hồ sơ giọng, khóa của từng câu đã lồng tiếng,
 // mốc thời gian câu trong cảnh, luật xếp câu. Phần gọi động cơ giọng và ffmpeg nằm ở lib/may-chu.
+import { MOC_ROI, TIENG_GAG } from './engine/canh-dien';
 import type { TCanh, TDienVien, TPhim } from './schema';
 import { cachKeCua } from './phongcach';
 import { apDocTen } from './doc-ten';
@@ -155,7 +156,9 @@ export function dongTuDat(c: TCanh, i: number, chuyenMacDinh = 'Cắt thẳng'):
   const r: { k: string; t: number }[] = [], so = Math.min(5, c.hinh?.muc.length ?? 0);
   const chuyen = c.chuyen ?? chuyenMacDinh; if (i > 0 && chuyen !== 'Cắt thẳng') r.push({ k: chuyen === 'Lật trang giấy' ? 'paper' : 'whoosh_soft', t: 0 });
   if (c.mau === 'Câu hỏi mở đầu' && i === 0) r.push({ k: 'stinger_mystery', t: 0.2 });
-  if (c.mau === 'Cận mặt phản ứng') r.push({ k: 'stinger_tension', t: 0.25 });
+  // Cảnh đã dàn hình: tiếng theo hiệu ứng; nhạc căng chỉ còn ở cảnh nền tia tốc độ, không kêu ở mọi cảnh cận mặt.
+  if (c.gag && TIENG_GAG[c.gag.k]) r.push(c.gag.k === 'roi' ? { k: 'impact', t: 0.2 + MOC_ROI } : { ...TIENG_GAG[c.gag.k] });
+  if (c.co ? c.nen === 'tia' && !c.gag : c.mau === 'Cận mặt phản ứng') r.push({ k: 'stinger_tension', t: 0.25 });
   if (c.mau === 'Cảnh kết') r.push({ k: 'stinger_happy', t: Math.max(0.3, c.dai - 1.8) });
   // Cảnh mở đầu: hình hiện sớm hơn 0,3 giây (xem khung.ts), tiếng động khớp theo. Giám khảo đo 16/12/2026 đòi tiếng "ting" khi tin tới và số chạy.
   const k = c.hinh?.k, som = i === 0 ? 0.3 : 0;

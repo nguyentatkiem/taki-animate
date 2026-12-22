@@ -22,6 +22,8 @@ export const TAY: Record<string, Partial<TuThe>> = {
 };
 /** Giây nhân vật bật giật mình trong động tác cúi nhìn rồi giật mình. */
 export const MOC_GIAT = 0.5;
+/** Giây đồ vật rơi chạm đầu (khớp MOC_ROI ở canh-dien.ts cộng 0,2 giây chờ). */
+export const MOC_TRUNG = 0.82;
 const KHOA = Object.keys(DUNG) as (keyof TuThe)[];
 export const tron = (a: TuThe, b: TuThe, k: number): TuThe => { const r = {} as TuThe, q = Math.max(0, Math.min(1, k)); for (const x of KHOA) r[x] = a[x] + (b[x] - a[x]) * q; return r; };
 const sin = Math.sin, abs = Math.abs;
@@ -43,6 +45,12 @@ export const DONG_TAC: Record<string, (n: TuThe, t: number) => TuThe> = {
   giat: (n, t) => { const k = Math.min(1, t / 0.18), r = Math.exp(-Math.max(0, t - 0.18) * 0.9), a = k * (0.35 + 0.65 * r), run = sin(t * 19) * 1.2 * a; return { ...n, than: -9 * a + run * 0.4, dy: -6 * a * r, dauY: -2 * a, dau: run, vaiT: n.vaiT - 50 * a * r, vaiP: n.vaiP + 50 * a * r }; },
   // Cúi nhìn rồi giật mình (cảnh mở đầu có vật): nửa giây đầu cúi đọc, hai tay cầm vật trước ngực, rồi bật giật mình. Giám khảo đo 16/12/2026 đòi nhân vật có hành động trước khi sốc.
   nhingiat: (n, t) => { const doc: TuThe = { ...n, ...TAY.so, than: 5, dau: 3, dauY: 3.5, dy: sin(t * 3) * 0.5 }; return t < MOC_GIAT ? doc : tron(doc, DONG_TAC.giat(n, t - MOC_GIAT), (t - MOC_GIAT) / 0.1); },
+  // Bốn động tác cảm xúc của phim dài: đấm tay giận, run sợ, rũ người buồn, rung vai cười; và bị vật rơi trúng đầu.
+  dam: (n, t) => { const p = (t * 1.5) % 1, h = p < 0.35 ? p / 0.35 : Math.max(0, 1 - (p - 0.35) / 0.12); return { ...n, vaiT: -28, khuyuT: 100, vaiP: 28 + 112 * h, khuyuP: -100 + 60 * h, than: 5 - 9 * h, dau: sin(t * 22) * 1.4, dy: p > 0.45 && p < 0.55 ? -2 : 0 }; },
+  run: (n, t) => ({ ...n, dx: sin(t * 46) * 0.9, than: -3 + sin(t * 1.7) * 2.5, dau: sin(t * 38) * 1.3, dauY: 2.2, goiT: 6 + sin(t * 40) * 3, goiP: -6 - sin(t * 40) * 3 }),
+  ru: (n, t) => { const k = Math.min(1, t / 0.7), e = k * (2 - k); return { ...n, than: 11 * e, dau: 15 * e + sin(t * 1.8) * 2, dauY: 6 * e, vaiT: -4 - 6 * e, khuyuT: 0, vaiP: 4 - 14 * e, khuyuP: 0, dy: sin(t * 2) * 0.5 }; },
+  cuoirung: (n, t) => { const s = abs(sin(t * 10)); return { ...n, than: -6 + sin(t * 2) * 3, dau: -5 + sin(t * 10) * 2, dy: -s * 2.6, vaiT: n.vaiT - 7 * s, vaiP: n.vaiP + 7 * s }; },
+  trungvat: (n, t) => { const q = t - MOC_TRUNG; if (q < 0) return { ...n, dau: sin(t * 3) * 2, dy: sin(t * 3) * 0.6 }; const a = Math.exp(-q * 5), w = Math.exp(-q * 0.6); return { ...n, dy: 5 * a, dauY: 9 * a, than: sin(q * 6) * 9 * w, dau: sin(q * 6 - 0.7) * 13 * w, vaiT: n.vaiT - 40 * w, vaiP: n.vaiP + 40 * w, khuyuT: -30 * w, khuyuP: 30 * w }; },
   nhun: (n, t) => { const s = Math.max(0, sin(t * 3.2)); return { ...n, dy: -1.5 * s, dauY: 1.5 * s, vaiT: n.vaiT - 18 * s, vaiP: n.vaiP + 18 * s, dau: sin(t * 1.6) * 3 }; },
   // Cưỡi ngựa: ngồi dạng chân hai bên lưng ngựa, tay cầm cương phía trước, người nhún theo nhịp phi. Con ngựa do lớp ghép vẽ thêm.
   cuoi: (n, t) => { const s = sin(t * 9); return { ...n, than: 6 + s * 2, dau: -s * 1.5, vaiT: 40, khuyuT: 70, vaiP: 52, khuyuP: 62, hangT: -62, goiT: 74, hangP: -48, goiP: 66, dy: abs(s) * -1.4 }; },
@@ -77,8 +85,10 @@ export interface VaiDien { x: number; mat: string; tay: string; vao?: string; dt
 /** lac: góc đung đưa của tóc và vạt váy. ngua: giây của nhịp ngựa phi khi động tác là cưỡi ngựa (không có thì không vẽ ngựa). */
 export interface KetQuaDien { tuThe: TuThe; mat: string; mieng: KhauHinh; nham: boolean; x: number; lac: number; ngua?: number }
 /** Biên độ đung đưa (độ) theo động tác: chạy, nhảy, cưỡi ngựa lắc mạnh; đứng thở chỉ khẽ lay. */
-const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9], giat: [5, 6], nhingiat: [5, 6], nhun: [2.5, 3.2] };
+const LAC: Record<string, [number, number]> = { tho: [1.5, 2.2], noi: [2, 2.6], gat: [2.5, 7], lac: [6, 8], vay: [3, 5], di: [6, 9], chay: [11, 14], nhay: [13, 6], quay: [7, 2.4], ngoi: [1, 2], cui: [5, 2.6], nga: [0, 1], cuoi: [9, 9], giat: [5, 6], nhingiat: [5, 6], nhun: [2.5, 3.2], dam: [5, 9], run: [3, 20], ru: [1.5, 1.8], cuoirung: [5, 10], trungvat: [6, 6] };
 /** Diễn xuất của một vai tại giây lt của cảnh. lt = null là tư thế tĩnh lúc dựng. Đi vào xong tự trộn sang động tác chính trong 0,2 giây. */
+/** Tư thế trung bình của 5 thời điểm trong 0,2 giây vừa qua: đổi tay, đổi động tác giữa câu thì tay lướt sang chứ không nhảy bậc. */
+export function muotTuThe(lay: (luiLai: number) => TuThe): TuThe { const ds = [0, 0.05, 0.1, 0.15, 0.2].map(lay), r = {} as TuThe; for (const x of KHOA) r[x] = ds.reduce((a, t) => a + t[x], 0) / ds.length; return r; }
 export function dienXuat(n: VaiDien, lt: number | null, o: { noi?: { cau: string; tiLe: number; mo?: number } | null; hat?: number } = {}): KetQuaDien {
   const nen: TuThe = { ...DUNG, ...(TAY[n.tay] ?? {}) };
   if (lt === null) return n.dt === 'cuoi' ? { tuThe: DONG_TAC.cuoi(nen, 0), mat: n.mat, mieng: 'nghi', nham: false, x: n.x, lac: 0, ngua: 0 } : { tuThe: nen, mat: n.mat, mieng: 'nghi', nham: false, x: n.x, lac: 0 };

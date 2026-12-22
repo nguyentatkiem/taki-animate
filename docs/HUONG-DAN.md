@@ -42,6 +42,18 @@ Kịch bản dưới 85 điểm chỉ xuất được bản nháp để xem, tê
 
 ![Duyệt từng cảnh](anh/19-duyet-canh.jpg)
 
+### Dàn hình tự động
+
+Phần mềm tự dàn hình cho phim dài theo lời và cảm xúc của từng câu, không gọi AI nên không tốn token:
+
+- Cỡ cảnh: toàn, trung, cận. Cảnh nhiều câu thì cắt theo người nói; cảnh một câu dài từ 3,4 giây thì cắt một nhát giữa câu.
+- Góc nền: 6 góc xoay vòng, hai cảnh liền nhau trong chương không trùng góc.
+- Động tác theo cảm xúc: giật mình, run, đấm tay, rũ người, rung vai cười. Tay chuyển mềm khi đổi tư thế.
+- Hiệu ứng quanh người nói: vã mồ hôi, dấu hỏi, chấm than, xì khói, mây mưa, lấp lánh, bóng đèn, tiền mọc cánh bay, sao quay, vật rơi trúng đầu. Mỗi hiệu ứng có tiếng động riêng.
+- Vật nhỏ nằm trong tay người nói, vật lớn đặt dưới đất, xe chạy vào khung.
+
+Muốn chỉnh tay: bấm "Mở ở Phòng dựng", chọn cảnh rồi đổi "Cỡ cảnh", "Góc nền", "Nền nhấn", "Hiệu ứng". Phòng dựng mở một bản sao, không đổi bản phim dài. Phim dài làm trước bản này: bấm "Lồng tiếng và xuất" là được dàn hình lại.
+
 ## 3. Làm phim theo dây chuyền
 
 ### Điều phối AI

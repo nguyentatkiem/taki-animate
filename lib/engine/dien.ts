@@ -2,7 +2,7 @@
 // Mục đích: hết cảnh "đứng nói" suốt phim. Chỉ đè lên vai đang ở động tác nói hoặc đứng thở; động tác người dùng chọn riêng (chạy, ngồi, cưỡi ngựa...) giữ nguyên.
 import type { VaiDien } from './xuong';
 
-const bo = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+export const bo = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 /** Nét mặt theo cảm xúc ghi trong kịch bản (cột thứ hai của mỗi câu lời). */
 export function matTheoCamXuc(camXuc: string): string | null {
   const c = bo(camXuc);
@@ -13,6 +13,15 @@ export function matTheoCamXuc(camXuc: string): string | null {
   if (/(^|\s)(tuc|gian|buc)/.test(c)) return 'tuc';
   if (/suy nghi|ban khoan|tham do|tho mo|nghi ngo/.test(c)) return 'nghi';
   if (/hao hung|phan khoi|vui ve|tu hao|hai long|cuoi/.test(c)) return 'cuoi';
+  // Kịch bản hay ghi cảm xúc viết liền ("ngacnhien", "haohung") hoặc dùng từ khác cùng nghĩa: so thêm trên chữ đã bỏ mọi khoảng trắng.
+  const l = c.replace(/[^a-z]/g, '');
+  if (/ngacnhien|batngo|sungso|^sock?$/.test(l)) return 'ngac';
+  if (/lolang|bonchon|cangthang|^hoang|hoihop|lungtung/.test(l)) return 'lo';
+  if (/thatvong|channan|thodai|^met/.test(l)) return 'buon';
+  if (/nghiemtuc|kienquyet|dutkhoat|quaquyet|quyettam/.test(l)) return 'nghiem';
+  if (/suynghi|suytu|bankhoan|thamdo|tomo|nghingo|boiroi|nhiumay/.test(l)) return 'nghi';
+  if (/haohung|phankhoi|vuive|tuhao|hailong|nhenhom|ngora/.test(l)) return 'cuoi';
+  if (l === 'vui') return 'vui';
   return null;
 }
 export type KieuCau = 'hoi' | 'cam' | 'phu' | 'dong' | 'chao' | 'so' | 'thuong';

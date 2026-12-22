@@ -1,6 +1,7 @@
 // Cấu trúc tệp phim. Mọi thứ đi vào phim (người sửa, AI sửa, tệp nạp) đều phải qua kiemPhim().
 import { z } from 'zod';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
+import { GOC_NEN, TEN_CO_CANH, TEN_GAG, TEN_NEN } from './engine/canh-dien';
 import { AM_NEN, GIONG, NHAC, TEN_DONG_CO, TIENG_DONG, VIENEU } from './tieng';
 import { CACH_KE, HO_FONT, TEN_BONG, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO } from './phongcach';
 
@@ -51,6 +52,9 @@ export const Canh = z.object({
   tach: z.number().min(0.5).max(3).optional(),
   /** Phóng nhân vật của cảnh (1 là cỡ thường): cảnh mở đầu cho nhân vật chính to giữa khung. */
   to: z.number().min(1).max(1.6).optional(),
+  /** Dàn hình: cỡ cảnh lúc mở, góc nền, nền nhấn, hiệu ứng gây cười quanh người nói (vat: đồ vật rơi). Phim dài tự điền theo lời, sửa tay được. */
+  co: trong(TEN_CO_CANH, 'cỡ cảnh').optional(), goc: trong(GOC_NEN, 'góc nền').optional(), nen: trong(TEN_NEN, 'nền nhấn').optional(),
+  gag: z.object({ k: trong(TEN_GAG, 'hiệu ứng'), vat: trong(KHO.doVat, 'đồ vật').optional() }).optional(),
   /** Clip quay bằng Google Flow đã nhập (du-lieu/clip/<ma>): phủ kín khung cảnh, chữ và phụ đề vẫn vẽ trên clip. tieng: clip có tiếng thì trộn vào như giọng. */
   clip: z.object({ ma: z.string().regex(/^[0-9a-f]{16}$/), dai: z.number().min(0.3).max(20), so: z.number().int().min(1).max(400), tieng: z.boolean() }).optional(),
   /** Âm nền của cảnh: bỏ trống là tự chọn theo bối cảnh, chuỗi rỗng là tắt. dong: tiếng động người dùng đặt (giây tính từ đầu cảnh), bỏ trống là tự đặt. */
@@ -63,7 +67,7 @@ export const Phim = z.object({
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
   goi: z.string().refine(v => KHO.goi.some(g => g.k === v), { error: 'gói phong cách không có trong kho' }).default('vien'),
   kieuNV: trong(TEN_KIEU_NV, 'kiểu vẽ nhân vật').default('chibi'), tuy: TuyBien.optional(), cachKe: trong(CACH_KE, 'cách kể').default('kinhdoanh'),
-  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), tiengDong: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(), dienTuDong: z.boolean().optional(), nhacTheoDoan: z.boolean().optional(), nhanTuKhoa: z.boolean().optional(), moMo: z.boolean().optional(), the3d: z.boolean().optional(), ghiChu: z.string().max(4000).optional(),
+  tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), tiengDong: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(), dienTuDong: z.boolean().optional(), /** Dàn hình phim dài: tự cắt cỡ cảnh trong cảnh, tay chuyển mềm, có người qua lại phía sau. */ danHinh: z.boolean().optional(), nhacTheoDoan: z.boolean().optional(), nhanTuKhoa: z.boolean().optional(), moMo: z.boolean().optional(), the3d: z.boolean().optional(), ghiChu: z.string().max(4000).optional(),
   /** Từ điển cách đọc: viết thế nào thì đọc thế nào khi lồng tiếng (tên riêng, chữ viết tắt). Lấy từ tuyến nhân vật hoặc sửa tay. */
   docTen: z.record(z.string().min(1).max(40), z.string().min(1).max(80)).optional(),
   dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(400),

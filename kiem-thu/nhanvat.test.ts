@@ -15,7 +15,7 @@ const kieu = Object.keys(KIEU_NV), giuMau = kieu.filter(k => k !== 'bongtoi' && 
 const soTrong = (s: string) => [...s.matchAll(/-?\d+(?:\.\d+)?/g)].map(m => +m[0]);
 
 describe('khung xương', () => {
-  it('có đúng 14 khớp, 20 kiểu vẽ, 16 động tác, 12 tư thế tay', () => { expect(TEN_KHOP.length).toBe(14); expect(kieu.length).toBe(20); expect(Object.keys(DONG_TAC).length).toBe(16); expect(Object.keys(TAY).length).toBe(12); });
+  it('có đúng 14 khớp, 20 kiểu vẽ, 21 động tác, 12 tư thế tay', () => { expect(TEN_KHOP.length).toBe(14); expect(kieu.length).toBe(20); expect(Object.keys(DONG_TAC).length).toBe(21); expect(Object.keys(TAY).length).toBe(12); });
   it('tên trong kho khớp với bộ máy: kiểu vẽ, động tác, tư thế tay', () => { expect(Object.keys(TEN_KIEU_NV).sort()).toEqual(kieu.sort()); expect(Object.keys(TEN_DT).sort()).toEqual(Object.keys(DONG_TAC).sort()); expect(Object.keys(KHO.tenTay).sort()).toEqual(Object.keys(TAY).sort()); });
   it('chân thấp nhất luôn chạm đất ở mọi động tác, mọi kiểu vẽ', () => {
     for (const k of kieu) for (const dt of Object.keys(DONG_TAC)) for (const t of [0, 0.13, 0.4, 0.77, 1.9]) { const kh = tinhKhop(DONG_TAC[dt](DUNG, t), KIEU_NV[k].tiLe); expect(Math.max(kh.coChanT[1], kh.coChanP[1])).toBeCloseTo(DAT, 5); }

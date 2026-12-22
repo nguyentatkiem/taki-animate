@@ -14,7 +14,7 @@ export interface Kho {
 }
 export const KHO = khoJson as unknown as Kho;
 export const TEN_VAO: Record<string, string> = { san: 'Đứng sẵn', trai: 'Đi vào từ trái', phai: 'Đi vào từ phải' };
-export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', giat: 'Giật mình', nhingiat: 'Cúi nhìn rồi giật mình', nhun: 'Nhún vai', nga: 'Ngã', cuoi: 'Cưỡi ngựa' };
+export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', giat: 'Giật mình', nhingiat: 'Cúi nhìn rồi giật mình', nhun: 'Nhún vai', nga: 'Ngã', cuoi: 'Cưỡi ngựa', dam: 'Đấm tay giận', run: 'Run sợ', ru: 'Rũ người buồn', cuoirung: 'Rung vai cười', trungvat: 'Bị vật rơi trúng' };
 export const TEN_KIEU_NV: Record<string, string> = { chibi: 'Chibi đầy đặn', anime: 'Anime viền đậm', que: 'Người que', giay: 'Cắt giấy dán', phang: 'Phẳng tối giản',
   tron: 'Tròn mũm mĩm', cao: 'Dáng cao thanh', tamgiac: 'Thân tam giác', khoi: 'Khối vuông', bot: 'Đất nặn', icon: 'Biểu tượng', tre: 'Đầu to trẻ thơ', ongcaosu: 'Tay ống mềm',
   vienrong: 'Nét viền nhạt màu', bongtoi: 'Bóng đen', kawaii: 'Dễ thương', dauduoi: 'Đầu dẹt ngang', bupbego: 'Búp bê gỗ', khacgo: 'Tranh khắc gỗ', manocanh: 'Ma-nơ-canh' };
