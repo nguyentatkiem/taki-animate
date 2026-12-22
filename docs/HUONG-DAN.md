@@ -26,6 +26,22 @@ Màn hình chia 3 vùng: thanh menu trái (các phòng), vùng làm việc ở g
 
 Phim chỉ được xuất khi qua cổng kịch bản 85 điểm và cổng phim 90 điểm. Phim chưa qua cổng vẫn xem được, kèm góp ý của giám khảo để sửa.
 
+## 2b. Phim dài 3 đến 15 phút
+
+![Phim dài](anh/18-phim-dai.jpg)
+
+1. Mở "Phim dài", bấm "+ Phim dài mới", gõ đề tài, chọn kiểu phim, độ dài, khổ, phong cách.
+2. Phần mềm tra cứu nguồn, chia chương và lập đoàn vai rồi dừng cho bạn duyệt dàn ý. Sửa ở bước này rẻ nhất vì chưa viết cảnh nào.
+3. Biên kịch viết từng chương. Máy soát câu quá dài, câu lặp, số không có trong nguồn. Giám khảo chấm cả phim và chỉ nêu cảnh cần sửa; chỉ những cảnh đó được viết lại, tối đa 2 vòng.
+4. Duyệt trên lưới cảnh: bấm một cảnh để xem lời, rồi "Ưng", "Sửa tay lời" (không tốn token) hoặc "Ghi góp ý". Góp ý được gom lại, bấm "Gửi" một lần cho nhiều cảnh. Cảnh đã ưng thì agent không đụng vào nữa.
+5. Bấm "Lồng tiếng và xuất". Câu đã đọc và chương không đổi được dùng lại, nên sửa một cảnh không phải làm lại cả phim.
+
+Bấm "Đổi tên" cạnh tên chương để sửa thẻ chương. Nếu giám khảo báo lỗi kết cấu, bấm "Làm lại dàn ý": phần mềm dùng lại nguồn đã tra, không vá từng cảnh nữa.
+
+Kịch bản dưới 85 điểm chỉ xuất được bản nháp để xem, tên tệp bắt đầu bằng "ban-nhap". Mỗi ô quy trình ghi số lượt gọi AI và token thật của trạm đó.
+
+![Duyệt từng cảnh](anh/19-duyet-canh.jpg)
+
 ## 3. Làm phim theo dây chuyền
 
 ### Điều phối AI

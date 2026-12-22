@@ -1,8 +1,9 @@
 'use client';
 // Thanh menu trái: mỗi mục là một phòng của xưởng. Số cam ở góc là việc đang chờ bạn.
-export type Man = 'motcham' | 'day' | 'kenh' | 'tpl' | 'movie' | 'skill' | 'flow' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export type Man = 'motcham' | 'dai' | 'day' | 'kenh' | 'tpl' | 'movie' | 'skill' | 'flow' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
 export const MUC: { k: Man; ten: string; mo: string; ve: string }[] = [
   { k: 'motcham', ten: 'Phim 1 chạm', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm tới MP4', ve: 'M4 5h16v10H9l-5 4ZM9 9h6M9 12h4' },
+  { k: 'dai', ten: 'Phim dài', mo: 'Phim 3 đến 15 phút: dàn ý, viết từng chương, duyệt từng cảnh, chỉ sửa cảnh bị chê', ve: 'M3 5h18v6H3ZM3 14h5v5H3ZM10 14h5v5h-5ZM17 14h4v5h-4Z' },
   { k: 'day', ten: 'Điều phối AI', mo: 'Chạy cả dây chuyền 10 trạm, duyệt ở điểm dừng', ve: 'M4 12a2 2 0 104 0 2 2 0 10-4 0M16 6a2 2 0 104 0 2 2 0 10-4 0M16 18a2 2 0 104 0 2 2 0 10-4 0M8 11l8-4M8 13l8 4' },
   { k: 'kenh', ten: 'Kênh', mo: 'Template kênh: chọn kênh, đưa đề tài, agent làm phần còn lại', ve: 'M4 6h16v12H4ZM9 10l5 2-5 2ZM8 21h8' },
   { k: 'tpl', ten: 'Template phim', mo: 'Kéo một tập phim vào để giải mã thành template, nạp template từ repo, dựng phim theo khung', ve: 'M4 4h16v5H4ZM4 11h7v9H4ZM13 11h7v4h-7ZM13 17h7v3h-7Z' },

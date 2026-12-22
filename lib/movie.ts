@@ -2,7 +2,7 @@
 // Phong cách, khổ, giọng lấy theo phim đầu. Diễn viên trùng mã mà khác người thì đổi mã để không lẫn vai.
 import { kiemPhim, type TCanh, type TPhim } from './schema';
 
-export const TOI_DA_CANH = 120, TOI_DA_DV = 30;
+export const TOI_DA_CANH = 400, TOI_DA_DV = 30;
 export function ghepPhim(ds: TPhim[], ten: string): { ok: true; phim: TPhim } | { ok: false; loi: string[] } {
   if (ds.length < 2) return { ok: false, loi: ['Chọn ít nhất 2 phim để ghép'] };
   const dv: TPhim['dienVien'] = [], canh: TCanh[] = [];

@@ -28,7 +28,8 @@ export function ghiCauHinh(m: Partial<Record<VaiModel, string>>) {
   const moi = { ...docCauHinh(), ...Object.fromEntries(Object.entries(m).filter(([k, v]) => k in VAI_MODEL && MODEL_CHON.includes(v as never))) };
   fs.mkdirSync(path.dirname(TEP), { recursive: true }); fs.writeFileSync(TEP, JSON.stringify({ ...docTep(), model: moi }, null, 1)); return moi;
 }
-export interface LanGoi { luc: number; model: string; giay: number; viec: string; ok: boolean; kyTu: number; anh: number; noLuc?: string; duPhong?: boolean; nguon?: 'chatgpt'; loi?: string }
+export interface TokDung { vao: number; nho: number; ra: number }
+export interface LanGoi { tok?: TokDung; luc: number; model: string; giay: number; viec: string; ok: boolean; kyTu: number; anh: number; noLuc?: string; duPhong?: boolean; nguon?: 'chatgpt'; loi?: string }
 export function ghiLanGoi(l: LanGoi) { try { fs.mkdirSync(path.dirname(NHAT_KY), { recursive: true }); fs.appendFileSync(NHAT_KY, JSON.stringify(l) + '\n'); } catch { /* nhật ký hỏng không chặn việc chính */ } }
 export function docNhatKy(so = 200): LanGoi[] {
   try { return fs.readFileSync(NHAT_KY, 'utf8').trim().split('\n').slice(-so).map(d => JSON.parse(d) as LanGoi).reverse(); } catch { return []; }

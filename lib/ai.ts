@@ -6,7 +6,7 @@ import { query } from '@anthropic-ai/claude-agent-sdk';
 import { coChatGPT, goiChatGPT, modelChatGPT } from './chatgpt';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_RAU, TEN_VAO } from './kho';
 import type { TPhim } from './schema';
-import { docNoLuc, ghiLanGoi, modelCua } from './may-chu/cau-hinh';
+import { docNoLuc, ghiLanGoi, modelCua, type TokDung } from './may-chu/cau-hinh';
 import { CACH_KE, TEN_BONG, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO } from './phongcach';
 
 export const nguonAI = () => (process.env.ANTHROPIC_API_KEY ? 'API key' : 'gói Claude trên máy') + (!process.env.ANTHROPIC_API_KEY && process.env.TAKI_KHOA_DU_PHONG ? ', có khóa API dự phòng' : '') + (coChatGPT() ? `, dự phòng ChatGPT (${modelChatGPT()})` : '');
@@ -26,15 +26,19 @@ export function tachAnh(u: unknown): AnhGui | null {
   const m = typeof u === 'string' ? u.match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/) : null;
   return m && m[2].length < 4_200_000 ? { loai: m[1], duLieu: m[2] } : null;
 }
-export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = [], model?: string): Promise<string> {
+/** Token thật của một lần gọi, lấy từ kết quả của Claude. nho: phần đọc lại từ bộ nhớ đệm (rẻ hơn nhiều so với đọc mới). */
+export const tokTu = (m: { usage?: Record<string, unknown> }): TokDung | undefined => { const u = m.usage; if (!u) return undefined; const n = (k: string) => Number(u[k]) || 0; return { vao: n('input_tokens') + n('cache_creation_input_tokens'), nho: n('cache_read_input_tokens'), ra: n('output_tokens') }; };
+export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = [], model?: string, them: { noLuc?: string; nhanTok?: (t: TokDung) => void } = {}): Promise<string> {
   // Có ảnh thì gửi theo dạng luồng tin nhắn, mỗi ảnh là một khối hình đứng trước phần chữ.
   async function* tinCoAnh() { yield { type: 'user' as const, parent_tool_use_id: null, session_id: '', message: { role: 'user' as const, content: [...anh.map(a => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: a.loai as 'image/png', data: a.duLieu } })), { type: 'text' as const, text: loiNhac }] } }; }
-  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), nl = docNoLuc()[mo] ?? 'tudong';
+  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), nl = (them.noLuc ?? docNoLuc()[mo] ?? 'tudong') as ReturnType<typeof docNoLuc>[string];
+  let tok: TokDung | undefined;
   const mot = async (duPhong: boolean) => {
     let ra = '', loiKq = '';
-    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), env: moiTruongSach(process.env, duPhong ? process.env.TAKI_KHOA_DU_PHONG : undefined) } });
+    // strictMcpConfig: không kéo máy chủ MCP của tài khoản (Gmail, Drive...) vào. Đo 22/12/2026: chúng kịp kết nối thì một câu ngắn đọc vào 216.537 token thay vì 840.
+    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], strictMcpConfig: true, mcpServers: {}, tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), env: moiTruongSach(process.env, duPhong ? process.env.TAKI_KHOA_DU_PHONG : undefined) } });
     for await (const m of q) {
-      if (m.type === 'result') { if (m.subtype !== 'success') loiKq = 'AI không trả kết quả: ' + m.subtype; else { ra = m.result; if (m.is_error) loiKq = m.result; } }
+      if (m.type === 'result') { tok = tokTu(m as unknown as { usage?: Record<string, unknown> }); if (m.subtype !== 'success') loiKq = 'AI không trả kết quả: ' + m.subtype; else { ra = m.result; if (m.is_error) loiKq = m.result; } }
     }
     if (loiKq) throw new Error(loiKq); if (!ra) throw new Error('AI trả về rỗng'); return ra;
   };
@@ -49,7 +53,8 @@ export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = []
     if (loi && coChatGPT()) { duPhong = true; nguon = 'chatgpt'; try { kq = await goiChatGPT(heThong, loiNhac, anh); loi = null; } catch (e3) { loi = e3; } }
     if (loi) { ghiLoi(loi); throw loi; }
   }
-  ghiLanGoi({ luc: bd, model: nguon ? modelChatGPT() : mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length, noLuc: nl, ...(duPhong ? { duPhong } : {}), ...(nguon ? { nguon } : {}) });
+  if (tok && !nguon) them.nhanTok?.(tok);
+  ghiLanGoi({ luc: bd, model: nguon ? modelChatGPT() : mo, giay: (Date.now() - bd) / 1000, viec, ok: true, kyTu: kq.length, anh: anh.length, noLuc: nl, ...(tok && !nguon ? { tok } : {}), ...(duPhong ? { duPhong } : {}), ...(nguon ? { nguon } : {}) });
   return kq;
 }
 /** Lấy đối tượng JSON đầu tiên trong câu trả lời, kể cả khi AI viết thêm chữ hay một đối tượng nữa ở phía sau. */

@@ -42,3 +42,23 @@ export async function dongXuat(id: string, p: TPhim): Promise<KetQuaXuat> {
     return { tep: ten, dai: Number(hinh?.duration ?? 0), daiTieng: Number(tieng?.duration ?? 0), lufs: tron.coGiong || tron.coNhac ? await doLufs(ra) : null, mb: Math.round((await fs.stat(ra)).size / 104857.6) / 10, rong: hinh?.width ?? 0, cao: hinh?.height ?? 0, fps: v.fps, soKhung: v.soKhung, coGiong: tron.coGiong, coNhac: tron.coNhac };
   } finally { kho.delete(id); fs.unlink(v.tam).catch(() => {}); }
 }
+/** Chốt một đoạn hình không tiếng (phim dài quay từng chương rồi ghép), chuyển tệp về đúng chỗ. */
+export async function dongDoan(id: string, ra: string): Promise<{ soKhung: number }> {
+  const v = kho.get(id); if (!v) throw new Error('Không thấy đoạn đang quay, hãy quay lại');
+  try { v.p.stdin!.end(); if ((await v.xong) !== 0) throw new Error('Nén đoạn lỗi: ' + v.loi.trim()); await fs.mkdir(path.dirname(ra), { recursive: true }); await fs.copyFile(v.tam, ra + '.tam'); await fs.rename(ra + '.tam', ra); return { soKhung: v.soKhung }; }
+  finally { kho.delete(id); fs.unlink(v.tam).catch(() => {}); }
+}
+/** Ghép các đoạn hình đã quay với bản trộn tiếng cả phim. Không nén lại hình nên nhanh và không giảm nét. */
+/** Phim ghép lệch quá nửa giây so với kịch bản là thiếu hoặc hỏng đoạn. ffmpeg bỏ qua đoạn thiếu mà không báo lỗi, nên phải tự kiểm. */
+export const lechDai = (thuc: number, dung: number) => !Number.isFinite(thuc) || Math.abs(thuc - dung) > 0.5;
+export async function ghepDoan(doan: string[], p: TPhim): Promise<{ tep: string; dai: number; mb: number; lufs: number | null }> {
+  for (const f of doan) await fs.access(f).catch(() => { throw new Error('Thiếu một đoạn hình đã quay, bấm xuất lại để quay bù'); });
+  const tron = await tronTieng(p), d = new Date(), h = (n: number) => String(n).padStart(2, '0'); await fs.mkdir(THU_MUC_XUAT, { recursive: true });
+  const ten = `${tenTep(p.ten)}-${p.kho.replace(':', 'x')}-${d.getFullYear()}${h(d.getMonth() + 1)}${h(d.getDate())}-${h(d.getHours())}${h(d.getMinutes())}${h(d.getSeconds())}.mp4`, ra = path.join(THU_MUC_XUAT, ten), ds = path.join(os.tmpdir(), `taki-ghep-${Date.now()}.txt`);
+  await fs.writeFile(ds, doan.map(f => `file '${f.replace(/'/g, `'\\''`)}'`).join('\n'));
+  try { await chay('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', ds, '-i', path.join(THU_MUC_TIENG, tron.tep), '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-t', tongGiay(p).toFixed(3), '-movflags', '+faststart', ra]); }
+  finally { fs.unlink(ds).catch(() => {}); }
+  const dai = Number((await chay('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', ra])).ra.toString().trim());
+  if (lechDai(dai, tongGiay(p))) { await fs.unlink(ra).catch(() => {}); throw new Error(`Phim ghép dài ${dai} giây, đúng ra ${tongGiay(p).toFixed(1)} giây: có đoạn thiếu hoặc hỏng. Bấm Chạy tiếp để ghép lại`); }
+  return { tep: ten, dai, mb: Math.round((await fs.stat(ra)).size / 104857.6) / 10, lufs: tron.coGiong || tron.coNhac ? await doLufs(ra) : null };
+}

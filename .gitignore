@@ -27,3 +27,7 @@ du-lieu/chay-lai-bien-kich.log
 
 # Bảng khung hình của video giải mã thành template (có thể là video của bạn)
 du-lieu/template/*.jpg
+
+# Phim dài: kịch bản, ảnh cảnh, đoạn quay của bạn
+du-lieu/phim-dai/
+du-lieu/vieneu.log
