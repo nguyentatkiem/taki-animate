@@ -27,7 +27,7 @@ export async function chinhViec(id: string, loiNhan: string, canh = 0, ai: typeo
   const p = await doc<TPhim>(id, 'phim.json'); if (!p || v.tram[4].tt !== 'xong') throw new Error('Phim chưa qua trạm Đạo diễn, chưa có gì để chỉnh');
   let loiTruoc: string[] | undefined, moi: TPhim | null = null, d: z.infer<typeof TraLoi> | null = null;
   for (let lan = 0; lan < 2 && !moi; lan++) {
-    let r; try { r = TraLoi.safeParse(rutJson(await ai(HE_THONG, `${loiNhac(p, Math.max(0, Math.min(p.canh.length - 1, canh)), loiNhan, loiTruoc)}\n\n${LUAT}`))); } catch (e) { loiTruoc = [(e as Error).message]; continue; }
+    let r; try { r = TraLoi.safeParse(rutJson(await ai(HE_THONG, `${loiNhac(p, Math.max(0, Math.min(p.canh.length - 1, canh)), loiNhan, loiTruoc)}\n\n${LUAT}`, [], undefined, { nhanh: true }))); } catch (e) { loiTruoc = [(e as Error).message]; continue; }
     if (!r.success) { loiTruoc = r.error.issues.slice(0, 5).map(i => `${i.path.join('.')}: ${i.message}`); continue; }
     const k = apLenh(p, r.data.lenh); if (!k.ok) { loiTruoc = k.loi.slice(0, 5); continue; }
     const kp = kiemPhimMoi(k.phim); if (!kp.ok) { loiTruoc = kp.loi.slice(0, 5); continue; }

@@ -6,6 +6,7 @@ import { PhuongAn, soDo, TinChat } from '@/lib/mot-cham';
 import { deXuat, giaoPhuongAn } from '@/lib/may-chu/mot-cham';
 import { kiemPhimMoi } from '@/lib/may-chu/kiem-moi';
 import { chinhViec, hoanTac } from '@/lib/may-chu/chinh';
+import { traDong } from '@/lib/may-chu/dong';
 import { dsViec, idHopLe } from '@/lib/may-chu/day-chuyen';
 
 export const maxDuration = 300;
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
   try {
     if (b.viec === 'deXuat') {
       const chat = TinChat.array().min(1).max(12).safeParse(b.chat); if (!chat.success || chat.data[chat.data.length - 1].ai) return loi('Hội thoại không hợp lệ');
+      if (b.dong) return traDong(async gui => ({ x: await deXuat(chat.data, undefined, k => gui({ ...k })) }));
       return NextResponse.json(await deXuat(chat.data));
     }
     if (b.viec === 'giao') {

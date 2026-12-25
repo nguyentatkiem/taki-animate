@@ -6,7 +6,8 @@ import { KENH } from '@/lib/kenh';
 import { CONG_PHIM, LUONG, trangLuong, type KetDeXuat, type SoDo, type TPhuongAn, type TTinChat } from '@/lib/mot-cham';
 import { NGUONG_KB, type Viec } from '@/lib/day-chuyen';
 import type { TPhim } from '@/lib/schema';
-import type { Tin } from './ui';
+import { docDong } from '@/lib/dong';
+import { DemGiay, type Tin } from './ui';
 import { veKhung } from '@/lib/engine/khung';
 import { napAnh } from '@/lib/engine/anh';
 import { batDau } from '@/lib/schema';
@@ -76,11 +77,11 @@ const TRONG: Luu = { chat: [], ket: null, viecId: '', chon: -1 };
 const GOI_Y = ['Làm tập tiếp của chị Mai', 'Phim 60 giây: vì sao giảm giá mà shop vẫn lỗ', 'Giải mã máy in hóa đơn nhiệt chạy thế nào'];
 
 export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: () => TPhim; moViec: (id: string) => void; noi: (t: Tin) => void; baoLoi: (s: string) => void }) {
-  const [s, datS] = useState<Luu>(TRONG), [nhap, datNhap] = useState(''), [cho, datCho] = useState(''), [tuChon, datTuChon] = useState(false), [cheDo, datCheDo] = useState<'a' | 'b'>('a'), [viec, datViec] = useState<Viec | null>(null);
+  const [s, datS] = useState<Luu>(TRONG), [nhap, datNhap] = useState(''), [cho, datCho] = useState(''), [dangRa, datDangRa] = useState<KetDeXuat | null>(null), [tuChon, datTuChon] = useState(false), [cheDo, datCheDo] = useState<'a' | 'b'>('a'), [viec, datViec] = useState<Viec | null>(null);
   const cuon = useRef<HTMLDivElement>(null), [keoLai, datKeoLai] = useState(0);
   useEffect(() => { try { const d = JSON.parse(localStorage.getItem(KHOA) ?? 'null'); if (d?.chat) datS(d); } catch { /* bỏ qua */ } }, []);
   const doi = (f: (x: Luu) => Luu) => datS(x => { const y = f(x); try { localStorage.setItem(KHOA, JSON.stringify(y)); } catch { /* đầy bộ nhớ thì thôi */ } return y; });
-  useEffect(() => { cuon.current?.scrollTo({ top: 1e6, behavior: 'smooth' }); }, [s.chat.length, s.ket]);
+  useEffect(() => { cuon.current?.scrollTo({ top: 1e6, behavior: 'smooth' }); }, [s.chat.length, s.ket, dangRa?.hieu]);
   // Theo dõi việc của dây chuyền tới khi xong, dừng hay lỗi.
   useEffect(() => { if (!s.viecId) { datViec(null); return; } let tat = false;
     const keo = async () => { try { const r = await fetch(`/api/day-chuyen?id=${s.viecId}`); if (r.ok) { const d = await r.json(); if (!tat) datViec(d.viec); return d.viec?.tt; } } catch { /* thử lại lượt sau */ } return 'chay'; };
@@ -94,14 +95,14 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
     } catch { baoLoi('Không nối được máy chủ'); } datCho(''); };
 
   const gui = async (cau?: string) => { const chu = (cau ?? nhap).trim(); if (!chu || cho) return;
-    const chat: TTinChat[] = [...(s.viecId ? [] : s.chat), { ai: false, chu }]; doi(x => ({ ...(x.viecId ? TRONG : x), chat, ket: null })); datNhap(''); datCho('nghi');
-    try { const r = await fetch('/api/mot-cham', { method: 'POST', body: JSON.stringify({ viec: 'deXuat', chat }) }), d = await r.json();
-      if (!r.ok) { baoLoi((d.loi ?? ['Lỗi']).join('; ')); datCho(''); return; }
+    const chat: TTinChat[] = [...(s.viecId ? [] : s.chat), { ai: false, chu }]; doi(x => ({ ...(x.viecId ? TRONG : x), chat, ket: null })); datNhap(''); datDangRa(null); datCho('nghi');
+    try { const { ok, d } = await docDong<KetDeXuat, KetDeXuat & { loi?: string[] }>(await fetch('/api/mot-cham', { method: 'POST', body: JSON.stringify({ viec: 'deXuat', chat, dong: true }) }), datDangRa);
+      datDangRa(null); if (!ok) { baoLoi((d.loi ?? ['Lỗi']).join('; ')); datCho(''); return; }
       const k = d as KetDeXuat, tra = k.hoi.length ? `${k.hieu}\nCho tôi hỏi thêm:\n${k.hoi.map(h => `- ${h}`).join('\n')}` : `${k.hieu}\nCó 3 phương án bên dưới. Chạm một phương án để làm.`;
       doi(x => ({ ...x, chat: [...chat, { ai: true, chu: tra.slice(0, 1200) }], ket: k.phuongAn.length ? k : null }));
       datCho('');
       if (tuChon && k.phuongAn.length) await giao(k.phuongAn[0], 0);
-    } catch { baoLoi('Không nối được máy chủ'); datCho(''); } };
+    } catch { baoLoi('Không nối được máy chủ'); datDangRa(null); datCho(''); } };
 
   const trang = trangLuong(viec, !!s.ket), dangLam = viec && (viec.tt === 'cho' || viec.tt === 'chay');
   const NHAN_TT = { xong: 'xong', dang: 'đang làm', cho: '', dung: 'chờ bạn', loi: 'lỗi' } as const;
@@ -116,7 +117,7 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
     </div>
   </div>;
   const thePA = (pa: TPhuongAn, i: number) => <div key={i} className={'thepa' + (s.chon === i ? ' chon' : '')}>
-    <div className="daupa"><span className="sopa">{i + 1}</span><b>{pa.ten}</b><span className="diempa" title="Điểm Đạo diễn AI ước trước khi làm, không phải điểm chấm"><b>{pa.diem}</b><small>điểm ước</small></span></div>
+    <div className="daupa"><span className="sopa">{i + 1}</span><b>{pa.ten}</b><span className="diempa" style={pa.diem ? undefined : { visibility: 'hidden' }} title="Điểm Đạo diễn AI ước trước khi làm, không phải điểm chấm"><b>{pa.diem}</b><small>điểm ước</small></span></div>
     {pa.cauMo && <p className="caumo">“{pa.cauMo}”</p>}
     <p className="nhoti">{pa.goiY}</p>
     <div className="hang" style={{ flexWrap: 'wrap', gap: 4 }}>
@@ -130,7 +131,7 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
     <div className="daucot"><b>Trò chuyện với đạo diễn</b><button className="nut nho" disabled={!!cho} onClick={() => doi(() => TRONG)}>Làm phim mới</button></div>
     <div className="dongchat" ref={cuon}>
       {s.chat.map((t, i) => <div key={i} className={'tinmc ' + (t.ai ? 'ai' : 'ban')}>{t.chu}</div>)}
-      {cho === 'nghi' && <div className="tinmc ai mo"><span className="cho" />Đạo diễn AI đang đọc kênh, tuyến nhân vật và phim gần đây…</div>}
+      {cho === 'nghi' && <div className="tinmc ai">{dangRa?.hieu ? <>{dangRa.hieu}{'\n'}</> : null}<span className="mo"><span className="cho" />{dangRa?.phuongAn.length ? `Đang viết phương án ${dangRa.phuongAn.length} trên 3` : dangRa ? 'Đang nghĩ phương án' : 'Đang đọc kênh, tuyến nhân vật và phim gần đây'} · <DemGiay /></span></div>}
     </div>
     {!s.viecId && oNhap(false)}
   </div>;
@@ -160,7 +161,8 @@ export default function ManMotCham({ layPhim, moViec, noi, baoLoi }: { layPhim: 
         {viec && viec.tram[4]?.tt === 'xong' && <ChinhBangLoi v={viec} noi={noi} baoLoi={baoLoi} doi={() => datKeoLai(k => k + 1)} />}
         {viec && vidHop && viec.tram[4]?.tt === 'xong' && <BangPhanCanh id={viec.id} ban={viec.tram.filter(t => t.tt === 'xong').length} />}
         {paChon && s.ket && <details className="khung cot pacu"><summary>Xem lại các phương án đã đề xuất</summary>{s.ket.phuongAn.map(thePA)}</details>}
-        {!s.ket && !viec && <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">{cho === 'nghi' ? 'Đang soạn 3 phương án…' : 'Trả lời câu hỏi của Đạo diễn AI để nhận 3 phương án.'}</p></div>}
+        {cho === 'nghi' && !s.ket && dangRa && dangRa.phuongAn.length > 0 && <><div className="daucot"><b>Đang soạn phương án</b><span className="mo nhoti">Viết xong đủ 3 là chọn được</span></div>{dangRa.phuongAn.map(thePA)}</>}
+        {!s.ket && !viec && !dangRa?.phuongAn.length && <div className="khung cot chopa"><span className="cho" /><p className="mo nhoti">{cho === 'nghi' ? 'Đang soạn 3 phương án…' : 'Trả lời câu hỏi của Đạo diễn AI để nhận 3 phương án.'}</p></div>}
       </div>
     </div>}
     <SoDoMotCham ban={`${viec?.id}-${viec?.tt}-${viec?.kq.diemPhim}`} />

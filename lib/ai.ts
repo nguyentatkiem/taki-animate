@@ -28,16 +28,22 @@ export function tachAnh(u: unknown): AnhGui | null {
 }
 /** Token thật của một lần gọi, lấy từ kết quả của Claude. nho: phần đọc lại từ bộ nhớ đệm (rẻ hơn nhiều so với đọc mới). */
 export const tokTu = (m: { usage?: Record<string, unknown> }): TokDung | undefined => { const u = m.usage; if (!u) return undefined; const n = (k: string) => Number(u[k]) || 0; return { vao: n('input_tokens') + n('cache_creation_input_tokens'), nho: n('cache_read_input_tokens'), ra: n('output_tokens') }; };
-export async function goiAI(heThong: string, loiNhac: string, anh: AnhGui[] = [], model?: string, them: { noLuc?: string; nhanTok?: (t: TokDung) => void } = {}): Promise<string> {
+/** Dặn thêm khi chat. Đo 25/12/2026 với Sonnet: cùng một câu xin phương án phim, để tự động mất 27 giây (17 giây nghĩ ngầm), mức thấp kèm câu này mất khoảng 10 giây. */
+const TRA_LOI_NGAY = '\n\nTRẢ LỜI NGAY: viết JSON luôn, không cân nhắc dài, không soạn nháp trước.';
+/** nhanh: dùng cho khung chat, người dùng đang ngồi chờ; mức nỗ lực đặt tay ở Cài đặt vẫn được giữ. dong: nhận chữ AI đã viết tới lúc này. */
+export interface ThemGoi { noLuc?: string; nhanTok?: (t: TokDung) => void; nhanh?: boolean; dong?: (chu: string) => void }
+export async function goiAI(heThong: string, loiNhac0: string, anh: AnhGui[] = [], model?: string, them: ThemGoi = {}): Promise<string> {
+  const loiNhac = them.nhanh ? loiNhac0 + TRA_LOI_NGAY : loiNhac0;
   // Có ảnh thì gửi theo dạng luồng tin nhắn, mỗi ảnh là một khối hình đứng trước phần chữ.
   async function* tinCoAnh() { yield { type: 'user' as const, parent_tool_use_id: null, session_id: '', message: { role: 'user' as const, content: [...anh.map(a => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: a.loai as 'image/png', data: a.duLieu } })), { type: 'text' as const, text: loiNhac }] } }; }
-  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), nl = (them.noLuc ?? docNoLuc()[mo] ?? 'tudong') as ReturnType<typeof docNoLuc>[string];
+  const mo = model || modelCua('chung'), bd = Date.now(), viec = heThong.replace(/\s+/g, ' ').slice(0, 90), datTay = docNoLuc()[mo] ?? 'tudong', nl = (them.noLuc ?? (them.nhanh && datTay === 'tudong' ? 'low' : datTay)) as ReturnType<typeof docNoLuc>[string];
   let tok: TokDung | undefined;
   const mot = async (duPhong: boolean) => {
-    let ra = '', loiKq = '';
+    let ra = '', loiKq = '', dangViet = '';
     // strictMcpConfig: không kéo máy chủ MCP của tài khoản (Gmail, Drive...) vào. Đo 22/12/2026: chúng kịp kết nối thì một câu ngắn đọc vào 216.537 token thay vì 840.
-    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], strictMcpConfig: true, mcpServers: {}, tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), env: moiTruongSach(process.env, duPhong ? process.env.TAKI_KHOA_DU_PHONG : undefined) } });
+    const q = query({ prompt: anh.length ? tinCoAnh() : loiNhac, options: { systemPrompt: heThong, model: mo, settingSources: [], strictMcpConfig: true, mcpServers: {}, tools: [], allowedTools: [], maxTurns: 1, persistSession: false, ...(nl !== 'tudong' ? { effort: nl } : {}), ...(them.dong ? { includePartialMessages: true } : {}), env: moiTruongSach(process.env, duPhong ? process.env.TAKI_KHOA_DU_PHONG : undefined) } });
     for await (const m of q) {
+      if (m.type === 'stream_event' && them.dong && m.event.type === 'content_block_delta' && m.event.delta.type === 'text_delta') { dangViet += m.event.delta.text; try { them.dong(dangViet); } catch { /* hiện dở lỗi thì thôi, không chặn việc chính */ } }
       if (m.type === 'result') { tok = tokTu(m as unknown as { usage?: Record<string, unknown> }); if (m.subtype !== 'success') loiKq = 'AI không trả kết quả: ' + m.subtype; else { ra = m.result; if (m.is_error) loiKq = m.result; } }
     }
     if (loiKq) throw new Error(loiKq); if (!ra) throw new Error('AI trả về rỗng'); return ra;
@@ -144,7 +150,7 @@ Không tạo nhân vật có bản quyền, người nổi tiếng hay người 
 
 CÁCH TRẢ LỜI: chỉ một đối tượng JSON, không chữ nào ngoài JSON, không rào mã.
 Sửa phim: {"tra":"một hai câu nói với người dùng","buoc":["việc đã làm 1","việc đã làm 2"],"lenh":[...]}
-Viết phim mới theo đề tài: {"tra":"...","buoc":[],"congThuc":{"ma":"<mã công thức>","deTai":"đề tài viết lại rõ ràng"}}. Phần mềm tự dựng cả phim theo công thức. Công thức: ${Object.entries(CONG_THUC).map(([k, c]) => `${k} = ${c.ten} (${c.mo})`).join('; ')}. Đề tài kinh doanh, bán hàng dùng kinhdoanh60.
+Viết phim mới theo đề tài: {"tra":"...","buoc":[],"congThuc":{"ma":"<mã công thức>","deTai":"đề tài viết lại rõ ràng"}}. Phần mềm tự dựng cả phim theo công thức. Phim mới THAY phim đang mở, người dùng lấy lại phim cũ bằng Ctrl Z; đừng nói phim cũ còn nguyên. Công thức: ${Object.entries(CONG_THUC).map(([k, c]) => `${k} = ${c.ten} (${c.mo})`).join('; ')}. Đề tài kinh doanh, bán hàng dùng kinhdoanh60.
 Chỉ hỏi hoặc việc ngoài khả năng: {"tra":"câu trả lời thật thà","buoc":[],"lenh":[]}
 Lồng tiếng hoặc xuất video: thêm "viec" vào câu trả lời, ví dụ {"tra":"...","buoc":[...],"lenh":[...],"viec":["longTieng","xuat"]}. Phần mềm tự chạy các việc đó sau khi áp lệnh.
 Dây chuyền 10 trạm (săn đề tài, tra cứu nguồn, biên kịch, soát sự thật, đạo diễn, tuyển vai, ảnh thật, lồng tiếng, dựng MP4, đóng gói) chạy nền tới MP4 nháp và gói đăng bài: {"tra":"...","buoc":[],"hangCho":{"ma":"<mã công thức>","deTai":"đề tài viết rõ, để rỗng nếu người dùng muốn agent tự săn","goiY":"hướng kênh khi tự săn","cheDo":"a"}}. cheDo: a = tự động hết (chạy đêm), b = dừng duyệt sau kịch bản và trước khi xuất (mặc định), c = từng trạm. Dùng khi người dùng nói đưa vào hàng chờ, chạy đêm, làm từ A đến Z, làm nhiều phim (mỗi phim một lần trả lời chỉ đưa được một đề tài, nói rõ điều đó). Dây chuyền không bao giờ tự đăng.

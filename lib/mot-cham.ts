@@ -26,7 +26,7 @@ export function nacTrongChat(buoc: { nac: string; ten: string; tap?: string }[],
   return b ? `${b.nac}: ${b.ten}` : undefined;
 }
 /** Lọc kết quả agent: bỏ kênh, tuyến không có thật; tối đa 2 câu hỏi; phương án xếp theo điểm ước. */
-export function locDeXuat(d: unknown, kenh: Set<string>, tuyen: Set<string>, duocHoi: boolean): KetDeXuat {
+export function locDeXuat(d: unknown, kenh: Set<string>, tuyen: Set<string>, duocHoi: boolean, xep = true): KetDeXuat {
   const r = (d ?? {}) as { hieu?: unknown; hoi?: unknown[]; phuongAn?: unknown[] };
   // AI hay trả null cho ô trống, số dưới dạng chữ, hay viết dài quá giới hạn: chuẩn hóa trước khi kiểm, không loại cả phương án.
   const cat = (v: unknown, n: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
@@ -35,7 +35,7 @@ export function locDeXuat(d: unknown, kenh: Set<string>, tuyen: Set<string>, duo
       nhanVat: Array.isArray(o.nhanVat) ? o.nhanVat.map(n => cat(n, 40)).filter(Boolean).slice(0, 5) : [], cauMo: cat(o.cauMo, 120), lyDo: cat(o.lyDo, 300), diem: Math.max(0, Math.min(100, Number(o.diem) || 0)) }; };
   const pa = (r.phuongAn ?? []).flatMap(x => { const k = PhuongAn.safeParse(chuan(x)); if (!k.success) return [];
     const p = k.data; return [{ ...p, kenh: p.kenh && kenh.has(p.kenh) ? p.kenh : undefined, tuyen: p.tuyen && tuyen.has(p.tuyen) ? p.tuyen : undefined, diem: Math.round(p.diem) }]; })
-    .sort((a, b) => b.diem - a.diem).slice(0, 3);
+    .sort((a, b) => (xep ? b.diem - a.diem : 0)).slice(0, 3); // đang viết dở thì giữ thứ tự viết, kẻo thẻ nhảy chỗ
   const hoi = duocHoi ? (r.hoi ?? []).map(String).map(s => s.trim()).filter(Boolean).slice(0, 2) : [];
   return { hieu: String(r.hieu ?? '').slice(0, 300), hoi: pa.length ? [] : hoi, phuongAn: pa };
 }

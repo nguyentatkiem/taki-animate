@@ -5,6 +5,7 @@ import { KENH } from '../kenh';
 import { CONG_THUC } from '../mau-canh';
 import { locDeXuat, nacTrongChat, timNac, type KetDeXuat, type TPhuongAn, type TTinChat } from '../mot-cham';
 import { nacKe } from '../tuyen';
+import { rutDo } from '../dong';
 import type { TPhim } from '../schema';
 import { modelCua } from './cau-hinh';
 import { dsViec, themViec } from './day-chuyen';
@@ -24,6 +25,7 @@ Việc của bạn:
    - "cauMo": câu mở 3 giây đầu, dưới 60 ký tự, khiến người xem dừng lại.
    - "lyDo": vì sao phương án này đáng làm, một câu.
    - "diem": điểm bạn ƯỚC phim sẽ đạt thang 100 (móc mở, cảm xúc, giá trị, dễ hiểu, kêu gọi). Ước thật, không nể; đây là dự báo, không phải điểm chấm.
+Trong "hieu", "hoi", "lyDo" gọi người dùng là "bạn", xưng "tôi". Viết phương án điểm ước cao nhất trước.
 Luật: không trùng phim gần đây; với tuyến, đi đúng nấc, không tự nhảy nấc trừ khi người dùng chỉ định; không hứa thu nhập, không chê đối thủ đích danh, không dùng người thật hay nhân vật có bản quyền; ví dụ đúng ngành của người dùng.
 Chỉ trả JSON: {"hieu":"","hoi":[],"phuongAn":[{"ten":"","deTai":"","goiY":"","kenh":"","tuyen":"","nac":"","nhanVat":[],"cauMo":"","lyDo":"","diem":0}]}`;
 
@@ -38,10 +40,11 @@ async function boiCanh(): Promise<string> {
 }
 
 /** Một lượt chat: trả lời hiểu gì, câu hỏi (nếu thiếu và chưa hỏi lần nào) hoặc 3 phương án. */
-export async function deXuat(chat: TTinChat[], ai: typeof goiAI = goiAI): Promise<KetDeXuat> {
+export async function deXuat(chat: TTinChat[], ai: typeof goiAI = goiAI, giua?: (k: KetDeXuat) => void): Promise<KetDeXuat> {
   const daHoi = chat.some(t => t.ai), tuyen = await dsTuyen();
   const loi = `${await boiCanh()}\n\nHỘI THOẠI:\n${chat.map(t => `${t.ai ? 'Agent' : 'Người dùng'}: ${t.chu}`).join('\n')}${daHoi ? '\n\nBạn đã hỏi một lượt rồi: lần này KHÔNG hỏi nữa, phải ra đủ 3 phương án.' : ''}`;
-  const r = locDeXuat(rutJson(await ai(HE_THONG, loi, [], modelCua('chung'))), new Set(Object.keys(KENH)), new Set(tuyen.map(t => t.ma)), !daHoi);
+  const kenh = new Set(Object.keys(KENH)), maTuyen = new Set(tuyen.map(t => t.ma)), loc = (d: unknown, xep = true) => locDeXuat(d, kenh, maTuyen, !daHoi, xep);
+  const r = loc(rutJson(await ai(HE_THONG, loi, [], modelCua('chung'), { nhanh: true, ...(giua ? { dong: (chu: string) => { const d = rutDo(chu); if (d?.hieu) giua(loc(d, false)); } } : {}) })));
   const nguoi = chat.filter(t => !t.ai).map(t => t.chu).join(' ');
   for (const pa of r.phuongAn) { const t = tuyen.find(x => x.ma === pa.tuyen); const n = t && nacTrongChat(t.buoc, nguoi); if (n) pa.nac = n; }
   if (!r.hoi.length && !r.phuongAn.length) throw new Error('Agent Điều phối chưa ra phương án hợp lệ, bạn gửi lại câu khác thử');

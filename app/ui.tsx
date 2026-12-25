@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 
 export type Tin = { toi?: boolean; loi?: boolean; chu: string; buoc?: string[]; ghi?: string };
 export const so = (n: number) => n.toFixed(1).replace('.', ',');
+/** Đồng hồ đếm giây từ lúc hiện, để thấy AI vẫn đang làm. */
+export function DemGiay() { const [n, datN] = useState(0); useEffect(() => { const h = setInterval(() => datN(x => x + 1), 1000); return () => clearInterval(h); }, []); return <>{n} giây</>; }
 export function O({ nhan, children }: { nhan: string; children: React.ReactNode }) { return <label className="o"><span>{nhan}</span>{children}</label>; }
 export function Chon({ gt, ds, doi }: { gt: string; ds: [string, string][]; doi: (v: string) => void }) { return <select value={gt} onChange={e => doi(e.target.value)}>{ds.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>; }
 /** Ô chữ chỉ ghi vào phim khi rời ô hoặc nhấn Enter, để mỗi lần sửa là một bước hoàn tác. choRong: cho phép xóa trắng. */
