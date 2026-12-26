@@ -1,11 +1,12 @@
+import { KENH_HD } from './kenh';
 import { But, type HinhDong, type MucHD } from './but';
 import { CANH_HD } from './canh';
 import { BIEU_DO_HD } from './bieu-do';
 import { NEN_HD } from './nen';
 export { duongLo, KIEU_LO, type KieuLo } from './but';
 export type { HinhDong } from './but';
-/** Kho hình động: 128 hình bao trọn 133 mẫu tham khảo (năm cặp mẫu cùng ý gộp làm một). */
-export const HINH_DONG: Record<string, HinhDong> = { ...CANH_HD, ...BIEU_DO_HD, ...NEN_HD };
+/** Kho hình động: 133 hình bao trọn 138 mẫu tham khảo (năm cặp mẫu cùng ý gộp làm một). */
+export const HINH_DONG: Record<string, HinhDong> = { ...KENH_HD, ...CANH_HD, ...BIEU_DO_HD, ...NEN_HD };
 export const NHOM_HD = [...new Set(Object.values(HINH_DONG).map(h => h.nhom))];
 /** Hình có chiếm chỗ của người không: đám đông và nền chuyển động thì vẽ sau lưng người, còn lại chiếm một vùng riêng. */
 export const laNen = (h?: { k: string; hd?: string } | null) => h?.k === 'hd' && !!HINH_DONG[h.hd ?? '']?.lamNen;

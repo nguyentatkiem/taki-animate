@@ -1,3 +1,4 @@
+import { vietTheoKhung } from './viet-theo-khung';
 // Kho template phim trên đĩa (du-lieu/template/<mã>.json) và ba đường vào: giải mã tệp phim, giải mã video (AI nhìn bảng khung),
 // nạp từ repo GitHub công khai có giấy phép mở. Dựng phim mới từ template thì đổi template thành công thức rồi cho Biên kịch viết.
 import { HINH_DONG } from '../hinh-dong';
@@ -142,6 +143,7 @@ export async function napRepo(dauVao: string, toiDa = 24): Promise<KetRepo> {
 /** Dựng phim mới theo template và đề tài: Biên kịch viết nội dung mới vào đúng khung, rồi chép khổ, phong cách, máy quay, chuyển cảnh. */
 export async function dungTuTemplate(ma: string, phim: TPhim, deTai: string) {
   const tpl = docTemplate(ma); if (!tpl) return { loi: ['Không có template này'] };
+  if (tpl.banDayDu) return vietTheoKhung(tpl, deTai);
   if (tpl.nguon.loai === 'hinh') Object.assign(tpl, { kho: phim.kho, goi: phim.goi, kieuNV: phim.kieuNV }); // hình động dùng khổ và phong cách của phim đang mở
   const maCT = 'rieng-tpl-' + ma.slice(0, 30); dangKyCongThuc(maCT, congThucTuTemplate(tpl));
   const nen: TPhim = { ...phim, kho: tpl.kho, goi: tpl.goi, kieuNV: tpl.kieuNV, cachKe: tpl.cachKe, ...(tpl.nhac ? { nhac: tpl.nhac } : {}), ...(tpl.tuy ? { tuy: tpl.tuy as TPhim['tuy'] } : {}) };

@@ -52,7 +52,7 @@ function BiaPhim({ x }: { x: PhimLuu }) {
 const LAM: { k: 'lam' | 'dai' | 'tpl' | 'trong'; ten: string; mo: string; mau: string; man?: Man }[] = [
   { k: 'lam', ten: 'Phim ngắn', mo: 'Nói một câu, máy làm hết', mau: '#FF9A3D', man: 'motcham' },
   { k: 'dai', ten: 'Phim dài', mo: '3 đến 15 phút', mau: '#5BC0F8', man: 'dai' },
-  { k: 'tpl', ten: 'Theo mẫu', mo: 'Hình động và khung phim có sẵn', mau: '#B79CF5', man: 'tpl' },
+  { k: 'tpl', ten: 'Theo mẫu', mo: 'YouTube, hình động và khung phim', mau: '#B79CF5', man: 'tpl' },
   { k: 'trong', ten: 'Tự dựng', mo: 'Bắt đầu từ một cảnh trống', mau: '#6FD08C' },
 ];
 const dai = (s: number) => s >= 60 ? `${Math.floor(s / 60)} phút ${Math.round(s % 60)} giây` : `${Math.round(s)} giây`;

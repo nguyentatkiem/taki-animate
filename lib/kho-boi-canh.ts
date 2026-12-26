@@ -43,3 +43,17 @@ export const BOI_CANH_THEM: Record<string, { ten: string; ve: string }> = {
 <rect x="14" y="20" width="56" height="70" style="fill:var(--n2)"/><path d="M42 20v70M14 55h56" fill="none"/><rect x="250" y="24" width="56" height="42" rx="3" style="fill:var(--t2)"/><path d="M258 36h40M258 46h40M258 56h26" fill="none"/>
 <rect x="-5" y="104" width="90" height="8" style="fill:var(--go)"/><rect x="235" y="104" width="90" height="8" style="fill:var(--go)"/><rect x="10" y="112" width="6" height="24" style="fill:var(--go)"/><rect x="300" y="112" width="6" height="24" style="fill:var(--go)"/><rect x="250" y="92" width="18" height="12" rx="2" style="fill:var(--n1)"/>` + DAT() },
 };
+
+/** Nền dành cho phim dọc. Đặt các chi tiết chính trong dải giữa khi đổi khổ. */
+export const NEN_THAM_HIEM = {
+  quydao: { ten: 'Trạm quan sát trên quỹ đạo', ve: NEN('n1') +
+    Array.from({ length: 34 }, (_, i) => `<circle class="ko" cx="${(i * 79 + 21) % 310}" cy="${(i * i * 13 + i * 17 + 7) % 116}" r="${i % 4 ? .8 : 1.6}" style="fill:var(--sang)"/>`).join('') +
+    `<circle cx="211" cy="49" r="29" style="fill:var(--t2)"/><path class="ko" d="M186 41Q205 21 230 32L221 41L212 40L204 52L193 51Z M213 54L231 50L227 65L214 73L216 62Z" style="fill:var(--t1)"/>
+    <path d="M-4 147Q151 77 324 140V185H-4Z" style="fill:var(--dat)"/><ellipse cx="96" cy="138" rx="19" ry="5" style="fill:var(--n1)"/><ellipse cx="211" cy="160" rx="32" ry="7" style="fill:var(--n1)"/>` },
+  khoangtau: { ten: 'Khoang tàu khảo sát', ve: NEN('n1') +
+    `<rect x="49" y="9" width="222" height="123" rx="36" style="fill:var(--dat)"/><rect x="58" y="16" width="204" height="105" rx="30" style="fill:var(--n1)"/>
+    <path class="ko" d="M84 17H127L86 120H67Z M157 17H171L129 120H115Z" style="fill:var(--t2)" opacity=".32"/>
+    <path d="M83 66Q93 53 108 66Q93 79 83 66L76 72V60Z M206 45Q217 34 234 45Q217 56 206 45L199 51V39Z" style="fill:var(--t1)"/>
+    <circle cx="215" cy="73" r="4" fill="none"/><circle cx="221" cy="62" r="2" fill="none"/>` + DAT() +
+    `<path d="M34 105H99L114 149H25Z M221 105H286L295 149H206Z" style="fill:var(--t2)"/><circle cx="75" cy="123" r="11" style="fill:var(--sang)"/><path d="M75 123L79 116" fill="none"/><rect x="227" y="113" width="37" height="19" rx="3" style="fill:var(--n1)"/><path d="M231 124L239 121L243 126L248 117L255 127L260 121" fill="none" style="stroke:var(--sang)"/>` },
+};

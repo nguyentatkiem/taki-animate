@@ -75,6 +75,12 @@ export default function Studio() {
   const [moAgent, datMoAgent] = useState(false), [bong, datBong] = useState<Tin | null>(null), soTin = useRef(1), moAgentR = useRef(false); moAgentR.current = moAgent;
   const goiAgent = useCallback(() => { datMoAgent(true); datBong(null); setTimeout(() => nhapRef.current?.focus(), 60); }, []);
   useEffect(() => { if (tin.length <= soTin.current) return; soTin.current = tin.length; const m = tin[tin.length - 1]; if (moAgentR.current || m.toi) return; datBong(m); const h = setTimeout(() => datBong(null), m.loi ? 20000 : 9000); return () => clearTimeout(h); }, [tin]);
+  useEffect(() => {
+    const moKho = () => { if (window.location.hash === '#youtube') { datPhat(false); datMan('tpl'); } };
+    moKho();
+    window.addEventListener('hashchange', moKho);
+    return () => window.removeEventListener('hashchange', moKho);
+  }, []);
   const doiMan = (m: Man) => { if (m !== 'dung') datPhat(false); datMan(m); };
   // Số việc dây chuyền đang dừng chờ bạn duyệt, hiện ở mục Điều phối AI của thanh menu trái.
   useEffect(() => { const dem = () => fetch('/api/day-chuyen').then(r => r.json()).then(d => datChoDuyet((d.ds ?? []).filter((v: { tt: string }) => v.tt === 'dung').length)).catch(() => {}); dem(); const h = setInterval(dem, 20000); return () => clearInterval(h); }, []);

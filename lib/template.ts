@@ -6,11 +6,19 @@ import { z } from 'zod';
 import { KHO, TEN_KIEU_NV } from './kho';
 import { canhHinhDong, CONG_THUC, dungCanh, MAU_CANH, type CongThuc, type TCanhTho } from './mau-canh';
 import { CACH_KE } from './phongcach';
-import { demTieng, kiemPhim, TEN_HINH, tongGiay, type KetQuaKiem, type TDienVien, type TPhim } from './schema';
+import { Canh, DienVien, VaiTrongCanh, demTieng, kiemPhim, TEN_HINH, tongGiay, type KetQuaKiem, type TDienVien, type TCanh, type TPhim } from './schema';
 import { NHAC } from './tieng';
 
 const mau6 = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+const DienXuat = VaiTrongCanh.omit({ id: true }).extend({ vai: z.number().int().min(0).max(11) });
+const DanCanh = Canh.pick({ co: true, goc: true, nen: true, gag: true, ban: true, to: true, tach: true, dv: true }).extend({
+  nv: z.array(DienXuat).max(3),
+  vat: VaiTrongCanh.shape.cam,
+  nhan: z.string().min(1).max(40),
+  muc: z.array(z.object({ t: z.string().min(1).max(60), v: z.string().max(18).optional() })).max(6).optional(),
+});
 export const CanhKhuon = z.object({
+  dan: DanCanh.optional(),
   phan: z.string().min(1).max(40), viec: z.string().max(200).default(''),
   mau: z.string().refine(v => v in MAU_CANH, { error: i => `mẫu cảnh "${i.input}" không có` }),
   dai: z.number().min(1.5).max(40), bc: z.string().optional(), cam: z.string().optional(), chuyen: z.string().optional(), gio: z.string().optional(),
@@ -18,12 +26,15 @@ export const CanhKhuon = z.object({
   hinh: z.string().refine(v => v in TEN_HINH).optional(), hd: z.string().refine(v => v in HINH_DONG, { error: 'không có hình động này' }).optional(), soMuc: z.number().int().min(0).max(6).optional(),
   chu: z.array(z.enum(['td', 'nh', 'cg'])).max(3).default([]), coAnh: z.boolean().optional(), soTieng: z.number().int().min(0).max(400).optional(),
 });
-export const VaiKhuon = z.object({ vaiTro: z.string().min(1).max(80), nhom: z.string().max(40).optional(), ao: mau6.optional(), toc: mau6.optional(), kieu: z.string().optional(), phuc: z.string().optional() });
+export const VaiKhuon = DienVien.pick({
+  quan: true, da: true, pk: true, rau: true, dang: true, cao: true, mauPk: true, co: true, mauCo: true, mo: true, dauHieu: true,
+}).extend({ ten: DienVien.shape.ten.optional(), vaiTro: z.string().min(1).max(80), nhom: z.string().max(40).optional(), ao: mau6.optional(), toc: mau6.optional(), kieu: z.string().optional(), phuc: z.string().optional() });
 export const NguonTemplate = z.object({
   loai: z.enum(['phim', 'video', 'repo', 'hinh']), ten: z.string().max(160), repo: z.string().max(120).optional(), duong: z.string().max(240).optional(),
   url: z.string().max(400).optional(), giayPhep: z.string().max(40).optional(), tacGia: z.string().max(120).optional(), tao: z.number(),
 });
 export const TemplatePhim = z.object({
+  banDayDu: z.object({ ngan: z.string().regex(/^[a-z0-9-]{3,48}$/), bia: z.number().int().nonnegative(), dung: z.array(z.string().max(150)).min(1).max(6) }).optional(),
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(80), mo: z.string().max(400).default(''), the: z.array(z.string().max(24)).max(8).default([]),
   kho: z.enum(['16:9', '9:16', '1:1']), goi: z.string(), kieuNV: z.string(), cachKe: z.string(), nhac: z.string().optional(), tocNoi: z.number().min(0.8).max(1.5).optional(), tuy: z.record(z.string(), z.unknown()).optional(),
   vai: z.array(VaiKhuon).min(1).max(12), canh: z.array(CanhKhuon).min(1).max(120), nguon: NguonTemplate, ghiChu: z.string().max(800).optional(),
@@ -37,6 +48,10 @@ export function chuanHoa(x: unknown): { ok: true; tpl: TTemplate } | { ok: false
   const r = TemplatePhim.safeParse(x);
   if (!r.success) return { ok: false, loi: r.error.issues.slice(0, 8).map(i => `${i.path.join('.') || 'template'}: ${i.message}`) };
   const t = r.data, soVai = t.vai.length;
+  if (t.banDayDu && !/^https:\/\/www\.youtube\.com\/(watch\?|shorts\/)/.test(t.nguon.url ?? ''))
+    return { ok: false, loi: ['Thiếu liên kết video tham khảo'] };
+  if (t.banDayDu && (t.banDayDu.bia >= t.canh.length || t.canh.some(c => !c.dan || c.dan.nv.length !== c.soNguoi || c.dan.nv.some(n => n.vai >= soVai) || !c.nguoiNoi.length || c.nguoiNoi.some(v => v >= soVai))))
+    return { ok: false, loi: ['Thiếu dàn cảnh hoặc sai chỉ số vai trong bản đầy đủ'] };
   return { ok: true, tpl: {
     ...t, goi: KHO.goi.some(g => g.k === t.goi) ? t.goi : 'vien', kieuNV: t.kieuNV in TEN_KIEU_NV ? t.kieuNV : 'chibi', cachKe: t.cachKe in CACH_KE ? t.cachKe : 'kienthuc', nhac: t.nhac && t.nhac in NHAC ? t.nhac : undefined,
     canh: t.canh.map(c => ({ ...c, bc: c.bc && KHO.boiCanh[c.bc] ? c.bc : undefined, cam: c.cam && KHO.mayQuay.includes(c.cam) ? c.cam : undefined, chuyen: c.chuyen && KHO.chuyenCanh.includes(c.chuyen) ? c.chuyen : undefined, nguoiNoi: c.nguoiNoi.filter(n => n < soVai) })),
@@ -74,19 +89,43 @@ const muc = (m: string, so?: number) => { const g = MAU_CANH[m]; const vd = g.vd
 /** Đoàn diễn viên từ vai của template (mã vai1, vai2...), dùng khi mở khung trống. */
 export function doanTuTemplate(t: TTemplate): TDienVien[] {
   const MAU = ['#2563EB', '#DC2626', '#059669', '#D97706', '#7C3AED', '#0891B2'];
-  return t.vai.map((v, i) => ({ id: `vai${i + 1}`, ten: `Vai ${i + 1}`, vai: v.vaiTro, nhom: v.nhom || 'Cửa hàng', ao: v.ao ?? MAU[i % MAU.length], ...(v.toc ? { toc: v.toc } : {}), ...(v.kieu && KHO.toc[v.kieu] ? { kieu: v.kieu } : {}) }) as TDienVien);
+  return t.vai.map(({ vaiTro, ten, nhom, ao, kieu, phuc, ...net }, i) => ({
+    ...net, id: `vai${i + 1}`, ten: ten ?? `Vai ${i + 1}`, vai: vaiTro, nhom: nhom || 'Cửa hàng', ao: ao ?? MAU[i % MAU.length],
+    ...(kieu && KHO.toc[kieu] ? { kieu } : {}), ...(phuc && DienVien.shape.phuc.safeParse(phuc).success ? { phuc } : {}),
+  }));
 }
+
+/** Vai xuất hiện và vai đọc lời độc lập. Không kéo người thuyết minh lên trước bảng số. */
+function danLai(c: TCanh, k: TCanhKhuon, doan: TDienVien[]): TCanh {
+  if (!k.dan) return c;
+  const { nv, vat, muc, nhan, ...may } = k.dan;
+  const id = (i: number) => doan[i % doan.length].id;
+  return { ...c, ...may, ten: nhan, bc: k.bc ?? c.bc, gio: (k.gio ?? c.gio) as TCanh['gio'],
+    nv: nv.map(({ vai, ...dien }) => ({ ...dien, id: id(vai) })),
+    chu: c.chu.map(u => ({ ...u, t: nhan })),
+    ...(c.hinh ? { hinh: { ...c.hinh, ...(vat ? { vat } : {}), ...(muc ? { muc } : {}) } } : {}),
+  };
+}
+
 /** Mở template thành phim khung không cần AI: đúng số cảnh, mẫu, độ dài, chỗ đứng; lời và chữ là ô chờ điền trong ngoặc vuông. */
 export function khungTuTemplate(t: TTemplate, doan?: TDienVien[]): KetQuaKiem {
-  const dv = doan?.length ? doan : doanTuTemplate(t), id = (i: number) => dv[Math.min(i, dv.length - 1)].id;
+  const macDinh = doanTuTemplate(t);
+  const dv = doan?.length ? [...doan] : macDinh;
+  // Bổ sung vai còn thiếu cho bản dài để hai người đối thoại không trùng mã.
+  if (t.banDayDu && dv.length < macDinh.length) for (const d of macDinh.slice(dv.length)) {
+    let id = d.id;
+    while (dv.some(v => v.id === id)) id += 'x';
+    dv.push({ ...d, id });
+  }
+  const id = (i: number) => dv[Math.min(i, dv.length - 1)].id;
   const goc = { dienVien: dv, cachKe: t.cachKe };
   const canh = t.canh.map((c, i) => {
-    if (c.hd) { const h = HINH_DONG[c.hd], ai = id(c.nguoiNoi[0] ?? 0), moi = canhHinhDong(goc, c.hd, { ten: `${c.phan}: ${h.ten}`, bc: c.bc, loi: [[ai, 'điềm đạm', `[${(c.viec || h.mo).slice(0, 180)}]`]], nguoi: c.soNguoi > 0 }); moi.dai = c.dai; if (c.cam) moi.cam = c.cam; if (c.chuyen) moi.chuyen = c.chuyen; return moi; }
+    if (c.hd) { const h = HINH_DONG[c.hd], ai = id(c.nguoiNoi[0] ?? 0), moi = canhHinhDong(goc, c.hd, { ten: `${c.phan}: ${h.ten}`, bc: c.bc, loi: [[ai, 'điềm đạm', `[${(c.viec || h.mo).slice(0, 180)}]`]], nguoi: c.soNguoi > 0 }); moi.dai = c.dai; if (c.cam) moi.cam = c.cam; if (c.chuyen) moi.chuyen = c.chuyen; return danLai(moi, c, dv); }
     const g = MAU_CANH[c.mau], noi = c.nguoiNoi.length ? c.nguoiNoi : [g.nv[1] > 0 ? Math.min(i % Math.max(1, dv.length), dv.length - 1) : 0];
     const nv = Array.from({ length: Math.max(g.nv[0], Math.min(g.nv[1], c.soNguoi)) }, (_, j) => id(noi[j] ?? j));
     const tho: TCanhTho = { mau: c.mau, ten: `${c.phan}: cảnh ${i + 1}`.slice(0, 60), bc: c.bc, loi: noi.slice(0, 3).map(n => [id(n), 'điềm đạm', `[${(c.viec || g.mo).slice(0, 180)}]`] as [string, string, string]), nv,
       td: g.td ? 'Nhãn cần điền' : undefined, muc: muc(c.mau, c.soMuc) };
-    const moi = dungCanh(goc, tho, i, c.bc ?? 'studio'); moi.dai = c.dai; if (c.cam) moi.cam = c.cam; if (c.chuyen) moi.chuyen = c.chuyen; if (c.gio) moi.gio = c.gio as never; return moi;
+    const moi = dungCanh(goc, tho, i, c.bc ?? 'studio'); moi.dai = c.dai; if (c.cam) moi.cam = c.cam; if (c.chuyen) moi.chuyen = c.chuyen; if (c.gio) moi.gio = c.gio as never; return danLai(moi, c, dv);
   });
   return kiemPhim({ ten: `${t.ten} (khung)`.slice(0, 120), kho: t.kho, goi: t.goi, kieuNV: t.kieuNV, cachKe: t.cachKe, ...(t.nhac ? { nhac: t.nhac } : {}), ...(t.tocNoi ? { tocNoi: t.tocNoi } : {}), ...(t.tuy ? { tuy: t.tuy } : {}), dienVien: dv, canh });
 }

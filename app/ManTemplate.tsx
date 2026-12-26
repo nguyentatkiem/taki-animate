@@ -8,6 +8,7 @@ import type { TLenh } from '@/lib/ops';
 import { HINH_DONG } from '@/lib/hinh-dong';
 import type { TPhim } from '@/lib/schema';
 import { tongGiayTpl, type TTemplate } from '@/lib/template';
+import KhoYouTube from './KhoYouTube';
 import KhoHinhDong from './KhoHinhDong';
 import { so, type Tin } from './ui';
 
@@ -26,12 +27,14 @@ const GOI_Y_REPO: { url: string; gp: string; duoc: boolean; mo: string }[] = [
 ];
 
 export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { layPhim: () => TPhim; nhan: (p: TPhim) => void; noi: (t: Tin) => void; baoLoi: (s: string) => void; canh: number; datCanh: (i: number) => void; sua: (l: TLenh[]) => boolean; moDung: (i: number) => void; font: number }) {
-  const [tab, datTab] = useState<'hinh' | 'khung'>('hinh');
+  const [tab, datTab] = useState<'hinh' | 'khung' | 'youtube'>('youtube');
   const [ds, datDs] = useState<Luu[]>([]), [chon, datChon] = useState(''), [cho, datCho] = useState(''), [keo, datKeo] = useState(false), [deTai, datDeTai] = useState(''), [url, datUrl] = useState(''), [kqRepo, datKqRepo] = useState<{ repo: string; giayPhep: string; duoc: boolean; lyDo: string; them: { ten: string }[]; boQua: string[] } | null>(null), [loc, datLoc] = useState('tat');
   const tepRef = useRef<HTMLInputElement>(null);
   const tai = useCallback((ma?: string) => fetch('/api/template').then(r => r.json()).then(d => { const x: Luu[] = d.ds ?? []; datDs(x); datChon(c => ma ?? (x.some(y => y.ma === c) ? c : x[0]?.ma ?? '')); }).catch(() => baoLoi('Không đọc được kho template')), [baoLoi]);
   useEffect(() => { tai(); }, [tai]);
-  const t = ds.find(x => x.ma === chon)?.tpl;
+  const bo = ds.filter(x => x.tpl.banDayDu);
+  const maChon = tab === 'youtube' ? (bo.find(x => x.ma === chon) ?? bo[0])?.ma : chon;
+  const t = ds.find(x => x.ma === maChon)?.tpl;
 
   const giaiMa = async (f: File | undefined) => {
     if (!f || cho) return; if (f.size > 300e6) { baoLoi('Tệp quá lớn, tối đa 300 MB'); return; }
@@ -49,12 +52,12 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { lay
     try { const d = await fetch('/api/template?viec=repo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: u }) }).then(r => r.json());
       if (d.loi) baoLoi(d.loi.join('; ')); else { datKqRepo(d); await tai(); if (d.them.length) noi({ chu: `Đã nạp ${d.them.length} template từ ${d.repo} (${d.giayPhep}). Mỗi template ghi nguồn và giấy phép; khi đăng phim dựng từ template này nên ghi công repo gốc.` }); }
     } catch (e) { baoLoi((e as Error).message); } datCho(''); };
-  const moKhung = async (giuDoan: boolean) => { if (!t || cho) return; datCho('Đang mở khung');
-    try { const d = await fetch('/api/template?viec=khung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma: chon, phim: layPhim(), giuDoan }) }).then(r => r.json());
-      if (d.phim) { nhan(d.phim); noi({ chu: `Đã mở template "${t.ten}" thành phim khung ${d.phim.canh.length} cảnh ở màn Dựng phim. Lời và chữ trong ngoặc vuông là ô chờ điền: sửa tay hoặc nhờ agent viết.` }); } else baoLoi((d.loi ?? ['Không mở được']).join('; '));
+  const moKhung = async (giuDoan: boolean, ma = maChon) => { if (!t || cho) return; datCho('Đang mở khung');
+    try { const d = await fetch('/api/template?viec=khung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma, phim: layPhim(), giuDoan }) }).then(r => r.json());
+      if (d.phim) { nhan(d.phim); noi({ chu: `Đã mở template "${d.phim.ten}" thành phim khung ${d.phim.canh.length} cảnh ở màn Dựng phim. Lời và chữ trong ngoặc vuông là ô chờ điền: sửa tay hoặc nhờ agent viết.` }); } else baoLoi((d.loi ?? ['Không mở được']).join('; '));
     } catch (e) { baoLoi((e as Error).message); } datCho(''); };
-  const dung = async () => { if (!t || cho || !deTai.trim()) return; datCho('Biên kịch đang viết theo template, khoảng 1 đến 3 phút');
-    try { const d = await fetch('/api/template?viec=dung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma: chon, phim: layPhim(), deTai }) }).then(r => r.json());
+  const dung = async () => { if (!t || cho || !deTai.trim()) return; datCho(t.banDayDu ? 'Đang viết lần lượt từng nhóm cảnh…' : 'Biên kịch đang viết theo template, khoảng 1 đến 3 phút');
+    try { const d = await fetch('/api/template?viec=dung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma: maChon, phim: layPhim(), deTai }) }).then(r => r.json());
       if (d.phim) { nhan(d.phim); noi({ chu: `Đã viết "${d.phim.ten}" theo template "${t.ten}": ${d.soCanh} cảnh (template ${d.soCanhTpl} cảnh, ${d.khopMau} cảnh đúng mẫu), ${so(d.dai)} giây, ${d.lan} lần viết, ${d.giay} giây.${d.lech?.length ? ' Còn lệch: ' + d.lech.slice(0, 3).join('; ') : ''}` }); }
       else baoLoi((d.loi ?? ['Biên kịch không viết được']).slice(0, 3).join('; '));
     } catch (e) { baoLoi((e as Error).message); } datCho(''); };
@@ -63,9 +66,24 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { lay
 
   const hien = ds.filter(x => loc === 'tat' || x.tpl.nguon.loai === loc);
   const doiTab = <div className="tabkho" role="tablist">
+    <button role="tab" aria-selected={tab === 'youtube'} className={tab === 'youtube' ? 'chon' : ''} onClick={() => datTab('youtube')}><b>YouTube · {bo.length} bộ mẫu</b><small>Nhân vật, phong cách và bản dựng</small></button>
     <button role="tab" aria-selected={tab === 'hinh'} className={tab === 'hinh' ? 'chon' : ''} onClick={() => datTab('hinh')}><b>Hình động mẫu</b><small>{Object.keys(HINH_DONG).length} hình, thêm thẳng vào phim đang mở</small></button>
     <button role="tab" aria-selected={tab === 'khung'} className={tab === 'khung' ? 'chon' : ''} onClick={() => datTab('khung')}><b>Khung phim</b><small>{ds.length} khung cả tập, kéo phim vào để giải mã thêm</small></button>
   </div>;
+  if (tab === 'youtube') return <section className="mkenh mtpl">{doiTab}
+    <KhoYouTube ds={ds} chon={chon} doi={datChon} khoa={!!cho} actions={ngan => <>
+      <div className="yt-controls">
+        <button className="nut chinh" disabled={!!cho} onClick={() => moKhung(false)}>Dùng bản đầy đủ</button>
+        {ngan && <button className="nut" disabled={!!cho} onClick={() => moKhung(false, ngan.ma)}>Bản ngắn · {so(tongGiayTpl(ngan.tpl))} giây</button>}
+      </div>
+      <details><summary>Viết theo đề tài mới bằng AI</summary>
+        <p>Giữ dàn vai và thời lượng. Phim dài cần nhiều lượt viết và có thể mất vài phút.</p>
+        <input type="text" value={deTai} maxLength={400} placeholder="Nhập đề tài của bạn" onChange={e => datDeTai(e.target.value)} />
+        <button className="nut dam" disabled={!!cho || !deTai.trim()} onClick={dung}>Viết theo mẫu</button>
+      </details>
+      {cho && <p role="status">{cho}</p>}
+    </>} />
+  </section>;
   if (tab === 'hinh') return <section className="mkenh mtpl mhd">{doiTab}<KhoHinhDong layPhim={layPhim} nhan={nhan} noi={noi} baoLoi={baoLoi} {...hd} /></section>;
   return <section className="mkenh mtpl">{doiTab}
     <div className={'tha' + (keo ? ' dang' : '') + (cho ? ' cho' : '')} onDragOver={e => { e.preventDefault(); datKeo(true); }} onDragLeave={() => datKeo(false)} onDrop={e => { e.preventDefault(); datKeo(false); giaiMa(e.dataTransfer.files?.[0]); }} onClick={() => !cho && tepRef.current?.click()} role="button" tabIndex={0}>

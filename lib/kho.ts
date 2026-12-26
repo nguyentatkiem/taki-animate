@@ -1,6 +1,6 @@
 // Kho hình, phong cách và diễn viên mẫu. Dữ liệu sinh từ scripts/xuat-kho.mjs.
 import khoJson from './kho.json';
-import { BOI_CANH_THEM } from './kho-boi-canh';
+import { BOI_CANH_THEM, NEN_THAM_HIEM } from './kho-boi-canh';
 
 export interface Goi { k: string; ten: string; mo: string; day: number; net: string; t1: string; t2: string; dat: string; go: string; n1: string; n2: string; sang: string; chu1: string; chu2: string; loc?: string; bong?: string; kn?: number | boolean }
 /** khung: cỡ khung toạ độ của hình (60 mặc định, 120 cho đồ vật vẽ chi tiết). */
@@ -93,11 +93,20 @@ for (const [k, nen] of Object.entries({ soc: 'ngac', haha: 'cuoi', khoc: 'buon',
 Object.assign(KHO.tenNetMat, { soc: 'Sốc há miệng', haha: 'Cười híp mắt', khoc: 'Khóc', nghingo: 'Nghi ngờ', chiu: 'Nhăn mặt chịu đựng', tien: 'Mắt hình tiền', sao: 'Mắt sáng sao', nhay: 'Nháy mắt', met: 'Mệt mỏi', ngo: 'Ngơ ngác' });
 Object.assign(KHO.tenTay, { vay: 'Giơ vẫy', om: 'Ôm đầu', xoe: 'Xòe tay', chong: 'Chống cằm', dem: 'Giơ tay đếm', nguc: 'Tay lên ngực', be: 'Bê bằng hai tay', bit: 'Bịt miệng', vuot: 'Vuốt trán', cao: 'Giơ hai tay', chitroi: 'Chỉ lên trời', giang: 'Dang tay', nghe: 'Nghe điện thoại', day: 'Đẩy về trước' });
 // Lô K1 16/12/2026: 12 bối cảnh vẽ tay (sông, biển, rừng, núi, ruộng, thành cổ, cung điện, xưởng, phòng khám, quán cà phê, bếp, phòng họp).
-Object.assign(KHO.boiCanh, BOI_CANH_THEM);
+Object.assign(KHO.boiCanh, BOI_CANH_THEM, NEN_THAM_HIEM);
 export const goiTheoMa = (k: string): Goi => KHO.goi.find(g => g.k === k) ?? KHO.goi[0];
 export const TEN_SP = 'TAKI Animate';
 // Đồ vật thêm 22/12/2026: mèo và mâm cơm, vẽ trong khung 120.
 Object.assign(KHO.doVat, {
   meo: { ten: 'Con mèo', diem: 9, nhom: 'Gia đình', khung: 120, ve: '<path d="M88 100 Q116 96 108 70 Q104 58 98 64 Q104 84 84 88Z" fill="#E8923C"/><path d="M36 108 Q30 66 60 62 Q90 66 86 108Z" fill="#F2A44E"/><path d="M48 108 Q46 80 60 78 Q74 80 74 108Z" fill="#FFF3DC"/><path d="M50 108 L50 96 M72 108 L72 96" fill="none"/><path d="M28 40 L26 8 L46 22 Q60 17 74 22 L94 8 L92 40 Q94 70 60 70 Q26 70 28 40Z" fill="#F2A44E"/><path class="ko" d="M31 17 L42 24 L32 33Z M89 17 L78 24 L88 33Z" fill="#F7B9A6"/><path class="ko" d="M55 20 L60 34 L65 20Z M46 23 L49 32 L52 22Z M74 23 L71 32 L68 22Z" fill="#C96F24"/><path class="ko" d="M44 58 Q60 44 76 58 Q70 69 60 69 Q50 69 44 58Z" fill="#FFF3DC"/><path d="M38 42 Q45 35 52 42 M68 42 Q75 35 82 42" fill="none"/><path d="M56 52 L64 52 L60 57Z" fill="#D9534F"/><path d="M60 57 Q56 63 51 60 M60 57 Q64 63 69 60 M40 53 L20 50 M40 58 L21 61 M80 53 L100 50 M80 58 L99 61" fill="none"/>' },
   mamcom: { ten: 'Mâm cơm', diem: 9, nhom: 'Gia đình', khung: 120, ve: '<ellipse cx="60" cy="92" rx="56" ry="17" fill="#B9C2CC"/><ellipse cx="60" cy="88" rx="50" ry="13" fill="#DDE3E9"/><path d="M12 70 L42 70 Q41 90 27 90 Q13 90 12 70Z" fill="#FFFFFF"/><path d="M12 70 Q27 54 42 70Z" fill="#FFFDF4"/><path d="M78 70 L108 70 Q107 90 93 90 Q79 90 78 70Z" fill="#FFFFFF"/><path d="M78 70 Q93 54 108 70Z" fill="#FFFDF4"/><path d="M40 74 L80 74 Q78 98 60 98 Q42 98 40 74Z" fill="#3B82C4"/><path d="M42 74 Q46 62 54 68 Q60 58 66 68 Q76 62 78 74Z" fill="#4CAF50"/><path d="M48 54 q-5 -7 0 -14 q5 -7 0 -14 M64 52 q-5 -7 0 -14 q5 -7 0 -14" fill="none"/>' },
+});
+
+// Phụ kiện linh vật nguyên bản. Giữ vùng mắt, lông mày và miệng trống để diễn và khớp lời.
+Object.assign(KHO.tenPhuKien, { taime: 'Mèo tam thể', taitho: 'Thỏ tai cụp', robot: 'Ăng-ten đôi', kinhbien: 'Kính lặn trên trán' });
+Object.assign(KHO.phuKien, {
+  taime: '<path d="M21 39 L17 10 Q33 12 42 24 M59 24 Q73 11 84 10 L79 40" fill="#D87830"/><path class="ko" d="M24 29 L22 17 L34 23Z M67 23 L79 17 L76 31Z" fill="#FBA895"/><path d="M26 57 L13 54 M26 61 L14 64 M74 57 L87 54 M74 61 L86 64" fill="none"/><path class="ko" d="M46 54 Q50 52 54 54 L50 58Z" fill="#583123"/>',
+  taitho: '<path d="M30 26 Q3 -13 8 36 Q10 48 18 43 L22 27 L26 33 M62 24 Q69 -8 79 3 Q86 14 73 34" fill="#F3ECDE"/><path class="ko" d="M12 35 Q9 12 17 22 L16 36Z M68 23 Q76 -3 77 13 L72 27Z" fill="#F3999C"/><ellipse cx="50" cy="55" rx="3" ry="2" fill="#A95160"/>',
+  robot: '<path d="M50 21 V7" fill="none"/><circle cx="50" cy="7" r="5" fill="#FBC846"/><rect x="14" y="38" width="9" height="19" rx="4" fill="#14748D"/><rect x="77" y="38" width="9" height="19" rx="4" fill="#14748D"/><rect x="36" y="23" width="28" height="8" rx="4" fill="#19647E"/><path class="ko" d="M40 27 H58" stroke="#73F9DF" fill="none"/>',
+  kinhbien: '<path d="M19 29 H81" fill="none"/><rect x="23" y="20" width="54" height="17" rx="8" fill="#0C425D"/><rect class="ko" x="27" y="23" width="46" height="11" rx="5" fill="#76DDFA"/><path class="ko" d="M34 25 H47 L40 32 H29Z" fill="#D7F9FF"/>',
 });

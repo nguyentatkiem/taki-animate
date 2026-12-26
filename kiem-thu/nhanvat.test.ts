@@ -87,9 +87,9 @@ describe('cưỡi ngựa và đung đưa', () => {
 });
 
 describe('kho tóc và phụ kiện mở rộng', () => {
-  it('30 kiểu tóc, 24 phụ kiện, mỗi kiểu có tên và vẽ ra hình khác nhau', () => {
+  it('30 kiểu tóc, 28 phụ kiện, mỗi kiểu có tên và vẽ ra hình khác nhau', () => {
     expect(Object.keys(KHO.toc).length).toBe(30); expect(Object.keys(KHO.tenToc).sort()).toEqual(Object.keys(KHO.toc).sort());
-    expect(Object.keys(KHO.tenPhuKien).length).toBe(24);
+    expect(Object.keys(KHO.tenPhuKien).length).toBe(28);
     for (const k of Object.keys(KHO.tenPhuKien)) if (!['khong', 'cavat', 'tapde'].includes(k)) expect(KHO.phuKien[k], k).toBeTruthy();
     const ve = Object.keys(KHO.toc).filter(k => k !== 'troc').map(k => hinhVai({ ...hung(), kieu: k }, 'chibi', { x: 0.5, mat: 'vui', tay: 'buong' }, null).ve);
     expect(new Set(ve).size).toBe(ve.length);
