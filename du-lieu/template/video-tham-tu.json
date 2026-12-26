@@ -1,0 +1,209 @@
+{
+  "phienBan": 1,
+  "ten": "Thám tử đọc bảng số",
+  "mo": "Người dẫn nhận một câu đố, soi từng chi tiết trên bảng, thử phép tính rồi trao cho người xem một danh sách tự kiểm tra.",
+  "the": [
+    "YouTube",
+    "Video ngang"
+  ],
+  "kho": "16:9",
+  "goi": "vien",
+  "kieuNV": "chibi",
+  "cachKe": "giaima",
+  "tuy": {
+    "font": "bevietnam",
+    "phuDe": "nhan",
+    "nhan": "#E99B14"
+  },
+  "vai": [
+    {
+      "vaiTro": "Người điều tra",
+      "ao": "#A06A36"
+    },
+    {
+      "vaiTro": "Người đặt vấn đề",
+      "ao": "#487BB5"
+    }
+  ],
+  "canh": [
+    {
+      "phan": "Nhận vụ việc",
+      "mau": "Câu hỏi mở đầu",
+      "viec": "Đặt câu đố bằng hai dữ kiện tưởng như mâu thuẫn.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "pho",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Mờ dần",
+      "chu": [
+        "td"
+      ]
+    },
+    {
+      "phan": "Nhận vụ việc",
+      "mau": "Hai người đối thoại",
+      "viec": "Để người thứ hai trình bày cách hiểu ban đầu.",
+      "dai": 6.0,
+      "soNguoi": 2,
+      "nguoiNoi": [
+        0,
+        1
+      ],
+      "bc": "vanphong",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Đọc hồ sơ",
+      "mau": "Dòng thời gian",
+      "viec": "Chỉ ra kỳ nào có thể so với kỳ nào.",
+      "dai": 6.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đứng yên",
+      "chuyen": "Lật trang giấy",
+      "chu": []
+    },
+    {
+      "phan": "Đọc hồ sơ",
+      "mau": "Thẻ chương",
+      "viec": "Đặt tên cho dòng số liệu cần lần theo.",
+      "dai": 3.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Trượt ngang",
+      "chu": []
+    },
+    {
+      "phan": "Đọc hồ sơ",
+      "mau": "Sơ đồ dòng chảy",
+      "viec": "Theo dấu một khoản đi từ đâu đến đâu.",
+      "dai": 6.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Manh mối",
+      "mau": "Phóng to chi tiết",
+      "viec": "Khoanh dòng nhỏ làm thay đổi ý nghĩa con số lớn.",
+      "dai": 5.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Lật trang giấy",
+      "chu": []
+    },
+    {
+      "phan": "Manh mối",
+      "mau": "Trước và sau",
+      "viec": "Tách yếu tố lặp lại khỏi sự kiện chỉ xảy ra một lần.",
+      "dai": 6.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Thử giả thuyết",
+      "mau": "Công thức tính",
+      "viec": "Thử tính lại khi bỏ yếu tố bất thường.",
+      "dai": 7.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Trượt ngang",
+      "chu": []
+    },
+    {
+      "phan": "Thử giả thuyết",
+      "mau": "Cận mặt phản ứng",
+      "viec": "Cho người dẫn nhận ra điểm sai trong giả thuyết.",
+      "dai": 3.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Zoom nhanh vào mặt",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Tự kiểm tra",
+      "mau": "Bảng kiểm tra",
+      "viec": "Đưa ba câu hỏi có thể dùng lại cho hồ sơ khác.",
+      "dai": 7.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đứng yên",
+      "chuyen": "Lật trang giấy",
+      "chu": []
+    },
+    {
+      "phan": "Tự kiểm tra",
+      "mau": "Cảnh báo",
+      "viec": "Nêu tình huống chưa đủ dữ kiện để kết luận.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Hẹn tập sau",
+      "mau": "Cảnh kết",
+      "viec": "Gợi một bí ẩn tiếp theo có liên quan.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Mờ dần",
+      "chu": []
+    }
+  ],
+  "nguon": {
+    "loai": "video",
+    "ten": "TÔI ĐÓNG VAI LÀM THÁM TỬ ĐIỀU TRA DOANH NGHIỆP | HƯỚNG DẪN ĐỌC BÁO CÁO TÀI CHÍNH CƠ BẢN",
+    "tacGia": "Nguyễn Thành Nghị",
+    "url": "https://www.youtube.com/watch?v=cRqt4LJZL6w",
+    "tao": 1798247117513
+  },
+  "ghiChu": "Bản rút gọn. Giữ cùng người dẫn cạnh bảng qua các chương. Sau mỗi con số, cho nhân vật giải thích nó thay đổi kết luận ra sao."
+}

@@ -1,0 +1,199 @@
+{
+  "phienBan": 1,
+  "ten": "Thương vụ nhìn từ hai phía",
+  "mo": "Kể lại một quyết định gây tranh cãi qua cuộc gặp, đường tăng trưởng, rào cản và hai cách đánh giá kết quả.",
+  "the": [
+    "YouTube",
+    "Video ngang"
+  ],
+  "kho": "16:9",
+  "goi": "phang",
+  "kieuNV": "cao",
+  "cachKe": "kinhdoanh",
+  "tuy": {
+    "font": "montserrat",
+    "phuDe": "nhan",
+    "nhan": "#0284C7"
+  },
+  "vai": [
+    {
+      "vaiTro": "Người phân tích",
+      "ao": "#22699C"
+    },
+    {
+      "vaiTro": "Người ra quyết định",
+      "ao": "#344054"
+    }
+  ],
+  "canh": [
+    {
+      "phan": "Quyết định",
+      "mau": "Hai người đối thoại",
+      "viec": "Đặt hai người trước một đề nghị khó từ chối.",
+      "dai": 5.0,
+      "soNguoi": 2,
+      "nguoiNoi": [
+        0,
+        1
+      ],
+      "bc": "vanphong",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Xuất phát",
+      "mau": "Dòng thời gian",
+      "viec": "Lùi về ba mốc làm thay đổi vị thế của đôi bên.",
+      "dai": 6.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đứng yên",
+      "chuyen": "Trượt ngang",
+      "chu": []
+    },
+    {
+      "phan": "Xuất phát",
+      "mau": "Hình động",
+      "viec": "Vẽ chỉ số tăng mạnh ngay trước lúc quyết định.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "duonglen",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Cái giá",
+      "mau": "Số liệu lớn",
+      "viec": "Đặt giá đề nghị cạnh một mốc dễ hình dung.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Cái giá",
+      "mau": "Đám đông",
+      "viec": "Cho thấy nhóm chịu ảnh hưởng đầu tiên.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Lia ngang phải",
+      "chuyen": "Trượt ngang",
+      "chu": []
+    },
+    {
+      "phan": "Nút thắt",
+      "mau": "Hình động",
+      "viec": "Chặn các luồng ở một giới hạn chung rồi lần lượt hé lộ các lối đi.",
+      "dai": 9.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "raocan",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Nút thắt",
+      "mau": "Danh sách đánh số",
+      "viec": "So sánh cái giá của từng phương án vừa mở ra.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Trượt ngang",
+      "chu": []
+    },
+    {
+      "phan": "Kết quả",
+      "mau": "Công thức tính",
+      "viec": "Gộp các khoản cùng đơn vị thành kết quả cuối.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Kết quả",
+      "mau": "Trước và sau",
+      "viec": "Đối chiếu kết quả với kỳ vọng ban đầu.",
+      "dai": 5.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Mờ dần",
+      "chu": []
+    },
+    {
+      "phan": "Phán xét",
+      "mau": "Hình động",
+      "viec": "Đặt lợi ích và rủi ro lên hai đĩa cân.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "candon",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Phán xét",
+      "mau": "Cảnh kết",
+      "viec": "Mời người xem chọn bên và nêu tiêu chí.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "vanphong",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    }
+  ],
+  "nguon": {
+    "loai": "video",
+    "ten": "Cả Thế Giới Cười Nhạo Khi Elon Musk Mua Twitter...Và Cái Kết",
+    "tacGia": "Buannn Studio",
+    "url": "https://www.youtube.com/watch?v=1A0y_QVKNuw&t=346s",
+    "tao": 1798247117512
+  },
+  "ghiChu": "Bản rút gọn. Đoạn 5:46–6:03 gợi ý cảnh rào cản. Điền tên nút thắt trước, rồi thêm từ hai đến bốn phương án."
+}

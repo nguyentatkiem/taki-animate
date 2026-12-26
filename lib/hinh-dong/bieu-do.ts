@@ -16,6 +16,29 @@ const truocSau = (ten: string, goc: string, mo: string, lo: (k: But, p: number) 
 const cat = (kieu: KieuLo) => (k: But, p: number) => duongLo(k.c, kieu, p, k.L - 40, k.T - 70, k.rong + 80, k.cao + 140);
 
 export const BIEU_DO_HD: Record<string, HinhDong> = {
+  raocan: {
+    ten: 'Rào cản và các lối đi', nhom: 'Tiến trình', goc: 'V01', dai: 8, xem: 0.9, nen: '#10243B',
+    mo: 'Các luồng dừng ở một rào cản, rồi từng phương án hiện ra phía bên kia.',
+    o: 'muc[0].t = rào cản, các mục sau là phương án (t ngắn)', so: [3, 5],
+    vd: [{ t: 'Quá tải' }, { t: 'Chia ca' }, { t: 'Hẹn giờ' }, { t: 'Đặt trước' }],
+    ve: k => {
+      const rong = Math.min(82, 50 - k.L), n = k.so - 1;
+      for (let i = 0; i < n; i++) {
+        const y = 50 + (i - (n - 1) / 2) * 22;
+        const a = k.e(k.D * 0.06 * i, k.D * 0.32);
+        const b = k.e(k.D * (0.45 + i * 0.4 / n), k.D * 0.12);
+        const trai = 53 - rong, phai = 50 + rong - 2;
+        k.d([[trai, y], [43, y]], '#567088', 0.8, { dut: [2, 2] });
+        k.o(trai + (41 - trai) * a, y, 2.6, '#56E0C9');
+        k.g(() => {
+          k.r(60, y - 8, phai - 60, 16, 4, '#D7F4FF');
+          k.s(k.m(i + 1), (60 + phai) / 2, y, 5.4, { mau: '#10243B', rong: phai - 64, dong: 2, giua: true });
+        }, { x: 4 * (1 - b), a: b });
+      }
+      k.r(45, 5, 10, 90, 3, '#AE3141');
+      k.g(() => k.s(k.m(0), 0, 0, 6, { rong: 80, giua: true }), { x: 50, y: 50, q: -Math.PI / 2 });
+    },
+  },
   duonglen: { ten: 'Đường tăng trưởng chạy', nhom: 'Biểu đồ', goc: 'K45', dai: 6, nen: DEM, mo: 'đường biểu đồ chạy dần, đầu đường mang con số', o: 'muc = các điểm (t = mốc, v = số)', so: [3, 6], vd: [{ t: 'T1', v: '20' }, { t: 'T2', v: '35' }, { t: 'T3', v: '30' }, { t: 'T4', v: '62' }, { t: 'T5', v: '90' }],
     ve: k => { const S = k.M.map(m => soCua(m.v) || 0), mx = Math.max(...S) || 1, mn = Math.min(0, ...S), P: Diem[] = S.map((s, i) => [6 + i * 88 / (k.so - 1), 80 - (s - mn) / (mx - mn || 1) * 58]), p = k.e(0.4, Math.max(1.4, k.D - 2.6)); for (let i = 0; i < 4; i++) k.d([[2, 80 - i * 19], [98, 80 - i * 19]], '#24304F', 0.5); const x = 6 + 88 * p; k.c.save(); k.c.beginPath(); k.c.rect(0, 0, x, 100); k.c.clip(); const g = k.c.createLinearGradient(0, 20, 0, 80); g.addColorStop(0, 'rgba(66,165,245,.5)'); g.addColorStop(1, 'rgba(66,165,245,0)'); k.c.beginPath(); P.forEach((q, i) => (i ? k.c.lineTo(q[0], q[1]) : k.c.moveTo(q[0], q[1]))); k.c.lineTo(94, 80); k.c.lineTo(6, 80); k.to(g); k.d(P, '#5BB8FF', 2); k.c.restore(); let i = 0; while (i < k.so - 2 && P[i + 1][0] < x) i++; const q = kep((x - P[i][0]) / (P[i + 1][0] - P[i][0])), y = P[i][1] + (P[i + 1][1] - P[i][1]) * q; k.o(x, y, 2.6, '#FFFFFF', '#5BB8FF', 1.4); k.M.forEach((m, a) => k.s(m.t, P[a][0], 90, 5.6, { mau: k.mo, rong: 86 / k.so })); k.nhan(k.v(q > 0.6 ? i + 1 : i), kep(x, 14, 86), y - 9, 7, k.P.n1); } },
   vongtron: { ten: 'Vòng phần trăm', nhom: 'Biểu đồ', goc: 'K46', dai: 6, nen: '#F4F6FC', mo: 'một vòng lớn và các vòng nhỏ đầy dần', o: 'muc[0] = chỉ số chính, muc sau = chỉ số phụ (t = tên, v = phần trăm)', so: [1, 4], vd: [{ t: 'khách quay lại', v: '72%' }, { t: 'xem hết', v: '45%' }, { t: 'lưu lại', v: '28%' }, { t: 'chia sẻ', v: '12%' }],

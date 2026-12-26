@@ -1,0 +1,180 @@
+{
+  "phienBan": 1,
+  "ten": "Shorts · Nơi gần lại khó tới",
+  "mo": "Đặt hai đích đến cạnh nhau, đổi thước đo khoảng cách sang độ khó, rồi theo một tín hiệu xuyên qua môi trường cản trở.",
+  "the": [
+    "YouTube",
+    "Shorts"
+  ],
+  "kho": "9:16",
+  "goi": "vien",
+  "kieuNV": "anime",
+  "cachKe": "kienthuc",
+  "tuy": {
+    "font": "montserrat",
+    "phuDe": "chay",
+    "nhan": "#22B9DC"
+  },
+  "vai": [
+    {
+      "vaiTro": "Người khám phá",
+      "ao": "#176898"
+    }
+  ],
+  "canh": [
+    {
+      "phan": "Nghịch lý",
+      "mau": "Câu hỏi mở đầu",
+      "viec": "Hỏi vì sao nơi gần hơn lại khó tới hơn.",
+      "dai": 3.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "pho",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": [
+        "td"
+      ]
+    },
+    {
+      "phan": "Nghịch lý",
+      "mau": "So sánh kích thước",
+      "viec": "Quy đổi khoảng cách thành một hành trình quen thuộc.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "pho",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Đổi góc nhìn",
+      "mau": "Hình cắt lớp đánh số",
+      "viec": "Chia hành trình thành các tầng từ trên xuống.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Trượt chiều sâu",
+      "chuyen": "Nước dâng",
+      "chu": []
+    },
+    {
+      "phan": "Đổi góc nhìn",
+      "mau": "Số liệu lớn",
+      "viec": "Nêu giới hạn đầu tiên kèm đơn vị.",
+      "dai": 3.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Hai môi trường",
+      "mau": "Trước và sau",
+      "viec": "Cho cùng một thiết bị hoạt động trong hai điều kiện.",
+      "dai": 4.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Đẩy lên",
+      "chu": []
+    },
+    {
+      "phan": "Hai môi trường",
+      "mau": "Cận mặt phản ứng",
+      "viec": "Cho nhân vật nhận ra thiết bị mất tín hiệu.",
+      "dai": 2.5,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "pho",
+      "cam": "Zoom nhanh vào mặt",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Giải thích",
+      "mau": "Hình động",
+      "viec": "Minh họa đường sóng từ nguồn qua vật cản đến nơi nhận.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Nước dâng",
+      "chu": [],
+      "hd": "nhieuxa",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Giải thích",
+      "mau": "Hình động",
+      "viec": "Đi từ trở ngại tới cách khắc phục theo trục dọc.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Đẩy lên",
+      "chu": [],
+      "hd": "dongchay",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Lời giải",
+      "mau": "Một người dẫn chuyện",
+      "viec": "Quay về người đặt câu hỏi để đổi tiêu chí so sánh.",
+      "dai": 3.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "pho",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Lời giải",
+      "mau": "Số liệu lớn",
+      "viec": "Chốt bằng con số cho thấy độ khó thực sự.",
+      "dai": 4.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Mờ dần",
+      "chu": []
+    }
+  ],
+  "nguon": {
+    "loai": "video",
+    "ten": "Lên Mặt Trăng còn dễ hơn xuống đáy biển?",
+    "tacGia": "Ơ, Sao Lại Thế?",
+    "url": "https://www.youtube.com/shorts/rDFpjY5zDK4",
+    "tao": 1798247117513
+  },
+  "ghiChu": "Bản dọc rút gọn. Dùng phụ đề chạy theo lời. Xen cảnh nhân vật với sơ đồ toàn khung và để con số cuối trả lời câu hỏi mở đầu."
+}

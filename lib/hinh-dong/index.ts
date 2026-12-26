@@ -4,7 +4,7 @@ import { BIEU_DO_HD } from './bieu-do';
 import { NEN_HD } from './nen';
 export { duongLo, KIEU_LO, type KieuLo } from './but';
 export type { HinhDong } from './but';
-/** Kho hình động: 127 hình bao trọn 132 mẫu tham khảo (năm cặp mẫu cùng ý gộp làm một). */
+/** Kho hình động: 128 hình bao trọn 133 mẫu tham khảo (năm cặp mẫu cùng ý gộp làm một). */
 export const HINH_DONG: Record<string, HinhDong> = { ...CANH_HD, ...BIEU_DO_HD, ...NEN_HD };
 export const NHOM_HD = [...new Set(Object.values(HINH_DONG).map(h => h.nhom))];
 /** Hình có chiếm chỗ của người không: đám đông và nền chuyển động thì vẽ sau lưng người, còn lại chiếm một vùng riêng. */

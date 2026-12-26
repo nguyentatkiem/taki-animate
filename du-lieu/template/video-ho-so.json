@@ -1,0 +1,198 @@
+{
+  "phienBan": 1,
+  "ten": "Hồ sơ trên bàn chứng cứ",
+  "mo": "Từ sân khấu vắng đến từng tờ ghi chú, lần theo các mốc, giao dịch và phép tính rồi mở rộng ra toàn bộ hồ sơ.",
+  "the": [
+    "YouTube",
+    "Video ngang"
+  ],
+  "kho": "16:9",
+  "goi": "baoin",
+  "kieuNV": "giay",
+  "cachKe": "taihien",
+  "tuy": {
+    "font": "lora",
+    "phuDe": "hop",
+    "nhan": "#B23B2B"
+  },
+  "vai": [
+    {
+      "vaiTro": "Người tổng hợp hồ sơ",
+      "ao": "#73442D"
+    }
+  ],
+  "canh": [
+    {
+      "phan": "Mở hồ sơ",
+      "mau": "Hình động",
+      "viec": "Đặt dấu hiệu của sự kiện dưới một vùng sáng.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "sankhau",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Mờ dần",
+      "chu": [],
+      "hd": "sankhau3d",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Dấu vết",
+      "mau": "Hình động",
+      "viec": "Gắn mỗi mốc thời gian với một thay đổi có thể kiểm tra.",
+      "dai": 7.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Lật trang giấy",
+      "chu": [],
+      "hd": "trucmoc",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Dấu vết",
+      "mau": "Trích dẫn",
+      "viec": "Đưa một trích dẫn ngắn kèm xuất xứ lên trang giấy.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Lật trang giấy",
+      "chu": []
+    },
+    {
+      "phan": "Dấu vết",
+      "mau": "Hình động",
+      "viec": "Đánh dấu phần đã xác minh và phần còn bỏ ngỏ.",
+      "dai": 4.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "condau",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Đường đi",
+      "mau": "Hình động",
+      "viec": "Hiện các dòng giao dịch theo thứ tự phát sinh.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Trượt ngang",
+      "chu": [],
+      "hd": "dienthoai3d",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Đường đi",
+      "mau": "Sơ đồ dòng chảy",
+      "viec": "Nối điểm xuất phát qua trung gian tới nơi nhận.",
+      "dai": 7.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Lật trang giấy",
+      "chu": []
+    },
+    {
+      "phan": "Đối chiếu",
+      "mau": "Bảng xếp hạng",
+      "viec": "Xếp các khoản theo quy mô trên cùng thang đo.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Đối chiếu",
+      "mau": "Công thức tính",
+      "viec": "Tách tỷ lệ và giá trị gốc trước khi tính phần liên quan.",
+      "dai": 6.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Lật trang giấy",
+      "chu": []
+    },
+    {
+      "phan": "Toàn cảnh",
+      "mau": "Hình động",
+      "viec": "Gom các phát hiện thành từng mảnh hồ sơ.",
+      "dai": 7.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "giaynho",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Toàn cảnh",
+      "mau": "Thẻ nguồn",
+      "viec": "Liệt kê tài liệu đã dùng và ngày đối chiếu.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Mờ dần",
+      "chu": []
+    },
+    {
+      "phan": "Khép hồ sơ",
+      "mau": "Thẻ tiêu đề",
+      "viec": "Trở về sân khấu với câu hỏi còn để ngỏ.",
+      "dai": 3.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "sankhau",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Mờ dần",
+      "chu": []
+    }
+  ],
+  "nguon": {
+    "loai": "video",
+    "ten": "Shark Bình: 10 năm tù chưa xong, lộ tiếp 4,5 triệu USD AntEx",
+    "tacGia": "Cáo Biết Chuyện",
+    "url": "https://www.youtube.com/watch?v=KsYMKEiInh8",
+    "tao": 1798247117512
+  },
+  "ghiChu": "Bản rút gọn. Đổi tài liệu bằng chuyển cảnh lật giấy. Giữ máy đứng yên khi có số cần đọc và ghi rõ nguồn cho từng nhận định."
+}

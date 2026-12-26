@@ -97,10 +97,14 @@ export function congThucTuTemplate(t: TTemplate): CongThuc {
   for (const c of t.canh) { const n = nhip[nhip.length - 1]; if (n && n.ten === c.phan) { n.so = [n.so[0] + 1, n.so[1] + 1]; if (!n.mau.includes(c.mau)) n.mau.push(c.mau); } else nhip.push({ ten: c.phan, viec: c.viec || MAU_CANH[c.mau].mo, mau: [c.mau], so: [1, 1] }); }
   const tong = t.canh.reduce((a, c) => a + c.dai, 0), dem: Record<string, number> = {}; t.canh.forEach(c => { if (c.bc) dem[c.bc] = (dem[c.bc] ?? 0) + 1; });
   const bc = Object.entries(dem).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'studio', goc = CONG_THUC[t.cachKe === 'taihien' ? 'trandanh' : t.cachKe === 'giaima' ? 'giaima' : 'kinhdoanh60'];
-  const ds = t.canh.map((c, i) => `${i + 1}. [${c.phan}] mẫu "${c.mau}", khoảng ${c.dai} giây${c.soNguoi ? `, ${c.soNguoi} người trong khung` : ''}${c.nguoiNoi.length ? `, người nói: ${c.nguoiNoi.map(n => t.vai[n]?.vaiTro).filter(Boolean).join(' và ')}` : ''}${c.soTieng ? `, lời khoảng ${c.soTieng} tiếng` : ''}${c.hd && HINH_DONG[c.hd].ve ? `, ghi hd: "${c.hd}" (${HINH_DONG[c.hd].mo}); muc: ${HINH_DONG[c.hd].o}; ${HINH_DONG[c.hd].so.join(' đến ')} mục, chữ mỗi mục tối đa 5 từ, đúng dạng ví dụ ${JSON.stringify(HINH_DONG[c.hd].vd)}` : ''}`).join('\n');
+  const moTaCanh = (c: TCanhKhuon, i: number) => `${i + 1}. [${c.phan}] mẫu "${c.mau}", khoảng ${c.dai} giây${c.soNguoi ? `, ${c.soNguoi} người trong khung` : ''}${c.nguoiNoi.length ? `, người nói: ${c.nguoiNoi.map(n => t.vai[n]?.vaiTro).filter(Boolean).join(' và ')}` : ''}${c.soTieng ? `, lời khoảng ${c.soTieng} tiếng` : ''}${c.hd && HINH_DONG[c.hd].ve ? `, ghi hd: "${c.hd}" (${HINH_DONG[c.hd].mo}); muc: ${HINH_DONG[c.hd].o}; ${HINH_DONG[c.hd].so.join(' đến ')} mục, chữ mỗi mục tối đa 5 từ, đúng dạng ví dụ ${JSON.stringify(HINH_DONG[c.hd].vd)}` : ''}`;
+  const ds = t.canh.map(moTaCanh).join('\n');
+  // Giữ chỉ dẫn riêng cho từng cảnh nếu đủ chỗ cho cả danh sách trong lời nhắc.
+  const chiTiet = t.nguon.loai === 'video' ? t.canh.map((c, i) => moTaCanh(c, i) + (c.viec ? ' — ' + c.viec : '')).join('\n') : ds;
+  const dau = `Viết ĐÚNG ${t.canh.length} cảnh theo đúng thứ tự và mẫu của template dưới đây; mỗi cảnh ghi nhip = tên phần trong ngoặc vuông. Nội dung hoàn toàn mới theo đề tài.\n`;
   return { ten: `Template: ${t.ten}`.slice(0, 60), mo: t.mo || 'theo template', cachKe: t.cachKe, giay: [Math.max(10, Math.round(tong * 0.85)), Math.max(15, Math.round(tong * 1.15))], bc, nhac: t.nhac ?? goc?.nhac ?? 'kinhdoanh', goi: t.goi,
     doan: t.vai.map(v => v.vaiTro).join(', '), nhip, goc: goc ? (t.cachKe === 'taihien' ? 'trandanh' : t.cachKe === 'giaima' ? 'giaima' : 'kinhdoanh60') : undefined,
-    luat: `Viết ĐÚNG ${t.canh.length} cảnh theo đúng thứ tự và mẫu của template dưới đây; mỗi cảnh ghi nhip = tên phần trong ngoặc vuông. Nội dung hoàn toàn mới theo đề tài.\n${ds}`.slice(0, 6000) };
+    luat: (dau + (dau.length + chiTiet.length <= 6000 ? chiTiet : ds)).slice(0, 6000) };
 }
 
 /** Chép khung hình (độ dài, máy quay, chuyển cảnh, giờ) của template sang phim AI vừa viết, cảnh nào cùng mẫu thì chép. */

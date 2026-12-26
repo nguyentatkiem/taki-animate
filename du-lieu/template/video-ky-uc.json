@@ -1,0 +1,213 @@
+{
+  "phienBan": 1,
+  "ten": "Hộp ký ức sân trường",
+  "mo": "Hai người bạn mở hộp đồ cũ, thử lại một trò chơi và tranh luận xem điều gì khiến nó từng nổi tiếng.",
+  "the": [
+    "YouTube",
+    "Video ngang"
+  ],
+  "kho": "16:9",
+  "goi": "truyen",
+  "kieuNV": "deo",
+  "cachKe": "cothoai",
+  "tuy": {
+    "font": "baloo",
+    "phuDe": "nhan",
+    "nhan": "#F45124"
+  },
+  "vai": [
+    {
+      "vaiTro": "Người giữ hộp đồ",
+      "ao": "#E04D36"
+    },
+    {
+      "vaiTro": "Bạn cùng lớp",
+      "ao": "#256AA6"
+    }
+  ],
+  "canh": [
+    {
+      "phan": "Khui hộp",
+      "mau": "Hình động",
+      "viec": "Bật nắp hộp để hé lộ một món đồ gợi nhớ.",
+      "dai": 4.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "mohop",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Khui hộp",
+      "mau": "Hai người đối thoại",
+      "viec": "Một bạn nhận ra món đồ, bạn kia nhớ luật khác hẳn.",
+      "dai": 5.0,
+      "soNguoi": 2,
+      "nguoiNoi": [
+        0,
+        1
+      ],
+      "bc": "lop",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Thử tài",
+      "mau": "Phóng to chi tiết",
+      "viec": "Chỉ vào chi tiết quyết định thắng thua.",
+      "dai": 3.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Đẩy vào chậm",
+      "chuyen": "Quét tròn",
+      "chu": []
+    },
+    {
+      "phan": "Thử tài",
+      "mau": "Tháo rời bộ phận",
+      "viec": "Tách các phần để giải thích cách món đồ hoạt động.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Thử tài",
+      "mau": "Hai phe tranh luận",
+      "viec": "Mỗi bạn đưa ra một mẹo trái ngược.",
+      "dai": 4.0,
+      "soNguoi": 2,
+      "nguoiNoi": [
+        0,
+        1
+      ],
+      "bc": "lop",
+      "cam": "Rung nhẹ",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Thử tài",
+      "mau": "Cận mặt phản ứng",
+      "viec": "Bắt khoảnh khắc người tự tin nhất bất ngờ thua.",
+      "dai": 2.5,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Zoom nhanh vào mặt",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Đổi món",
+      "mau": "Thẻ chương",
+      "viec": "Giới thiệu món tiếp theo bằng một biệt danh.",
+      "dai": 2.5,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Đứng yên",
+      "chuyen": "Xé giấy",
+      "chu": []
+    },
+    {
+      "phan": "Đổi món",
+      "mau": "Hình động",
+      "viec": "Xoay từng mặt để hé lộ đặc điểm khác nhau.",
+      "dai": 5.0,
+      "soNguoi": 0,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "studio",
+      "cam": "Đứng yên",
+      "chuyen": "Cắt thẳng",
+      "chu": [],
+      "hd": "lapphuong",
+      "hinh": "hd"
+    },
+    {
+      "phan": "Nguồn gốc",
+      "mau": "Dòng thời gian",
+      "viec": "Tua từ lúc ra đời tới lúc thành trào lưu.",
+      "dai": 6.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Đứng yên",
+      "chuyen": "Trượt ngang",
+      "chu": []
+    },
+    {
+      "phan": "Trở lại sân trường",
+      "mau": "Đám đông",
+      "viec": "Kéo cả lớp vào cuộc chơi.",
+      "dai": 4.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Lia ngang phải",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Trở lại sân trường",
+      "mau": "Hai người đối thoại",
+      "viec": "Để đôi bạn nhắc lại trò đùa lúc mở hộp.",
+      "dai": 5.0,
+      "soNguoi": 2,
+      "nguoiNoi": [
+        0,
+        1
+      ],
+      "bc": "lop",
+      "cam": "Lùi ra chậm",
+      "chuyen": "Cắt thẳng",
+      "chu": []
+    },
+    {
+      "phan": "Trở lại sân trường",
+      "mau": "Cảnh kết",
+      "viec": "Mời người xem kể tên món họ từng giữ.",
+      "dai": 3.0,
+      "soNguoi": 1,
+      "nguoiNoi": [
+        0
+      ],
+      "bc": "lop",
+      "cam": "Đứng yên",
+      "chuyen": "Quét tròn",
+      "chu": []
+    }
+  ],
+  "nguon": {
+    "loai": "video",
+    "ten": "ĐỒ CHƠI TRƯỜNG HỌC - RUBIK, BAKUGAN, CHIẾN CƠ SIÊU HẠNG VÀ  KÝ ỨC TUỔI THƠ | CÂU CHUYỆN KIẾN THỨC",
+    "tacGia": "Học viện Bò và Gấu",
+    "url": "https://www.youtube.com/watch?v=YUxT3REKTf8",
+    "tao": 1798247117513
+  },
+  "ghiChu": "Bản rút gọn. Cắt nhanh từ vật sang nét mặt. Sau màn thử tài, dành một nhịp cho lịch sử món đồ rồi quay lại đôi bạn."
+}

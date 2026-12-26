@@ -79,6 +79,7 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { lay
       <div className="doan locnguon">{[['tat', 'Tất cả'], ['phim', 'Tập phim'], ['video', 'Video'], ['repo', 'Repo']].map(([k, ten]) => <button key={k} className={loc === k ? 'chon' : ''} onClick={() => datLoc(k)}>{ten} {k === 'tat' ? ds.length : ds.filter(x => x.tpl.nguon.loai === k).length}</button>)}</div>
       {hien.map(({ ma, tpl }) => <button key={ma} className={'thekenh' + (ma === chon ? ' chon' : '')} onClick={() => datChon(ma)}>
         <b>{tpl.ten}</b>
+        {tpl.nguon.loai === 'video' && tpl.nguon.tacGia && <small>{tpl.nguon.tacGia}</small>}
         <small>{tpl.canh.length} cảnh · {so(tongGiayTpl(tpl))} giây · {tpl.kho}</small>
         <Dai tpl={tpl} />
         <span className="hang"><span className={'tem ' + (tpl.nguon.loai === 'repo' ? 'xanh' : tpl.nguon.loai === 'video' ? 'cam' : '')}>{TEN_NGUON[tpl.nguon.loai]}{tpl.nguon.giayPhep ? ` · ${tpl.nguon.giayPhep}` : ''}</span></span>
@@ -90,13 +91,13 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { lay
         <div className="hang dautpl"><h3>{t.ten}</h3><button className="nut nho" onClick={doiTen}>Đổi tên</button><button className="nut nho" onClick={xoa}>Xóa</button></div>
         <p className="mo nhoti">{t.mo}</p>
         <div className="bangkenh">
-          <span>Nguồn</span><span>{TEN_NGUON[t.nguon.loai]}: {t.nguon.url ? <a href={t.nguon.url} target="_blank" rel="noreferrer">{t.nguon.repo}/{t.nguon.duong}</a> : t.nguon.ten}{t.nguon.giayPhep ? ` · giấy phép ${t.nguon.giayPhep}` : ''}</span>
+          <span>Nguồn</span><span>{TEN_NGUON[t.nguon.loai]}: {t.nguon.url ? <a href={t.nguon.url} target="_blank" rel="noreferrer">{t.nguon.loai === 'video' ? t.nguon.tacGia || t.nguon.ten : [t.nguon.repo, t.nguon.duong].filter(Boolean).join('/') || t.nguon.ten}</a> : t.nguon.ten}{t.nguon.giayPhep ? ` · giấy phép ${t.nguon.giayPhep}` : ''}</span>
           <span>Khung</span><span>{t.canh.length} cảnh, {so(tongGiayTpl(t))} giây, khổ {t.kho}, {[...new Set(t.canh.map(c => c.phan))].length} phần</span>
           <span>Chất liệu</span><span>{KHO.goi.find(g => g.k === t.goi)?.ten ?? t.goi} · người kiểu {TEN_KIEU_NV[t.kieuNV] ?? t.kieuNV} · {t.vai.length} vai: {t.vai.map(v => v.vaiTro).join(', ')}</span>
           {t.ghiChu && <><span>Nhận xét</span><span>{t.ghiChu}</span></>}
         </div>
         <Dai tpl={t} to />
-        {t.nguon.loai === 'video' && <img className="bangtpl" src={`/api/template?anh=${chon}`} alt="Bảng khung hình của tập đã giải mã" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
+        {t.nguon.loai === 'video' && !t.nguon.url && <img key={chon} className="bangtpl" src={`/api/template?anh=${chon}`} alt="Bảng khung hình của tập đã giải mã" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
         <h4>Dựng phim mới theo template</h4>
         <div className="hang"><input type="text" value={deTai} onChange={e => datDeTai(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') dung(); }} placeholder="Đề tài mới, ví dụ: vì sao tiệm bánh mì đông khách mà không dư tiền" maxLength={400} />
           <button className="nut chinh" disabled={!!cho || !deTai.trim()} onClick={dung}>Viết theo template</button></div>
