@@ -4,14 +4,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { KHO, TEN_KIEU_NV } from '@/lib/kho';
 import { MAU_CANH } from '@/lib/mau-canh';
+import type { TLenh } from '@/lib/ops';
+import { HINH_DONG } from '@/lib/hinh-dong';
 import type { TPhim } from '@/lib/schema';
 import { tongGiayTpl, type TTemplate } from '@/lib/template';
+import KhoHinhDong from './KhoHinhDong';
 import { so, type Tin } from './ui';
 
 type Luu = { ma: string; tpl: TTemplate };
 const MAU_NHOM: Record<string, string> = { 'Mở và đóng': '#F97316', 'Người': '#2563EB', 'Thông tin': '#059669', 'Giải mã': '#7C3AED', 'Dẫn chứng': '#0891B2', 'Kinh doanh': '#D97706', 'Danh sách': '#DB2777' };
 const mauCua = (m: string) => MAU_NHOM[MAU_CANH[m]?.nhom ?? ''] ?? '#64748B';
-const TEN_NGUON: Record<string, string> = { phim: 'Tập phim', video: 'Video', repo: 'Repo' };
+const TEN_NGUON: Record<string, string> = { phim: 'Tập phim', video: 'Video', repo: 'Repo', hinh: 'Hình động' };
 /** Repo đã soát giấy phép ngày 20/12/2026. duoc: nạp tự động được. */
 const GOI_Y_REPO: { url: string; gp: string; duoc: boolean; mo: string }[] = [
   { url: 'heygen-com/hyperframes', gp: 'Apache-2.0', duoc: true, mo: 'Ví dụ phim nhiều cảnh (registry/examples), kèm 213 khối cảnh để tham khảo' },
@@ -22,7 +25,8 @@ const GOI_Y_REPO: { url: string; gp: string; duoc: boolean; mo: string }[] = [
   { url: 'RenderComp/free-remotion-templates', gp: 'MIT', duoc: false, mo: 'Template viết bằng mã Remotion, không có danh sách cảnh để bóc; chỉ tham khảo' },
 ];
 
-export default function ManTemplate({ layPhim, nhan, noi, baoLoi }: { layPhim: () => TPhim; nhan: (p: TPhim) => void; noi: (t: Tin) => void; baoLoi: (s: string) => void }) {
+export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { layPhim: () => TPhim; nhan: (p: TPhim) => void; noi: (t: Tin) => void; baoLoi: (s: string) => void; canh: number; datCanh: (i: number) => void; sua: (l: TLenh[]) => boolean; moDung: (i: number) => void; font: number }) {
+  const [tab, datTab] = useState<'hinh' | 'khung'>('hinh');
   const [ds, datDs] = useState<Luu[]>([]), [chon, datChon] = useState(''), [cho, datCho] = useState(''), [keo, datKeo] = useState(false), [deTai, datDeTai] = useState(''), [url, datUrl] = useState(''), [kqRepo, datKqRepo] = useState<{ repo: string; giayPhep: string; duoc: boolean; lyDo: string; them: { ten: string }[]; boQua: string[] } | null>(null), [loc, datLoc] = useState('tat');
   const tepRef = useRef<HTMLInputElement>(null);
   const tai = useCallback((ma?: string) => fetch('/api/template').then(r => r.json()).then(d => { const x: Luu[] = d.ds ?? []; datDs(x); datChon(c => ma ?? (x.some(y => y.ma === c) ? c : x[0]?.ma ?? '')); }).catch(() => baoLoi('Không đọc được kho template')), [baoLoi]);
@@ -58,7 +62,12 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi }: { layPhim: (
   const doiTen = async () => { if (!t) return; const ten = prompt('Tên template', t.ten); if (!ten?.trim()) return; await fetch('/api/template?viec=doiTen', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ma: chon, ten }) }); tai(chon); };
 
   const hien = ds.filter(x => loc === 'tat' || x.tpl.nguon.loai === loc);
-  return <section className="mkenh mtpl">
+  const doiTab = <div className="tabkho" role="tablist">
+    <button role="tab" aria-selected={tab === 'hinh'} className={tab === 'hinh' ? 'chon' : ''} onClick={() => datTab('hinh')}><b>Hình động mẫu</b><small>{Object.keys(HINH_DONG).length} hình, thêm thẳng vào phim đang mở</small></button>
+    <button role="tab" aria-selected={tab === 'khung'} className={tab === 'khung' ? 'chon' : ''} onClick={() => datTab('khung')}><b>Khung phim</b><small>{ds.length} khung cả tập, kéo phim vào để giải mã thêm</small></button>
+  </div>;
+  if (tab === 'hinh') return <section className="mkenh mtpl mhd">{doiTab}<KhoHinhDong layPhim={layPhim} nhan={nhan} noi={noi} baoLoi={baoLoi} {...hd} /></section>;
+  return <section className="mkenh mtpl">{doiTab}
     <div className={'tha' + (keo ? ' dang' : '') + (cho ? ' cho' : '')} onDragOver={e => { e.preventDefault(); datKeo(true); }} onDragLeave={() => datKeo(false)} onDrop={e => { e.preventDefault(); datKeo(false); giaiMa(e.dataTransfer.files?.[0]); }} onClick={() => !cho && tepRef.current?.click()} role="button" tabIndex={0}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5" /></svg>
       <div><b>{cho || 'Kéo một tập phim vào đây để giải mã thành template'}</b>

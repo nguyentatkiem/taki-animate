@@ -154,7 +154,7 @@ export interface MocDong { k: string; t: number; am: number }
 /** Tiếng động tự đặt cho một cảnh (giây tính từ đầu cảnh), theo mẫu cảnh và hình thông tin. Tối đa 4 tiếng mỗi cảnh, để không ồn. */
 export function dongTuDat(c: TCanh, i: number, chuyenMacDinh = 'Cắt thẳng'): { k: string; t: number }[] {
   const r: { k: string; t: number }[] = [], so = Math.min(5, c.hinh?.muc.length ?? 0);
-  const chuyen = c.chuyen ?? chuyenMacDinh; if (i > 0 && chuyen !== 'Cắt thẳng') r.push({ k: chuyen === 'Lật trang giấy' ? 'paper' : 'whoosh_soft', t: 0 });
+  const chuyen = c.chuyen ?? chuyenMacDinh; if (i > 0 && chuyen !== 'Cắt thẳng') r.push({ k: chuyen === 'Lật trang giấy' || chuyen === 'Xé giấy' ? 'paper' : 'whoosh_soft', t: 0 });
   if (c.mau === 'Câu hỏi mở đầu' && i === 0) r.push({ k: 'stinger_mystery', t: 0.2 });
   // Cảnh đã dàn hình: tiếng theo hiệu ứng; nhạc căng chỉ còn ở cảnh nền tia tốc độ, không kêu ở mọi cảnh cận mặt.
   if (c.gag && TIENG_GAG[c.gag.k]) r.push(c.gag.k === 'roi' ? { k: 'impact', t: 0.2 + MOC_ROI } : { ...TIENG_GAG[c.gag.k] });

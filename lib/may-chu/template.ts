@@ -1,5 +1,6 @@
 // Kho template phim trên đĩa (du-lieu/template/<mã>.json) và ba đường vào: giải mã tệp phim, giải mã video (AI nhìn bảng khung),
 // nạp từ repo GitHub công khai có giấy phép mở. Dựng phim mới từ template thì đổi template thành công thức rồi cho Biên kịch viết.
+import { HINH_DONG } from '../hinh-dong';
 import { randomBytes } from 'node:crypto';
 import { existsSync, promises as fs, readdirSync, readFileSync } from 'node:fs';
 import os from 'node:os';
@@ -7,10 +8,10 @@ import path from 'node:path';
 import { z } from 'zod';
 import { goiAI, rutJson } from '../ai';
 import { KHO, TEN_KIEU_NV } from '../kho';
-import { boCongThuc, dangKyCongThuc, MAU_CANH } from '../mau-canh';
+import { boCongThuc, dangKyCongThuc, MAU_CANH, MAU_AI } from '../mau-canh';
 import { CACH_KE } from '../phongcach';
 import { kiemPhim, TEN_HINH, type TPhim } from '../schema';
-import { apKhungLenPhim, chiaPhan, chuanHoa, congThucTuTemplate, giaiMaPhim, maTemplate, type TCanhKhuon, type TNguon, type TTemplate } from '../template';
+import { apKhungLenPhim, chiaPhan, chuanHoa, congThucTuTemplate, giaiMaPhim, maTemplate, templateHinhDong, type TCanhKhuon, type TNguon, type TTemplate } from '../template';
 import { dangGiu, docJson5, khoTheoCo, loaiTep, tuEditly, tuHyperframes, tuLeclap, xetGiayPhep } from '../template-repo';
 import { NHAC } from '../tieng';
 import { modelCua } from './cau-hinh';
@@ -29,7 +30,7 @@ export function dsTemplate(): TplLuu[] {
   return ds.sort((a, b) => b.tpl.nguon.tao - a.tpl.nguon.tao);
 }
 export function docTemplate(ma: string): TTemplate | null {
-  if (!maHopLe(ma)) return null; const tep = path.join(THU_MUC_TPL, ma + '.json'); if (!existsSync(tep)) return null;
+  if (!maHopLe(ma)) return null; if (ma.startsWith('hd-') && HINH_DONG[ma.slice(3)]) return templateHinhDong(ma.slice(3)); const tep = path.join(THU_MUC_TPL, ma + '.json'); if (!existsSync(tep)) return null;
   const k = chuanHoa(JSON.parse(readFileSync(tep, 'utf8'))); return k.ok ? k.tpl : null;
 }
 export async function luuTemplate(tpl: TTemplate, ma?: string): Promise<string> {
@@ -84,7 +85,7 @@ export async function giaiMaVideo(tepVideo: string, tenGoc: string, tienDo: (s: 
     const cot = 6, hang = Math.ceil(doan.length / cot), bang = path.join(tam, 'bang.jpg');
     await chay('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', '1', '-i', path.join(tam, 'k%02d.jpg'), '-vf', `tile=${cot}x${hang}:padding=4:color=white`, '-frames:v', '1', '-q:v', '4', bang]);
     tienDo('Agent nhìn bảng khung và bóc template');
-    const loiNhac = `TẬP PHIM: ${dai.toFixed(1)} giây, khổ ${v.width}x${v.height}, ${doan.length} ô (cảnh).\nĐỘ DÀI TỪNG Ô (giây): ${doan.map(([a, b], i) => `${i + 1}:${(b - a).toFixed(1)}`).join(', ')}\n\nDANH SÁCH MẪU CẢNH: ${Object.keys(MAU_CANH).join('; ')}\nBỐI CẢNH: ${Object.entries(KHO.boiCanh).map(([k, b]) => `${k} (${b.ten})`).join(', ')}\nMÁY QUAY: ${KHO.mayQuay.join('; ')}\nHÌNH: ${Object.entries(TEN_HINH).map(([k, t]) => `${k} (${t})`).join(', ')}\nGÓI: ${KHO.goi.map(g => `${g.k} (${g.ten})`).join(', ')}\nKIỂU VẼ: ${Object.entries(TEN_KIEU_NV).map(([k, t]) => `${k} (${t})`).join(', ')}\nCÁCH KỂ: ${Object.entries(CACH_KE).map(([k, x]) => `${k} (${x.ten})`).join(', ')}\nNHẠC: ${Object.entries(NHAC).map(([k, x]) => `${k} (${x.ten})`).join(', ')}`;
+    const loiNhac = `TẬP PHIM: ${dai.toFixed(1)} giây, khổ ${v.width}x${v.height}, ${doan.length} ô (cảnh).\nĐỘ DÀI TỪNG Ô (giây): ${doan.map(([a, b], i) => `${i + 1}:${(b - a).toFixed(1)}`).join(', ')}\n\nDANH SÁCH MẪU CẢNH: ${MAU_AI.map(([k]) => k).join('; ')}\nBỐI CẢNH: ${Object.entries(KHO.boiCanh).map(([k, b]) => `${k} (${b.ten})`).join(', ')}\nMÁY QUAY: ${KHO.mayQuay.join('; ')}\nHÌNH: ${Object.entries(TEN_HINH).map(([k, t]) => `${k} (${t})`).join(', ')}\nGÓI: ${KHO.goi.map(g => `${g.k} (${g.ten})`).join(', ')}\nKIỂU VẼ: ${Object.entries(TEN_KIEU_NV).map(([k, t]) => `${k} (${t})`).join(', ')}\nCÁCH KỂ: ${Object.entries(CACH_KE).map(([k, x]) => `${k} (${x.ten})`).join(', ')}\nNHẠC: ${Object.entries(NHAC).map(([k, x]) => `${k} (${x.ten})`).join(', ')}`;
     const r = KetVideo.safeParse(rutJson(await goiAI(HE_THONG, loiNhac, [{ loai: 'image/jpeg', duLieu: (await fs.readFile(bang)).toString('base64') }], modelCua('nhin'))));
     if (!r.success) return { loi: ['Agent trả template sai dạng', ...r.error.issues.slice(0, 3).map(i => `${i.path.join('.')}: ${i.message}`)] };
     const x = r.data, soVai = x.vai.length;
@@ -141,6 +142,7 @@ export async function napRepo(dauVao: string, toiDa = 24): Promise<KetRepo> {
 /** Dựng phim mới theo template và đề tài: Biên kịch viết nội dung mới vào đúng khung, rồi chép khổ, phong cách, máy quay, chuyển cảnh. */
 export async function dungTuTemplate(ma: string, phim: TPhim, deTai: string) {
   const tpl = docTemplate(ma); if (!tpl) return { loi: ['Không có template này'] };
+  if (tpl.nguon.loai === 'hinh') Object.assign(tpl, { kho: phim.kho, goi: phim.goi, kieuNV: phim.kieuNV }); // hình động dùng khổ và phong cách của phim đang mở
   const maCT = 'rieng-tpl-' + ma.slice(0, 30); dangKyCongThuc(maCT, congThucTuTemplate(tpl));
   const nen: TPhim = { ...phim, kho: tpl.kho, goi: tpl.goi, kieuNV: tpl.kieuNV, cachKe: tpl.cachKe, ...(tpl.nhac ? { nhac: tpl.nhac } : {}), ...(tpl.tuy ? { tuy: tpl.tuy as TPhim['tuy'] } : {}) };
   const r = await dungTuDeTai(nen, maCT, deTai);

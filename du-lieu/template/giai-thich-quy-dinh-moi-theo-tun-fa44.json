@@ -1,0 +1,566 @@
+{
+ "phienBan": 1,
+ "ten": "Giải thích quy định mới theo từng mức trên bàn giấy tờ",
+ "mo": "Một nhân vật linh vật dẫn chuyện giải thích một thay đổi quy định. Video mở bằng thông báo và câu hỏi lo lắng, rồi chia đối tượng thành nhiều mức theo ngưỡng số liệu và đi qua từng mức: nghĩa vụ, ví dụ số, mốc thời gian, giấy tờ cần có. Cuối video gom lại thành danh sách việc cần làm và hỏi người xem đang ở mốc nào. Toàn bộ dựng bằng giấy tờ, con dấu và đồ văn phòng cắt dán trên nền màu đậm.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "giay",
+ "kieuNV": "kawaii",
+ "cachKe": "kienthuc",
+ "nhac": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "linh vật dẫn chuyện",
+   "ao": "#F5F5F0"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Tờ thông báo đóng dấu hết hiệu lực, kèm con số ngưỡng lớn quyết định mọi thứ",
+   "mau": "Thẻ tiêu đề",
+   "dai": 3.6,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Câu móc",
+   "viec": "Tờ giấy trên máy đánh chữ ghi ngày hiệu lực, nêu thay đổi chính",
+   "mau": "Thẻ chương",
+   "dai": 5.9,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Câu móc",
+   "viec": "Gạch bỏ cách cũ, đóng chữ cách mới và ý nghĩa ngắn gọn của nó",
+   "mau": "Trước và sau",
+   "dai": 2.6,
+   "bc": "vanphong",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Linh vật cầm hồ sơ cũ, nêu nỗi lo phổ biến của người xem",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 2.8,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Đóng dấu bác bỏ nỗi lo, trả lời dứt khoát",
+   "mau": "Phản bác",
+   "dai": 3.5,
+   "bc": "vanphong",
+   "cam": "Rung khung",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Kính lúp soi dòng ngoại lệ, nêu trường hợp vẫn bị xử lý",
+   "mau": "Cảnh báo",
+   "dai": 6.2,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Các mức",
+   "viec": "Ba thanh đánh số chia đối tượng theo ngưỡng số liệu",
+   "mau": "Danh sách đánh số",
+   "dai": 4.1,
+   "bc": "vanphong",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Các mức",
+   "viec": "Văn bản gốc được bút dạ tô sáng, nêu căn cứ pháp lý",
+   "mau": "Thẻ nguồn",
+   "dai": 2.9,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Các mức",
+   "viec": "Văn bản sửa đổi chồng lên văn bản cũ, nêu điểm được điều chỉnh",
+   "mau": "Thẻ nguồn",
+   "dai": 2.9,
+   "bc": "vanphong",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Các mức",
+   "viec": "Gạch con số ngưỡng cũ, cho thấy ngưỡng đã được nâng lên",
+   "mau": "Trước và sau",
+   "dai": 2.8,
+   "bc": "vanphong",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Thước đo cắm cờ ngưỡng, đóng dấu nghĩa vụ được miễn ở mức thấp",
+   "mau": "Thẻ chương",
+   "dai": 6.7,
+   "bc": "vanphong",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Ví dụ một cơ sở nhỏ với con số cụ thể và thanh tiến độ còn dưới ngưỡng",
+   "mau": "Số liệu lớn",
+   "dai": 2.8,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Tăng con số ví dụ gần ngưỡng, khẳng định vẫn được miễn",
+   "mau": "Số liệu lớn",
+   "dai": 2.5,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Tờ lịch tháng, gợi ý miễn không có nghĩa là không phải làm gì",
+   "mau": "Dòng thời gian",
+   "dai": 2.6,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Khoanh hạn chót trên lịch, nêu việc báo cáo bắt buộc",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.2,
+   "bc": "vanphong",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Đường tăng trưởng qua các quý vượt ngưỡng, nêu thời điểm nghĩa vụ bắt đầu",
+   "mau": "Dòng thời gian",
+   "dai": 7.1,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức thấp",
+   "viec": "Mở cuốn sổ ghi chép đơn giản, cho thấy giấy tờ của mức này rất gọn",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Tờ khai có các ô tích lần lượt từng nghĩa vụ phải thực hiện",
+   "mau": "Bảng kiểm tra",
+   "dai": 7.8,
+   "bc": "vanphong",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Bảng chia kỳ khai báo, tích dần từng kỳ",
+   "mau": "Bảng kiểm tra",
+   "dai": 2.5,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Khung giấy trống phủ cả màn hình, nhấn mạnh việc quan trọng nhất của mức này",
+   "mau": "Thẻ chương",
+   "dai": 5.1,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Máy in ra chứng từ đúng chuẩn, nêu yêu cầu bắt buộc",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.4,
+   "bc": "vanphong",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Thêm phương án thay thế: thiết bị kết nối thẳng dữ liệu với cơ quan quản lý",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.6,
+   "bc": "vanphong",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Màn hình hệ thống tự tạo sẵn tờ khai để hỗ trợ",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 2.6,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức giữa",
+   "viec": "Tích ô cam kết và đóng dấu, nhắc trách nhiệm vẫn thuộc về người khai",
+   "mau": "Cảnh báo",
+   "dai": 2.8,
+   "bc": "vanphong",
+   "cam": "Rung khung",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức cao",
+   "viec": "Mở thẻ mức cuối cùng và cơ sở tính hiện tại",
+   "mau": "Thẻ chương",
+   "dai": 4.3,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mức cao",
+   "viec": "Đổi cơ sở tính, hiện công thức kết quả bằng thu trừ chi",
+   "mau": "Công thức tính",
+   "dai": 3.7,
+   "bc": "vanphong",
+   "cam": "Lia ngang phải",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức cao",
+   "viec": "Hai cột so sánh hai cách tính và loại sổ sách đi kèm mỗi cách",
+   "mau": "Trước và sau",
+   "dai": 3.8,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức cao",
+   "viec": "Tủ ngăn chứa các loại sổ cần lập theo cách tính đầy đủ",
+   "mau": "Danh sách đánh số",
+   "dai": 5.8,
+   "bc": "vanphong",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Mức cao",
+   "viec": "Bảng tích chấp nhận cả hình thức giấy lẫn điện tử",
+   "mau": "Bảng kiểm tra",
+   "dai": 2.6,
+   "bc": "vanphong",
+   "cam": "Lia ngang trái",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mức cao",
+   "viec": "Đóng dấu thời hạn lưu trữ tối thiểu lên hộp hồ sơ",
+   "mau": "Cảnh báo",
+   "dai": 5.2,
+   "bc": "vanphong",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Trường hợp riêng",
+   "viec": "Màn hình điện thoại cho thấy nền tảng bán hàng tự khấu trừ và nộp thay",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 2.9,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Trường hợp riêng",
+   "viec": "Thẻ chú thích bật ra, giải thích khoản đã nộp được bù trừ hoặc hoàn lại",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.8,
+   "bc": "vanphong",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Lưới ô đánh số trống, gom toàn bộ thành các việc cần làm",
+   "mau": "Danh sách đánh số",
+   "dai": 5.3,
+   "bc": "vanphong",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Lần lượt dán và tích từng việc vào các ô",
+   "mau": "Bảng kiểm tra",
+   "dai": 4.5,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Thanh mốc ngưỡng với câu hỏi người xem đang ở mốc nào",
+   "mau": "Dòng thời gian",
+   "dai": 3,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Lời khuyên hành động cuối: chỗ chưa rõ thì hỏi cơ quan phụ trách",
+   "mau": "Cảnh kết",
+   "dai": 4.8,
+   "bc": "vanphong",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim giải thích quy định",
+  "tao": 1798244941775
+ },
+ "ghiChu": "Một quy định khô khan được chia thành các mức rõ ràng theo ngưỡng số liệu, mỗi mức đều có ví dụ số, mốc thời gian và con dấu chốt ý, nên người xem dễ tự đối chiếu với trường hợp của mình. Chất liệu giấy tờ cắt dán, con dấu đỏ và linh vật dễ thương xuất hiện xuyên suốt giữ nhịp đều và nhẹ nhõm, còn danh sách việc cần làm ở cuối giúp người xem nhớ lâu."
+}

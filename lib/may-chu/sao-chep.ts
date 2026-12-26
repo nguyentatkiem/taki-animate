@@ -8,7 +8,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { goiAI, rutJson } from '../ai';
 import { KHO } from '../kho';
-import { boCongThuc, CONG_THUC, dangKyCongThuc, MAU_CANH, type CongThuc } from '../mau-canh';
+import { boCongThuc, CONG_THUC, dangKyCongThuc, MAU_CANH, MAU_AI, type CongThuc } from '../mau-canh';
 import { CACH_KE } from '../phongcach';
 import { NHAC } from '../tieng';
 import { chay } from './giong';
@@ -81,7 +81,7 @@ export async function saoChepCongThuc(tepVideo: string, tenGoc: string, tienDo: 
     const cot = 6, hang = Math.ceil(doan.length / cot), bang = path.join(tam, 'bang.jpg');
     await chay('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', '1', '-i', path.join(tam, 'k%02d.jpg'), '-vf', `tile=${cot}x${hang}:padding=4:color=white`, '-frames:v', '1', '-q:v', '4', bang]);
     tienDo('Agent nhìn bảng khung và viết công thức');
-    const loiNhac = `VIDEO MẪU: ${dai.toFixed(1)} giây, khổ ${v.width}x${v.height}, ${doan.length} cảnh.\nĐỘ DÀI TỪNG CẢNH (giây): ${doan.map(([a, b], i) => `${i + 1}:${(b - a).toFixed(1)}`).join(', ')}\n\nDANH SÁCH MẪU CẢNH: ${Object.keys(MAU_CANH).join('; ')}\nCÁCH KỂ: ${Object.entries(CACH_KE).map(([k, x]) => `${k} (${x.ten})`).join(', ')}\nNHẠC: ${Object.entries(NHAC).map(([k, x]) => `${k} (${x.ten})`).join(', ')}`;
+    const loiNhac = `VIDEO MẪU: ${dai.toFixed(1)} giây, khổ ${v.width}x${v.height}, ${doan.length} cảnh.\nĐỘ DÀI TỪNG CẢNH (giây): ${doan.map(([a, b], i) => `${i + 1}:${(b - a).toFixed(1)}`).join(', ')}\n\nDANH SÁCH MẪU CẢNH: ${MAU_AI.map(([k]) => k).join('; ')}\nCÁCH KỂ: ${Object.entries(CACH_KE).map(([k, x]) => `${k} (${x.ten})`).join(', ')}\nNHẠC: ${Object.entries(NHAC).map(([k, x]) => `${k} (${x.ten})`).join(', ')}`;
     const r = KetAI.safeParse(rutJson(await goiAI(HE_THONG, loiNhac, [{ loai: 'image/jpeg', duLieu: (await fs.readFile(bang)).toString('base64') }], modelCua('nhin'))));
     if (!r.success) return { loi: ['Agent trả công thức sai dạng', ...r.error.issues.slice(0, 3).map(i => `${i.path.join('.')}: ${i.message}`)] };
     const x = r.data, goc = (GOC as readonly string[]).includes(x.goc) ? x.goc : 'kinhdoanh60', mau0 = CONG_THUC[goc];

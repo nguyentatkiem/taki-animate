@@ -1,0 +1,159 @@
+{
+ "phienBan": 1,
+ "ten": "Demo quy trình tự động từ một câu lệnh đến thành phẩm",
+ "mo": "Khung quay màn hình theo từng bước đánh số: người dùng gõ một yêu cầu ngắn, công cụ tự đọc dữ liệu, lên kịch bản, chờ duyệt, tự dựng và kiểm lỗi. Mỗi cảnh có nhãn bước ở chân khung và nhãn tua nhanh ở góc. Cuối phim phát trọn thành phẩm để chứng minh kết quả.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "icon",
+ "cachKe": "kienthuc",
+ "nhac": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Gõ một câu yêu cầu ngắn vào ô chat, nhãn bước 1 cho thấy đầu vào chỉ cần một câu",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 10.4,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Tua nhanh cảnh công cụ tự đọc nguồn dữ liệu và lên bản tóm tắt nội dung",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 10.6,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "buoc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Lướt nhanh phần công cụ viết lời thoại, cho thấy kịch bản hình thành",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 1.5,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "buoc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Dừng ở điểm người dùng duyệt kịch bản, nhấn vào quyền kiểm soát của con người",
+   "mau": "Bảng kiểm tra",
+   "dai": 3,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Tua nhanh quá trình tự tạo giọng và dựng hình, nhãn góc báo thời gian còn lại",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "cam": "Lia ngang phải",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Chèn nhịp ngắn tiếp tục tiến trình dựng để giữ cảm giác đang chạy",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 1.5,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Cho thấy công cụ tự kiểm lỗi từng cảnh và sửa trước khi xuất",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 4.3,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "buoc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Đoạn cuối của bước kiểm lỗi, các khung hình nhỏ đã sẵn sàng",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 2.4,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "buoc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết quả",
+   "viec": "Hiện khung xem trước thành phẩm dọc nằm trong cửa sổ làm việc, báo hoàn thành",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 4.3,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "lup",
+   "chu": []
+  },
+  {
+   "phan": "Kết quả",
+   "viec": "Phóng vào khung xem trước để chuyển sang phát thành phẩm",
+   "mau": "Phóng to chi tiết",
+   "dai": 1.7,
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 0,
+   "nguoiNoi": [],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Phát trọn thành phẩm toàn khung với đồ họa động và lời dẫn, chứng minh kết quả thật",
+   "mau": "Cảnh kết",
+   "dai": 15,
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu roimaster.vn, bản ngang phim tập chạy",
+  "tao": 1798244848505
+ },
+ "ghiChu": "Khung này cuốn vì đặt đầu vào cực ngắn cạnh đầu ra hoàn chỉnh, nhãn bước và nhãn tua nhanh giúp người xem nắm cả quy trình dài chỉ trong vài chục giây. Cảnh thành phẩm dài nhất ở cuối đóng vai bằng chứng, khiến lời hứa ở cảnh mở đầu được trả đủ."
+}

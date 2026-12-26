@@ -1,4 +1,4 @@
-import { CONG_THUC, MAU_CANH, MO_HINH, soCanhCua } from './mau-canh';
+import { CONG_THUC, MAU_CANH, MAU_AI, MO_HINH, soCanhCua } from './mau-canh';
 import { AM_NEN, AM_NHAC_MAC_DINH, giongCua, TIENG_DONG, TIENG_DONG_MAC_DINH, TEN_GIONG, TEN_NHAC, tocCua, trangTieng } from './tieng';
 // Nối AI thật. Không có ANTHROPIC_API_KEY: gọi qua gói Claude đã đăng nhập trên máy (Claude Code).
 // Có key trong .env: bộ SDK tự chuyển sang API. Luôn tắt nạp cấu hình cá nhân và tắt mọi công cụ.
@@ -99,7 +99,7 @@ CẤU TRÚC PHIM
 phim = { ten, kho: "16:9"|"9:16"|"1:1", goi, dienVien: [...], canh: [...] }
 canh = { ten, dai (giây), bc, mau, chu: [{k:"td"|"nh"|"cg", t, phu?, vat?}] (td = tiêu đề lớn in hoa tối đa 5 từ, nh = nhãn nhỏ, cg = chú thích có mũi tên chỉ vào đồ vật thứ vat trong dv của cảnh, t tối đa 4 từ, phu là dòng nhỏ tối đa 6 từ; dùng cg khi lời đang nói về một bộ phận hay một vật trên hình; tối đa 3), nv: [{id, x (0..1), mat, tay, h (1 nhìn phải, -1 nhìn trái), vao?, dt?}] (tối đa 3), dv: [{id, x, y, s}] (x y từ 0 đến 1, s cỡ quanh 1), anh: null | {chu, gp}, loi: [[idNguoiNoi, camXuc, cau]], cam }
 canh.hinh (tùy chọn) = hình thông tin: { k (${MO_HINH}), td (tiêu đề nhỏ của hình), muc: [{t (chữ, tối đa 70 ký tự), v (số hoặc mốc, tối đa 18 ký tự)}] (tối đa 6), vat (mã dv.id cho chuthich, thao, lup), nv (mã diễn viên làm đám đông khi k = dong) }. Cảnh có hinh thì tối đa 1 vai và vai đứng x khoảng 0,2; phần mềm tự đặt hình vào chỗ trống.
-Mẫu cảnh (mau): ${Object.entries(MAU_CANH).map(([k, m]) => `${k}${m.hinh ? ` (hinh.k=${m.hinh})` : ''}`).join(' | ')}
+Mẫu cảnh (mau): ${MAU_AI.map(([k, m]) => `${k}${m.hinh ? ` (hinh.k=${m.hinh})` : ''}`).join(' | ')}
 Hai vai trong một cảnh đứng cách nhau ít nhất 0,3 theo x. Đồ vật đặt y từ 0,3 đến 0,55 và không trùng x với vai.
 
 KHO ĐƯỢC PHÉP DÙNG (chỉ dùng đúng các mã này)
@@ -110,7 +110,7 @@ tay: ${ds(KHO.tenTay)}
 vao: ${ds(TEN_VAO)}
 dt: ${ds(TEN_DT)}
 cam: ${KHO.mayQuay.join(' | ')}
-mau: ${Object.keys(MAU_CANH).join(' | ')}
+mau: ${MAU_AI.map(([k]) => k).join(' | ')}
 goi: ${KHO.goi.map(g => `${g.k}=${g.ten}`).join(', ')}
 
 LỆNH SỬA
@@ -217,7 +217,7 @@ ${ct.nhip.map(n => `- ${n.ten} (${n.so[0] === n.so[1] ? n.so[0] : `${n.so[0]} đ
 Tổng ${a} đến ${b} cảnh, phim dài khoảng ${ct.giay[0]} đến ${ct.giay[1]} giây.
 
 MẪU CẢNH (mau) VÀ Ô CẦN ĐIỀN
-${Object.entries(MAU_CANH).map(([k, m]) => `- ${k}: ${m.mo}. Ô: ${m.o}. Số vai ${m.nv[0]} đến ${m.nv[1]}.`).join('\n')}
+${MAU_AI.map(([k, m]) => `- ${k}: ${m.mo}. Ô: ${m.o}. Số vai ${m.nv[0]} đến ${m.nv[1]}.`).join('\n')}
 
 KHO
 bc (bối cảnh): ${ds(KHO.boiCanh, v => (v as { ten: string }).ten)}

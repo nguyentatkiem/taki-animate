@@ -2,6 +2,7 @@
 import { GOC_NEN, TEN_CO_CANH, TEN_GAG, TEN_NEN } from '@/lib/engine/canh-dien';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { goiTheoMa, KHO, TEN_DT, TEN_SP, TEN_VAO } from '@/lib/kho';
+import { cachDien, HINH_DONG, NHOM_HD } from '@/lib/hinh-dong';
 import { batDau, demTieng, kiemPhim, tongGiay, type TPhim } from '@/lib/schema';
 import { apLenh, type TLenh } from '@/lib/ops';
 import { soat } from '@/lib/soat';
@@ -210,7 +211,7 @@ export default function Studio() {
       : man === 'kho' ? <ManKho phim={phim} canh={canh} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} />
       : man === 'nao' ? <ManNao baoLoi={loi} />
       : man === 'dai' ? <ManPhimDai layPhim={() => pr.current ?? phim} nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
-      : man === 'tpl' ? <ManTemplate layPhim={() => pr.current ?? phim} nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
+      : man === 'tpl' ? <ManTemplate layPhim={() => pr.current ?? phim} nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} canh={canh} datCanh={i => { datCanh(i); datChon(null); }} sua={l => sua(l)} moDung={j => { datMan('dung'); moCanh(j, pr.current ?? phim); }} font={font} />
       : man === 'movie' ? <ManMovie nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'flow' ? <ManFlow phim={phim} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'skill' ? <ManSkill noi={m => datTin(x => [...x, m])} baoLoi={loi} />
@@ -321,7 +322,8 @@ export default function Studio() {
             {c.hinh && <><h4>Hình thông tin · {TEN_HINH[c.hinh.k]}<button className="nut nho" style={{ float: 'right' }} onClick={() => sua([{ op: 'xoa', duong: `${P}.hinh` }])}>Bỏ</button></h4>
               {c.hinh.k === 'anhto' && <>{c.hinh.trang && <p className="mo nhoti">Ảnh gốc: <a href={c.hinh.trang} target="_blank" rel="noreferrer">{c.hinh.trang.replace(/^https?:\/\//, '').slice(0, 48)}</a></p>}
                 <TimAnh key={`h${canh}`} goiY={c.hinh.tim ?? c.hinh.muc[0]?.t ?? ''} chon={a => sua([{ op: 'dat', duong: `${P}.hinh`, giaTri: { ...c.hinh!, tep: a.tep, trang: a.trang, tim: a.tim, muc: [{ t: c.hinh!.muc[0]?.t ?? a.tieuDe.slice(0, 70), v: a.gpNgan }, ...c.hinh!.muc.slice(1)] } }])} /></>}
-              {c.hinh.k !== 'dong' && <O nhan="Tiêu đề hình"><Nhap choRong gt={c.hinh.td ?? ''} ghi={v => sua([v.trim() ? { op: 'dat', duong: `${P}.hinh.td`, giaTri: v.trim() } : { op: 'xoa', duong: `${P}.hinh.td` }])} /></O>}
+              {c.hinh.k === 'hd' && <><O nhan="Hình động"><select value={c.hinh.hd} onChange={e => { const h = HINH_DONG[e.target.value]; sua([{ op: 'dat', duong: `${P}.hinh`, giaTri: { k: 'hd', hd: e.target.value, muc: c.hinh!.muc.length >= h.so[0] && c.hinh!.muc.length <= h.so[1] ? c.hinh!.muc : h.vd } }]); }}>{NHOM_HD.filter(n => Object.values(HINH_DONG).some(h => h.nhom === n && h.ve)).map(n => <optgroup key={n} label={n}>{Object.entries(HINH_DONG).filter(([, h]) => h.nhom === n && h.ve).map(([k, h]) => <option key={k} value={k}>{h.ten}</option>)}</optgroup>)}</select></O><p className="mo nhoti">{cachDien(c.hinh.hd)}</p></>}
+              {c.hinh.k !== 'dong' && c.hinh.k !== 'hd' && <O nhan="Tiêu đề hình"><Nhap choRong gt={c.hinh.td ?? ''} ghi={v => sua([v.trim() ? { op: 'dat', duong: `${P}.hinh.td`, giaTri: v.trim() } : { op: 'xoa', duong: `${P}.hinh.td` }])} /></O>}
               {c.hinh.muc.map((u, j) => <div className="hang" key={j}><Nhap gt={u.t} ghi={v => dat(`${P}.hinh.muc.${j}.t`, v)} /><div style={{ width: 70, flex: 'none' }}><Nhap choRong gt={u.v ?? ''} goiY="số" ghi={v => sua([v.trim() ? { op: 'dat', duong: `${P}.hinh.muc.${j}.v`, giaTri: v.trim() } : { op: 'xoa', duong: `${P}.hinh.muc.${j}.v` }])} /></div><button className="nut nho" onClick={() => sua([{ op: 'xoa', duong: `${P}.hinh.muc.${j}` }])}>✕</button></div>)}
               <button className="nut nho" disabled={c.hinh.muc.length >= 6} onClick={() => sua([{ op: 'chen', duong: `${P}.hinh.muc`, giaTri: { t: 'Mục mới' } }])}>+ mục</button></>}
             <h4>Chữ trên hình</h4>

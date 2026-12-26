@@ -1,0 +1,567 @@
+{
+ "phienBan": 1,
+ "ten": "Một người lo nhiều khách theo lịch tuần",
+ "mo": "Khung giải thích quy trình làm việc theo từng ngày trong tuần. Mở bằng bài toán một người phục vụ nhiều khách, so sánh cách làm tay với cách làm bằng công cụ. Sau đó đi qua từng ngày: mỗi ngày nêu cái khó cũ, cách mới và việc được bớt. Cuối phim gom cả tuần lại và chốt bằng thông điệp của thương hiệu.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "taki",
+ "kieuNV": "khoi",
+ "cachKe": "kinhdoanh",
+ "nhac": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện (linh vật khối vuông)",
+   "ao": "#3B3BF0"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Nêu con số gây tò mò về khối lượng việc một người phải gánh, kèm chồng thẻ công việc",
+   "mau": "Thẻ tiêu đề",
+   "dai": 1.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Câu móc",
+   "viec": "Hỏi thẳng người xem sẽ xoay xở thế nào trong tuần",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 2,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Cho thấy cách làm thủ công rối rắm qua các ngày trong tuần",
+   "mau": "Trước và sau",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Lật sang cách làm mới gọn hơn, mời người xem tự so sánh",
+   "mau": "Trước và sau",
+   "dai": 3.5,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Mở ngày đầu tuần, mô tả cách cũ: mỗi khách một đống tab rời rạc",
+   "mau": "Thẻ chương",
+   "dai": 3.7,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Danh sách tab và ghi chú dồn lên, khó tìm ra ý cần dùng",
+   "mau": "Danh sách đánh số",
+   "dai": 3,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Nhân vật bối rối vì không biết thông tin nằm ở đâu",
+   "mau": "Cận mặt phản ứng",
+   "dai": 3,
+   "bc": "studio",
+   "cam": "Rung khung",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Các mảnh việc rơi rời ra, giới thiệu công cụ mới làm thay phần tìm hiểu",
+   "mau": "Tháo rời bộ phận",
+   "dai": 2,
+   "bc": "studio",
+   "cam": "Xoay quanh nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Kết quả gọn thành danh sách đánh số theo từng khách, chỉ cần chọn",
+   "mau": "Danh sách đánh số",
+   "dai": 8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Đánh dấu những việc tay đã được bớt",
+   "mau": "Bảng kiểm tra",
+   "dai": 2.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ nhất",
+   "viec": "Thêm việc tiếp theo cần làm, chuyển ý tưởng thành lịch",
+   "mau": "Bảng kiểm tra",
+   "dai": 2.6,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Mở ngày thứ hai, mỗi khách một bảng lịch một kiểu",
+   "mau": "Thẻ chương",
+   "dai": 7.2,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Các bảng lịch văng tung tóe, thể hiện sự rời rạc của cách cũ",
+   "mau": "Tháo rời bộ phận",
+   "dai": 2.6,
+   "bc": "studio",
+   "cam": "Rung khung",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Đưa ra một bảng lịch chung trống theo các ngày",
+   "mau": "Dòng thời gian",
+   "dai": 1.8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Lần lượt đặt từng khách vào chung một bảng lịch tuần",
+   "mau": "Dòng thời gian",
+   "dai": 6.1,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Bắt đầu đếm khối lượng bằng một ví dụ giả định",
+   "mau": "Số liệu lớn",
+   "dai": 1.7,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Con số tăng nhanh, cho thấy tổng số đầu việc trong tuần",
+   "mau": "Số liệu lớn",
+   "dai": 2.8,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Chốt tổng số bài bằng lưới ô vuông kèm phép tính",
+   "mau": "Công thức tính",
+   "dai": 4.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Đánh dấu việc ghép lịch đã xong, nêu vướng mắc còn lại",
+   "mau": "Bảng kiểm tra",
+   "dai": 2.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ hai",
+   "viec": "Nhấn mạnh nội dung còn chờ duyệt thì chưa đăng được",
+   "mau": "Cảnh báo",
+   "dai": 2.2,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Mở ngày thứ ba, cách cũ là chụp màn hình gửi khách qua tin nhắn",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 4.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Tin nhắn hỏi qua hỏi lại, phải lục tìm đang bàn bài nào",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 3,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Mỗi khách là một cuộc trò chuyện riêng, bộ đếm bắt đầu từ số không",
+   "mau": "Danh sách đánh số",
+   "dai": 1.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Bộ đếm nhảy lên, cho thấy số lần thao tác lặp lại",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.1,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Cách mới: gửi một đường dẫn duyệt ngay trong nhóm chat",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 2.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Cận cảnh khách bấm nút duyệt",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.5,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Nhấn mạnh chỉ một đường dẫn là duyệt xong",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày thứ ba",
+   "viec": "Toàn bộ danh sách được đánh dấu đã duyệt, nêu chuỗi việc đã bớt",
+   "mau": "Bảng kiểm tra",
+   "dai": 6.6,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày cuối",
+   "viec": "Mở chặng cuối tuần, cách cũ phải canh giờ đăng tay từng kênh",
+   "mau": "Thẻ chương",
+   "dai": 7.8,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Ngày cuối",
+   "viec": "Lịch đăng tự chạy đúng giờ trên nhiều kênh, không cần ngồi canh",
+   "mau": "Dòng thời gian",
+   "dai": 3.7,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ngày cuối",
+   "viec": "Thanh tiến độ và cột theo ngày cho thấy bài lên đều đặn đúng lịch",
+   "mau": "Số liệu lớn",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Tổng kết",
+   "viec": "Gom cả tuần lại, điểm lại việc của ngày đầu",
+   "mau": "Dòng thời gian",
+   "dai": 1.8,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Tổng kết",
+   "viec": "Điểm tiếp việc của các ngày giữa tuần trên cùng bảng",
+   "mau": "Dòng thời gian",
+   "dai": 4,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Tổng kết",
+   "viec": "Bảng tuần hoàn tất, chốt một người vẫn lo đủ nhiều khách",
+   "mau": "Dòng thời gian",
+   "dai": 3.8,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Chốt thông điệp: bớt việc tay để dành thời gian cho ý tưởng",
+   "mau": "Trích dẫn",
+   "dai": 7.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Hiện logo thương hiệu và lời mời theo dõi hoặc nhắn tin",
+   "mau": "Cảnh kết",
+   "dai": 4.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim một người nhiều khách",
+  "tao": 1798244934662
+ },
+ "ghiChu": "Khung chia phim theo từng ngày trong tuần, ngày nào cũng lặp cùng nhịp: cái khó cũ, cách mới rồi việc được bớt, nên người xem dễ theo và thấy rõ tiến triển. Các con số tăng dần, bảng lịch được lấp đầy và dấu tích hàng loạt tạo cảm giác hả hê. Hai màu thương hiệu cùng linh vật khối vuông dẫn xuyên suốt giúp phim nhất quán."
+}

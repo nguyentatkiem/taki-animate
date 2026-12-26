@@ -1,0 +1,299 @@
+{
+ "phienBan": 1,
+ "ten": "Ba con số trước khi quyết định",
+ "mo": "Khung giải thích kiến thức tài chính bằng ba con số. Một nhân vật dẫn chuyện dùng một hình ẩn dụ lặp lại để trả lời từng con số. Mỗi con số mở bằng thẻ chương, có hình số liệu hoặc so sánh trực quan. Cuối phim tóm lại bằng danh sách ba mục đánh số và kết bằng lời mời hành động.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "giay",
+ "kieuNV": "tron",
+ "cachKe": "kienthuc",
+ "nhac": "nhe",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện (nhân vật lớn, khăn quàng)",
+   "ao": "#5E9A5C"
+  },
+  {
+   "vaiTro": "người nghe nhỏ đi cùng",
+   "ao": "#B5794A"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Đặt câu hỏi lớn của đề tài bằng thẻ chữ, giới thiệu hình ẩn dụ chủ đạo",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 7.3,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Nêu thứ người xem cần bảo vệ và câu hỏi khiến họ lo",
+   "mau": "Hai người đối thoại",
+   "dai": 12.1,
+   "bc": "nha",
+   "cam": "Lia ngang phải",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "phan": "Con số 1",
+   "viec": "Mở con số thứ nhất bằng hình ẩn dụ phóng lớn và mặt nhân vật trầm ngâm",
+   "mau": "Thẻ chương",
+   "dai": 17.4,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Con số 1",
+   "viec": "Đưa ra con số lớn kèm cột hình minh họa độ lớn",
+   "mau": "Số liệu lớn",
+   "dai": 17.8,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Con số 1",
+   "viec": "Cộng trừ các thành phần để ra con số cuối cùng",
+   "mau": "Công thức tính",
+   "dai": 9.2,
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Con số 2",
+   "viec": "Chốt con số trước và đặt câu hỏi chuyển sang con số kế tiếp",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4,
+   "bc": "nui",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Con số 2",
+   "viec": "Mở con số thứ hai bằng biểu đồ tỷ lệ và nguyên tắc chọn mức vừa sức",
+   "mau": "Thẻ chương",
+   "dai": 7.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Con số 2",
+   "viec": "Cảnh báo hậu quả khi không duy trì được, minh họa bằng lưới đếm ngày",
+   "mau": "Cảnh báo",
+   "dai": 7.4,
+   "bc": "nui",
+   "cam": "Rung nhẹ",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Con số 2",
+   "viec": "So sánh hai loại lựa chọn đặt cạnh nhau, giải thích loại thứ nhất",
+   "mau": "Trước và sau",
+   "dai": 10,
+   "bc": "nha",
+   "cam": "Lia ngang trái",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Con số 2",
+   "viec": "Giải thích loại thứ hai bằng hình ẩn dụ kết hợp vật tượng trưng tích lũy",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.6,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Con số 3",
+   "viec": "Mở con số thứ ba về khoảng thời gian cân nhắc bằng đồng hồ cát",
+   "mau": "Thẻ chương",
+   "dai": 11.2,
+   "bc": "nha",
+   "cam": "Xoay quanh nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Con số 3",
+   "viec": "Giải thích quyền lợi khi đổi ý trong thời gian cho phép",
+   "mau": "Một người dẫn chuyện",
+   "dai": 13.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Con số 3",
+   "viec": "Khuyên kiểm tra kỹ từng dòng giấy tờ trong khoảng thời gian đó",
+   "mau": "Phóng to chi tiết",
+   "dai": 7,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Tóm tắt mục thứ nhất trong danh sách ba con số",
+   "mau": "Danh sách đánh số",
+   "dai": 5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Tóm tắt mục thứ hai",
+   "mau": "Danh sách đánh số",
+   "dai": 2.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Tóm tắt mục thứ ba",
+   "mau": "Danh sách đánh số",
+   "dai": 2.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Câu chốt cảm xúc với hình ẩn dụ che chở cả hai nhân vật",
+   "mau": "Cảnh kết",
+   "dai": 2.5,
+   "bc": "nui",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Lời mời nhắn tin để được tư vấn riêng, kèm thẻ tên thương hiệu chung",
+   "mau": "Cảnh kết",
+   "dai": 5.7,
+   "bc": "nui",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim ba con số",
+  "tao": 1798244885522
+ },
+ "ghiChu": "Cả phim bám một hình ẩn dụ duy nhất, mỗi con số lại biến tấu hình đó, nên kiến thức khô vẫn dễ nhớ và liền mạch. Cấu trúc ba con số có thẻ chương rõ ràng và màn tóm tắt danh sách ở cuối giúp người xem luôn biết mình đang ở đâu, xem xong mang được ba ý về."
+}

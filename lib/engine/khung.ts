@@ -1,6 +1,7 @@
 // Bộ dựng khung hình: (phim, giây) -> một khung hình trên canvas. Hàm thuần, không giữ trạng thái,
 // nên khung xem trước trong Studio và bản xuất video sau này cho ra cùng một hình.
 // Toàn bộ phong cách (nét run, kiểu tô, bóng, nền giấy, lọc màu, giờ trong cảnh, chữ, chuyển cảnh) vẽ ngay tại đây, không nhờ bộ lọc của trình duyệt.
+import { chiemCho, duongLo, laNen, veHinhDong, vungKin, type KieuLo } from '../hinh-dong';
 import { KHO } from '../kho';
 import { taoBien } from '../mau';
 import { cachKeCua, GIO, HO_FONT, phongCachCua, type PhongCach } from '../phongcach';
@@ -15,7 +16,7 @@ import { dienXuat, muotTuThe } from './xuong';
 type Ctx = CanvasRenderingContext2D;
 export interface Hop { k: string; x: number; y: number; w: number; h: number }
 /** lop: vẽ cảnh như một lớp trong lúc chuyển cảnh (dời chỗ, mờ, cắt theo hình tròn hoặc đường chéo), không xóa khung. */
-export interface Lop { x?: number; y?: number; alpha?: number; tron?: number; cheo?: number }
+export interface Lop { x?: number; y?: number; alpha?: number; tron?: number; cheo?: number; /** cắt theo hình lộ dần: xé giấy, mống mắt, mực, nước, kính, ô vuông */ lo?: [KieuLo, number] }
 export interface TuyChon { chon?: string | null; phuDe?: boolean; luoi?: boolean; anToan?: boolean; dong?: boolean; lop?: Lop; khongMo?: boolean }
 import { coGoc, heSoNV, vungHinh } from './bocuc';
 import { veHinh } from './hinh';
@@ -217,12 +218,13 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   const pc = phongCachCua(p), gio = GIO[c.gio ?? 'ngay'] ?? GIO.ngay, B = taoBien({ ...pc.loc, ...(gio.loc?.doSang ? { doSang: (pc.loc.doSang ?? 1) * gio.loc.doSang } : {}) }, gio.phu), kv = kieuVe(pc, B);
   const [LW, LH] = coGoc(p.kho), doc = p.kho !== '16:9', dong = !!o.dong, hop: Hop[] = [], s = W / LW;
   const deoN = !!p.danHinh && !!kieuTheoMa(p.kieuNV).deo;
-  const ch = (deoN ? 1.13 : 1) * LH * (p.kho === '9:16' ? 0.38 : p.kho === '1:1' ? 0.54 : 0.62) * heSoNV(p.kho, c.nv.length, !!c.hinh && c.hinh.k !== 'dong') * (c.to ?? 1), day = LH * (p.kho === '9:16' ? 0.82 : 0.95), X = (x: number) => (doc ? (0.5 + (x - 0.5) * 0.84) * LW : x * LW);
+  const ch = (deoN ? 1.13 : 1) * LH * (p.kho === '9:16' ? 0.38 : p.kho === '1:1' ? 0.54 : 0.62) * heSoNV(p.kho, c.nv.length, chiemCho(c.hinh)) * (c.to ?? 1), day = LH * (p.kho === '9:16' ? 0.82 : 0.95), X = (x: number) => (doc ? (0.5 + (x - 0.5) * 0.84) * LW : x * LW);
   ctx.save(); if (!o.lop) ctx.clearRect(0, 0, W, H); ctx.scale(s, s);
   if (o.lop) { ctx.translate((o.lop.x ?? 0) * LW, (o.lop.y ?? 0) * LH); ctx.globalAlpha = o.lop.alpha ?? 1; }
   ctx.beginPath();
   if (o.lop?.tron !== undefined) ctx.arc(LW / 2, LH / 2, o.lop.tron * Math.hypot(LW, LH) / 2, 0, Math.PI * 2);
   else if (o.lop?.cheo !== undefined) { const m = LW * (1.25 - o.lop.cheo * 1.5); ctx.moveTo(m, 0); ctx.lineTo(LW, 0); ctx.lineTo(LW, LH); ctx.lineTo(m - LW * 0.25, LH); }
+  else if (o.lop?.lo) duongLo(ctx, o.lop.lo[0], o.lop.lo[1], 0, 0, LW, LH);
   else ctx.rect(0, 0, LW, LH);
   ctx.clip();
   // Phim dài: mỗi nơi một bảng màu riêng cho nền; người và đồ vật vẫn theo gói phong cách. Gói chỉ có nét (đen trắng) thì giữ nguyên.
@@ -230,13 +232,13 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   ctx.fillStyle = B(kvN.mau.t1); ctx.fillRect(0, 0, LW, LH);
   // 2.5D: bối cảnh, đồ vật, nhân vật là ba lớp có độ sâu khác nhau; máy quay di chuyển thì lớp xa trôi chậm hơn lớp gần.
   // Cảnh tách 2 nhịp (cảnh mở đầu): nhịp A chỉ có hình thông tin gần kín khung, nhịp B cắt sang cận mặt nhân vật chính.
-  const coTach = dong && !!c.tach && !!c.hinh && c.hinh.k !== 'dong' && c.nv.length > 0, nhipA = coTach && lt < c.tach!, nhipB = coTach && lt >= c.tach!;
+  const coTach = dong && !!c.tach && chiemCho(c.hinh) && c.nv.length > 0, nhipA = coTach && lt < c.tach!, nhipB = coTach && lt >= c.tach!;
   const chinh = c.nv.find(v => v.id === c.loi[0]?.[0]) ?? c.nv[0], dvChinh = chinh && (p.dienVien.find(v => v.id === chinh.id) ?? p.dienVien[0]);
   const fx = chinh ? X(chinh.x) : LW / 2, fy = chinh ? day - ch * (dvChinh?.cao ?? 1) * 0.8 : LH / 2;
   // Phim dài: cỡ cảnh đổi trong cảnh (toàn, trung, cận) theo người nói, mỗi nhịp máy vẫn trôi nhẹ. Nền phóng ít hơn người nên có chiều sâu.
   const cat = c.co || p.danHinh ? nhipCat(c) : null, nh = cat && nhipLuc(cat, dong ? lt : c.dai), nhV = nh && (c.nv.find(v => v.id === nh.vai) ?? c.nv[0]), nhD = nhV && (p.dienVien.find(v => v.id === nhV.id) ?? p.dienVien[0]);
   let nhipMay: ReturnType<typeof tinhMay> | null = null;
-  if (nh && nhV && !(c.hinh && c.hinh.k !== 'dong')) { const q = Math.max(0, lt - nh.t), gx = X(nhV.x), gy = day - ch * (nhD?.cao ?? 1) * 0.78, vao = 1 + 0.05 * Math.exp(-q * 9);
+  if (nh && nhV && !chiemCho(c.hinh)) { const q = Math.max(0, lt - nh.t), gx = X(nhV.x), gy = day - ch * (nhD?.cao ?? 1) * 0.78, vao = 1 + 0.05 * Math.exp(-q * 9);
     nhipMay = nh.co === 'can' ? { s: ((deoN ? (c.nv.length > 1 ? 1.5 : 1.34) : c.nv.length > 1 ? 1.72 : 1.5) + 0.022 * q) * vao, dx: LW / 2 - gx, dy: LH * 0.44 - gy, r: 0, ox: gx, oy: gy } : nh.co === 'toan' ? { s: 1 + 0.012 * q, dx: 0, dy: 0, r: 0, ox: LW / 2, oy: LH * 0.6 } : c.nv.length > 1 ? { s: 1.06 + 0.014 * q, dx: 0, dy: 0, r: 0, ox: LW / 2, oy: LH * 0.6 } : { s: ((deoN ? 1.1 : 1.24) + 0.018 * q) * vao, dx: (LW / 2 - gx) * 0.4, dy: (deoN ? 0.7 : 1) * (LH * (deoN ? 0.4 : 0.43) - gy), r: 0, ox: gx, oy: gy };
     if (c.nen === 'tia' && lt < 0.7) { const e = (0.7 - lt) * 0.02; nhipMay.dx += sinR(lt * 61) * e * LW; nhipMay.dy += sinR(lt * 47) * e * LH; } }
   const may = !dong ? null : nhipB ? { s: 1.65 + 0.1 * Math.min(1, (lt - c.tach!) / 2), dx: LW / 2 - fx, dy: LH * 0.42 - fy, r: 0, ox: fx, oy: fy } : nhipMay ?? tinhMay(c.cam, lt, c.dai, LW, LH), sau = p.sau ?? 0, lop = (k: number) => { ctx.restore(); ctx.save(); if (may) apMay(ctx, may, 1 + (k - 1) * sau); };
@@ -255,6 +257,8 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
     if (dong && p.danHinh && !c.nen && c.nv.length > 1 && nh?.co !== 'can' && CO_NGUOI_QUA.has(c.bc)) veNguoiQua(ctx, p, kvN, lt, c, LW, LH);
   }
   if (c.nen) veNenNhan(ctx, c.nen, B, pc, dong ? lt : 1, LW, LH);
+  const veHD = (kin: boolean) => veHinhDong(ctx, c.hinh!.hd!, c.hinh!.muc, kin ? vungKin(p.kho, c.chu.some(u => u.k === 'td')) : vungHinh(p, c), dong ? (c === p.canh[0] ? lt + 0.3 : lt) : null, c.dai, { n1: B(pc.mau.n1), n2: B(pc.mau.n2) }, `${HO_FONT[pc.chu.font] ?? 'Montserrat'}, Montserrat, Arial, sans-serif`, (cc, id, x, y, z) => veVat(cc, KHO.doVat[id] ?? KHO.doVat.hop, kv, x, y, z, z), kin ? { x: -LW * 0.1, y: -LH * 0.1, w: LW * 1.2, h: LH * 1.2 } : undefined);
+  if (laNen(c.hinh)) veHD(true);
   if (sau && may) ctx.restore();
   if (gio.dai) { const g = ctx.createLinearGradient(0, -LH * 0.1, 0, LH * 0.7); g.addColorStop(0, gio.dai[0]); g.addColorStop(1, gio.dai[0] + '00'); ctx.save(); ctx.globalAlpha *= gio.dai[1] * 2; ctx.fillStyle = g; ctx.fillRect(-LW * 0.1, -LH * 0.1, LW * 1.2, LH * 0.8); ctx.restore(); }
   if (nhipMay && may) { ctx.restore(); ctx.save(); apMay(ctx, may); } else if (sau) lop(0.85);
@@ -306,7 +310,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
     const dangNoi = dong && noi === n.id ? { cau: c.loi[cau][2], tiLe: tiLeCau, mo: moc?.mo } : null;
     const dx = dienXuat(n, dong ? ltNV : null, { noi: dangNoi, hat: i });
     if (p.danHinh && dong && dx.ngua === undefined) { const daiCau = Math.max(0.5, c.tieng?.[cau]?.dai ?? c.dai / Math.max(1, c.loi.length)); dx.tuThe = muotTuThe(l => dienXuat(l ? theo(Math.max(0, tiLeCau - l / daiCau)) : n, Math.max(0, ltNV - l), { noi: dangNoi, hat: i }).tuThe); }
-    const hinh = hinhNhanVat(d, p.kieuNV, dx, { h: n.h, tay: n.tay, cam: n.cam, ...(kieuNay.deo ? (dong ? huongNhin(lt, i, c.nv.length > 1 || (!!c.hinh && c.hinh.k !== 'dong') || !!c.ban, noi === n0.id) : { nhin: 0.4 }) : {}) }), nx = dong && (n.vao ?? 'san') !== 'san' && lt < 0.9 ? (n.vao === 'trai' ? -0.15 : 1.15) + (n.x - (n.vao === 'trai' ? -0.15 : 1.15)) * (lt / 0.9) : n.x;
+    const hinh = hinhNhanVat(d, p.kieuNV, dx, { h: n.h, tay: n.tay, cam: n.cam, ...(kieuNay.deo ? (dong ? huongNhin(lt, i, c.nv.length > 1 || chiemCho(c.hinh) || !!c.ban, noi === n0.id) : { nhin: 0.4 }) : {}) }), nx = dong && (n.vao ?? 'san') !== 'san' && lt < 0.9 ? (n.vao === 'trai' ? -0.15 : 1.15) + (n.x - (n.vao === 'trai' ? -0.15 : 1.15)) * (lt / 0.9) : n.x;
     const x = X(nx) - w / 2, y = day - hh;
     veCoBong(ctx, pc, B(pc.net), s, k => veManh(k, hinh.ve, kvNV, x, y, w, hh, 100, 160)); hop.push({ k: 'nv' + i, x, y, w, h: hh });
     if (c.gag && n0.id === chinh?.id) { const tl = tiLeCua(kieuTheoMa(p.kieuNV), d); veManh(ctx, veGag(c.gag.k, dong ? lt - 0.2 : 1, hinh.khop.dau[0], hinh.khop.dau[1] + dx.tuThe.dy, tl.dauR, KHO.doVat[c.gag.vat ?? 'hop']?.ve), kv, x, y, w, hh, 100, 160); }
@@ -321,7 +325,8 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   // Nhịp A: khung tin nhắn cao vừa số tin (không để màn hình trống), con số giữ ô lớn.
   const kA = c.hinh?.k === 'chat' ? Math.min(1, 0.4 + 0.15 * Math.min(4, c.hinh.muc.length)) : 1, hA = (doc ? 0.6 : 0.7) * kA;
   const vungA = doc ? { x: LW * 0.06, y: LH * (0.4 - hA / 2), w: LW * 0.88, h: LH * hA } : { x: LW * 0.2, y: LH * (0.43 - hA / 2), w: LW * 0.6, h: LH * hA };
-  if (c.hinh && c.hinh.k !== 'dong' && !nhipB) veHinh(ctx, pc, B, kv, iC === 0 ? { ...c.hinh, dap: true, that: p.danHinh } as typeof c.hinh : p.danHinh ? { ...c.hinh, that: true, den: theDen } as typeof c.hinh : c.hinh, nhipA ? vungA : vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
+  if (c.hinh?.k === 'hd') { if (!laNen(c.hinh) && !nhipB) veHD(!c.nv.length); }
+  else if (c.hinh && c.hinh.k !== 'dong' && !nhipB) veHinh(ctx, pc, B, kv, iC === 0 ? { ...c.hinh, dap: true, that: p.danHinh } as typeof c.hinh : p.danHinh ? { ...c.hinh, that: true, den: theDen } as typeof c.hinh : c.hinh, nhipA ? vungA : vungHinh(p, c), dong ? (iC === 0 ? lt + 0.3 : lt) : null); // cảnh mở đầu: hình hiện ngay từ khung đầu, không chờ 0,35 giây
   // Clip Flow phủ kín khung (người thật quay sẵn), chữ và phụ đề vẽ đè lên sau.
   if (c.clip) { const kc = layKhungClip(c.clip.ma, soKhungClip(c.clip, dong ? lt : 0)); ctx.save(); if (kc) veAnhPhu(ctx, kc, 0, 0, LW, LH, null); else { ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, LW, LH); } ctx.restore(); }
   else phuGiay(ctx, pc.giay, LW, LH);
@@ -346,6 +351,7 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
 /** Kiểu chuyển vào của một cảnh: cảnh tự đặt thì theo cảnh, không thì theo cách kể của phim. */
 export const chuyenCua = (p: TPhim, i: number) => p.canh[i].chuyen ?? cachKeCua(p.cachKe).chuyen;
 /** Hai lớp (cảnh trước, cảnh mới) của một kiểu chuyển cảnh tại tiến độ k từ 0 đến 1. */
+const LO: Record<string, KieuLo> = { 'Xé giấy': 'xe', 'Mống mắt': 'mat', 'Mực loang': 'muc', 'Nước dâng': 'long', 'Vỡ kính': 'kinh', 'Ô vuông lật': 'o' };
 export function lopChuyen(kieu: string, k: number): [Lop, Lop] {
   const e = k * k * (3 - 2 * k);
   if (kieu === 'Mờ dần') return [{}, { alpha: e }];
@@ -353,6 +359,7 @@ export function lopChuyen(kieu: string, k: number): [Lop, Lop] {
   if (kieu === 'Đẩy lên') return [{ y: -e }, { y: 1 - e }];
   if (kieu === 'Quét tròn') return [{}, { tron: e * 1.05 }];
   if (kieu === 'Lật trang giấy') return [{}, { cheo: e }];
+  if (LO[kieu]) return [{}, { lo: [LO[kieu], e] }];
   return [{}, {}];
 }
 /** Vẽ khung hình tại giây t của cả phim, kể cả đoạn chuyển giữa hai cảnh. */

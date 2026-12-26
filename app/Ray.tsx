@@ -5,7 +5,7 @@ export const MUC: Record<Man, { ten: string; mo: string }> = {
   nha: { ten: 'Nhà', mo: 'Làm phim mới hoặc mở phim đã có' },
   motcham: { ten: 'Phim ngắn', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm ra video' },
   dai: { ten: 'Phim dài', mo: 'Phim 3 đến 15 phút, bạn duyệt từng cảnh' },
-  tpl: { ten: 'Theo phim mẫu', mo: 'Thả một phim vào, máy lấy khung để làm phim mới của bạn' },
+  tpl: { ten: 'Kho mẫu', mo: 'Hình động thêm thẳng vào phim, khung phim để làm tập mới' },
   kenh: { ten: 'Theo kênh', mo: 'Chọn kênh, đưa đề tài, máy làm đúng kiểu của kênh' },
   day: { ten: 'Phim đang làm', mo: 'Các phim máy đang làm và phim đang chờ bạn duyệt' },
   kb: { ten: 'Lời thoại', mo: 'Ai nói gì ở từng cảnh, chữ nào hiện trên hình' },

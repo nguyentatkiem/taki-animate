@@ -21,3 +21,10 @@ Ghi công: HyperFrames của HeyGen (heygen-com), Apache License 2.0, repo khôn
 | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Không ghi rõ | Không xác định được quyền dùng |
 | [RenderComp/free-remotion-templates](https://github.com/RenderComp/free-remotion-templates), [Cuongyd196/remotion-cuongit-template](https://github.com/Cuongyd196/remotion-cuongit-template), [vargHQ/code2video-templates](https://github.com/vargHQ/code2video-templates) | MIT | Template viết bằng mã (Remotion, HTML), không có danh sách cảnh khai báo để bóc; chỉ tham khảo ý tưởng |
 | [1968820297-hue/ai-shot-library](https://github.com/1968820297-hue/ai-shot-library) | Apache-2.0 | Kho 157 kiểu cảnh quay cho phim người thật, chưa khớp bộ máy quay 2D của xưởng |
+
+## Học cách kể từ video mẫu công khai (26/12/2026)
+
+Đã xem các video mẫu trên supabrand.vn và roimaster.vn để học cách kể bằng hình.
+
+- 127 hình động trong `lib/hinh-dong/` được vẽ mới bằng mã, chữ ví dụ tự viết. Không dùng video, hình, mã, lời hay nhân vật của hai trang.
+- 9 khung phim trong `du-lieu/template/` chỉ ghi thứ tự cảnh, độ dài, mẫu cảnh và máy quay, có ghi nguồn ở trường `nguon`. Ảnh khung hình của phim gốc không đưa lên kho.

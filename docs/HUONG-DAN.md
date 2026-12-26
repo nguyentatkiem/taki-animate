@@ -7,7 +7,7 @@ Tài liệu này dành cho người làm phim, không cần biết code. Ảnh c
 1. [Bật phần mềm và các nút chính](#1-bật-phần-mềm)
 2. [Làm phim đầu tiên trong 6 bước](#làm-phim-đầu-tiên-trong-6-bước)
 3. [Phim ngắn](#2-cách-nhanh-nhất-phim-ngắn) và [phim dài 3 đến 15 phút](#2b-phim-dài-3-đến-15-phút)
-4. [Làm phim theo dây chuyền, theo kênh, theo phim mẫu](#3-làm-phim-theo-dây-chuyền)
+4. [Làm phim theo dây chuyền, theo kênh, theo kho mẫu](#3-làm-phim-theo-dây-chuyền)
 5. [Sửa phim bằng tay](#4-sửa-phim-bằng-tay)
 6. [Các màn phụ](#5-các-màn-phụ)
 7. [Khi gặp lỗi](#6-khi-gặp-lỗi)
@@ -30,7 +30,7 @@ Bên trái là các nút lớn theo đúng thứ tự làm phim. Mỗi nút có 
 | Nút | Tab bên trong |
 |---|---|
 | Nhà | Bốn nút làm phim mới và kệ phim đã có, bấm một phim để mở |
-| Làm phim | Phim ngắn, Phim dài, Theo phim mẫu, Theo kênh, Phim đang làm |
+| Làm phim | Phim ngắn, Phim dài, Kho mẫu, Theo kênh, Phim đang làm |
 | Truyện | Lời thoại, Mẫu cảnh |
 | Nhân vật | Diễn viên, Phim nhiều tập, Người thật |
 | Dựng cảnh | Dựng phim, Kiểu hình, Đồ vật bối cảnh |
@@ -145,9 +145,29 @@ Dây chuyền 10 trạm: săn đề tài, tra cứu, biên kịch, soát sự th
 
 Mỗi kênh là một khuôn mẫu: phong cách, kiểu vẽ, công thức phim, nhạc, khổ, mẫu tiêu đề, hashtag, lịch đăng. Tạo kênh một lần, các phim sau của kênh tự theo khuôn này.
 
-### Theo phim mẫu
+### Kho mẫu
 
-![Theo phim mẫu](anh/16-template-phim.jpg)
+Màn này có hai phần: **Hình động mẫu** để thêm vào phim đang mở, và **Khung phim** để làm tập mới.
+
+#### Hình động mẫu
+
+![Kho hình động mẫu](anh/25-kho-hinh-dong.jpg)
+
+Có 127 hình vẽ bằng mã: ẩn dụ, con số, biểu đồ, chữ, thời gian, trước và sau, vật thể, nền chuyển động, diễn bằng nhân vật.
+
+1. Lọc theo nhóm hoặc gõ tìm ("cân", "đồng hồ", "tuyết"). Rê chuột vào hình để xem chạy. Chọn khổ 9:16, 16:9 hoặc 1:1 để xem trước.
+2. Bấm một hình, sửa chữ và số trong hình ở cột phải. Tích "Có người dẫn đứng cạnh hình" nếu muốn có nhân vật.
+3. Chọn cách dùng:
+   - "Thêm vào phim": chèn thành cảnh mới sau cảnh đang mở.
+   - "Thay hình cảnh": đổi hình của cảnh đang mở, giữ nguyên lời.
+   - "Dùng làm chuyển cảnh": có ở các hình trước và sau như xé giấy, mực loang, vỡ kính.
+   - "Viết phim 3 cảnh": gõ đề tài, Biên kịch viết câu mở, cảnh có hình này và câu chốt. Phim mới thay phim đang mở.
+
+Sau khi thêm, bạn vẫn đổi được hình và chữ ở cột phải màn Dựng phim. Khi viết phim từ một câu, Biên kịch chưa tự chọn các hình này.
+
+#### Khung phim
+
+![Khung phim](anh/16-template-phim.jpg)
 
 Template là bộ khung của một tập phim: thứ tự cảnh, mẫu cảnh, độ dài, bối cảnh, máy quay, chuyển cảnh, số người, ai nói, cùng khổ, phong cách và kiểu vẽ. Template không giữ lời, chữ, tên nhân vật của tập gốc.
 

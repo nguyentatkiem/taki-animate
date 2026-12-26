@@ -29,7 +29,7 @@ export interface DuAnDai {
 export function chiaKhung(phut: number): { chuong: number; canh: number } { const canh = Math.round(phut * 13); return { canh, chuong: Math.max(3, Math.min(14, Math.round(phut * 0.9) + 1)) }; }
 
 /** Mẫu cảnh dùng cho phim dài, đánh số để agent gọi bằng số. Bỏ mẫu ảnh thật (cần tra ảnh riêng) và thẻ chương (máy tự đặt). */
-export const DS_MAU = Object.keys(MAU_CANH).filter(k => !/^Ảnh thật|^Thẻ chương$|^Thẻ tiêu đề$/.test(k));
+export const DS_MAU = Object.keys(MAU_CANH).filter(k => !MAU_CANH[k].an && !/^Ảnh thật|^Thẻ chương$|^Thẻ tiêu đề$/.test(k));
 export const bangMau = () => DS_MAU.map((k, i) => { const m = MAU_CANH[k]; return `${i + 1} ${k}: ${m.o}. ${m.nv[0] === m.nv[1] ? m.nv[0] : `${m.nv[0]}-${m.nv[1]}`} vai${m.soMuc ? `, ${m.soMuc[0]}-${m.soMuc[1]} mục` : ''}`; }).join('\n');
 
 // ---------- Khuôn dòng gọn ----------

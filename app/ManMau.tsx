@@ -43,8 +43,8 @@ export default function ManMau({ phim, layPhim, canh, datCanh, sua, nhan, baoLoi
 
   return (<div className="mmau">
     <div className="cot">
-      <h3>Mẫu cảnh <span className="tem">{Object.keys(MAU_CANH).length}</span></h3>
-      {NHOM_MAU.map(n => <div key={n}><h4>{n}</h4><div className="luoimau">{Object.entries(MAU_CANH).filter(([, x]) => x.nhom === n).map(([k]) => <div key={k} className={'themau' + (chon === k ? ' chon' : '') + (c?.mau === k ? ' dang' : '')} onClick={() => datChon(k)} title={MAU_CANH[k].mo}><Hinh p={mini[k]} i={canh} co={0.5} font={font} /><b>{k}</b></div>)}</div></div>)}
+      <h3>Mẫu cảnh <span className="tem">{Object.keys(MAU_CANH).filter(k => !MAU_CANH[k].an).length}</span></h3>
+      {NHOM_MAU.map(n => <div key={n}><h4>{n}</h4><div className="luoimau">{Object.entries(MAU_CANH).filter(([, x]) => x.nhom === n && !x.an).map(([k]) => <div key={k} className={'themau' + (chon === k ? ' chon' : '') + (c?.mau === k ? ' dang' : '')} onClick={() => datChon(k)} title={MAU_CANH[k].mo}><Hinh p={mini[k]} i={canh} co={0.5} font={font} /><b>{k}</b></div>)}</div></div>)}
     </div>
     <div className="san sanmau">
       <div className="khung"><Hinh p={thu} i={canh} co={4} font={font} /></div>

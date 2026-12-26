@@ -1,0 +1,251 @@
+{
+ "phienBan": 1,
+ "ten": "Trợ lý AI làm trọn một việc qua khung chat điện thoại",
+ "mo": "Khung quay màn hình điện thoại dọc. Người dùng giao việc bằng một tin nhắn, trợ lý AI lần lượt soi đối thủ, lập bảng tổng hợp, viết ba hướng nội dung, dựng ba mẫu hình, lên bản nháp chờ duyệt, rồi gửi báo cáo kết quả sau một thời gian. Kết bằng thẻ thương hiệu kèm giá.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "phang",
+ "kieuNV": "phang",
+ "cachKe": "kinhdoanh",
+ "nhac": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "người dùng giao việc (chủ shop)",
+   "ao": "#8C93F2"
+  },
+  {
+   "vaiTro": "trợ lý AI trong khung chat",
+   "ao": "#2A4BE0"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Đặt câu hỏi chạm nỗi mệt của người xem trên nền điện thoại và vài mẫu hình sản phẩm xòe ra",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 3,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Trợ lý chào hỏi, người dùng gửi một tin nhắn giao việc tự nhiên kèm mục tiêu, đối tượng và ngân sách",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 11.2,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1,
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Soi đối thủ",
+   "viec": "Trợ lý tự mở thư viện mẫu của đối thủ, lướt qua thẻ mẫu đầu tiên",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 2.2,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Soi đối thủ",
+   "viec": "Lướt tiếp thẻ mẫu đối thủ thứ hai, nhấn vào cách họ đang làm",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 1.8,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Soi đối thủ",
+   "viec": "Lướt thẻ mẫu đối thủ thứ ba với góc tiếp cận khác",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 1.8,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Soi đối thủ",
+   "viec": "Lướt thẻ mẫu đối thủ cuối, khép lại vòng khảo sát",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 1.8,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Soi đối thủ",
+   "viec": "Trợ lý tổng hợp bảng đối thủ kèm số mẫu, thời gian chạy và chỉ ra khoảng trống chưa ai khai thác",
+   "mau": "Bảng xếp hạng",
+   "dai": 11.4,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Viết nội dung",
+   "viec": "Trợ lý đưa ra ba hướng nội dung, mỗi hướng đánh một nỗi đau khác của khách",
+   "mau": "Ba lý do",
+   "dai": 15,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Dựng hình",
+   "viec": "Trợ lý ghép chữ lên ảnh của người dùng, hiện mẫu hình thứ nhất",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 3.2,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Dựng hình",
+   "viec": "Hiện mẫu hình thứ hai theo hướng nội dung khác",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 2.8,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Dựng hình",
+   "viec": "Hiện mẫu hình thứ ba, đủ bộ ba lựa chọn",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 1.5,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "phan": "Dựng hình",
+   "viec": "Chuyển tiếp nhanh: trợ lý báo đã đưa việc lên hệ thống chạy",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 1.5,
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Lên chiến dịch",
+   "viec": "Hiện bản nháp đầy đủ thông số đang tạm dừng, nhấn mạnh người dùng luôn là người bấm duyệt",
+   "mau": "Bảng kiểm tra",
+   "dai": 11.6,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết quả",
+   "viec": "Đã duyệt và chạy, nhảy mốc thời gian sau vài ngày, người dùng hỏi báo cáo",
+   "mau": "Dòng thời gian",
+   "dai": 6.6,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1,
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết quả",
+   "viec": "Báo cáo chi tiêu, kết quả và chi phí từng nhóm, đề xuất dồn tiền sang nhóm tốt và chờ người dùng duyệt",
+   "mau": "Bảng lãi lỗ",
+   "dai": 8.4,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "lai",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Thẻ thương hiệu một màu với lời hứa ngắn và mức giá",
+   "mau": "Cảnh kết",
+   "dai": 6,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, demo trợ lý trên điện thoại",
+  "tao": 1798245569654
+ },
+ "ghiChu": "Cả phim diễn ra trong một khung chat nên người xem thấy tận mắt trợ lý làm từng bước, từ soi đối thủ đến báo cáo có số. Nhịp xen kẽ giữa đoạn chậm đọc bảng và chuỗi cảnh lướt nhanh, cộng câu nhắc lặp lại rằng người dùng luôn được duyệt trước khi tiêu tiền, giúp tạo cảm giác vừa nhàn vừa an tâm."
+}

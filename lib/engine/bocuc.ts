@@ -1,5 +1,6 @@
 // Bố cục của một cảnh, phần hình học thuần: nhân vật to cỡ nào, đứng ở ô nào, hình thông tin nằm ở vùng nào.
 // Bộ vẽ và agent soát cùng dùng các hàm này, nên thứ agent soát báo đúng là thứ người xem thấy.
+import { chiemCho } from '../hinh-dong';
 import type { TCanh, TPhim } from '../schema';
 
 export interface O4 { x: number; y: number; w: number; h: number }
@@ -13,7 +14,7 @@ export function heSoNV(kho: string, soNV: number, coHinh: boolean): number {
 export const viTriX = (kho: string, x: number) => { const [LW] = coGoc(kho); return kho === '16:9' ? x * LW : (0.5 + (x - 0.5) * 0.84) * LW; };
 /** Ô của từng vai trong cảnh (đơn vị khung gốc), ở vị trí đứng sẵn. */
 export function hopVai(p: TPhim, c: TCanh): O4[] {
-  const [, LH] = coGoc(p.kho), k = heSoNV(p.kho, c.nv.length, !!c.hinh && c.hinh.k !== 'dong') * (c.to ?? 1), ch = LH * (p.kho === '9:16' ? 0.38 : p.kho === '1:1' ? 0.54 : 0.62) * k, day = LH * (p.kho === '9:16' ? 0.82 : 0.95);
+  const [, LH] = coGoc(p.kho), k = heSoNV(p.kho, c.nv.length, chiemCho(c.hinh)) * (c.to ?? 1), ch = LH * (p.kho === '9:16' ? 0.38 : p.kho === '1:1' ? 0.54 : 0.62) * k, day = LH * (p.kho === '9:16' ? 0.82 : 0.95);
   return c.nv.map(n => { const d = p.dienVien.find(v => v.id === n.id) ?? p.dienVien[0], hh = ch * (d.cao ?? 1), w = hh * 0.625; return { x: viTriX(p.kho, n.x) - w / 2, y: day - hh, w, h: hh }; });
 }
 /** Vùng dành cho hình thông tin: khổ dọc nằm phía trên nhân vật; khổ ngang và vuông nằm bên còn trống, không có ai thì nằm giữa. */

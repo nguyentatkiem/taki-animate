@@ -1,0 +1,408 @@
+{
+ "phienBan": 1,
+ "ten": "Lộ trình tập luyện cho người mới qua bảng đồng hồ neon",
+ "mo": "Phim giải thích kiến thức theo khung: mở bằng một con số báo động và cảnh nhân vật kiệt sức, đặt câu hỏi lớn, đưa phương pháp từng bước có số liệu và nguồn, thêm mẹo tự kiểm tra, cảnh báo an toàn, rồi tóm tắt hai ý và kêu gọi theo dõi. Nhân vật linh vật dạng khối đi xuyên suốt trên nền đêm neon kiểu bảng đèn LED.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "neon",
+ "kieuNV": "khoi",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "người dẫn chuyện (giọng kể)",
+   "ao": "#000000"
+  },
+  {
+   "vaiTro": "linh vật nhân vật chính",
+   "ao": "#F2F2F2"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Hiện một con số báo động thật to và gieo nhận định trái ý: vấn đề không nằm ở chỗ người xem nghĩ",
+   "mau": "Số liệu lớn",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Câu móc",
+   "viec": "Giới thiệu linh vật chính và mục tiêu của nó, có thanh đo mức độ ở góc trên",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.3,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Nhân vật lao vào làm quá sức ngay từ đầu, thanh đo vọt lên mức đỏ",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.7,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Chỉ số tăng vọt sau một quãng ngắn, năng lượng tụt nhanh",
+   "mau": "Số liệu lớn",
+   "dai": 2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Cận mặt nhân vật kiệt sức, chỉ số chạm đỉnh, pin cạn",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.2,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "chu": []
+  },
+  {
+   "phan": "Câu hỏi",
+   "viec": "Thẻ chữ lớn đặt câu hỏi trung tâm của tập: vậy làm thế nào mới đúng",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 13.6,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Đồng hồ đếm giờ cho bước khởi đầu: làm một chút rồi nghỉ xen kẽ, thanh tiến độ chia đoạn",
+   "mau": "Số liệu lớn",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Hai biểu đồ đặt cạnh nhau so cách làm dồn dập với cách làm xen kẽ, số đo bên xen kẽ thấp hơn",
+   "mau": "Trước và sau",
+   "dai": 6.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Đường tiến độ theo thời gian cho thấy dần dần nhân vật làm được lâu hơn",
+   "mau": "Dòng thời gian",
+   "dai": 7.5,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Dẫn nguồn chương trình uy tín với con số tổng thời gian và tần suất mỗi tuần",
+   "mau": "Thẻ nguồn",
+   "dai": 8.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Lưới ô sáng dần cộng dồn thành tổng số buổi để chạm mốc đích",
+   "mau": "Số liệu lớn",
+   "dai": 6.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách đo",
+   "viec": "Chuyển ý sang cách tự kiểm tra đơn giản nhất, không cần dụng cụ",
+   "mau": "Một người dẫn chuyện",
+   "dai": 1.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Cách đo",
+   "viec": "Thẻ tên phép thử ngắn gọn bên cạnh nhân vật",
+   "mau": "Thẻ chương",
+   "dai": 1.6,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách đo",
+   "viec": "Hai khung lời thoại minh họa ngưỡng vừa sức: nói được trọn câu nhưng không làm được việc khó hơn",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 10.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách đo",
+   "viec": "Biểu đồ so nhịp nhanh và nhịp chậm, chốt rằng chậm lại thì bền hơn",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cách đo",
+   "viec": "Chỉ số hạ dần khi nhân vật áp dụng cách đúng, khung đỏ dịu lại",
+   "mau": "Số liệu lớn",
+   "dai": 14.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nghỉ ngơi",
+   "viec": "Lịch tuần đánh dấu ngày tập và ngày nghỉ, nhấn rằng nghỉ không phải là thụt lùi",
+   "mau": "Bảng kiểm tra",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Cảnh báo",
+   "viec": "Chớp nhanh tài liệu nghiên cứu làm điểm tựa cho lời cảnh báo",
+   "mau": "Thẻ nguồn",
+   "dai": 1.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cảnh báo",
+   "viec": "Biểu đồ bậc thang tăng quá nhanh dẫn tới hậu quả, sức khỏe bị trừ",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cảnh báo",
+   "viec": "Thước đo mức đau bắt đầu dâng, khuyên dừng lại ngay",
+   "mau": "Cảnh báo",
+   "dai": 1.7,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cảnh báo",
+   "viec": "Thước đo lên cao, khuyên tìm chuyên gia nếu kéo dài hoặc có bệnh nền",
+   "mau": "Cảnh báo",
+   "dai": 2.9,
+   "bc": "studio",
+   "cam": "Rung khung",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cảnh báo",
+   "viec": "Lời miễn trừ: nội dung không thay thế lời khuyên chuyên môn",
+   "mau": "Cảnh báo",
+   "dai": 2.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Tóm tắt hai ý cốt lõi thành danh sách đánh số và tích hoàn thành",
+   "mau": "Danh sách đánh số",
+   "dai": 6.7,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Nhân vật đạt mục tiêu, chỉ số giữ ở mức an toàn suốt chặng, pháo giấy ăn mừng",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Kết",
+   "viec": "Logo chuỗi nội dung chung, nút lưu và theo dõi, lời kêu gọi theo dõi",
+   "mau": "Cảnh kết",
+   "dai": 6.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim tập chạy",
+  "tao": 1798244866912
+ },
+ "ghiChu": "Khung mở bằng một con số đỏ rực và cảnh nhân vật gục ngã chỉ sau vài giây, nên người xem thấy ngay hậu quả trước khi được hỏi cách làm đúng. Sau đó mọi kiến thức đều hiện thành đồng hồ, biểu đồ và lưới ô sáng dần trên nền neon, nhờ vậy mỗi bước như một màn chơi có tiến độ rõ ràng và dễ nhớ."
+}

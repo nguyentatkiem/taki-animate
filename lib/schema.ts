@@ -1,4 +1,5 @@
 // Cấu trúc tệp phim. Mọi thứ đi vào phim (người sửa, AI sửa, tệp nạp) đều phải qua kiemPhim().
+import { HINH_DONG } from './hinh-dong';
 import { z } from 'zod';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
 import { GOC_NEN, TEN_CO_CANH, TEN_GAG, TEN_NEN } from './engine/canh-dien';
@@ -35,11 +36,11 @@ export const DoVatTrongCanh = z.object({ id: trong(KHO.doVat, 'đồ vật'), x:
 export const Chu = z.object({ k: z.enum(['td', 'nh', 'cg']), t: z.string().min(1).max(60), phu: z.string().max(50).optional(), vat: z.number().int().min(0).max(5).optional() });
 /** Một câu đã lồng tiếng: khóa của tệp tiếng, giây bắt đầu trong cảnh, độ dài, đường bao âm lượng (mỗi chữ số là một nấc 0 đến 9, 20 nấc mỗi giây). */
 export const Tieng = z.object({ k: z.string().regex(/^[0-9a-f]{16}$/), bd: z.number().min(0).max(40), dai: z.number().min(0.05).max(40), bien: z.string().regex(/^[0-9]*$/).max(900), tu: z.array(z.number().min(0).max(40)).max(80).optional() });
-export const TEN_HINH: Record<string, string> = { the: 'Thẻ chữ lớn', so: 'Số liệu lớn', ds: 'Bảng xếp hạng', liet: 'Danh sách', lai: 'Bảng lãi lỗ', moc: 'Dòng thời gian', buoc: 'Sơ đồ các bước', pheu: 'Phễu', trich: 'Trích dẫn', sosanh: 'Trước và sau', chuthich: 'Chú thích đánh số', thao: 'Tháo rời bộ phận', lup: 'Phóng to chi tiết', bando: 'Bản đồ có đường đi', anhto: 'Ảnh thật toàn màn', dong: 'Đám đông', chat: 'Khung tin nhắn' };
+export const TEN_HINH: Record<string, string> = { the: 'Thẻ chữ lớn', so: 'Số liệu lớn', ds: 'Bảng xếp hạng', liet: 'Danh sách', lai: 'Bảng lãi lỗ', moc: 'Dòng thời gian', buoc: 'Sơ đồ các bước', pheu: 'Phễu', trich: 'Trích dẫn', sosanh: 'Trước và sau', chuthich: 'Chú thích đánh số', thao: 'Tháo rời bộ phận', lup: 'Phóng to chi tiết', bando: 'Bản đồ có đường đi', anhto: 'Ảnh thật toàn màn', dong: 'Đám đông', chat: 'Khung tin nhắn', hd: 'Hình động' };
 /** Hình thông tin của cảnh. muc: các mục (t = chữ, v = số hoặc mốc). vat: đồ vật được chú thích. dong: đám đông vẽ theo diễn viên nv. */
 /** Ảnh thật đã tải về: tên tệp trong du-lieu/anh, trang gốc để ghi công, cụm tìm (tiếng Anh tìm Wikimedia tốt hơn). */
 const ANH_THAT = { tep: z.string().regex(/^[0-9a-f]{16}\.(jpg|png)$/).optional(), trang: z.string().max(400).optional(), tim: z.string().max(80).optional() };
-export const Hinh = z.object({ ...ANH_THAT, k: trong(TEN_HINH, 'kiểu hình'), td: z.string().max(40).optional(), muc: z.array(z.object({ t: z.string().min(1).max(70), v: z.string().max(18).optional() })).max(6).default([]), vat: trong(KHO.doVat, 'đồ vật').optional(), nv: ma.optional() });
+export const Hinh = z.object({ ...ANH_THAT, k: trong(TEN_HINH, 'kiểu hình'), /** mã trong kho hình động, chỉ dùng khi k = hd */ hd: trong(HINH_DONG, 'hình động').optional(), td: z.string().max(40).optional(), muc: z.array(z.object({ t: z.string().min(1).max(70), v: z.string().max(18).optional() })).max(6).default([]), vat: trong(KHO.doVat, 'đồ vật').optional(), nv: ma.optional() }).refine(h => h.k !== 'hd' || !!h.hd, { error: 'hình động thiếu mã hd' });
 export const Loi = z.tuple([ma, z.string().max(30), z.string().min(1).max(200)]);
 export const Canh = z.object({
   ten: z.string().min(1).max(60), dai: z.number().min(1.5).max(40), bc: trong(KHO.boiCanh, 'bối cảnh'), mau: z.string().default('Một người dẫn chuyện'),

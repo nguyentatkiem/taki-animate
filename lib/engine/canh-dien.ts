@@ -1,4 +1,5 @@
 // Góc máy, góc nền, hiệu ứng gây cười và người qua lại của một cảnh. Hàm thuần, mọi thứ máy tự vẽ, không gọi AI.
+import { chiemCho } from '../hinh-dong';
 import type { TCanh } from '../schema';
 
 /** Cỡ cảnh: toàn (thấy cả người và nền), trung (mặc định), cận (mặt đầy khung). */
@@ -69,7 +70,7 @@ const dauCau = (c: TCanh, j: number) => c.tieng?.[j]?.bd ?? (c.dai * j) / Math.m
  */
 export function nhipCat(c: TCanh): Nhip[] {
   const dau: Nhip = { t: 0, co: c.co ?? 'trung', vai: c.loi[0]?.[0] };
-  if ((c.hinh && c.hinh.k !== 'dong') || c.tach || c.clip || c.anh || !c.nv.length || c.chu.some(u => u.k === 'cg') || c.mau === 'So sánh kích thước') return [{ ...dau, co: 'trung' }];
+  if (chiemCho(c.hinh) || c.tach || c.clip || c.anh || !c.nv.length || c.chu.some(u => u.k === 'cg') || c.mau === 'So sánh kích thước') return [{ ...dau, co: 'trung' }];
   const r = [dau], xa = (t: number) => t - r[r.length - 1].t >= 1.3 && c.dai - t >= 1;
   c.loi.forEach((l, j) => { const t = dauCau(c, j); if (j && l[0] !== c.loi[j - 1][0] && xa(t)) r.push({ t, co: c.nv.some(n => n.id === l[0]) ? 'can' : 'trung', vai: l[0] }); });
   if (r.length === 1 && c.dai >= 3.4) {

@@ -1,5 +1,6 @@
 // Đạo diễn hình của phim dài: luật máy chọn cỡ cảnh, góc nền, động tác nhấn, hiệu ứng gây cười, vật cầm tay cho từng cảnh theo lời và cảm xúc.
 // Không gọi AI. Chỉ nhìn các cảnh trong cùng chương, nên sửa một chương không làm chương khác phải quay lại.
+import { chiemCho } from './hinh-dong';
 import { bo, kieuCau, matTheoCamXuc } from './engine/dien';
 import { matDat, TREN_BAN } from './engine/canh-dien';
 import { KHO } from './kho';
@@ -45,7 +46,7 @@ const BAY_BAN: Record<string, string[][]> = { shop: [['hopqua', 'tag'], ['mt', '
 export function daoDienHinh(canh: TCanh[], dau = 0): TCanh[] {
   const gagCu: string[] = [], gocCu: string[] = [], coCu: string[] = [], nenCu: string[] = []; let truoc: TCanh | undefined;
   return canh.map((c, i) => {
-    const the = c.mau === 'Thẻ chương', [id, camXuc, cau] = c.loi[0] ?? ['', '', ''], coHinh = !!c.hinh && c.hinh.k !== 'dong', cx = matTheoCamXuc(camXuc), r: TCanh = { ...c, nv: c.nv.map(n => ({ ...n })), dv: c.dv.map(d => ({ ...d })) };
+    const the = c.mau === 'Thẻ chương', [id, camXuc, cau] = c.loi[0] ?? ['', '', ''], coHinh = chiemCho(c.hinh), cx = matTheoCamXuc(camXuc), r: TCanh = { ...c, nv: c.nv.map(n => ({ ...n })), dv: c.dv.map(d => ({ ...d })) };
     // Trong chương cắt thẳng cho nhanh nhịp; sang chương mới dùng một kiểu chuyển rõ, xoay vòng theo số chương.
     r.chuyen = the ? ['Đẩy lên', 'Trượt ngang', 'Quét tròn', 'Lật trang giấy'][dau % 4] : 'Cắt thẳng';
     if (the) { truoc = r; return r; }

@@ -1,4 +1,5 @@
 // Agent soát: luật chạy trên dữ liệu phim, không cần AI. Mỗi điểm soát kèm lệnh sửa.
+import { chiemCho } from './hinh-dong';
 import { KHO } from './kho';
 import { datTuongPhan, taoBien, tuongPhan } from './mau';
 import { cachKeCua, GIO, NGUONG_CHU, phongCachCua, type TuyBien } from './phongcach';
@@ -42,7 +43,7 @@ export function soat(p: TPhim): DiemSoat[] {
     if (c.nv.length > 1 && Math.abs(c.nv[0].x - c.nv[1].x) < 0.15) R.push({ canh: i, moTa: `Cảnh ${n}: hai vai đứng đè lên nhau`, sua: [{ op: 'dat', duong: `canh.${i}.nv.0.x`, giaTri: 0.32 }, { op: 'dat', duong: `canh.${i}.nv.1.x`, giaTri: 0.66 }] });
     c.dv.forEach((d, j) => { const v = c.nv.find(x => Math.abs(x.x - d.x) < 0.09 && d.y > 0.5); if (v) R.push({ canh: i, moTa: `Cảnh ${n}: ${KHO.doVat[d.id].ten} che ${ten(v.id)}`, sua: [{ op: 'dat', duong: `canh.${i}.dv.${j}.x`, giaTri: v.x > 0.5 ? v.x - 0.24 : v.x + 0.24 }] }); });
     for (const d of kiemTuongPhan(p, i)) if (!d.dat && d.vai !== undefined && !daBao.has(d.vai)) { daBao.add(d.vai); const j = p.dienVien.findIndex(x => x.id === d.vai); R.push({ canh: i, loai: 'pc', moTa: `Cảnh ${n}: ${ten(d.vai)} chìm vào nền, áo và tường gần cùng độ sáng`, sua: [{ op: 'dat', duong: `dienVien.${j}.ao`, giaTri: datTuongPhan(p.dienVien[j].ao, d.b, NGUONG_VAI + 0.4) }] }); }
-    if (c.hinh && c.hinh.k !== 'dong') { const v = vungHinh(p, c), vai = hopVai(p, c), de = vai.findIndex(h => chongLan(v, h) > h.w * h.h * 0.06);
+    if (chiemCho(c.hinh)) { const v = vungHinh(p, c), vai = hopVai(p, c), de = vai.findIndex(h => chongLan(v, h) > h.w * h.h * 0.06);
       if (v.w < 56 || v.h < 56 || de >= 0) { const cho = choDung(c.nv.length, true); R.push({ canh: i, loai: 'bc', moTa: `Cảnh ${n}: ${de >= 0 ? `hình thông tin đè lên ${ten(c.nv[de].id)}` : 'hình thông tin bị ép quá chật'}`, sua: c.nv.length > 2 ? [{ op: 'xoa', duong: `canh.${i}.nv.2` }] : c.nv.map((_, j) => ({ op: 'dat' as const, duong: `canh.${i}.nv.${j}.x`, giaTri: cho[j] ?? 0.2 })) }); } }
     if (!c.chu.length && !c.anh && !c.hinh && !['Hai người đối thoại', 'Cận mặt phản ứng'].includes(c.mau)) R.push({ canh: i, moTa: `Cảnh ${n} chưa có chữ nhấn hay ảnh dẫn chứng`, sua: [{ op: 'chen', duong: `canh.${i}.chu`, giaTri: { k: 'nh', t: c.ten } }] });
   });

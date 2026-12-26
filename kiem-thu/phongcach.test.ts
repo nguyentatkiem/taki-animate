@@ -46,7 +46,7 @@ describe('luật kiểm', () => {
       expect(k.phim.cachKe).toBe(ma); for (const c of k.phim.canh) { expect(ke.cam, ma).toContain(c.cam); expect(c.dai, ma).toBeGreaterThanOrEqual(ke.nhip[0]); }
       expect(apCachKe(k.phim)).toEqual([]); expect(chuyenCua(k.phim, 3)).toBe(ke.chuyen); }
   });
-  it('chuyển cảnh: đầu là cảnh cũ, cuối là cảnh mới', () => { for (const k of KHO.chuyenCanh) { const [, b0] = lopChuyen(k, 0), [, b1] = lopChuyen(k, 1); if (k === 'Cắt thẳng') continue; expect((b0.alpha ?? 1) === 0 || b0.x === 1 || b0.y === 1 || b0.tron === 0 || b0.cheo === 0, k).toBe(true); expect((b1.alpha ?? 1) === 1 && (b1.x ?? 0) === 0 && (b1.y ?? 0) === 0 && (b1.tron ?? 2) >= 1 && (b1.cheo ?? 1) === 1, k).toBe(true); } });
+  it('chuyển cảnh: đầu là cảnh cũ, cuối là cảnh mới', () => { for (const k of KHO.chuyenCanh) { const [, b0] = lopChuyen(k, 0), [, b1] = lopChuyen(k, 1); if (k === 'Cắt thẳng') continue; expect((b0.alpha ?? 1) === 0 || b0.x === 1 || b0.y === 1 || b0.tron === 0 || b0.cheo === 0 || b0.lo?.[1] === 0, k).toBe(true); expect((b1.alpha ?? 1) === 1 && (b1.x ?? 0) === 0 && (b1.y ?? 0) === 0 && (b1.tron ?? 2) >= 1 && (b1.cheo ?? 1) === 1 && (b1.lo?.[1] ?? 1) === 1, k).toBe(true); } });
 });
 describe('tiêu chí xong Lô 3', () => {
   it('phim 20 cảnh đổi qua 20 gói x 5 kiểu vẽ: sau khi bấm sửa, không còn điểm nào về tương phản', () => {

@@ -1,0 +1,229 @@
+{
+ "phienBan": 1,
+ "ten": "Bốn lỗ hổng khiến làm đều mà không ra kết quả",
+ "mo": "Khung giải mã dạng dọc nền neon tối. Mở bằng nghịch lý 'làm đều mà vẫn bằng không', báo trước bốn nguyên nhân. Mỗi nguyên nhân có thanh tiến độ đánh số ở đầu khung, một ví dụ mô phỏng giao diện và một cách sửa. Cuối phim gom lại thành nhịp và giao một hành động cụ thể cho người xem.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "neon",
+ "kieuNV": "kawaii",
+ "cachKe": "kinhdoanh",
+ "nhac": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "linh vật dẫn chuyện",
+   "ao": "#FF4FA3"
+  },
+  {
+   "vaiTro": "khách hàng",
+   "ao": "#E8A25A"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Nêu nghịch lý bằng số: lịch làm việc kín ô, kết quả bằng không, rồi đặt câu hỏi vì sao.",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 7,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Báo trước có bốn nguyên nhân bằng bốn thanh trống, thanh đầu được tô sáng.",
+   "mau": "Danh sách đánh số",
+   "dai": 14.5,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 1",
+   "viec": "Mô phỏng một bài đăng đẹp nhưng không yêu cầu người xem làm gì.",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 6.3,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 1",
+   "viec": "Sửa bài đăng bằng một lời kêu gọi hành động cụ thể, kèm hộp thư có phản hồi đầu tiên.",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 10,
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 2",
+   "viec": "Xếp chồng các câu chữ quen thuộc chỉ nói về người bán, đặt cạnh nỗi lo thật của khách.",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 7.5,
+   "cam": "Rung nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 2",
+   "viec": "So sánh hai bản: bản trước nói về người bán, bản sau nói đúng tình huống của khách.",
+   "mau": "Trước và sau",
+   "dai": 6.3,
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 2",
+   "viec": "Giữa một đám đông, làm nổi bật đúng một người để nhắc không viết cho tất cả mọi người.",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 3",
+   "viec": "Khách gửi câu hỏi, đồng hồ chạy trong khi chưa ai trả lời, cho thấy cơ hội bị bỏ lỡ.",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 24.7,
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 3",
+   "viec": "Đưa ra ba bước phản hồi: trả lời đúng câu hỏi, hỏi lại một câu, gợi ý bước tiếp theo.",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 8.6,
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 3",
+   "viec": "Liệt kê ba nhóm câu hỏi khách hay hỏi nhất để chuẩn bị sẵn câu trả lời.",
+   "mau": "Bảng kiểm tra",
+   "dai": 6.8,
+   "cam": "Lia ngang phải",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 4",
+   "viec": "Hiện bảng tháng và biểu đồ số bài đã làm, chỉ ra việc chỉ làm mà không đo kết quả.",
+   "mau": "Số liệu lớn",
+   "dai": 13.3,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân 4",
+   "viec": "Các mốc đánh số xoay quanh một nguyên tắc chung: mỗi lần làm đều phải xin người xem một việc.",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 16.1,
+   "cam": "Xoay quanh nhẹ",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Bật sáng đủ bốn mốc, chốt lại rằng làm đều chỉ là giữ nhịp, chưa phải là kết quả.",
+   "mau": "Trọng tài chốt",
+   "dai": 4.1,
+   "cam": "Đứng yên",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Trả lại lịch trống cho người xem và giao một hành động cụ thể cho từng ô.",
+   "mau": "Cảnh kết",
+   "dai": 8.9,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim bốn lỗ hổng",
+  "tao": 1798244907095
+ },
+ "ghiChu": "Phim mở bằng nghịch lý có số liệu (làm đủ mà kết quả bằng không) và hứa trước đúng bốn nguyên nhân, kèm thanh tiến độ đánh số để người xem biết mình đang ở đâu nên muốn xem hết. Mỗi nguyên nhân đều có ví dụ mô phỏng giao diện quen thuộc rồi sửa ngay, và phần kết quay về đúng hình ảnh mở đầu kèm một việc làm cụ thể, khiến người xem thấy áp dụng được liền."
+}

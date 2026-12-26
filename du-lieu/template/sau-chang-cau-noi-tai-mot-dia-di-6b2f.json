@@ -1,0 +1,477 @@
+{
+ "phienBan": 1,
+ "ten": "Sáu chặng câu nói tại một địa điểm quen thuộc",
+ "mo": "Khung dạy câu giao tiếp ngắn theo hành trình: nhân vật bước vào một địa điểm, đi qua từng chặng. Mỗi chặng có thẻ nhiệm vụ, câu mẫu, rồi tách từ khóa ra phóng to. Có đoạn mở rộng thực tế, bảng ôn tập và một câu thưởng ở cuối.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "keongot",
+ "kieuNV": "kawaii",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "vai": [
+  {
+   "vaiTro": "nhân vật học (người dẫn chuyện)",
+   "ao": "#FFFFFF"
+  },
+  {
+   "vaiTro": "nhân viên tại quầy",
+   "ao": "#5CC8B0"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Nêu từ chủ đề lớn kèm nghĩa, hứa số câu dùng được ngay sau video",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5.1,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mở đầu",
+   "viec": "Nhân vật bước qua cửa vào địa điểm, mời người xem đi cùng",
+   "mau": "Một người dẫn chuyện",
+   "dai": 1.7,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Mở đầu",
+   "viec": "Giải nghĩa từ chủ đề: chữ gốc, cách đọc, nghĩa",
+   "mau": "Thẻ tiêu đề",
+   "dai": 1.9,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mở đầu",
+   "viec": "Giới thiệu lộ trình các chặng, mỗi chặng một câu",
+   "mau": "Bản đồ có đường đi",
+   "dai": 1.8,
+   "bc": "shop",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Mở đầu",
+   "viec": "Chú thích cách đọc thẻ câu: chữ gốc, phiên âm, nghĩa",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 2.6,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 1",
+   "viec": "Đưa câu mẫu đầu tiên gắn với món đồ có nhãn số",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.4,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Chặng 1",
+   "viec": "Tách từ khóa trong câu, minh họa bằng các nhãn số",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.7,
+   "bc": "shop",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 2",
+   "viec": "Mở thẻ nhiệm vụ mới, nêu tình huống cần nhờ người kia",
+   "mau": "Thẻ chương",
+   "dai": 2.9,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 2",
+   "viec": "Nói câu nhờ giúp trước người đối diện",
+   "mau": "Hai người đối thoại",
+   "dai": 1.9,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Chặng 2",
+   "viec": "Phóng to gốc từ chính, nhắc người xem ghi nhớ",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.9,
+   "bc": "shop",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 2",
+   "viec": "Ghép gốc từ thành cụm hoàn chỉnh, đồ vật báo xong việc",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.2,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 3",
+   "viec": "Mở nhiệm vụ mới với nhu cầu cụ thể",
+   "mau": "Thẻ chương",
+   "dai": 5.9,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 3",
+   "viec": "Đọc câu mẫu kèm nghĩa",
+   "mau": "Một người dẫn chuyện",
+   "dai": 1.6,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Chặng 3",
+   "viec": "Tách danh từ chính trong câu",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.6,
+   "bc": "shop",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 4",
+   "viec": "Giới thiệu khái niệm mới bằng hình minh họa tích lũy",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.8,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 4",
+   "viec": "Người đối diện hỏi câu quen thuộc, nhân vật nhận ra câu đó",
+   "mau": "Hai người đối thoại",
+   "dai": 3.9,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Chặng 5",
+   "viec": "Mở nhiệm vụ mới gắn với hành động thực hiện",
+   "mau": "Thẻ chương",
+   "dai": 4.1,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 5",
+   "viec": "Nói nhanh câu mẫu của chặng",
+   "mau": "Một người dẫn chuyện",
+   "dai": 1.5,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Chặng 5",
+   "viec": "Tách từ khóa, chỉ ra từ mượn dễ nhớ",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.9,
+   "bc": "shop",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mở rộng",
+   "viec": "Gợi bối cảnh văn hóa nơi câu này hay xuất hiện",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.4,
+   "bc": "shop",
+   "cam": "Rung khung",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "phan": "Mở rộng",
+   "viec": "Kể một thói quen thực tế ít người biết tại địa điểm",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 6.9,
+   "bc": "shop",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Mở rộng",
+   "viec": "Đưa câu thường nghe kèm cảnh nhiều người cùng nói",
+   "mau": "Đám đông",
+   "dai": 6.1,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 6",
+   "viec": "Mở nhiệm vụ cuối, nhân vật chào khi rời đi",
+   "mau": "Thẻ chương",
+   "dai": 4,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chặng 6",
+   "viec": "Nhân vật nói câu chào của người đi",
+   "mau": "Hai người đối thoại",
+   "dai": 2.5,
+   "bc": "shop",
+   "cam": "Nghiêng theo nhân vật",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Chặng 6",
+   "viec": "Người ở lại đáp bằng câu chào tương ứng",
+   "mau": "Hai người đối thoại",
+   "dai": 3.7,
+   "bc": "shop",
+   "cam": "Nghiêng theo nhân vật",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Chặng 6",
+   "viec": "Phân biệt hai câu dễ nhầm theo vai người đi và người ở",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 4.3,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Ôn tập",
+   "viec": "Gom biểu tượng các chặng đã xong, trao lượt cho người xem",
+   "mau": "Bảng kiểm tra",
+   "dai": 2.1,
+   "bc": "shop",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Câu thưởng",
+   "viec": "Tặng thêm một từ hữu ích, đố người xem tìm nó ở đâu",
+   "mau": "Phóng to chi tiết",
+   "dai": 8.4,
+   "bc": "shop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Câu thưởng",
+   "viec": "Ghép từ thưởng vào khung câu đã học để ra đáp án",
+   "mau": "Hai người đối thoại",
+   "dai": 7.4,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Hẹn lịch đều đặn và mời theo dõi để học câu mới",
+   "mau": "Cảnh kết",
+   "dai": 5.7,
+   "bc": "shop",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim học câu nói",
+  "tao": 1798244954750
+ },
+ "ghiChu": "Khung chia thành nhiều chặng nhiệm vụ ngắn trong cùng một bối cảnh, nên người xem có cảm giác đang chơi qua màn và muốn đi tới chặng cuối. Mỗi câu đều đi theo nhịp cố định 'tình huống, câu mẫu, tách từ khóa', xen thêm mẹo văn hóa và câu thưởng, nên vừa dễ nhớ vừa giữ người xem đến hết."
+}

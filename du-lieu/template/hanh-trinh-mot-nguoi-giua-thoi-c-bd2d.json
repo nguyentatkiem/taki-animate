@@ -1,0 +1,554 @@
+{
+ "phienBan": 1,
+ "ten": "Hành trình một người giữa thời chiến",
+ "mo": "Khung tiểu sử tái hiện lịch sử dạng dọc. Mở bằng thẻ chân dung nhân vật, đi qua các thất bại cũ rồi đến khủng hoảng lớn. Mạch chính đan xen mốc ngày tháng, bản đồ có mũi tên, trích lời thề và cảnh đám đông. Sau bước ngoặt và chiến thắng là cái giá bằng con số, rồi cú lật cuối đời. Phim kết bằng câu hỏi chạm vào người xem.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "apphich",
+ "kieuNV": "phang",
+ "cachKe": "taihien",
+ "nhac": "hungtrang",
+ "vai": [
+  {
+   "vaiTro": "nhân vật chính (nhà lãnh đạo lớn tuổi)",
+   "ao": "#1a1a1a"
+  },
+  {
+   "vaiTro": "người dẫn chuyện (giọng đọc)"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Giới thiệu nhân vật dưới ánh đèn rọi, kèm một con số hoặc nét tính cách gây tò mò",
+   "mau": "Thẻ tiêu đề",
+   "dai": 19.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Quá khứ thất bại",
+   "viec": "Lùi về một mốc năm cũ, nêu vị trí quyền lực ban đầu của nhân vật",
+   "mau": "Dòng thời gian",
+   "dai": 9.4,
+   "bc": "bien",
+   "cam": "Lia ngang phải",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Quá khứ thất bại",
+   "viec": "Thất bại đầu tiên khiến nhân vật mất chức và mang tiếng nhiều năm",
+   "mau": "Hậu quả bằng số",
+   "dai": 13.7,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Quá khứ thất bại",
+   "viec": "Nhân vật lên tiếng cảnh báo nhưng xung quanh thờ ơ, không ai nghe",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.5,
+   "bc": "phonghop",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Quá khứ thất bại",
+   "viec": "Mốc sự kiện phe đối lập chọn nhượng bộ, gieo mầm cho khủng hoảng",
+   "mau": "Dòng thời gian",
+   "dai": 7.6,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Bản đồ cho thấy xung đột lớn bùng nổ, vùng bị tấn công đỏ rực",
+   "mau": "Bản đồ có đường đi",
+   "dai": 5.2,
+   "cam": "Rung nhẹ",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Mốc ngày cụ thể trên bản đồ, đánh dấu thời điểm nhân vật được trao trọng trách",
+   "mau": "Bản đồ có đường đi",
+   "dai": 6,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Bài phát biểu nhậm chức thẳng thắn, không hứa hẹn ngọt ngào",
+   "mau": "Một người dẫn chuyện",
+   "dai": 12.4,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Mũi tên đỏ cho thấy đối phương tràn qua, phe ta bị dồn vào góc",
+   "mau": "Bản đồ có đường đi",
+   "dai": 3,
+   "cam": "Rung khung",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Đám đông bị dồn ra mép biển, không còn đường lùi",
+   "mau": "Đám đông",
+   "dai": 4.9,
+   "bc": "bien",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "dong",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Nhân vật trong phòng họp, nội tâm giằng xé khi tình thế tưởng như đã mất",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 8.2,
+   "bc": "phonghop",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Khủng hoảng",
+   "viec": "Người thường cùng góp sức cứu nguy, chuyển tình thế bằng hành động tập thể",
+   "mau": "Đám đông",
+   "dai": 11.9,
+   "bc": "bien",
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "dong",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Lời thề",
+   "viec": "Mốc ngày nhân vật nói trước cả thế giới, chuẩn bị cho câu nói lớn",
+   "mau": "Dòng thời gian",
+   "dai": 4.4,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Lời thề",
+   "viec": "Trích một câu quyết tâm ngắn đè lên cảnh phố đêm",
+   "mau": "Trích dẫn",
+   "dai": 1.7,
+   "bc": "pho",
+   "cam": "Lia ngang phải",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Lời thề",
+   "viec": "Câu chốt của lời thề hiện trên nền lửa, đỉnh cảm xúc",
+   "mau": "Trích dẫn",
+   "dai": 2.7,
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Lời thề",
+   "viec": "Đồng minh gục ngã, phe ta còn đứng một mình trên bản đồ",
+   "mau": "Bản đồ có đường đi",
+   "dai": 8.1,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Mối đe dọa khổng lồ kéo đến từ phía chân trời",
+   "mau": "Cảnh báo",
+   "dai": 7.6,
+   "bc": "bien",
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Một công cụ bí mật giúp phe ta phát hiện địch từ xa",
+   "mau": "Phóng to chi tiết",
+   "dai": 7.4,
+   "cam": "Xoay quanh nhẹ",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Nêu chi tiết bất ngờ về những người trẻ âm thầm chiến đấu ngày qua ngày",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 4.9,
+   "cam": "Nghiêng theo nhân vật",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Câu nói tri ân nhóm nhỏ đã che chở cho số đông",
+   "mau": "Trích dẫn",
+   "dai": 7.3,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Con số chuỗi ngày bị tàn phá liên tiếp, thành phố chìm trong lửa",
+   "mau": "Hậu quả bằng số",
+   "dai": 7.7,
+   "bc": "pho",
+   "cam": "Rung khung",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Người dân vẫn mở cửa, sinh hoạt như thường giữa đổ nát",
+   "mau": "Một ngày của nhân vật",
+   "dai": 4.5,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Đứng vững",
+   "viec": "Nhân vật đứng giữa đổ nát làm biểu tượng chiến thắng, truyền tinh thần",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.9,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Giải thích cỗ máy bí mật của đối phương và cách nó bị bẻ khóa",
+   "mau": "Tháo rời bộ phận",
+   "dai": 22.1,
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Nhân vật gác lại định kiến cũ để bắt tay đồng minh bất ngờ",
+   "mau": "Bản đồ có đường đi",
+   "dai": 8.3,
+   "cam": "Lia ngang phải",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Sự kiện lớn kéo thêm một đồng minh hùng mạnh vào cuộc",
+   "mau": "Dòng thời gian",
+   "dai": 4.5,
+   "bc": "bien",
+   "cam": "Rung khung",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Mốc thắng lợi đầu tiên trên một mặt trận xa",
+   "mau": "Dòng thời gian",
+   "dai": 12.1,
+   "bc": "nui",
+   "cam": "Lia ngang trái",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Đồng minh cầm cự ở mặt trận khắc nghiệt, cục diện đảo chiều",
+   "mau": "Dòng thời gian",
+   "dai": 9.3,
+   "bc": "pho",
+   "cam": "Rung nhẹ",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Ba người đứng đầu ngồi cùng bàn chốt kế hoạch quyết định",
+   "mau": "Phỏng vấn nhanh",
+   "dai": 12.2,
+   "bc": "phonghop",
+   "cam": "Đứng yên",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Bước ngoặt",
+   "viec": "Chiến dịch quy mô lớn nhất được tung ra",
+   "mau": "Đám đông",
+   "dai": 8.5,
+   "bc": "bien",
+   "cam": "Trượt chiều sâu",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "dong",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chiến thắng và cái giá",
+   "viec": "Mũi tên hội tụ vào trung tâm đối phương, mốc ngày kết thúc",
+   "mau": "Bản đồ có đường đi",
+   "dai": 7.3,
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "bando",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Chiến thắng và cái giá",
+   "viec": "Ngày chiến thắng, cả thành phố đổ ra đường mừng nhân vật",
+   "mau": "Đám đông",
+   "dai": 11.2,
+   "bc": "pho",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "dong",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Chiến thắng và cái giá",
+   "viec": "Con số thương vong khổng lồ, mỗi biểu tượng là một khối người",
+   "mau": "Số liệu lớn",
+   "dai": 7.4,
+   "cam": "Lùi ra chậm",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Cú lật: người hùng bị chính người dân thay thế khi thời bình đến",
+   "mau": "Cận mặt phản ứng",
+   "dai": 10.3,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Một vinh danh bất ngờ ở lĩnh vực khác khép lại cuộc đời",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.1,
+   "cam": "Xoay quanh nhẹ",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Nhân vật nhìn hoàng hôn, câu hỏi chạm vào chính người xem",
+   "mau": "Cảnh kết",
+   "dai": 11.6,
+   "bc": "pho",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Video mẫu supabrand.vn, phim lịch sử",
+  "tao": 1798244885233
+ },
+ "ghiChu": "Khung này cuốn nhờ nhịp mốc ngày, bản đồ, trích lời xen kẽ dày đặc với các thẻ chữ đóng dấu, khiến người xem luôn biết mình đang ở đâu trong dòng thời gian. Cung truyện thất bại, đứng một mình, lật ngược rồi bị lãng quên tạo cảm xúc lên xuống rõ ràng, và câu hỏi cuối kéo câu chuyện lịch sử về đời sống người xem."
+}
