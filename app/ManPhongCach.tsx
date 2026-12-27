@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KHO } from '@/lib/kho';
 import { CACH_KE, MO_FONT, phongCachCua, TEN_BONG, TEN_CHUYEN, TEN_FONT, TEN_GIAY, TEN_GIO, TEN_KIEU_TD, TEN_NET, TEN_PHU_DE, TEN_TO, type TuyBien } from '@/lib/phongcach';
-import { batDau, type TGoiRieng, type TPhim } from '@/lib/schema';
+import { batDau, TEN_AVATAR_STYLE, TEN_CHAT_LUONG, TEN_HAT, type TGoiRieng, type TPhim } from '@/lib/schema';
+import { LOTTIE_PRESET } from '@/lib/engine/lottie-fx';
+import { khiCoStudioAnh } from '@/lib/engine/studio-nv';
 import type { TLenh } from '@/lib/ops';
 import { apCachKe, kiemTuongPhan, lenhTuy } from '@/lib/soat';
 import { chuyenCua, coGoc, veCanh, veKhung } from '@/lib/engine/khung';
@@ -21,7 +23,8 @@ export default function ManPhongCach({ phim, layPhim, canh, datCanh, sua, baoLoi
   phim: TPhim; layPhim: () => TPhim; canh: number; datCanh: (i: number) => void; sua: (lenh: TLenh[], khoa?: string) => boolean; baoLoi: (s: string) => void; noi: (t: Tin) => void; font: number;
 }) {
   const pc = useMemo(() => phongCachCua(phim), [phim.goi, phim.tuy]), c = phim.canh[canh], P = `canh.${canh}`, ke = CACH_KE[phim.cachKe];
-  const [chay, datChay] = useState(false), [rieng, datRieng] = useState<(TGoiRieng & { ma: string })[]>([]), [tenMoi, datTenMoi] = useState(''), cv = useRef<HTMLCanvasElement>(null), [w, h] = coGoc(phim.kho);
+  const [chay, datChay] = useState(false), [rieng, datRieng] = useState<(TGoiRieng & { ma: string })[]>([]), [tenMoi, datTenMoi] = useState(''), [tickAnh, datTickAnh] = useState(0), [dangVis, datDangVis] = useState(false), [dangVeAI, datDangVeAI] = useState(''), [kieuAI, datKieuAI] = useState('hoatHinhVN'), nenRef = useRef<HTMLInputElement>(null), cv = useRef<HTMLCanvasElement>(null), [w, h] = coGoc(phim.kho);
+  useEffect(() => khiCoStudioAnh(() => datTickAnh(x => x + 1)), []);
   const tuy = useCallback((k: keyof TuyBien, v: unknown, gop = false) => sua([lenhTuy(layPhim(), k, v)], gop ? 'tuy.' + k : ''), [sua, layPhim]);
   const kiem = useMemo(() => kiemTuongPhan(phim, canh), [phim, canh]), lenhKe = useMemo(() => apCachKe(phim), [phim]);
   const napRieng = useCallback(() => fetch('/api/phong-cach').then(r => r.json()).then(d => datRieng(d.ds ?? [])).catch(() => {}), []);
@@ -31,7 +34,7 @@ export default function ManPhongCach({ phim, layPhim, canh, datCanh, sua, baoLoi
     if (!chay) { veCanh(x, phim, c, 0, 0, w * 3, h * 3, {}); return; }
     let id = 0; const t0 = performance.now(), dau = batDau(phim, canh);
     const b = (n: number) => { veKhung(x, phim, dau + ((n - t0) / 1000) % c.dai, w * 3, h * 3, { dong: true }); id = requestAnimationFrame(b); }; id = requestAnimationFrame(b); return () => cancelAnimationFrame(id);
-  }, [phim, c, canh, chay, w, h, font]);
+  }, [phim, c, canh, chay, w, h, font, tickAnh]);
   const luuRieng = async () => { const ten = tenMoi.trim(); if (!ten) return; const r = await fetch('/api/phong-cach', { method: 'PUT', body: JSON.stringify({ ten, goi: phim.goi, tuy: phim.tuy, cachKe: phim.cachKe, kieuNV: phim.kieuNV }) }); if (r.ok) { datTenMoi(''); napRieng(); noi({ chu: `Đã lưu gói "${ten}". Mở phim khác rồi bấm Áp là phim đó mang đúng phong cách này.` }); } else baoLoi('Không lưu được gói: ' + ((await r.json()).loi ?? []).join('; ')); };
   const apRieng = (g: TGoiRieng) => sua([{ op: 'dat', duong: 'goi', giaTri: g.goi }, g.tuy ? { op: 'dat', duong: 'tuy', giaTri: g.tuy } : phim.tuy ? { op: 'xoa', duong: 'tuy' } : { op: 'dat', duong: 'goi', giaTri: g.goi }, { op: 'dat', duong: 'cachKe', giaTri: g.cachKe }, { op: 'dat', duong: 'kieuNV', giaTri: g.kieuNV }]);
   const chonGoi = (k: string) => sua([{ op: 'dat', duong: 'goi', giaTri: k }, ...(phim.tuy ? [{ op: 'xoa', duong: 'tuy' } as TLenh] : [])]);
@@ -66,6 +69,94 @@ export default function ManPhongCach({ phim, layPhim, canh, datCanh, sua, baoLoi
       </div>
     </div>
     <div className="cot">
+      <h3>Đồ họa 2.0 (Studio · Điện ảnh)</h3>
+      <O nhan="Chế độ dựng">
+        <Chon gt={phim.chatLuong ?? 'nhanh'} ds={dsTen(TEN_CHAT_LUONG)} doi={v => sua([{ op: 'dat', duong: 'chatLuong', giaTri: v }, ...(v !== 'nhanh' && !(phim.sau ?? 0) ? [{ op: 'dat' as const, duong: 'sau', giaTri: 0.45 }] : [])])} />
+      </O>
+      <O nhan="Đầu nhân vật Studio">
+        <Chon gt={phim.dienVien[0]?.avatarStyle ?? 'khong'} ds={dsTen(TEN_AVATAR_STYLE).filter(([k]) => k !== 'cutout')} doi={v => sua(phim.dienVien.map((_, i) => ({ op: 'dat' as const, duong: `dienVien.${i}.avatarStyle`, giaTri: v })))} />
+      </O>
+      <O nhan="Hạt khí quyển">
+        <Chon gt={phim.anhSang?.hat ?? 'tu'} ds={dsTen(TEN_HAT)} doi={v => sua([{ op: 'dat', duong: 'anhSang', giaTri: { ...(phim.anhSang ?? {}), hat: v } }])} />
+      </O>
+      <O nhan="Lottie FX cảnh này">
+        <Chon gt={c.lottie ?? 'khong'} ds={dsTen(LOTTIE_PRESET)} doi={v => sua([v === 'khong' ? { op: 'xoa', duong: `${P}.lottie` } : { op: 'dat', duong: `${P}.lottie`, giaTri: v }])} />
+      </O>
+      <div className="hang" style={{ flexWrap: 'wrap', gap: 6, margin: '6px 0' }}>
+        {([['xoaPhong', 'Xóa phông'], ['tiaNang', 'Tia nắng'], ['phatSang', 'Hào quang'], ['vignette', 'Vignette']] as const).map(([k, ten]) => (
+          <label key={k} className="nhoti" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <input type="checkbox" checked={phim.anhSang?.[k] !== false} onChange={e => sua([{ op: 'dat', duong: 'anhSang', giaTri: { ...(phim.anhSang ?? {}), [k]: e.target.checked } }])} />
+            {ten}
+          </label>
+        ))}
+      </div>
+      <div className="hang" style={{ gap: 6, marginBottom: 6, flexWrap: 'wrap' }}>
+        <O nhan="Phong cách Tranh AI (95+)">
+          <Chon gt={kieuAI} ds={[['hoatHinhVN', 'Hoạt hình 2D Studio'], ['anime', 'Anime Điện ảnh'], ['chibi', 'Chibi Hài hước'], ['webtoon', 'Webtoon Hiện đại'], ['truyenTranh', 'Truyện tranh Vẽ tay']]} doi={datKieuAI} />
+        </O>
+        <button className="nut chinh nho" disabled={!!dangVeAI} onClick={async () => {
+          datDangVeAI('Đang khởi động Z-Image Turbo...');
+          try {
+            const res = await fetch('/api/do-hoa?viec=veTranhAI', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phim: layPhim(), chiSo: [canh], phongCach: kieuAI }) });
+            if (!res.ok || !res.body) throw new Error((await res.json().catch(() => ({}))).loi || 'Lỗi vẽ tranh AI');
+            const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+            while (true) {
+              const { value, done } = await rd.read(); if (done) break;
+              buf += dec.decode(value, { stream: true });
+              for (const blk of buf.split('\n\n').slice(0, -1)) {
+                const ev = /^event:\s*(\S+)/m.exec(blk)?.[1], dt = /^data:\s*(.+)$/m.exec(blk)?.[1];
+                if (!dt) continue; const j = JSON.parse(dt);
+                if (ev === 'tienDo') datDangVeAI(j.thongBao || 'Đang vẽ...');
+                if (ev === 'loi') baoLoi(j.loi);
+                if (ev === 'xong' && j.lenh?.length) { sua(j.lenh); noi({ chu: `Đã vẽ xong tranh AI HD chuẩn 95+ cho cảnh ${canh + 1}!` }); }
+              }
+              buf = buf.split('\n\n').at(-1) ?? '';
+            }
+          } catch (e) { baoLoi((e as Error).message); }
+          datDangVeAI('');
+        }}>{dangVeAI || 'Vẽ tranh AI cảnh này (95+)'}</button>
+        <button className="nut nho" disabled={!!dangVeAI} onClick={async () => {
+          if (!confirm(`Vẽ tranh AI HD cho cả ${phim.canh.length} cảnh bằng Z-Image Turbo local (~15–20 giây/cảnh)?`)) return;
+          datDangVeAI('Đang vẽ cả phim...');
+          try {
+            const res = await fetch('/api/do-hoa?viec=veTranhAI', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phim: layPhim(), phongCach: kieuAI }) });
+            if (!res.ok || !res.body) throw new Error((await res.json().catch(() => ({}))).loi || 'Lỗi vẽ tranh AI');
+            const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+            while (true) {
+              const { value, done } = await rd.read(); if (done) break;
+              buf += dec.decode(value, { stream: true });
+              for (const blk of buf.split('\n\n').slice(0, -1)) {
+                const ev = /^event:\s*(\S+)/m.exec(blk)?.[1], dt = /^data:\s*(.+)$/m.exec(blk)?.[1];
+                if (!dt) continue; const j = JSON.parse(dt);
+                if (ev === 'tienDo') { datDangVeAI(j.thongBao || 'Đang vẽ...'); if (j.tep) sua([{ op: 'dat', duong: 'chatLuong', giaTri: 'tranhAI' }, { op: 'dat', duong: `canh.${j.idx}.nenAnh`, giaTri: j.tep }, { op: 'dat', duong: `canh.${j.idx}.tranhAI`, giaTri: true }]); }
+                if (ev === 'loi') baoLoi(j.loi);
+                if (ev === 'xong') noi({ chu: `Đã vẽ xong tranh AI HD cho ${j.soCanh} cảnh!` });
+              }
+              buf = buf.split('\n\n').at(-1) ?? '';
+            }
+          } catch (e) { baoLoi((e as Error).message); }
+          datDangVeAI('');
+        }}>Vẽ tranh AI cả phim</button>
+      </div>
+      <div className="hang" style={{ gap: 6, marginBottom: 10 }}>
+        <button className="nut nho" disabled={dangVis} onClick={async () => {
+          datDangVis(true);
+          try {
+            const d = await fetch('/api/do-hoa?viec=viseme', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phim: layPhim() }) }).then(r => r.json());
+            if (d.loi) baoLoi(d.loi);
+            else if (d.lenh?.length) { sua(d.lenh); noi({ chu: `Đã gắn khẩu hình 6–9 hình cho ${d.soCau} câu thoại (${d.dungRhubarb ? 'Rhubarb Lip Sync' : 'phân tích âm học'}).` }); }
+            else noi({ chu: 'Phim chưa có câu đã lồng tiếng. Hãy lồng tiếng trước ở màn Tiếng & Xuất.' });
+          } catch (e) { baoLoi((e as Error).message); }
+          datDangVis(false);
+        }}>{dangVis ? 'Đang tạo khẩu hình...' : 'Gắn khẩu hình Lip-Sync'}</button>
+        <button className="nut nho" onClick={() => nenRef.current?.click()}>Tải nền HD cảnh này</button>
+        <input ref={nenRef} type="file" accept="image/*" hidden onChange={async e => {
+          const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+          const d = await fetch(`/api/do-hoa?viec=nen&ten=${encodeURIComponent(f.name)}`, { method: 'POST', body: f }).then(r => r.json());
+          if (d.tep) { sua([{ op: 'dat', duong: `${P}.nenAnh`, giaTri: d.tep }, ...(phim.chatLuong ? [] : [{ op: 'dat' as const, duong: 'chatLuong', giaTri: 'studio' }])]); noi({ chu: `Đã gắn nền HD cho cảnh ${canh + 1}.` }); }
+          else baoLoi(d.loi || 'Không tải được nền HD');
+        }} />
+      </div>
       <h3>A. Bộ nét</h3>
       <O nhan={`Dày nét ${so(pc.day)}`}><input type="range" min={0} max={50} value={pc.day * 10} onChange={e => tuy('day', +e.target.value / 10, true)} /></O>
       <O nhan={`Run tay ${so(pc.rung)}`}><input type="range" min={0} max={100} step={5} value={pc.rung * 100} onChange={e => tuy('rung', +e.target.value / 100, true)} /></O>

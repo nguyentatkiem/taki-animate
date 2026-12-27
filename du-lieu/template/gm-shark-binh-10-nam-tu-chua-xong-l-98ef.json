@@ -1,0 +1,3251 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 26,
+  "dung": [
+   "Hai bối cảnh luân phiên. (1) Trường quay đen gần như tuyệt đối (#050402, #0C0F10). Năm ghế da nâu xếp vòng cung, có spotlight vàng chiếu từ trên xuố"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Hồ sơ vụ án trên ghế nóng",
+ "mo": "80 cảnh, 447 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "toisang",
+ "kieuNV": "hiendai",
+ "cachKe": "taihien",
+ "nhac": "suynghi",
+ "tocNoi": 1.27,
+ "tuy": {
+  "day": 1,
+  "rung": 0,
+  "to": "bong",
+  "kieuNet": "manh",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#050402",
+  "t1": "#E5E1D5",
+  "t2": "#C8C4B8",
+  "dat": "#56402B",
+  "go": "#3A2A1C",
+  "n1": "#F59E0B",
+  "n2": "#DC2626",
+  "sang": "#E5E1D5",
+  "baoHoa": 1.12,
+  "doSang": 0.95,
+  "chu1": "#FFFFFF",
+  "chu2": "#0F172A",
+  "nhan": "#22C55E",
+  "font": "lora",
+  "kieuTD": "bong",
+  "phuDe": "nhan"
+ },
+ "vai": [
+  {
+   "quan": "#111827",
+   "da": "#E0B48F",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Chỉ có giọng đọc nam, không hiện hình. Đọc nhanh, rõ, theo kiểu bản tin điều tra, giữ giọng trung tính và nghiêm túc.",
+   "dauHieu": [
+    "Áo vest tối",
+    "Tóc chải gọn sát đầu"
+   ],
+   "ten": "Người dẫn chuyện",
+   "vaiTro": "Giọng đọc phóng sự",
+   "nhom": "dan",
+   "ao": "#1F2937",
+   "toc": "#1C1917",
+   "kieu": "sat",
+   "phuc": "vest"
+  },
+  {
+   "quan": "#38BDF8",
+   "da": "#E0F2FE",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1.05,
+   "mauPk": "#7DD3FC",
+   "co": "khong",
+   "mauCo": "#7DD3FC",
+   "mo": "Ma-nơ-canh hologram xanh lam trong suốt, phát sáng, ngồi trên ghế da giữa trường quay, có vòng sáng dưới chân. Chỉ là hình ẩn danh, không mô phỏng gương mặt người thật.",
+   "dauHieu": [
+    "Thân hologram xanh lam phát sáng",
+    "Đầu trọc trơn không nét mặt",
+    "Dáng mặc vest ngồi ghế"
+   ],
+   "ten": "Hình nhân ghế nóng",
+   "vaiTro": "Hình nhân hologram đại diện nhân vật chính của vụ án",
+   "nhom": "chinh",
+   "ao": "#7DD3FC",
+   "toc": "#BAE6FD",
+   "kieu": "troc",
+   "phuc": "vest"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Shark Bình trên ghế nóng"
+   },
+   "phan": "Mở đầu",
+   "viec": "Shark Bình trên ghế nóng",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5.4,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bản án 10 năm tù"
+   },
+   "phan": "Mở đầu",
+   "viec": "Bản án 10 năm tù",
+   "mau": "Số liệu lớn",
+   "dai": 5,
+   "bc": "sankhau",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bài báo tuyên án vụ Mr Pips",
+    "muc": [
+     {
+      "t": "Shark Bình lĩnh 10 năm tù trong vụ án Mr Pips",
+      "v": "TAND TP Hà Nội tuy"
+     }
+    ]
+   },
+   "phan": "Mở đầu",
+   "viec": "Bài báo tuyên án vụ Mr Pips",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 1.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.85,
+      "y": 0.45,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "nhan": "Bản cáo trạng vụ thứ hai",
+    "muc": [
+     {
+      "t": "Nhóm bị can chiếm đoạt",
+      "v": "hơn 101,7 tỷ đồng"
+     },
+     {
+      "t": "Phần của Nguyễn Hòa Bình",
+      "v": "28,4 tỷ đồng"
+     },
+     {
+      "t": "Đã nộp lại",
+      "v": "hơn 15,6 tỷ đồng"
+     },
+     {
+      "t": "Huy động 4 dự án token",
+      "v": "4,5 triệu USDT"
+     },
+     {
+      "t": "Thuế TNCN bị cáo buộc trốn",
+      "v": "hơn 32,7 tỷ đồng"
+     }
+    ]
+   },
+   "phan": "Mở đầu",
+   "viec": "Bản cáo trạng vụ thứ hai",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.1,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hosoban",
+   "soMuc": 5,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "kinhlup",
+      "x": 0.55,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Khoanh đỏ 4,5 triệu USDT",
+    "muc": [
+     {
+      "t": "Số tiền",
+      "v": "4,5 triệu USDT"
+     }
+    ]
+   },
+   "phan": "Mở đầu",
+   "viec": "Khoanh đỏ 4,5 triệu USDT",
+   "mau": "Phóng to chi tiết",
+   "dai": 3,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.45,
+      "y": 0.45,
+      "s": 1
+     },
+     {
+      "id": "bill",
+      "x": 0.25,
+      "y": 0.5,
+      "s": 1
+     },
+     {
+      "id": "kinhlup",
+      "x": 0.7,
+      "y": 0.55,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Hồ sơ trải bàn – câu hỏi mở",
+    "muc": [
+     {
+      "t": "2001",
+      "v": "Lập PeaceSoft khi "
+     },
+     {
+      "t": "chodientu.vn",
+      "v": "Alibaba của Việt N"
+     }
+    ]
+   },
+   "phan": "Mở đầu",
+   "viec": "Hồ sơ trải bàn – câu hỏi mở",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 7.7,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hosoban",
+   "soMuc": 2,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "trai",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thẻ chương 1"
+   },
+   "phan": "Chương 1: Cá mập trên ghế nóng",
+   "viec": "Thẻ chương 1",
+   "mau": "Thẻ chương",
+   "dai": 6.3,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "40 thương vụ qua 5 mùa",
+    "muc": [
+     {
+      "t": "Thương vụ",
+      "v": "40"
+     },
+     {
+      "t": "Mùa phát sóng",
+      "v": "5"
+     }
+    ]
+   },
+   "phan": "Chương 1: Cá mập trên ghế nóng",
+   "viec": "40 thương vụ qua 5 mùa",
+   "mau": "Số liệu lớn",
+   "dai": 6.3,
+   "bc": "sankhau",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thẻ 2001 – Lập PeaceSoft",
+    "muc": [
+     {
+      "t": "Lập PeaceSoft khi còn là sinh viên",
+      "v": "không vốn · không "
+     }
+    ]
+   },
+   "phan": "Chương 1: Cá mập trên ghế nóng",
+   "viec": "Thẻ 2001 – Lập PeaceSoft",
+   "mau": "Dòng thời gian",
+   "dai": 5.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tô vàng PeaceSoft",
+    "muc": [
+     {
+      "t": "Lập PeaceSoft khi còn là sinh viên",
+      "v": "không vốn · không "
+     }
+    ]
+   },
+   "phan": "Chương 1: Cá mập trên ghế nóng",
+   "viec": "Tô vàng PeaceSoft",
+   "mau": "Dòng thời gian",
+   "dai": 5.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Không nhân viên – thạc sĩ Osaka",
+    "muc": [
+     {
+      "t": "Lập PeaceSoft khi còn là sinh viên",
+      "v": "không vốn · không "
+     }
+    ]
+   },
+   "phan": "Chương 1: Cá mập trên ghế nóng",
+   "viec": "Không nhân viên – thạc sĩ Osaka",
+   "mau": "Dòng thời gian",
+   "dai": 5.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "chodientu.vn – Alibaba của Việt Nam",
+    "muc": [
+     {
+      "t": "“Alibaba của Việt Nam”",
+      "v": "cách báo chí quốc "
+     }
+    ]
+   },
+   "phan": "Chương 1: Cá mập trên ghế nóng",
+   "viec": "chodientu.vn – Alibaba của Việt Nam",
+   "mau": "Trích dẫn",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hồ sơ NextTech và Ngân Lượng",
+    "muc": [
+     {
+      "t": "Người sáng lập",
+      "v": "Nguyễn Hòa Bình"
+     },
+     {
+      "t": "Lĩnh vực",
+      "v": "công nghệ tài chín"
+     },
+     {
+      "t": "Lên truyền hình",
+      "v": "Ghế nóng từ 2019"
+     }
+    ]
+   },
+   "phan": "Nhân vật",
+   "viec": "Hồ sơ NextTech và Ngân Lượng",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ngân Lượng có mặt ở cả hai vụ án",
+    "muc": [
+     {
+      "t": "Chủ tịch HĐQT",
+      "v": "Nguyễn Hòa Bình"
+     },
+     {
+      "t": "Dịch vụ",
+      "v": "ví điện tử, cổng t"
+     },
+     {
+      "t": "Xuất hiện trong",
+      "v": "cả hai vụ án"
+     }
+    ]
+   },
+   "phan": "Nhân vật",
+   "viec": "Ngân Lượng có mặt ở cả hai vụ án",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chương 2 – Chiếc ví"
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Chương 2 – Chiếc ví",
+   "mau": "Thẻ chương",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hosoban",
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.1,
+      "y": 0.45,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Báo: Mr Pips lĩnh án chung thân"
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Báo: Mr Pips lĩnh án chung thân",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.1,
+      "y": 0.45,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Án chung thân và 12 năm tù",
+    "muc": [
+     {
+      "t": "Lừa đảo",
+      "v": "Chung thân"
+     },
+     {
+      "t": "Rửa tiền",
+      "v": "12 năm tù"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Án chung thân và 12 năm tù",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "satlat",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.1,
+      "y": 0.45,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "188 bị cáo hầu tòa",
+    "muc": [
+     {
+      "t": "Số bị cáo",
+      "v": "188"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "188 bị cáo hầu tòa",
+   "mau": "Số liệu lớn",
+   "dai": 2.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.1,
+      "y": 0.45,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Bồi thường hơn 1.400 tỷ đồng",
+    "muc": [
+     {
+      "t": "Tổng bồi thường",
+      "v": "hơn 1.400 tỷ đồng"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Bồi thường hơn 1.400 tỷ đồng",
+   "mau": "Hậu quả bằng số",
+   "dai": 3.8,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Báo: Shark Bình lĩnh 10 năm tù"
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Báo: Shark Bình lĩnh 10 năm tù",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 4,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.4,
+      "y": 0.5,
+      "s": 1.4
+     }
+    ],
+    "nv": [],
+    "nhan": "Tài khoản nhóm Mr Pips trên ví",
+    "muc": [
+     {
+      "t": "Mở tài khoản",
+      "v": "từ 2019"
+     },
+     {
+      "t": "Phí mỗi lần nạp",
+      "v": "2,5%"
+     },
+     {
+      "t": "Phí mỗi lần rút",
+      "v": "1% + 1.000đ"
+     },
+     {
+      "t": "Bị hại nạp vào",
+      "v": "6/2020–9/2022"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Tài khoản nhóm Mr Pips trên ví",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 4,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.7
+     }
+    ],
+    "nv": [],
+    "nhan": "Biểu phí nạp 2,5% – rút 1%",
+    "muc": [
+     {
+      "t": "Phí mỗi lần nạp",
+      "v": "2,5%"
+     },
+     {
+      "t": "Phí mỗi lần rút",
+      "v": "1% + 1.000đ"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Biểu phí nạp 2,5% – rút 1%",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tiền đi đâu? 232 bị hại",
+    "muc": [
+     {
+      "t": "232 bị hại",
+      "v": "6/2020–9/2022"
+     },
+     {
+      "t": "≈ 319 tỷ",
+      "v": "nạp vào"
+     },
+     {
+      "t": "Ví Ngân Lượng",
+      "v": "thu phí 2,5% / 1%"
+     },
+     {
+      "t": "Nhóm Mr Pips",
+      "v": "rút ra"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "Tiền đi đâu? 232 bị hại",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 4,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [],
+    "nhan": "319 tỷ và đề nghị giảm phí",
+    "muc": [
+     {
+      "t": "Giảm phí?",
+      "v": "→ ông Bình từ chối"
+     }
+    ]
+   },
+   "phan": "Chương 2: Chiếc ví",
+   "viec": "319 tỷ và đề nghị giảm phí",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "bill",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "vat": "bill",
+    "nhan": "Từ chối giảm phí, lập dữ liệu giả",
+    "muc": [
+     {
+      "t": "Đầu 2021",
+      "v": "Giảm phí? → ông Bì"
+     },
+     {
+      "t": "Bị hại",
+      "v": "232 bị hại"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Từ chối giảm phí, lập dữ liệu giả",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hosoban",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "kinhlup",
+      "x": 0.72,
+      "y": 0.4,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "vat": "bill",
+    "nhan": "Hai cấp dưới nhận 36 tháng tù treo",
+    "muc": [
+     {
+      "t": "Nguyễn Hòa Bình",
+      "v": "10 năm tù"
+     },
+     {
+      "t": "Hai cấp dưới",
+      "v": "36 tháng tù treo"
+     },
+     {
+      "t": "Tại phiên tòa",
+      "v": "Thành khẩn khai bá"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Hai cấp dưới nhận 36 tháng tù treo",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.1,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Phiên sơ thẩm ngày 16/11/2026",
+    "muc": [
+     {
+      "t": "Sơ thẩm",
+      "v": "16/11/2026"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Phiên sơ thẩm ngày 16/11/2026",
+   "mau": "Số liệu lớn",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "10 năm tù về tội rửa tiền",
+    "muc": [
+     {
+      "t": "Bản án sơ thẩm",
+      "v": "16/11"
+     },
+     {
+      "t": "Tội danh",
+      "v": "Rửa tiền"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "10 năm tù về tội rửa tiền",
+   "mau": "Số liệu lớn",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sơ thẩm, bị cáo có quyền kháng cáo"
+   },
+   "phan": "Cao trào",
+   "viec": "Sơ thẩm, bị cáo có quyền kháng cáo",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "bill",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.4
+     },
+     {
+      "id": "dt",
+      "x": 0.82,
+      "y": 0.45,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "vat": "bill",
+    "nhan": "Chương 3: AntEx – Cáo trạng"
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Chương 3: AntEx – Cáo trạng",
+   "mau": "Thẻ chương",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hosoban",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "bill",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "vat": "bill",
+    "nhan": "Truy tố ông Bình cùng 12 bị can",
+    "muc": [
+     {
+      "t": "Nhóm bị can chiếm đoạt",
+      "v": "hơn 101,7 tỷ đồng"
+     },
+     {
+      "t": "Phần của Nguyễn Hòa Bình",
+      "v": "28,4 tỷ đồng"
+     },
+     {
+      "t": "Đã nộp lại",
+      "v": "hơn 15,6 tỷ đồng"
+     },
+     {
+      "t": "Huy động qua 4 đợt bán token",
+      "v": "4,3 triệu USDT"
+     }
+    ]
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Truy tố ông Bình cùng 12 bị can",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 4,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "bill",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Ba tội danh bị cáo buộc",
+    "muc": [
+     {
+      "t": "1",
+      "v": "Lừa đảo chiếm đoạt"
+     },
+     {
+      "t": "2",
+      "v": "Trốn thuế"
+     },
+     {
+      "t": "3",
+      "v": "Vi phạm quy định v"
+     }
+    ]
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Ba tội danh bị cáo buộc",
+   "mau": "Danh sách đánh số",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "bieudo",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.4
+     }
+    ],
+    "nv": [],
+    "nhan": "Tháng 5/2021: lên kế hoạch AntEx",
+    "muc": [
+     {
+      "t": "Cả nhóm góp",
+      "v": "?"
+     },
+     {
+      "t": "Ông Bình (40%)",
+      "v": "?"
+     }
+    ]
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Tháng 5/2021: lên kế hoạch AntEx",
+   "mau": "So sánh kích thước",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "bieudo",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.4
+     }
+    ],
+    "nv": [],
+    "nhan": "Cả nhóm góp 5 tỷ, ông Bình 2 tỷ",
+    "muc": [
+     {
+      "t": "Cả nhóm góp",
+      "v": "5 tỷ"
+     },
+     {
+      "t": "Ông Bình (40%)",
+      "v": "2 tỷ"
+     }
+    ]
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Cả nhóm góp 5 tỷ, ông Bình 2 tỷ",
+   "mau": "So sánh kích thước",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Pháp nhân vận hành AntEx",
+    "muc": [
+     {
+      "t": "Vốn điều lệ",
+      "v": "10 tỷ đồng"
+     },
+     {
+      "t": "Thành lập theo chỉ đạo của",
+      "v": "Nguyễn Hòa Bình"
+     }
+    ]
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Pháp nhân vận hành AntEx",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bản cáo bạch: 100 tỷ token, VNDT",
+    "muc": [
+     {
+      "t": "Tổng cung",
+      "v": "100 tỷ token"
+     },
+     {
+      "t": "Đồng ổn định",
+      "v": "VNDT"
+     },
+     {
+      "t": "Bảo lãnh VNDT",
+      "v": "Ngân Lượng bảo lãn"
+     },
+     {
+      "t": "Lộ trình",
+      "v": "Phát hành token ✓ "
+     }
+    ]
+   },
+   "phan": "Chương 3: AntEx",
+   "viec": "Bản cáo bạch: 100 tỷ token, VNDT",
+   "mau": "Bảng kiểm tra",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 4,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "so",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Sách trắng AntEx: Ngân Lượng bảo lãnh",
+    "muc": [
+     {
+      "t": "Tổng cung",
+      "v": "100 tỷ token"
+     },
+     {
+      "t": "Đồng ổn định",
+      "v": "VNDT"
+     },
+     {
+      "t": "Bảo lãnh VNDT",
+      "v": "Ngân Lượng bảo lãn"
+     },
+     {
+      "t": "Lộ trình",
+      "v": "Phát hành token • "
+     }
+    ]
+   },
+   "phan": "Lời hứa AntEx",
+   "viec": "Sách trắng AntEx: Ngân Lượng bảo lãnh",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.1,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 4,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "so",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Gạch bỏ dòng bảo lãnh chưa triển khai",
+    "muc": [
+     {
+      "t": "Tổng cung",
+      "v": "100 tỷ token"
+     },
+     {
+      "t": "Đồng ổn định",
+      "v": "VNDT"
+     },
+     {
+      "t": "Bảo lãnh VNDT",
+      "v": "Ngân Lượng bảo lãn"
+     }
+    ]
+   },
+   "phan": "Lời hứa AntEx",
+   "viec": "Gạch bỏ dòng bảo lãnh chưa triển khai",
+   "mau": "Bảng kiểm tra",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "baicham",
+   "soMuc": 3,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Quỹ Next100 Blockchain 50 triệu USD",
+    "muc": [
+     {
+      "t": "Cam kết rót vốn",
+      "v": "50 triệu USD"
+     }
+    ]
+   },
+   "phan": "Lời hứa AntEx",
+   "viec": "Quỹ Next100 Blockchain 50 triệu USD",
+   "mau": "Số liệu lớn",
+   "dai": 8.2,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 1,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "AntEx – dự án đầu tiên của quỹ"
+   },
+   "phan": "Lời hứa AntEx",
+   "viec": "AntEx – dự án đầu tiên của quỹ",
+   "mau": "Thẻ chương",
+   "dai": 7.6,
+   "bc": "sankhau",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "so",
+      "x": 0.15,
+      "y": 0.5,
+      "s": 1.3
+     },
+     {
+      "id": "dt",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.4
+     },
+     {
+      "id": "lich",
+      "x": 0.85,
+      "y": 0.42,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "4 đợt mở bán token 9–11/2021",
+    "muc": [
+     {
+      "t": "Vòng hạt giống",
+      "v": "đã bán"
+     },
+     {
+      "t": "Vòng đại lý",
+      "v": "đã bán"
+     },
+     {
+      "t": "Vòng mua sớm",
+      "v": "đã bán"
+     }
+    ]
+   },
+   "phan": "Gọi vốn token",
+   "viec": "4 đợt mở bán token 9–11/2021",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 4.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "so",
+      "x": 0.15,
+      "y": 0.5,
+      "s": 1.3
+     },
+     {
+      "id": "dt",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.4
+     },
+     {
+      "id": "lich",
+      "x": 0.85,
+      "y": 0.42,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Các vòng bán: hạt giống, đại lý, mua sớm",
+    "muc": [
+     {
+      "t": "Vòng hạt giống",
+      "v": "đã bán"
+     },
+     {
+      "t": "Vòng đại lý",
+      "v": "đã bán"
+     },
+     {
+      "t": "Vòng mua sớm",
+      "v": "đã bán"
+     }
+    ]
+   },
+   "phan": "Gọi vốn token",
+   "viec": "Các vòng bán: hạt giống, đại lý, mua sớm",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 4.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Tổng thu 4,5 triệu USDT ≈ 101,7 tỷ",
+    "muc": [
+     {
+      "t": "Tổng thu",
+      "v": "4,5 triệu USDT"
+     },
+     {
+      "t": "Quy đổi",
+      "v": "≈ 101,7 tỷ đồng"
+     }
+    ]
+   },
+   "phan": "Gọi vốn token",
+   "viec": "Tổng thu 4,5 triệu USDT ≈ 101,7 tỷ",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Token = Lời hứa"
+   },
+   "phan": "Token là gì",
+   "viec": "Token = Lời hứa",
+   "mau": "Công thức tính",
+   "dai": 4.8,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đổi tiền lấy lời hứa niêm yết"
+   },
+   "phan": "Token là gì",
+   "viec": "Đổi tiền lấy lời hứa niêm yết",
+   "mau": "Công thức tính",
+   "dai": 4.8,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chưa niêm yết thì không nơi bán"
+   },
+   "phan": "Token là gì",
+   "viec": "Chưa niêm yết thì không nơi bán",
+   "mau": "Cảnh báo",
+   "dai": 4.8,
+   "bc": "sankhau",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cam kết không rút vốn khỏi dự án",
+    "muc": [
+     {
+      "t": "“Cam kết không rút vốn khỏi dự án”",
+      "v": "lời trấn an người "
+     }
+    ]
+   },
+   "phan": "Lời trấn an",
+   "viec": "Cam kết không rút vốn khỏi dự án",
+   "mau": "Trích dẫn",
+   "dai": 8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "loichung",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bieudo",
+      "x": 0.35,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Vốn thật ông Bình góp chỉ 2 tỷ",
+    "muc": [
+     {
+      "t": "Cả nhóm góp",
+      "v": "5 tỷ"
+     },
+     {
+      "t": "Ông Bình (40%)",
+      "v": "2 tỷ"
+     }
+    ]
+   },
+   "phan": "Lời trấn an",
+   "viec": "Vốn thật ông Bình góp chỉ 2 tỷ",
+   "mau": "So sánh kích thước",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Rút USDT từ ví nhà đầu tư",
+    "muc": [
+     {
+      "t": "Ví lưu trữ",
+      "v": "USDT của nhà đầu t"
+     },
+     {
+      "t": "rút USDT",
+      "v": "→"
+     },
+     {
+      "t": "Ví Mai Thái Hà",
+      "v": "quy đổi"
+     },
+     {
+      "t": "Nhóm chia nhau",
+      "v": "22 tỷ"
+     },
+     {
+      "t": "Cty Tiện Ngay",
+      "v": "20 tỷ"
+     }
+    ]
+   },
+   "phan": "Dòng tiền",
+   "viec": "Rút USDT từ ví nhà đầu tư",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 5,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Họp chia 22 tỷ",
+    "muc": [
+     {
+      "t": "Nhóm chia nhau",
+      "v": "≈ 22 tỷ đồng"
+     },
+     {
+      "t": "Cty Tiện Ngay",
+      "v": "≈ 20 tỷ"
+     }
+    ]
+   },
+   "phan": "Dòng tiền",
+   "viec": "Họp chia 22 tỷ",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ai-hop-dong-vay-nha",
+      "x": 0.8,
+      "y": 0.5,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "20 tỷ sang Cty Tiện Ngay",
+    "muc": [
+     {
+      "t": "Ví Mai Thái Hà",
+      "v": "quy đổi"
+     },
+     {
+      "t": "Cty Tiện Ngay",
+      "v": "20 tỷ · hợp đồng v"
+     },
+     {
+      "t": "USDT dự án",
+      "v": "chuyển"
+     },
+     {
+      "t": "Ví trung gian",
+      "v": "nhiều ví"
+     }
+    ]
+   },
+   "phan": "Dòng tiền",
+   "viec": "20 tỷ sang Cty Tiện Ngay",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 4,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "USDT qua Binance, MEXC",
+    "muc": [
+     {
+      "t": "USDT dự án",
+      "v": "chuyển"
+     },
+     {
+      "t": "Ví trung gian",
+      "v": "nhiều ví"
+     },
+     {
+      "t": "Binance",
+      "v": "sàn"
+     },
+     {
+      "t": "MEXC",
+      "v": "FOMO?"
+     }
+    ]
+   },
+   "phan": "Dòng tiền",
+   "viec": "USDT qua Binance, MEXC",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 4,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.4
+     },
+     {
+      "id": "so",
+      "x": 0.18,
+      "y": 0.45,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Dữ liệu ví Ngân Lượng 9-12/2021",
+    "muc": [
+     {
+      "t": "2001",
+      "v": "Lập PeaceSoft khi "
+     },
+     {
+      "t": "chodientu.vn",
+      "v": "\"Alibaba của Việt "
+     }
+    ]
+   },
+   "phan": "Xóa dấu vết",
+   "viec": "Dữ liệu ví Ngân Lượng 9-12/2021",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hosoban",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.8
+     }
+    ],
+    "nv": [],
+    "vat": "dt",
+    "nhan": "Lịch sử giao dịch đã xóa"
+   },
+   "phan": "Xóa dấu vết",
+   "viec": "Lịch sử giao dịch đã xóa",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Token AntEx không niêm yết",
+    "muc": [
+     {
+      "t": "Đợt bán",
+      "v": "2,8 triệu USDT"
+     },
+     {
+      "t": "Tổng",
+      "v": "4,5 triệu USDT"
+     }
+    ]
+   },
+   "phan": "Hệ quả",
+   "viec": "Token AntEx không niêm yết",
+   "mau": "Số liệu lớn",
+   "dai": 5.3,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Dự án dừng ở 15%",
+    "muc": [
+     {
+      "t": "Hoàn thành",
+      "v": "15%"
+     }
+    ]
+   },
+   "phan": "Hệ quả",
+   "viec": "Dự án dừng ở 15%",
+   "mau": "Số liệu lớn",
+   "dai": 5.3,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bieudo",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "46 nhà đầu tư tố cáo 65,6 tỷ",
+    "muc": [
+     {
+      "t": "46 người tố cáo khai bị chiếm đoạt",
+      "v": "65,6 tỷ"
+     },
+     {
+      "t": "Bị cáo buộc chiếm đoạt",
+      "v": "101,7 tỷ"
+     },
+     {
+      "t": "Phần của ông Bình",
+      "v": "28,4 tỷ"
+     },
+     {
+      "t": "Đã nộp lại",
+      "v": "15,6 tỷ"
+     }
+    ]
+   },
+   "phan": "Con số",
+   "viec": "46 nhà đầu tư tố cáo 65,6 tỷ",
+   "mau": "Hậu quả bằng số",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 4,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bieudo",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Chiếm đoạt 101,7 tỷ",
+    "muc": [
+     {
+      "t": "46 người tố cáo khai bị chiếm đoạt",
+      "v": "65,6 tỷ"
+     },
+     {
+      "t": "Bị cáo buộc chiếm đoạt",
+      "v": "101,7 tỷ"
+     },
+     {
+      "t": "Phần của ông Bình",
+      "v": "28,4 tỷ"
+     },
+     {
+      "t": "Đã nộp lại",
+      "v": "15,6 tỷ"
+     }
+    ]
+   },
+   "phan": "Con số",
+   "viec": "Chiếm đoạt 101,7 tỷ",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 4,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bieudo",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Nộp lại 15,6 tỷ",
+    "muc": [
+     {
+      "t": "Bị cáo buộc chiếm đoạt",
+      "v": "101,7 tỷ"
+     },
+     {
+      "t": "Phần của ông Bình",
+      "v": "28,4 tỷ"
+     },
+     {
+      "t": "Đã nộp lại",
+      "v": "15,6 tỷ"
+     }
+    ]
+   },
+   "phan": "Con số",
+   "viec": "Nộp lại 15,6 tỷ",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Lật trang giấy",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vũ Ngọc Sinh bị truy nã",
+    "muc": [
+     {
+      "t": "Vũ Ngọc Sinh",
+      "v": "bị can bỏ trốn · c"
+     }
+    ]
+   },
+   "phan": "Con số",
+   "viec": "Vũ Ngọc Sinh bị truy nã",
+   "mau": "Cảnh báo",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thẻ chương 4: Hai bộ sổ",
+    "muc": [
+     {
+      "t": "Cổ tức từ 4 công ty",
+      "v": "2023-2025"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Thẻ chương 4: Hai bộ sổ",
+   "mau": "Thẻ chương",
+   "dai": 5.4,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 1,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "655,5 tỷ cổ tức trên sân khấu",
+    "muc": [
+     {
+      "t": "Cổ tức từ 4 công ty",
+      "v": "2023-2025"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "655,5 tỷ cổ tức trên sân khấu",
+   "mau": "Số liệu lớn",
+   "dai": 5.4,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cổ tức từ 4 công ty NextTech",
+    "muc": [
+     {
+      "t": "Cổ tức từ 4 công ty",
+      "v": "2023-2025"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Cổ tức từ 4 công ty NextTech",
+   "mau": "Số liệu lớn",
+   "dai": 5.4,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thuế TNCN bị cáo buộc trốn: 32,7 tỷ",
+    "muc": [
+     {
+      "t": "Thuế TNCN",
+      "v": "32,7 tỷ"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Thuế TNCN bị cáo buộc trốn: 32,7 tỷ",
+   "mau": "Hậu quả bằng số",
+   "dai": 4.3,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "congto",
+   "soMuc": 1,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "so",
+      "x": 0.1,
+      "y": 0.5,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Sơ đồ dòng cổ tức né thuế",
+    "muc": [
+     {
+      "t": "4 công ty NextTech",
+      "v": "655,5 tỷ"
+     },
+     {
+      "t": "Cty TNHH một thành viên",
+      "v": "do ông Bình nắm"
+     },
+     {
+      "t": "Thuế TNCN",
+      "v": "né"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Sơ đồ dòng cổ tức né thuế",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.1,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "chuyen": "Lật trang giấy",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 3,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khoản thuế 5% lẽ ra phải nộp",
+    "muc": [
+     {
+      "t": "5% × 655,5 tỷ",
+      "v": "≈ 32,7 tỷ"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Khoản thuế 5% lẽ ra phải nộp",
+   "mau": "Công thức tính",
+   "dai": 6.2,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "phepchia",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khoanh đỏ ≈ 32,7 tỷ",
+    "muc": [
+     {
+      "t": "5% × 655,5 tỷ",
+      "v": "≈ 32,7 tỷ"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Khoanh đỏ ≈ 32,7 tỷ",
+   "mau": "Công thức tính",
+   "dai": 6.2,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "baicham",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hồ sơ Vimo: doanh thu che giấu",
+    "muc": [
+     {
+      "t": "Doanh thu che giấu",
+      "v": "hơn 29,7 tỷ"
+     },
+     {
+      "t": "Ông Bình nhận",
+      "v": "hơn 20,7 tỷ"
+     },
+     {
+      "t": "Thuế thất thu",
+      "v": "hơn 5,9 tỷ"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Hồ sơ Vimo: doanh thu che giấu",
+   "mau": "Hậu quả bằng số",
+   "dai": 6.2,
+   "bc": "vanphong",
+   "cam": "Đứng yên",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ông Bình nhận 20,7 tỷ",
+    "muc": [
+     {
+      "t": "Doanh thu che giấu",
+      "v": "hơn 29,7 tỷ"
+     },
+     {
+      "t": "Ông Bình nhận",
+      "v": "hơn 20,7 tỷ"
+     },
+     {
+      "t": "Thuế thất thu",
+      "v": "hơn 5,9 tỷ"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Ông Bình nhận 20,7 tỷ",
+   "mau": "Hậu quả bằng số",
+   "dai": 6.1,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 3,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "NextLand: sổ chính thức và sổ thứ hai",
+    "muc": [
+     {
+      "t": "Sổ chính thức",
+      "v": "Kế toán 1"
+     },
+     {
+      "t": "Sổ thứ hai",
+      "v": "Kế toán 2"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "NextLand: sổ chính thức và sổ thứ hai",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 6.2,
+   "bc": "vanphong",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sổ thứ hai: 44,8 tỷ ngoài sổ",
+    "muc": [
+     {
+      "t": "Không ghi vào sổ chính",
+      "v": "hơn 44,8 tỷ"
+     },
+     {
+      "t": "Nhà nước thất thu thuế",
+      "v": "hơn 4,3 tỷ"
+     }
+    ]
+   },
+   "phan": "Hai bộ sổ",
+   "viec": "Sổ thứ hai: 44,8 tỷ ngoài sổ",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.2,
+   "bc": "vanphong",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thẻ chương 5: Chiếc ghế trống",
+    "muc": [
+     {
+      "t": "Mr Pips",
+      "v": "đã xét xử"
+     },
+     {
+      "t": "AntEx",
+      "v": "chưa xét xử"
+     }
+    ]
+   },
+   "phan": "Chiếc ghế trống",
+   "viec": "Thẻ chương 5: Chiếc ghế trống",
+   "mau": "Thẻ chương",
+   "dai": 4.7,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bucsang",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "2 vụ án: sơ thẩm và chờ xét xử"
+   },
+   "phan": "Kết",
+   "viec": "2 vụ án: sơ thẩm và chờ xét xử",
+   "mau": "Thẻ chương",
+   "dai": 4.7,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ghế nóng chờ phán quyết"
+   },
+   "phan": "Kết",
+   "viec": "Ghế nóng chờ phán quyết",
+   "mau": "Thẻ chương",
+   "dai": 4.7,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "2019: Lên ghế nóng",
+    "muc": [
+     {
+      "t": "2019",
+      "v": "Lên ghế nóng"
+     },
+     {
+      "t": "Cùng năm",
+      "v": "Nhóm Mr Pips mở tà"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "2019: Lên ghế nóng",
+   "mau": "Dòng thời gian",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "2021: AntEx mở bán token",
+    "muc": [
+     {
+      "t": "2019",
+      "v": "Mr Pips mở tài kho"
+     },
+     {
+      "t": "2021",
+      "v": "AntEx mở bán token"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "2021: AntEx mở bán token",
+   "mau": "Dòng thời gian",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Lật trang giấy",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "5/2022 rút USDT – 7/2025 dừng hẳn",
+    "muc": [
+     {
+      "t": "5/2022",
+      "v": "Rút USDT, chia tiề"
+     },
+     {
+      "t": "7/2025",
+      "v": "Dự án dừng hẳn · m"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "5/2022 rút USDT – 7/2025 dừng hẳn",
+   "mau": "Dòng thời gian",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Lật trang giấy",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "2026: Hai vụ án cùng gọi tên",
+    "muc": [
+     {
+      "t": "2021",
+      "v": "AntEx mở bán token"
+     },
+     {
+      "t": "5/2022",
+      "v": "Rút USDT, chia tiề"
+     },
+     {
+      "t": "7/2025",
+      "v": "Dự án dừng hẳn"
+     },
+     {
+      "t": "2026",
+      "v": "Hai vụ án · 10 năm"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "2026: Hai vụ án cùng gọi tên",
+   "mau": "Dòng thời gian",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Lật trang giấy",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 4,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tiền đi đâu?",
+    "muc": [
+     {
+      "t": "Nhà đầu tư",
+      "v": "232 tỉ đồng"
+     },
+     {
+      "t": "Ví Ngân Lượng",
+      "v": "nạp tiền"
+     },
+     {
+      "t": "Nhóm Mr Pips",
+      "v": "rút ra"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Tiền đi đâu?",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 10.4,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 3,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ghế nóng bỏ trống – Hẹn gặp lại"
+   },
+   "phan": "Kết",
+   "viec": "Ghế nóng bỏ trống – Hẹn gặp lại",
+   "mau": "Cảnh kết",
+   "dai": 11.3,
+   "bc": "sankhau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Shark Bình: 10 năm tù chưa xong, lộ tiếp 4,5 triệu USD AntEx",
+  "url": "https://www.youtube.com/watch?v=KsYMKEiInh8",
+  "tacGia": "Cáo Biết Chuyện",
+  "tao": 1798344632633
+ },
+ "ghiChu": "Hai bối cảnh luân phiên. (1) Trường quay đen gần như tuyệt đối (#050402, #0C0F10). Năm ghế da nâu xếp vòng cung, có spotlight vàng chiếu từ trên xuống, viền sàn LED cam #F59E0B và khói mờ. Tiêu đề khổng lồ 'SHARK BÌNH' gradient cam-vàng, mờ nhòe phía sau làm nền. (2) Mặt bàn gỗ vân nâu #56402B có vignette tối. Trên đó là tờ báo hoặc cáo trạng giấy ngà #E5E1D5, mép rách, tiêu đề serif đen đậm (Lora"
+}

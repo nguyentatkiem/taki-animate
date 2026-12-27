@@ -31,3 +31,9 @@ du-lieu/template/*.jpg
 # Phim dài: kịch bản, ảnh cảnh, đoạn quay của bạn
 du-lieu/phim-dai/
 du-lieu/vieneu.log
+
+# Tài sản giải mã video sâu & ảnh đồ họa AI sinh cục bộ
+du-lieu/giai-ma/
+du-lieu/do-hoa/
+du-lieu/phim/thung-rac/
+du-lieu/phim/pm*.json

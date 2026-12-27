@@ -1,0 +1,203 @@
+{
+ "phienBan": 1,
+ "ten": "Sự cố đơn hàng – bài học giữ khách",
+ "mo": "Khung dọc ngắn cho bài học kinh doanh. Phim mở bằng một sự cố có thật trong tin nhắn khách hàng. Tiếp theo là cảnh xử lý trong kho, rồi người dẫn chuyện mổ xẻ nguyên nhân bằng trước-sau và số liệu. Sau đó đưa quy trình 3 bước, quay lại kết cục của câu chuyện và kết bằng lời kêu gọi tương tác.",
+ "the": [
+  "từ video"
+ ],
+ "kho": "9:16",
+ "goi": "taki",
+ "kieuNV": "phang",
+ "cachKe": "kinhdoanh",
+ "nhac": "kinhdoanh",
+ "vai": [
+  {
+   "vaiTro": "chủ shop",
+   "ao": "#F07A1E"
+  },
+  {
+   "vaiTro": "nhân viên kho đeo tai nghe",
+   "ao": "#3CB54A"
+  },
+  {
+   "vaiTro": "người dẫn chuyện",
+   "ao": "#2B4DA0"
+  },
+  {
+   "vaiTro": "khách quen lớn tuổi",
+   "ao": "#3CB878"
+  }
+ ],
+ "canh": [
+  {
+   "phan": "Câu móc",
+   "viec": "Hiện tin nhắn ngắn của khách báo sự cố, mở ngay vào rắc rối.",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 1.5,
+   "bc": "kho",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Câu móc",
+   "viec": "Nhân vật chính hoảng hốt ôm đầu khi đọc tin nhắn, nhấn mạnh mức độ nghiêm trọng.",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.1,
+   "bc": "kho",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "chu": []
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Hai người trong kho bàn cách xử lý, lộ ra thói quen sai đang gây chuyện.",
+   "mau": "Hai người đối thoại",
+   "dai": 5.7,
+   "bc": "kho",
+   "cam": "Lia ngang phải",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "phan": "Tình huống",
+   "viec": "Khách trách móc vì bị bỏ quên. Nhân vật nhận lỗi qua tin nhắn, làm rõ hậu quả về cảm xúc.",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 7.6,
+   "bc": "kho",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    3,
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân",
+   "viec": "Người dẫn chuyện bước ra, khái quát tình huống thành nỗi lo chung của cả ngành.",
+   "mau": "Hai người đối thoại",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    2
+   ],
+   "hinh": "the",
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân",
+   "viec": "So sánh trạng thái gọn gàng lúc ít đơn với lộn xộn khi đơn tăng để chỉ ra gốc vấn đề.",
+   "mau": "Trước và sau",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    2
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân",
+   "viec": "Đưa một con số lớn có nguồn để chứng minh khách cũ đáng giá thế nào.",
+   "mau": "Số liệu lớn",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    2
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Nguyên nhân",
+   "viec": "So chi phí kiếm khách mới với chi phí giữ khách cũ bằng tỉ lệ và biểu đồ cột nhỏ.",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Cách làm",
+   "viec": "Trình bày quy trình 3 bước đơn giản để không lặp lại lỗi, mỗi bước hiện lần lượt.",
+   "mau": "Danh sách đánh số",
+   "dai": 5.1,
+   "bc": "kho",
+   "cam": "Lùi ra chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "buoc",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "phan": "Kết quả",
+   "viec": "Quay lại câu chuyện: lỗi đã được sửa nhưng khách đã đi nơi khác, chốt bài học đắt giá.",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 8.4,
+   "bc": "kho",
+   "cam": "Đẩy vào chậm",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0,
+    3
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "phan": "Kết",
+   "viec": "Thẻ chữ lớn chốt thông điệp, người dẫn chuyện hỏi khán giả và kêu gọi bình luận.",
+   "mau": "Cảnh kết",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    2
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "mai-khach-moi-mat-chu-tam-9x16-20261217-085654.mp4",
+  "tao": 1797727683450
+ },
+ "ghiChu": "Khung này mở bằng một tin nhắn khách bực bội kèm khuôn mặt hoảng hốt, nên người xem bị kéo vào sự cố ngay trong 3 giây đầu. Sau phần số liệu và quy trình, câu chuyện quay lại với cái kết khách đã bỏ đi, khiến bài học thấm hơn và dẫn tự nhiên sang câu hỏi tương tác cuối phim."
+}

@@ -1,0 +1,3046 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 21,
+  "dung": [
+   "Tô phẳng hoàn toàn, không đổ bóng, nét viền xanh đen mảnh đều (~2px), hơi run nhẹ kiểu vẽ tay số. Nền màu dịu: tường be kem, trời xanh ngọc nhạt, đư"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "CÁI TẾT CỦA ÔNG NĂM",
+ "mo": "64 cảnh, 315 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "hiendai",
+ "cachKe": "cothoai",
+ "nhac": "vui",
+ "tocNoi": 0.96,
+ "tuy": {
+  "day": 2,
+  "rung": 0.1,
+  "to": "bong",
+  "kieuNet": "tron",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#1B2433",
+  "t1": "#E0D7C0",
+  "t2": "#B4ECF0",
+  "dat": "#60635C",
+  "go": "#6E5A50",
+  "n1": "#F5C518",
+  "n2": "#D9342B",
+  "sang": "#FBFEFE",
+  "baoHoa": 1.05,
+  "doSang": 1.12,
+  "chu1": "#FFFFFF",
+  "chu2": "#0F172A",
+  "nhan": "#F5C518",
+  "font": "bevietnam",
+  "kieuTD": "bong",
+  "phuDe": "cau"
+ },
+ "vai": [
+  {
+   "quan": "#FFFFFF",
+   "da": "#FFFFFF",
+   "pk": "taitho",
+   "rau": 0,
+   "dang": 1.2,
+   "cao": 0.6,
+   "mauPk": "#FFFFFF",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Thỏ trắng tròn tối giản, đầu như cục bông, mắt chấm đen nhỏ, má hồng, tinh nghịch, hay rủ bạn bè quái chiêu về nhà.",
+   "dauHieu": [
+    "thân tròn trắng toàn bộ",
+    "tai thỏ",
+    "má hồng"
+   ],
+   "ten": "Thỏ",
+   "vaiTro": "Nhân vật chính, cháu nghịch ngợm của ông Năm",
+   "nhom": "chinh",
+   "ao": "#FFFFFF",
+   "toc": "#FFFFFF",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#5E4C45",
+   "da": "#F2E4D2",
+   "pk": "khong",
+   "rau": 1,
+   "dang": 1,
+   "cao": 1.05,
+   "mauPk": "#E6E6E6",
+   "co": "khong",
+   "mauCo": "#E6E6E6",
+   "mo": "Ông lão mặt vuông dài, tóc bạc hói hai bên, ria mép bạc, mắt tròn cau có, mặc áo bà ba nâu cài nút, hay than phiền đám bạn của Thỏ.",
+   "dauHieu": [
+    "mặt vuông tóc bạc hói hai bên",
+    "ria mép bạc",
+    "áo bà ba nâu"
+   ],
+   "ten": "Ông Năm",
+   "vaiTro": "Ông nội khó tính, chủ nhà",
+   "nhom": "chinh",
+   "ao": "#7A6259",
+   "toc": "#E6E6E6",
+   "kieu": "hoi",
+   "phuc": "giaolinh"
+  },
+  {
+   "quan": "#8ED45A",
+   "da": "#8ED45A",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.1,
+   "cao": 0.6,
+   "mauPk": "#F5C518",
+   "co": "khong",
+   "mauCo": "#F5C518",
+   "mo": "Con két xanh lá, mỏ và chân vàng cam, mắt to tròn, chỏm lông dựng trên đầu, miệng hỗn.",
+   "dauHieu": [
+    "lông xanh lá toàn thân",
+    "chỏm lông dựng",
+    "mỏ vàng"
+   ],
+   "ten": "Con Két",
+   "vaiTro": "Bạn của Thỏ, láo lếu tự xưng ông nội",
+   "nhom": "phu",
+   "ao": "#8ED45A",
+   "toc": "#6FB842",
+   "kieu": "dung",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#8A7360",
+   "da": "#D9C3A5",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.1,
+   "cao": 0.8,
+   "mauPk": "#8A7360",
+   "co": "khong",
+   "mauCo": "#8A7360",
+   "mo": "Con lười lông nâu xù, mặt be, quầng mắt sậm, mắt lờ đờ đỏ, cầm nhánh lá xanh nhai chậm rãi.",
+   "dauHieu": [
+    "lông nâu xù",
+    "mắt lờ đờ quầng sậm",
+    "cầm nhánh lá"
+   ],
+   "ten": "Con Lười",
+   "vaiTro": "Bạn của Thỏ, ăn lá cây thay cơm",
+   "nhom": "phu",
+   "ao": "#8A7360",
+   "toc": "#6E5A4A",
+   "kieu": "roi",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#A8A8A8",
+   "da": "#F4B6C2",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 0.9,
+   "cao": 0.5,
+   "mauPk": "#A8A8A8",
+   "co": "khong",
+   "mauCo": "#A8A8A8",
+   "mo": "Chuột xám nhỏ tai tròn hồng, đuôi dài, hay đập phá và tự nhiên như ở nhà.",
+   "dauHieu": [
+    "lông xám",
+    "tai tròn hồng",
+    "đuôi dài"
+   ],
+   "ten": "Con Chuột",
+   "vaiTro": "Bạn của Thỏ, lục hủ gạo",
+   "nhom": "phu",
+   "ao": "#A8A8A8",
+   "toc": "#8C8C8C",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#F4B6C2",
+   "da": "#F4B6C2",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.35,
+   "cao": 0.7,
+   "mauPk": "#F4B6C2",
+   "co": "khong",
+   "mauCo": "#F4B6C2",
+   "mo": "Heo hồng tròn mập, mũi to, ngây ngô, sợ bị đem đi sơ chế ngày Tết.",
+   "dauHieu": [
+    "da hồng",
+    "mũi heo to",
+    "thân tròn mập"
+   ],
+   "ten": "Con Heo",
+   "vaiTro": "Bạn của Thỏ",
+   "nhom": "phu",
+   "ao": "#F4B6C2",
+   "toc": "#E99AAE",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#2B2B2B",
+   "da": "#FFFFFF",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.3,
+   "cao": 0.9,
+   "mauPk": "#F2C9A0",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Bò sữa trắng đốm đen, mõm hồng nhạt, sừng nhỏ, chậm chạp hiền lành.",
+   "dauHieu": [
+    "lông trắng đốm đen",
+    "sừng nhỏ",
+    "mõm hồng"
+   ],
+   "ten": "Con Bò",
+   "vaiTro": "Bạn của Thỏ",
+   "nhom": "phu",
+   "ao": "#FFFFFF",
+   "toc": "#2B2B2B",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#60635C",
+   "da": "#B8BEBC",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 0.7,
+   "cao": 0.5,
+   "mauPk": "#B8BEBC",
+   "co": "khong",
+   "mauCo": "#B8BEBC",
+   "mo": "Muỗi xám nhỏ xíu, cánh trong mờ, vòi dài, bay vo ve khắp nơi.",
+   "dauHieu": [
+    "thân xám nhỏ",
+    "cánh trong mờ",
+    "vòi dài"
+   ],
+   "ten": "Con Muỗi",
+   "vaiTro": "Bạn của Thỏ, bay lượn ngoài hẻm",
+   "nhom": "phu",
+   "ao": "#B8BEBC",
+   "toc": "#60635C",
+   "kieu": "troc",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cành mai rụng hoa ngày Tết"
+   },
+   "phan": "Mở đầu",
+   "viec": "Cành mai rụng hoa ngày Tết",
+   "mau": "Thẻ chương",
+   "dai": 3.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.35,
+      "y": 0.3,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.38,
+      "mat": "ngo",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "cam": "dt",
+      "vai": 0
+     },
+     {
+      "x": 0.68,
+      "mat": "met",
+      "tay": "gio",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm than Tết buồn"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông Năm than Tết buồn",
+   "mau": "Hai người đối thoại",
+   "dai": 4.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.35,
+      "y": 0.3,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.38,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "dt",
+      "vai": 0
+     },
+     {
+      "x": 0.68,
+      "mat": "nghi",
+      "tay": "gio",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thỏ rủ ông đi chơi"
+   },
+   "phan": "Tình huống",
+   "viec": "Thỏ rủ ông đi chơi",
+   "mau": "Hai người đối thoại",
+   "dai": 4.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.35,
+      "y": 0.3,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.38,
+      "mat": "ngo",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "dt",
+      "vai": 0
+     },
+     {
+      "x": 0.68,
+      "mat": "nghiem",
+      "tay": "gio",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông chê ngoài đường"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông chê ngoài đường",
+   "mau": "Hai người đối thoại",
+   "dai": 4.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.25,
+      "y": 0.3,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "ngo",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "cam": "dt",
+      "vai": 0
+     },
+     {
+      "x": 0.66,
+      "mat": "tuc",
+      "tay": "gio",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông dọa ra ngoài là chết"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông dọa ra ngoài là chết",
+   "mau": "Hai người đối thoại",
+   "dai": 11.4,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "den"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "chiu",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thỏ thấy chỗ nào cũng nguy hiểm"
+   },
+   "phan": "Cao trào",
+   "viec": "Thỏ thấy chỗ nào cũng nguy hiểm",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.1,
+      "y": 0.35,
+      "s": 1.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghingo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm linh cảm chẳng lành"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm linh cảm chẳng lành",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.25,
+      "y": 0.3,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.32,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "dt",
+      "vai": 0
+     },
+     {
+      "x": 0.64,
+      "mat": "tuc",
+      "tay": "chong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Rủ ông về quê, bị đuổi"
+   },
+   "phan": "Kết",
+   "viec": "Rủ ông về quê, bị đuổi",
+   "mau": "Hai người đối thoại",
+   "dai": 4.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.2,
+      "y": 0.3,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 0
+     },
+     {
+      "x": 0.6,
+      "mat": "ngac",
+      "tay": "chi",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thỏ chào ông rồi chuồn"
+   },
+   "phan": "Tình huống",
+   "viec": "Thỏ chào ông rồi chuồn",
+   "mau": "Hai người đối thoại",
+   "dai": 4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "hopqua",
+      "x": 0.3,
+      "y": 0.6,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "vui",
+      "tay": "xoe",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.15,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thỏ rủ bạn lên chơi với ông"
+   },
+   "phan": "Tình huống",
+   "viec": "Thỏ rủ bạn lên chơi với ông",
+   "mau": "Hai người đối thoại",
+   "dai": 6.8,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Ngôi nhà ngày Tết"
+   },
+   "phan": "Cao trào",
+   "viec": "Ngôi nhà ngày Tết",
+   "mau": "Đám đông",
+   "dai": 2.3,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "gag": {
+     "k": "mohoi"
+    },
+    "ban": true,
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 5
+     },
+     {
+      "x": 0.65,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "giat",
+      "vai": 6
+     },
+     {
+      "x": 0.15,
+      "mat": "soc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Heo Bò đánh bài, tứ quý chặt heo"
+   },
+   "phan": "Cao trào",
+   "viec": "Heo Bò đánh bài, tứ quý chặt heo",
+   "mau": "Hai người đối thoại",
+   "dai": 8.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5,
+    6
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.55,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông chê thú vật xui ngày Tết"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông chê thú vật xui ngày Tết",
+   "mau": "Hai người đối thoại",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "cuoi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.55,
+      "mat": "chiu",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thỏ khoe bạn nghe lời"
+   },
+   "phan": "Cao trào",
+   "viec": "Thỏ khoe bạn nghe lời",
+   "mau": "Hai người đối thoại",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.55,
+      "mat": "nghingo",
+      "tay": "xoe",
+      "h": -1,
+      "vao": "san",
+      "dt": "gat",
+      "vai": 1
+     }
+    ],
+    "nhan": "Dắt ông đi chào mọi người"
+   },
+   "phan": "Cao trào",
+   "viec": "Dắt ông đi chào mọi người",
+   "mau": "Hai người đối thoại",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.18,
+      "mat": "ngo",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "go",
+      "vai": 4
+     },
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.8,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Chuột đập đá ở tủ lạnh"
+   },
+   "phan": "Cao trào",
+   "viec": "Chuột đập đá ở tủ lạnh",
+   "mau": "Đám đông",
+   "dai": 5.1,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0,
+    4
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "phai",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.32,
+      "mat": "vui",
+      "tay": "nguc",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 4
+     },
+     {
+      "x": 0.82,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     },
+     {
+      "x": 0.15,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Chuột chào ông rồi lục hủ gạo"
+   },
+   "phan": "Bạn bè kéo tới",
+   "viec": "Chuột chào ông rồi lục hủ gạo",
+   "mau": "Hai người đối thoại",
+   "dai": 11.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    4,
+    1,
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.62,
+      "mat": "lo",
+      "tay": "xoe",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm xin cho tụi bạn về bớt"
+   },
+   "phan": "Bạn bè kéo tới",
+   "viec": "Ông Năm xin cho tụi bạn về bớt",
+   "mau": "Hai người đối thoại",
+   "dai": 8.8,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "noi",
+      "vai": 7
+     },
+     {
+      "x": 0.42,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.8,
+      "mat": "soc",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Con Muỗi đói được chỉ vào nhà vệ sinh"
+   },
+   "phan": "Bạn bè kéo tới",
+   "viec": "Con Muỗi đói được chỉ vào nhà vệ sinh",
+   "mau": "Đám đông",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    7,
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "trai",
+      "dt": "noi",
+      "vai": 2
+     },
+     {
+      "x": 0.45,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.82,
+      "mat": "nghingo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Bình thường kiểu của Thỏ"
+   },
+   "phan": "Bạn bè kéo tới",
+   "viec": "Bình thường kiểu của Thỏ",
+   "mau": "Hai người đối thoại",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    1,
+    0,
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     },
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.82,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Hôm nay nhà ăn gì?"
+   },
+   "phan": "Món ngon hôm nay",
+   "viec": "Hôm nay nhà ăn gì?",
+   "mau": "Hai người đối thoại",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    2,
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.18,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     },
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 0
+     },
+     {
+      "x": 0.82,
+      "mat": "lo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Gà tình nguyện phụ sơ chế"
+   },
+   "phan": "Món ngon hôm nay",
+   "viec": "Gà tình nguyện phụ sơ chế",
+   "mau": "Đám đông",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0,
+    2,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm thở dài"
+   },
+   "phan": "Ông Năm bất lực",
+   "viec": "Ông Năm thở dài",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.6,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "sat",
+    "dv": [
+     {
+      "id": "hopqua",
+      "x": 0.55,
+      "y": 0.6,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     },
+     {
+      "x": 0.42,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 4
+     },
+     {
+      "x": 0.7,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Phòng khách đầy thú, ông độc thoại"
+   },
+   "phan": "Ông Năm bất lực",
+   "viec": "Phòng khách đầy thú, ông độc thoại",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 5.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Ông Năm gọi Con Lười từ phía sau"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông Năm gọi Con Lười từ phía sau",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 2.3,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.22,
+      "mat": "nghingo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     },
+     {
+      "x": 0.68,
+      "mat": "ngo",
+      "tay": "gio",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Con Lười nhai lá đu đủ thay cơm"
+   },
+   "phan": "Tình huống",
+   "viec": "Con Lười nhai lá đu đủ thay cơm",
+   "mau": "Hai người đối thoại",
+   "dai": 5.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.22,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     },
+     {
+      "x": 0.68,
+      "mat": "met",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Con Lười buông lá, đáp Dạ"
+   },
+   "phan": "Tình huống",
+   "viec": "Con Lười buông lá, đáp Dạ",
+   "mau": "Hai người đối thoại",
+   "dai": 5.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    3
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.22,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     },
+     {
+      "x": 0.68,
+      "mat": "met",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Khoảng lặng ngượng ngùng"
+   },
+   "phan": "Tình huống",
+   "viec": "Khoảng lặng ngượng ngùng",
+   "mau": "Hai người đối thoại",
+   "dai": 5.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    3
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.22,
+      "mat": "chiu",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 1
+     },
+     {
+      "x": 0.68,
+      "mat": "met",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Ông Năm chỉ đống lá: ăn nhiều vô"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông Năm chỉ đống lá: ăn nhiều vô",
+   "mau": "Hai người đối thoại",
+   "dai": 5.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    3,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.22,
+      "mat": "chiu",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 1
+     },
+     {
+      "x": 0.68,
+      "mat": "met",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Ông Năm bỏ đi, Lười ở lại"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông Năm bỏ đi, Lười ở lại",
+   "mau": "Hai người đối thoại",
+   "dai": 5.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    3
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "meo",
+      "x": 0.78,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm lầm bầm đi vào nhà"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm lầm bầm đi vào nhà",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 5.5,
+   "bc": "que",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "soc",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm hốt hoảng trước bàn thờ"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm hốt hoảng trước bàn thờ",
+   "mau": "Cận mặt phản ứng",
+   "dai": 5.8,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm: đó là nhang cúng"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông Năm: đó là nhang cúng",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.8,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 7
+     }
+    ],
+    "nhan": "Muỗi đậu lư hương bàn thờ"
+   },
+   "phan": "Tình huống",
+   "viec": "Muỗi đậu lư hương bàn thờ",
+   "mau": "Hai người đối thoại",
+   "dai": 4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    7
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "noi",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 1
+     },
+     {
+      "x": 0.6,
+      "mat": "so",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 7
+     }
+    ],
+    "nhan": "Ông Năm vung vợt đập muỗi"
+   },
+   "phan": "Tình huống",
+   "viec": "Ông Năm vung vợt đập muỗi",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.1,
+   "bc": "nha",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.62,
+      "y": 0.3,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm than Tết toàn cô hồn"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm than Tết toàn cô hồn",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 8.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.3,
+      "y": 0.3,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "nghingo",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     },
+     {
+      "x": 0.62,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Con Két ngồi cạnh ông Năm"
+   },
+   "phan": "Cao trào",
+   "viec": "Con Két ngồi cạnh ông Năm",
+   "mau": "Hai người đối thoại",
+   "dai": 3.3,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1,
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     },
+     {
+      "x": 0.6,
+      "mat": "vui",
+      "tay": "chi",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Két: Tao là ông nội thằng Thỏ"
+   },
+   "phan": "Cao trào",
+   "viec": "Két: Tao là ông nội thằng Thỏ",
+   "mau": "Hai người đối thoại",
+   "dai": 3.3,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "lich",
+      "x": 0.15,
+      "y": 0.35,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm chửi thằng mất dạy"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm chửi thằng mất dạy",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Két nhại lại: thằng mất dạy?"
+   },
+   "phan": "Cao trào",
+   "viec": "Két nhại lại: thằng mất dạy?",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm quát Mày mất dạy"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm quát Mày mất dạy",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "nha",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     },
+     {
+      "x": 0.78,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Két nhại lời, ông Năm gào Mày"
+   },
+   "phan": "Cao trào",
+   "viec": "Két nhại lời, ông Năm gào Mày",
+   "mau": "Hai người đối thoại",
+   "dai": 4.1,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    2,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     },
+     {
+      "x": 0.8,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Mày nhân 3.14"
+   },
+   "phan": "Cao trào",
+   "viec": "Mày nhân 3.14",
+   "mau": "Hai người đối thoại",
+   "dai": 1.9,
+   "bc": "nha",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 1
+     },
+     {
+      "x": 0.72,
+      "mat": "lo",
+      "tay": "xoe",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.18,
+      "mat": "so",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 5
+     }
+    ],
+    "nhan": "Ông Năm lên máu, cả đám vây quanh"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm lên máu, cả đám vây quanh",
+   "mau": "Đám đông",
+   "dai": 5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "so",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.75,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 7
+     },
+     {
+      "x": 0.2,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm ngã gục, cả đám hoảng"
+   },
+   "phan": "Giải mã",
+   "viec": "Ông Năm ngã gục, cả đám hoảng",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0,
+    4
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 7
+     }
+    ],
+    "nhan": "Muỗi giải thích lên máu"
+   },
+   "phan": "Giải mã",
+   "viec": "Muỗi giải thích lên máu",
+   "mau": "Một người dẫn chuyện",
+   "dai": 10.3,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    7
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm tỉnh lại"
+   },
+   "phan": "Giải mã",
+   "viec": "Ông Năm tỉnh lại",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 7
+     }
+    ],
+    "nhan": "Muỗi hút no máu"
+   },
+   "phan": "Giải mã",
+   "viec": "Muỗi hút no máu",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 1
+     },
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.82,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     }
+    ],
+    "nhan": "Ông Năm sốt xuất huyết"
+   },
+   "phan": "Cao trào",
+   "viec": "Ông Năm sốt xuất huyết",
+   "mau": "Đám đông",
+   "dai": 4.8,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 7
+     }
+    ],
+    "nhan": "Muỗi đòi làm bà nội"
+   },
+   "phan": "Cao trào",
+   "viec": "Muỗi đòi làm bà nội",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.6,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    7
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 7
+     }
+    ],
+    "nhan": "Muỗi bay ra hẻm"
+   },
+   "phan": "Cao trào",
+   "viec": "Muỗi bay ra hẻm",
+   "mau": "Cảnh kết",
+   "dai": 1.5,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     },
+     {
+      "x": 0.45,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Cả nhà nhìn theo ra cửa"
+   },
+   "phan": "Cao trào",
+   "viec": "Cả nhà nhìn theo ra cửa",
+   "mau": "Đám đông",
+   "dai": 1.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "tuc",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 3
+     },
+     {
+      "x": 0.6,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     },
+     {
+      "x": 0.85,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     }
+    ],
+    "nhan": "Lười chậm chạp đòi đuổi theo"
+   },
+   "phan": "Cao trào",
+   "viec": "Lười chậm chạp đòi đuổi theo",
+   "mau": "Đám đông",
+   "dai": 7.8,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    3
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "nga",
+      "vai": 3
+     },
+     {
+      "x": 0.7,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 7
+     }
+    ],
+    "nhan": "Lười bò đuổi muỗi"
+   },
+   "phan": "Cao trào",
+   "viec": "Lười bò đuổi muỗi",
+   "mau": "Cảnh kết",
+   "dai": 1.7,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    3
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.42,
+      "mat": "vui",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     },
+     {
+      "x": 0.68,
+      "mat": "vui",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "laptop",
+      "vai": 6
+     }
+    ],
+    "nhan": "Bò khoe laptop gọi cấp cứu"
+   },
+   "phan": "Giải mã",
+   "viec": "Bò khoe laptop gọi cấp cứu",
+   "mau": "Hai người đối thoại",
+   "dai": 10.4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0,
+    6
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "sat",
+    "dv": [
+     {
+      "id": "laptop",
+      "x": 0.6,
+      "y": 0.55,
+      "s": 1.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 0
+     },
+     {
+      "x": 0.82,
+      "mat": "vui",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "laptop",
+      "vai": 6
+     }
+    ],
+    "vat": "xe",
+    "nhan": "Xe cấp cứu có rồng"
+   },
+   "phan": "Giải mã",
+   "viec": "Xe cấp cứu có rồng",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.1,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    6
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.42,
+      "y": 0.3,
+      "s": 0.7
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "soc",
+      "tay": "giang",
+      "h": 1,
+      "vao": "trai",
+      "dt": "nga",
+      "vai": 3
+     },
+     {
+      "x": 0.6,
+      "mat": "met",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 7
+     }
+    ],
+    "nhan": "Bạn của Thỏ văng ra giữa hẻm"
+   },
+   "phan": "Cao trào",
+   "viec": "Bạn của Thỏ văng ra giữa hẻm",
+   "mau": "Đám đông",
+   "dai": 3.8,
+   "bc": "pho",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Nhà ông Năm tan hoang"
+   },
+   "phan": "Cao trào",
+   "viec": "Nhà ông Năm tan hoang",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 1.9,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.85,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "thung",
+      "x": 0.6,
+      "y": 0.4,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     },
+     {
+      "x": 0.58,
+      "mat": "lo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ông Năm ngồi giữa đống đổ nát"
+   },
+   "phan": "Giải mã",
+   "viec": "Ông Năm ngồi giữa đống đổ nát",
+   "mau": "Hai người đối thoại",
+   "dai": 7.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "lo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thỏ giải thích với ông"
+   },
+   "phan": "Giải mã",
+   "viec": "Thỏ giải thích với ông",
+   "mau": "Cận mặt phản ứng",
+   "dai": 7.3,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "buon",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ông Năm mềm lòng"
+   },
+   "phan": "Giải mã",
+   "viec": "Ông Năm mềm lòng",
+   "mau": "Cận mặt phản ứng",
+   "dai": 7.6,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.85,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "thung",
+      "x": 0.6,
+      "y": 0.4,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     },
+     {
+      "x": 0.58,
+      "mat": "vui",
+      "tay": "khoanh",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thỏ chúc Tết ông Năm"
+   },
+   "phan": "Kết",
+   "viec": "Thỏ chúc Tết ông Năm",
+   "mau": "Hai người đối thoại",
+   "dai": 6.4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Lời chúc lố của Thỏ"
+   },
+   "phan": "Kết",
+   "viec": "Lời chúc lố của Thỏ",
+   "mau": "Cảnh kết",
+   "dai": 4,
+   "bc": "que",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề cuối phim",
+    "muc": [
+     {
+      "t": "Đạo diễn",
+      "v": "Huỳnh Thái Ngọc"
+     },
+     {
+      "t": "Kịch bản",
+      "v": "Huỳnh Thái Ngọc, H"
+     },
+     {
+      "t": "Âm nhạc",
+      "v": "Huybothai"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề cuối phim",
+   "mau": "Thẻ nguồn",
+   "dai": 7.8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    1
+   ],
+   "hinh": "liet",
+   "soMuc": 3,
+   "chu": [
+    "td"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "CÁI TẾT CỦA ÔNG NĂM",
+  "url": "https://www.youtube.com/watch?v=fs_2D2VGuHo",
+  "tacGia": "THỎ BẢY MÀU",
+  "tao": 1798343455757
+ },
+ "ghiChu": "Tô phẳng hoàn toàn, không đổ bóng, nét viền xanh đen mảnh đều (~2px), hơi run nhẹ kiểu vẽ tay số. Nền màu dịu: tường be kem, trời xanh ngọc nhạt, đường nhựa xám, hàng rào tôn xanh xám, cây xanh lá mềm. Điểm nhấn Tết: hoa mai vàng, cờ đỏ sao vàng. Nhân vật tối giản: ông Năm mặt vuông chữ nhật, mắt tròn đồng tử chấm, Thỏ tròn trắng má hồng. Khung ngang 16:9, máy quay tĩnh, cắt cảnh nhanh theo nhịp t"
+}

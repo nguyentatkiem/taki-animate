@@ -1,0 +1,2302 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 18,
+  "dung": [
+   "Vector 2D viền nâu sẫm vừa phải, tô phẳng có một lớp bóng mềm, gradient tối viền khung (vignette). Nhân vật tròn mũm mĩm, đầu to, mắt to trắng viền "
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Dr. Binocs – Bệnh Tiêu Chảy",
+ "mo": "54 cảnh, 294 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "vien",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "tocNoi": 0.85,
+ "tuy": {
+  "day": 2.5,
+  "rung": 0.05,
+  "to": "bong",
+  "kieuNet": "tron",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#4F1A18",
+  "t1": "#9EB03D",
+  "t2": "#F6DC67",
+  "dat": "#6DB897",
+  "go": "#9A611C",
+  "n1": "#4D2354",
+  "n2": "#F6DC67",
+  "sang": "#C0DBD5",
+  "baoHoa": 1.33,
+  "doSang": 1.05,
+  "chu1": "#F28C28",
+  "chu2": "#4F1A18",
+  "nhan": "#F6DC67",
+  "font": "baloo",
+  "kieuTD": "nghethuat",
+  "phuDe": "cau"
+ },
+ "vai": [
+  {
+   "quan": "#F4F1EA",
+   "da": "#2FB5A3",
+   "pk": "tai",
+   "rau": 0,
+   "dang": 1.2,
+   "cao": 0.8,
+   "mauPk": "#3A4FA0",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Nhân vật mặt hình ống nhòm, đầu hồng-xanh ngọc, mắt to tròn kính, tóc đen bồng cao kiểu Elvis, đeo tai nghe xanh, áo choàng trắng.",
+   "dauHieu": [
+    "Tóc đen bồng cao",
+    "Tai nghe xanh",
+    "Áo choàng trắng"
+   ],
+   "ten": "Dr. Binocs",
+   "vaiTro": "Người dẫn chuyện, nhà khoa học",
+   "nhom": "chinh",
+   "ao": "#F4F1EA",
+   "toc": "#1A1A1A",
+   "kieu": "bong",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#2E4A9E",
+   "da": "#F2C29A",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.3,
+   "cao": 0.7,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Cậu bé mũm mĩm tóc nâu ngắn, áo xanh dương, ngồi bồn cầu với vẻ mặt khó chịu, đau bụng.",
+   "dauHieu": [
+    "Tóc nâu ngắn",
+    "Áo xanh dương",
+    "Dáng mũm mĩm"
+   ],
+   "ten": "Cậu bé bị bệnh",
+   "vaiTro": "Minh họa người bị tiêu chảy",
+   "nhom": "phu",
+   "ao": "#2E4A9E",
+   "toc": "#7A4A22",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#E2557A",
+   "da": "#F2A65A",
+   "pk": "tai",
+   "rau": 0,
+   "dang": 1.1,
+   "cao": 0.7,
+   "mauPk": "#8A5AC8",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Nhân vật da cam, tóc cam dựng, đeo tai nghe tím, áo hồng, hát nhạc ở cảnh kết.",
+   "dauHieu": [
+    "Tai nghe tím",
+    "Áo hồng",
+    "Tóc cam dựng"
+   ],
+   "ten": "Bạn DJ",
+   "vaiTro": "Bạn của Dr. Binocs",
+   "nhom": "phu",
+   "ao": "#E2557A",
+   "toc": "#E58A2A",
+   "kieu": "dung",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#7CC46A",
+   "da": "#E0533A",
+   "pk": "kinhram",
+   "rau": 0,
+   "dang": 1.2,
+   "cao": 0.8,
+   "mauPk": "#2F7FD8",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Nhân vật da đỏ, tóc afro nâu sẫm, kính râm xanh, áo xanh lá, chơi đàn guitar ở cảnh kết.",
+   "dauHieu": [
+    "Tóc afro xoăn",
+    "Kính râm xanh",
+    "Áo xanh lá"
+   ],
+   "ten": "Bạn Guitar",
+   "vaiTro": "Bạn của Dr. Binocs",
+   "nhom": "phu",
+   "ao": "#7CC46A",
+   "toc": "#3A1E14",
+   "kieu": "xoan",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "tia",
+    "dv": [],
+    "nv": [],
+    "nhan": "Logo Peekaboo và The Dr. Binocs Show"
+   },
+   "phan": "Mở đầu",
+   "viec": "Logo Peekaboo và The Dr. Binocs Show",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "chiu",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Dr. Binocs bồn chồn trước cửa phòng tắm"
+   },
+   "phan": "Mở đầu",
+   "viec": "Dr. Binocs bồn chồn trước cửa phòng tắm",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "met",
+      "tay": "vay",
+      "h": -1,
+      "vao": "phai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ló ra từ sau cửa phòng tắm"
+   },
+   "phan": "Mở đầu",
+   "viec": "Ló ra từ sau cửa phòng tắm",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "met",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Dr. Binocs mệt mỏi trước cửa"
+   },
+   "phan": "Mở đầu",
+   "viec": "Dr. Binocs mệt mỏi trước cửa",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "chiu",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ôm bụng khó chịu"
+   },
+   "phan": "Mở đầu",
+   "viec": "Ôm bụng khó chịu",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "met",
+      "tay": "vay",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ta là Dr. Binocs"
+   },
+   "phan": "Mở đầu",
+   "viec": "Ta là Dr. Binocs",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "chiu",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Cuộc chiến với bệnh tiêu chảy"
+   },
+   "phan": "Mở đầu",
+   "viec": "Cuộc chiến với bệnh tiêu chảy",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "vui",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Zoom vào ký ức bữa tiệc"
+   },
+   "phan": "Tình huống",
+   "viec": "Zoom vào ký ức bữa tiệc",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "loa",
+      "x": 0.9,
+      "y": 0.4,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 0
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     }
+    ],
+    "nhan": "Tiệc sinh nhật sôi động"
+   },
+   "phan": "Tình huống",
+   "viec": "Tiệc sinh nhật sôi động",
+   "mau": "Đám đông",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "cuoi",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "haha",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 0
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     }
+    ],
+    "nhan": "Nhảy múa dưới quả cầu disco"
+   },
+   "phan": "Tình huống",
+   "viec": "Nhảy múa dưới quả cầu disco",
+   "mau": "Đám đông",
+   "dai": 5.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "ban": true,
+    "dv": [
+     {
+      "id": "mamcom",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.6
+     },
+     {
+      "id": "ai-ly-tra-sua-tran-chau",
+      "x": 0.3,
+      "y": 0.55,
+      "s": 0.7
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "tien",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ăn tới tấp bên bàn tiệc"
+   },
+   "phan": "Tình huống",
+   "viec": "Ăn tới tấp bên bàn tiệc",
+   "mau": "Một người dẫn chuyện",
+   "dai": 9.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 2
+     },
+     {
+      "x": 0.4,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     },
+     {
+      "x": 0.75,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 0
+     }
+    ],
+    "nhan": "Rời nhà bạn với kỷ niệm đẹp"
+   },
+   "phan": "Tình huống",
+   "viec": "Rời nhà bạn với kỷ niệm đẹp",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "lo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "di",
+      "vai": 0
+     }
+    ],
+    "nhan": "Về nhà và bắt đầu thấy khó chịu"
+   },
+   "phan": "Tình huống",
+   "viec": "Về nhà và bắt đầu thấy khó chịu",
+   "mau": "Một người dẫn chuyện",
+   "dai": 8.3,
+   "bc": "nha",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "chiu",
+      "tay": "om",
+      "h": 1,
+      "vao": "trai",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ôm bụng trong phòng tắm"
+   },
+   "phan": "Tình huống",
+   "viec": "Ôm bụng trong phòng tắm",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "chiu",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Cơn buồn nôn ập tới"
+   },
+   "phan": "Tình huống",
+   "viec": "Cơn buồn nôn ập tới",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.9,
+   "bc": "nha",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "trai",
+      "dt": "chay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Nôn, sốt, đau bụng dữ dội"
+   },
+   "phan": "Tình huống",
+   "viec": "Nôn, sốt, đau bụng dữ dội",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.5,
+   "bc": "nha",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "phai",
+      "dt": "chay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Chạy vào phòng tắm liên tục"
+   },
+   "phan": "Tình huống",
+   "viec": "Chạy vào phòng tắm liên tục",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Kiệt sức, gọi bác sĩ tới"
+   },
+   "phan": "Tình huống",
+   "viec": "Kiệt sức, gọi bác sĩ tới",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.5,
+   "bc": "nha",
+   "cam": "Rung nhẹ",
+   "chuyen": "Mống mắt",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.28,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bác sĩ khám bên bồn cầu"
+   },
+   "phan": "Cao trào",
+   "viec": "Bác sĩ khám bên bồn cầu",
+   "mau": "Hai người đối thoại",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Bác sĩ bịt mũi vì mùi"
+   },
+   "phan": "Cao trào",
+   "viec": "Bác sĩ bịt mũi vì mùi",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.2,
+   "bc": "nha",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "lo",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Tiêu chảy là gì?"
+   },
+   "phan": "Giải mã",
+   "viec": "Tiêu chảy là gì?",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "buon",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cậu bé ngồi bồn cầu"
+   },
+   "phan": "Giải mã",
+   "viec": "Cậu bé ngồi bồn cầu",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bên trong đường ruột",
+    "muc": [
+     {
+      "t": "Dạ dày",
+      "v": "trên"
+     },
+     {
+      "t": "Ruột non",
+      "v": "giữa"
+     },
+     {
+      "t": "Ruột già",
+      "v": "dưới"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Bên trong đường ruột",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "tia",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "ngac",
+      "tay": "giang",
+      "h": 1,
+      "vao": "trai",
+      "dt": "nhay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Lao vào ruột gặp vi trùng"
+   },
+   "phan": "Giải mã",
+   "viec": "Lao vào ruột gặp vi trùng",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "ngac",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Vi khuẩn bám trên bánh waffle"
+   },
+   "phan": "Nguyên nhân",
+   "viec": "Vi khuẩn bám trên bánh waffle",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.7,
+   "bc": "bep",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "chiu",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ruồi bu đĩa bánh, gián trong ly nước"
+   },
+   "phan": "Nguyên nhân",
+   "viec": "Ruồi bu đĩa bánh, gián trong ly nước",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.7,
+   "bc": "bep",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "met",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bệnh không lây nhiễm trong phòng tắm"
+   },
+   "phan": "Nguyên nhân",
+   "viec": "Bệnh không lây nhiễm trong phòng tắm",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Kéo dài vài tuần, cửa sáng lóa"
+   },
+   "phan": "Nguyên nhân",
+   "viec": "Kéo dài vài tuần, cửa sáng lóa",
+   "mau": "Cảnh báo",
+   "dai": 5.6,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "phai",
+      "dt": "di",
+      "vai": 1
+     }
+    ],
+    "nhan": "Chạy vào nhà vệ sinh liên tục"
+   },
+   "phan": "Tác hại",
+   "viec": "Chạy vào nhà vệ sinh liên tục",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "met",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 1
+     },
+     {
+      "x": 0.6,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Người bệnh kiệt sức bước ra"
+   },
+   "phan": "Tác hại",
+   "viec": "Người bệnh kiệt sức bước ra",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "chiu",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Dr. Binocs tổng kết trước cửa"
+   },
+   "phan": "Tác hại",
+   "viec": "Dr. Binocs tổng kết trước cửa",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ống nhòm đưa tới hiệu thuốc"
+   },
+   "phan": "Điều trị",
+   "viec": "Ống nhòm đưa tới hiệu thuốc",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.6,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ke",
+      "x": 0.2,
+      "y": 0.45,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Tiêu chảy thường tự khỏi"
+   },
+   "phan": "Điều trị",
+   "viec": "Tiêu chảy thường tự khỏi",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.6,
+   "bc": "shop",
+   "cam": "Đứng yên",
+   "chuyen": "Mống mắt",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ke",
+      "x": 0.75,
+      "y": 0.45,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 3
+     }
+    ],
+    "nhan": "Dược sĩ tại hiệu thuốc"
+   },
+   "phan": "Điều trị",
+   "viec": "Dược sĩ tại hiệu thuốc",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.3,
+   "bc": "shop",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "ban": true,
+    "dv": [
+     {
+      "id": "quay",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 3
+     },
+     {
+      "x": 0.7,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thuốc cho người lớn, bác sĩ cho trẻ"
+   },
+   "phan": "Điều trị",
+   "viec": "Thuốc cho người lớn, bác sĩ cho trẻ",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 9.4,
+   "bc": "phongkham",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "so",
+      "vai": 2
+     }
+    ],
+    "nhan": "Bác sĩ cầm bệnh án"
+   },
+   "phan": "Điều trị",
+   "viec": "Bác sĩ cầm bệnh án",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "phongkham",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "ban": true,
+    "dv": [
+     {
+      "id": "bill",
+      "x": 0.3,
+      "y": 0.5,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Đơn thuốc và bát sữa chua"
+   },
+   "phan": "Điều trị",
+   "viec": "Đơn thuốc và bát sữa chua",
+   "mau": "Một ngày của nhân vật",
+   "dai": 5.7,
+   "bc": "phongkham",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "ban": true,
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lợi khuẩn ra trận",
+    "muc": [
+     {
+      "t": "Lợi khuẩn",
+      "v": "Vàng"
+     },
+     {
+      "t": "Vi trùng",
+      "v": "Xanh"
+     }
+    ]
+   },
+   "phan": "Điều trị",
+   "viec": "Lợi khuẩn ra trận",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "ban": true,
+    "dv": [
+     {
+      "id": "mamcom",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "lo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lợi khuẩn giận dữ, tránh đồ dầu mỡ"
+   },
+   "phan": "Điều trị",
+   "viec": "Lợi khuẩn giận dữ, tránh đồ dầu mỡ",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "chuyen": "Quét tròn",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "ban": true,
+    "dv": [
+     {
+      "id": "mamcom",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "so",
+      "tay": "so",
+      "h": 1,
+      "vao": "san",
+      "dt": "giat",
+      "vai": 1
+     }
+    ],
+    "nhan": "Mâm đồ ăn dầu mỡ bốc khói"
+   },
+   "phan": "Điều trị",
+   "viec": "Mâm đồ ăn dầu mỡ bốc khói",
+   "mau": "Cảnh báo",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Quét tròn",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghiem",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.82,
+      "mat": "vui",
+      "tay": "buong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Phòng bệnh hơn chữa bệnh"
+   },
+   "phan": "Phòng ngừa",
+   "viec": "Phòng bệnh hơn chữa bệnh",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.65,
+      "mat": "vui",
+      "tay": "day",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 1
+     }
+    ],
+    "nhan": "Rửa tay chống vi trùng"
+   },
+   "phan": "Phòng ngừa",
+   "viec": "Rửa tay chống vi trùng",
+   "mau": "Hai người đối thoại",
+   "dai": 5.7,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cận đôi tay dưới vòi nước"
+   },
+   "phan": "Phòng ngừa",
+   "viec": "Cận đôi tay dưới vòi nước",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "noi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.65,
+      "mat": "vui",
+      "tay": "day",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 1
+     }
+    ],
+    "nhan": "Rửa tay giảm lây nhiễm"
+   },
+   "phan": "Phòng ngừa",
+   "viec": "Rửa tay giảm lây nhiễm",
+   "mau": "Hai người đối thoại",
+   "dai": 3.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "trai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Xà phòng, nước và bảng chữ cái"
+   },
+   "phan": "Phòng ngừa",
+   "viec": "Xà phòng, nước và bảng chữ cái",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Dr. Binocs tổng kết trước cửa"
+   },
+   "phan": "Kết",
+   "viec": "Dr. Binocs tổng kết trước cửa",
+   "mau": "Cảnh kết",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "lo",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Căn bệnh đáng lo ngại"
+   },
+   "phan": "Kết",
+   "viec": "Căn bệnh đáng lo ngại",
+   "mau": "Cảnh kết",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "den"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "noi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bài học quan trọng nhất"
+   },
+   "phan": "Kết",
+   "viec": "Bài học quan trọng nhất",
+   "mau": "Cảnh kết",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ke",
+      "x": 0.15,
+      "y": 0.62,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bài học: tiếng cười là liều thuốc"
+   },
+   "phan": "Kết",
+   "viec": "Bài học: tiếng cười là liều thuốc",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [
+     {
+      "id": "ke",
+      "x": 0.15,
+      "y": 0.62,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "chiu",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Dr. Binocs vội vào nhà vệ sinh"
+   },
+   "phan": "Kết",
+   "viec": "Dr. Binocs vội vào nhà vệ sinh",
+   "mau": "Cận mặt phản ứng",
+   "dai": 6.2,
+   "bc": "nha",
+   "cam": "Rung nhẹ",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "loa",
+      "x": 0.18,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 2
+     },
+     {
+      "x": 0.47,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 0
+     },
+     {
+      "x": 0.75,
+      "mat": "cuoi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     }
+    ],
+    "nhan": "Màn kết DJ: kênh gợi ý 1",
+    "muc": [
+     {
+      "t": "WOA Luka Channel"
+     },
+     {
+      "t": "Wolfoo Family",
+      "v": "Wolfoo Channel"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Màn kết DJ: kênh gợi ý 1",
+   "mau": "Cảnh kết",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "loa",
+      "x": 0.18,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 2
+     },
+     {
+      "x": 0.47,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 0
+     },
+     {
+      "x": 0.75,
+      "mat": "cuoi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     }
+    ],
+    "nhan": "Màn kết DJ: kênh gợi ý 2",
+    "muc": [
+     {
+      "t": "Leo Land"
+     },
+     {
+      "t": "Clay Mixer"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Màn kết DJ: kênh gợi ý 2",
+   "mau": "Cảnh kết",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "loa",
+      "x": 0.18,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 2
+     },
+     {
+      "x": 0.47,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     },
+     {
+      "x": 0.75,
+      "mat": "cuoi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     }
+    ],
+    "nhan": "Lời mời subscribe kênh",
+    "muc": [
+     {
+      "t": "Dolls Beauty"
+     },
+     {
+      "t": "Funny Babies and Pets"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Lời mời subscribe kênh",
+   "mau": "Cảnh kết",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "loa",
+      "x": 0.18,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 2
+     },
+     {
+      "x": 0.47,
+      "mat": "vui",
+      "tay": "nghe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 0
+     },
+     {
+      "x": 0.75,
+      "mat": "cuoi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     }
+    ],
+    "nhan": "Màn kết DJ: kênh WOA",
+    "muc": [
+     {
+      "t": "WOA Doodles"
+     },
+     {
+      "t": "Max's Puppy Dog"
+     },
+     {
+      "t": "WOA Animals"
+     },
+     {
+      "t": "WOA Best Babies"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Màn kết DJ: kênh WOA",
+   "mau": "Cảnh kết",
+   "dai": 5.1,
+   "bc": "sankhau",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 4,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Những điều CẦN biết về bệnh Tiêu Chảy? | Kiến Thức Thú Vị | Hoạt Hình Giáo Dục",
+  "url": "https://www.youtube.com/watch?v=I-r8dOdPofI",
+  "tacGia": "Hoạt Hình Khám Phá Khoa Học Cùng Dr.Binocs",
+  "tao": 1798342560546
+ },
+ "ghiChu": "Vector 2D viền nâu sẫm vừa phải, tô phẳng có một lớp bóng mềm, gradient tối viền khung (vignette). Nhân vật tròn mũm mĩm, đầu to, mắt to trắng viền đen. Bối cảnh: phòng tiệc tím mận với đèn LED vàng xếp hàng, quả cầu disco xanh; nhà tắm tường vàng chanh-xanh rêu, cửa gỗ nâu, sàn kẻ ô tím. Logo chữ cam viền nâu trên nền vàng tia nắng, kiểu chữ tròn bo. Cận cảnh minh họa khoa học (tay rửa dưới vòi n"
+}

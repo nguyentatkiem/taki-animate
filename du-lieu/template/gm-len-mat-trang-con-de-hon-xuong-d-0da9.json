@@ -1,0 +1,1470 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 14,
+  "dung": [
+   "Tranh minh họa 2D kiểu sách thiếu nhi hiện đại: nét viền tối mảnh vừa, tô màu có đổ bóng mềm và chuyển sắc nhẹ, ánh sáng xuyên nước dạng tia. Bảng m"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Lên Mặt Trăng còn dễ hơn xuống đáy biển?",
+ "mo": "42 cảnh, 163 giây, khổ 9:16 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "9:16",
+ "goi": "vien",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "suynghi",
+ "tocNoi": 1.32,
+ "tuy": {
+  "day": 2,
+  "rung": 0.1,
+  "to": "bong",
+  "kieuNet": "tron",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#040811",
+  "t1": "#6EC8CD",
+  "t2": "#D4D3C6",
+  "dat": "#B6A998",
+  "go": "#A16207",
+  "n1": "#152359",
+  "n2": "#3182B9",
+  "sang": "#E8E6DA",
+  "baoHoa": 1.27,
+  "doSang": 1.04,
+  "chu1": "#FFFFFF",
+  "chu2": "#0F172A",
+  "nhan": "#CC4230",
+  "font": "baloo",
+  "kieuTD": "bong",
+  "phuDe": "nhan"
+ },
+ "vai": [
+  {
+   "quan": "#1E2A44",
+   "da": "#F2C9A0",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "mauPk": "#1F5F8B",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Giọng nam trẻ kể chuyện khoa học, nhịp nhanh, rõ ràng, tò mò.",
+   "dauHieu": [
+    "áo hoodie xanh",
+    "tóc nâu ngắn"
+   ],
+   "ten": "Người dẫn chuyện",
+   "vaiTro": "Giọng kể khoa học",
+   "nhom": "dan",
+   "ao": "#1F5F8B",
+   "toc": "#5A3A22",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#1E2A44",
+   "da": "#F2C9A0",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 0.9,
+   "cao": 0.8,
+   "mauPk": "#1F5F8B",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Cậu bé đầu to, tóc nâu ngắn bồng, áo hoodie xanh dương, quần jeans sẫm, giày trắng, đứng trên bờ biển nhìn xuống nước.",
+   "dauHieu": [
+    "tóc nâu ngắn bồng",
+    "áo hoodie xanh dương",
+    "giày trắng"
+   ],
+   "ten": "Cậu bé áo hoodie",
+   "vaiTro": "Nhân vật đại diện người xem",
+   "nhom": "chinh",
+   "ao": "#1F5F8B",
+   "toc": "#6B4226",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#E4E4E0",
+   "da": "#F2C9A0",
+   "pk": "mubaohiem",
+   "rau": 0,
+   "dang": 1.1,
+   "cao": 0.9,
+   "mauPk": "#F5F5F2",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Phi hành gia mặc bộ đồ vũ trụ trắng, mũ kính vàng phản chiếu, đeo ba lô dưỡng sinh, đi trên bề mặt Mặt Trăng đầy hố.",
+   "dauHieu": [
+    "bộ đồ vũ trụ trắng",
+    "mũ kính vàng"
+   ],
+   "ten": "Phi hành gia",
+   "vaiTro": "Người đi dạo trên Mặt Trăng",
+   "nhom": "phu",
+   "ao": "#F1F1EE",
+   "toc": "#3A2A1E",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "co",
+      "x": 0.2,
+      "y": 0.45,
+      "s": 0.7
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 2
+     }
+    ],
+    "nhan": "Phi hành gia dạo bước trên Mặt Trăng",
+    "muc": [
+     {
+      "t": "Phi hành gia",
+      "v": "12"
+     }
+    ]
+   },
+   "phan": "Mở đầu",
+   "viec": "Phi hành gia dạo bước trên Mặt Trăng",
+   "mau": "Đám đông",
+   "dai": 4.6,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "co",
+      "x": 0.2,
+      "y": 0.5,
+      "s": 0.7
+     }
+    ],
+    "nv": [],
+    "nhan": "Khoảng cách 384.000 km tới Trái Đất",
+    "muc": [
+     {
+      "t": "Khoảng cách",
+      "v": "384.000 km"
+     }
+    ]
+   },
+   "phan": "Mở đầu",
+   "viec": "Khoảng cách 384.000 km tới Trái Đất",
+   "mau": "So sánh kích thước",
+   "dai": 3.5,
+   "bc": "quydao",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Lao xuống rãnh Mariana",
+    "muc": [
+     {
+      "t": "Vị trí",
+      "v": "Tây Thái Bình Dươn"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Lao xuống rãnh Mariana",
+   "mau": "Phóng to chi tiết",
+   "dai": 1.9,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mặt cắt đại dương sâu 11 km",
+    "muc": [
+     {
+      "t": "Mặt biển",
+      "v": "0 km"
+     },
+     {
+      "t": "Đáy rãnh",
+      "v": "11 km"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Mặt cắt đại dương sâu 11 km",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 4.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cậu bé kẹt xe trên đường đi làm"
+   },
+   "phan": "Tình huống",
+   "viec": "Cậu bé kẹt xe trên đường đi làm",
+   "mau": "Đám đông",
+   "dai": 1.5,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Biển chỉ đường: Mariana 11 km",
+    "muc": [
+     {
+      "t": "Đáy Mariana",
+      "v": "11 km"
+     },
+     {
+      "t": "Chỗ làm",
+      "v": "15 km"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Biển chỉ đường: Mariana 11 km",
+   "mau": "So sánh kích thước",
+   "dai": 1.5,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "52 năm không ai xuống nổi",
+    "muc": [
+     {
+      "t": "1960",
+      "v": "Lần xuống đầu"
+     },
+     {
+      "t": "2001",
+      "v": "Vẫn trống"
+     },
+     {
+      "t": "2012",
+      "v": "Lần xuống thứ hai"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "52 năm không ai xuống nổi",
+   "mau": "Dòng thời gian",
+   "dai": 3.6,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "phai",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.7,
+      "mat": "nghi",
+      "tay": "chitroi",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cậu bé chỉ lên Mặt Trăng"
+   },
+   "phan": "Câu hỏi",
+   "viec": "Cậu bé chỉ lên Mặt Trăng",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 2.3,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "nghingo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cậu bé nhìn xuống lòng biển"
+   },
+   "phan": "Câu hỏi",
+   "viec": "Cậu bé nhìn xuống lòng biển",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 1.6,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vấn đề nằm ở áp suất"
+   },
+   "phan": "Giải mã",
+   "viec": "Vấn đề nằm ở áp suất",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 2.1,
+   "bc": "quydao",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 2
+     }
+    ],
+    "nhan": "Vũ trụ khắc nghiệt?"
+   },
+   "phan": "Giải mã",
+   "viec": "Vũ trụ khắc nghiệt?",
+   "mau": "Phản bác",
+   "dai": 2.3,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vỏ tàu vũ trụ khá nhàn"
+   },
+   "phan": "Giải mã",
+   "viec": "Vỏ tàu vũ trụ khá nhàn",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 4.1,
+   "bc": "khoangtau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trong tàu có không khí như mặt đất",
+    "muc": [
+     {
+      "t": "Trong khoang",
+      "v": "không khí"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Trong tàu có không khí như mặt đất",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 2.4,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bên ngoài là khoảng không trống rỗng"
+   },
+   "phan": "Giải mã",
+   "viec": "Bên ngoài là khoảng không trống rỗng",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 2,
+   "bc": "quydao",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chênh lệch chỉ 1 lần áp suất",
+    "muc": [
+     {
+      "t": "Trong - ngoài",
+      "v": "1 lần mặt đất"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Chênh lệch chỉ 1 lần áp suất",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.4,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vỏ tàu chỉ cần làm tốt một việc"
+   },
+   "phan": "Giải mã",
+   "viec": "Vỏ tàu chỉ cần làm tốt một việc",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 3,
+   "bc": "quydao",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Giống cái phao bơi giữ kín hơi"
+   },
+   "phan": "Giải mã",
+   "viec": "Giống cái phao bơi giữ kín hơi",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 4.6,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Lặn xuống biển thì ngược lại"
+   },
+   "phan": "Cao trào",
+   "viec": "Lặn xuống biển thì ngược lại",
+   "mau": "Trước và sau",
+   "dai": 2.5,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Nước dâng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mỗi 10 m nước thêm 1 lần áp suất",
+    "muc": [
+     {
+      "t": "10 m",
+      "v": "+1 lần"
+     },
+     {
+      "t": "20 m",
+      "v": "+2 lần"
+     },
+     {
+      "t": "30 m",
+      "v": "+3 lần"
+     },
+     {
+      "t": "40 m",
+      "v": "+4 lần"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Mỗi 10 m nước thêm 1 lần áp suất",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 4,
+   "bc": "bien",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 4,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tàu ngầm hoạt động 300–500 m",
+    "muc": [
+     {
+      "t": "Mốc trên",
+      "v": "300 m"
+     },
+     {
+      "t": "Mốc dưới",
+      "v": "500 m"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Tàu ngầm hoạt động 300–500 m",
+   "mau": "Số liệu lớn",
+   "dai": 5.6,
+   "bc": "bien",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Rất nhỏ so với rãnh Mariana",
+    "muc": [
+     {
+      "t": "Tàu ngầm",
+      "v": "500 m"
+     },
+     {
+      "t": "Đáy Mariana",
+      "v": "~11.000 m"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Rất nhỏ so với rãnh Mariana",
+   "mau": "So sánh kích thước",
+   "dai": 4.6,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đáy vực: áp suất hơn 1.000 lần",
+    "muc": [
+     {
+      "t": "Đáy vực",
+      "v": "hơn 1.000 lần"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Đáy vực: áp suất hơn 1.000 lần",
+   "mau": "Số liệu lớn",
+   "dai": 6.4,
+   "bc": "bien",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghi",
+      "tay": "chitroi",
+      "h": 1,
+      "vao": "san",
+      "dt": "nguong",
+      "vai": 1
+     }
+    ],
+    "nhan": "Để dễ hình dung mức ép đó"
+   },
+   "phan": "Cao trào",
+   "viec": "Để dễ hình dung mức ép đó",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 3.1,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "soc",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "run",
+      "cam": "ai-xe-mo-hinh",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ô tô con đè lên đầu ngón tay"
+   },
+   "phan": "Cao trào",
+   "viec": "Ô tô con đè lên đầu ngón tay",
+   "mau": "So sánh kích thước",
+   "dai": 2.6,
+   "bc": "bien",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trạm vũ trụ: khí đẩy nhẹ vỏ tàu"
+   },
+   "phan": "Áp suất",
+   "viec": "Trạm vũ trụ: khí đẩy nhẹ vỏ tàu",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 3.5,
+   "bc": "quydao",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đáy Mariana: đại dương siết tàu"
+   },
+   "phan": "Áp suất",
+   "viec": "Đáy Mariana: đại dương siết tàu",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 6.1,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cận vết nứt trên vỏ kim loại"
+   },
+   "phan": "Áp suất",
+   "viec": "Cận vết nứt trên vỏ kim loại",
+   "mau": "Phóng to chi tiết",
+   "dai": 3,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Con tàu bị nghiền vụn"
+   },
+   "phan": "Áp suất",
+   "viec": "Con tàu bị nghiền vụn",
+   "mau": "Cảnh báo",
+   "dai": 2.3,
+   "bc": "khoangtau",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghingo",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "cam": "dt",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cậu bé: công cụ đều vô dụng"
+   },
+   "phan": "Thử thách",
+   "viec": "Cậu bé: công cụ đều vô dụng",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.3,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Qua mốc 1.000 m: bóng tối tuyệt đối",
+    "muc": [
+     {
+      "t": "200 m",
+      "v": "còn nắng"
+     },
+     {
+      "t": "1.000 m",
+      "v": "tối hẳn"
+     }
+    ]
+   },
+   "phan": "Thử thách",
+   "viec": "Qua mốc 1.000 m: bóng tối tuyệt đối",
+   "mau": "Số liệu lớn",
+   "dai": 6,
+   "bc": "khoangtau",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [
+     {
+      "id": "dongho",
+      "x": 0.75,
+      "y": 0.35,
+      "s": 1.2
+     }
+    ],
+    "nv": [],
+    "nhan": "Nhiệt kế khoang tàu: 1–4°C"
+   },
+   "phan": "Thử thách",
+   "viec": "Nhiệt kế khoang tàu: 1–4°C",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.7,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.6
+     },
+     {
+      "id": "sai",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Điện thoại mất sóng, GPS tắt"
+   },
+   "phan": "Thử thách",
+   "viec": "Điện thoại mất sóng, GPS tắt",
+   "mau": "Tin nhắn trên điện thoại",
+   "dai": 4.4,
+   "bc": "khoangtau",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "wifi",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.2
+     }
+    ],
+    "nv": [],
+    "nhan": "Liên lạc bằng sóng âm"
+   },
+   "phan": "Thử thách",
+   "viec": "Liên lạc bằng sóng âm",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "1960: lần đầu chạm đáy Mariana",
+    "muc": [
+     {
+      "t": "1960",
+      "v": "2 nhà thám hiểm"
+     }
+    ]
+   },
+   "phan": "Lịch sử",
+   "viec": "1960: lần đầu chạm đáy Mariana",
+   "mau": "Dòng thời gian",
+   "dai": 5.4,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "2012: người thứ 3 xuống đáy",
+    "muc": [
+     {
+      "t": "2012",
+      "v": "Đạo diễn Titanic"
+     }
+    ]
+   },
+   "phan": "Lịch sử",
+   "viec": "2012: người thứ 3 xuống đáy",
+   "mau": "Dòng thời gian",
+   "dai": 4.5,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "moc",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "James Cameron lặn một mình"
+   },
+   "phan": "Lịch sử",
+   "viec": "James Cameron lặn một mình",
+   "mau": "Dòng thời gian",
+   "dai": 4.5,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Năm 2019: lại xuống tận đáy vực",
+    "muc": [
+     {
+      "t": "Năm",
+      "v": "2019"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Năm 2019: lại xuống tận đáy vực",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 4.5,
+   "bc": "khoangtau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Rác nhựa nằm dưới đáy biển"
+   },
+   "phan": "Kết",
+   "viec": "Rác nhựa nằm dưới đáy biển",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.5,
+   "bc": "khoangtau",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "buon",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cậu bé lặng nhìn bờ biển"
+   },
+   "phan": "Kết",
+   "viec": "Cậu bé lặng nhìn bờ biển",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 4.1,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tàu lặn đơn độc giữa vực tối"
+   },
+   "phan": "Kết",
+   "viec": "Tàu lặn đơn độc giữa vực tối",
+   "mau": "Cảnh báo",
+   "dai": 3.8,
+   "bc": "khoangtau",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cận ô cửa tàu lặn"
+   },
+   "phan": "Kết",
+   "viec": "Cận ô cửa tàu lặn",
+   "mau": "Phóng to chi tiết",
+   "dai": 1.7,
+   "bc": "khoangtau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mất điện, chìm xuống 11.000m",
+    "muc": [
+     {
+      "t": "Độ sâu",
+      "v": "11.000m"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Mất điện, chìm xuống 11.000m",
+   "mau": "Cảnh kết",
+   "dai": 11,
+   "bc": "khoangtau",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "thamdo",
+   "soMuc": 1,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Lên Mặt Trăng còn dễ hơn xuống đáy biển?",
+  "url": "https://www.youtube.com/watch?v=rDFpjY5zDK4",
+  "tacGia": "Ơ, Sao Lại Thế?",
+  "tao": 1798344357631
+ },
+ "ghiChu": "Tranh minh họa 2D kiểu sách thiếu nhi hiện đại: nét viền tối mảnh vừa, tô màu có đổ bóng mềm và chuyển sắc nhẹ, ánh sáng xuyên nước dạng tia. Bảng màu chủ đạo xanh navy vũ trụ/biển sâu (#152359, #0B1942), xanh ngọc nước nông (#6EC8CD), xám bề mặt Mặt Trăng (#D4D3C6), cát be (#B6A998). Điểm nhấn đỏ cam (#CC4230) trên phao bơi, mũi tàu lặn, thân tàu. Khung dọc, góc nhìn cao từ trên xuống khi mô tả t"
+}

@@ -1,0 +1,2322 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 17,
+  "dung": [
+   "Mô phỏng render 3D đồ chơi: không viền, tô khối bóng mềm có highlight, màu bão hòa rất cao. Bối cảnh: cỏ xanh vàng chanh, hàng rào gỗ xanh ngọc #37B"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Vì Sao Lại Thế - Meo Meo",
+ "mo": "52 cảnh, 202 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "keongot",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "tocNoi": 0.85,
+ "tuy": {
+  "day": 0,
+  "rung": 0,
+  "to": "bong",
+  "kieuNet": "tron",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#2F532E",
+  "t1": "#5BB8EA",
+  "t2": "#8FD14F",
+  "dat": "#6E9A32",
+  "go": "#A38962",
+  "n1": "#AE22AD",
+  "n2": "#37B84C",
+  "sang": "#FFF4C2",
+  "baoHoa": 1.4,
+  "doSang": 1.05,
+  "chu1": "#E8237A",
+  "chu2": "#FFFFFF",
+  "nhan": "#FFD21F",
+  "font": "baloo",
+  "kieuTD": "bong",
+  "phuDe": "chay"
+ },
+ "vai": [
+  {
+   "quan": "#5A3A1E",
+   "da": "#4CE03A",
+   "pk": "taime",
+   "rau": 0,
+   "dang": 1.2,
+   "cao": 0.6,
+   "mauPk": "#4CE03A",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Mèo thân tam giác màu xanh lá chanh, vằn sọc xanh đậm, mắt to xanh ngọc, miệng cười há, hay ngó nghiêng trong vườn.",
+   "dauHieu": [
+    "Thân xanh lá chanh",
+    "Tai mèo nhọn",
+    "Đầu trọc hình chóp"
+   ],
+   "ten": "Mèo Xanh Lá",
+   "vaiTro": "Mèo tinh nghịch khám phá vườn hoa",
+   "nhom": "Dàn mèo",
+   "ao": "#4CE03A",
+   "toc": "#3FB82E",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#5A3A1E",
+   "da": "#2F6FE8",
+   "pk": "taime",
+   "rau": 0,
+   "dang": 1.25,
+   "cao": 0.65,
+   "mauPk": "#2F6FE8",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Mèo tam giác xanh dương rực, vằn sọc xanh đậm, mắt xanh ngọc to, ngồi thuyền gỗ chèo mái chèo vàng, đứng giữa sân khấu tròn.",
+   "dauHieu": [
+    "Thân xanh dương",
+    "Tai mèo nhọn",
+    "Vằn sọc xanh đậm"
+   ],
+   "ten": "Mèo Xanh Dương",
+   "vaiTro": "Mèo chèo thuyền trên ao sen, nhân vật chính",
+   "nhom": "Dàn mèo",
+   "ao": "#2F6FE8",
+   "toc": "#1F4FC0",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#5A3A1E",
+   "da": "#E8237A",
+   "pk": "taime",
+   "rau": 0,
+   "dang": 1.2,
+   "cao": 0.6,
+   "mauPk": "#E8237A",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Mèo tam giác hồng cánh sen đậm, râu mèo mảnh, mắt to, hay nghiêng người cười tươi bên bạn bè.",
+   "dauHieu": [
+    "Thân hồng cánh sen",
+    "Tai mèo nhọn",
+    "Đầu trọc hình chóp"
+   ],
+   "ten": "Mèo Hồng",
+   "vaiTro": "Bạn mèo trong giỏ bóng bay",
+   "nhom": "Dàn mèo",
+   "ao": "#E8237A",
+   "toc": "#C01860",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#5A3A1E",
+   "da": "#B020C8",
+   "pk": "taime",
+   "rau": 0,
+   "dang": 1.3,
+   "cao": 0.6,
+   "mauPk": "#B020C8",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Mèo tam giác tím magenta, mắt xanh ngọc tròn to, nụ cười hiền, đứng giữa nhóm trong giỏ mây và trên sân khấu.",
+   "dauHieu": [
+    "Thân tím magenta",
+    "Tai mèo nhọn",
+    "Đầu trọc hình chóp"
+   ],
+   "ten": "Mèo Tím",
+   "vaiTro": "Bạn mèo hiếu kỳ",
+   "nhom": "Dàn mèo",
+   "ao": "#B020C8",
+   "toc": "#8A14A0",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#5A3A1E",
+   "da": "#F08A1E",
+   "pk": "taime",
+   "rau": 0,
+   "dang": 1.15,
+   "cao": 0.6,
+   "mauPk": "#F08A1E",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Mèo tam giác cam vàng, vằn sọc nâu sẫm, tay chân que nâu, hay giơ tay nhảy múa phía sau nhóm.",
+   "dauHieu": [
+    "Thân cam vàng",
+    "Vằn sọc nâu",
+    "Tai mèo nhọn"
+   ],
+   "ten": "Mèo Cam",
+   "vaiTro": "Bạn mèo nhảy múa",
+   "nhom": "Dàn mèo",
+   "ao": "#F08A1E",
+   "toc": "#C86A10",
+   "kieu": "troc",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#2F6FE8",
+   "da": "#F6D2B0",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 0.9,
+   "cao": 0.9,
+   "mauPk": "#FFFFFF",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Giọng nữ trẻ trong sáng hát dẫn bài thiếu nhi, nhịp chậm rõ chữ, không xuất hiện hình.",
+   "dauHieu": [
+    "Tóc đuôi ngựa",
+    "Áo vàng",
+    "Váy"
+   ],
+   "ten": "Giọng Hát Dẫn",
+   "vaiTro": "Người hát dẫn dắt bài hát (lồng tiếng)",
+   "nhom": "Dẫn chuyện",
+   "ao": "#FFD21F",
+   "toc": "#3A2414",
+   "kieu": "duoi",
+   "phuc": "vay"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "xe",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.4
+     }
+    ],
+    "nv": [],
+    "nhan": "Xe chở các bạn mèo về nông trại"
+   },
+   "phan": "Mở đầu",
+   "viec": "Xe chở các bạn mèo về nông trại",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5,
+   "bc": "que",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "trai",
+    "dv": [
+     {
+      "id": "xe",
+      "x": 0.25,
+      "y": 0.55,
+      "s": 1.5
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhay",
+      "vai": 1
+     },
+     {
+      "x": 0.55,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 4
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 2
+     }
+    ],
+    "nhan": "Các bạn mèo nhảy ra khỏi xe"
+   },
+   "phan": "Mở đầu",
+   "viec": "Các bạn mèo nhảy ra khỏi xe",
+   "mau": "Đám đông",
+   "dai": 1.6,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "vui",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "nhay",
+      "vai": 4
+     }
+    ],
+    "nhan": "Mèo Cam nhảy qua hàng rào"
+   },
+   "phan": "Mở đầu",
+   "viec": "Mèo Cam nhảy qua hàng rào",
+   "mau": "Một người dẫn chuyện",
+   "dai": 1.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 0
+     },
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 3
+     },
+     {
+      "x": 0.8,
+      "mat": "met",
+      "tay": "chong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     }
+    ],
+    "nhan": "Cả nhóm chạy vào vườn, Mèo Cam mệt"
+   },
+   "phan": "Mở đầu",
+   "viec": "Cả nhóm chạy vào vườn, Mèo Cam mệt",
+   "mau": "Đám đông",
+   "dai": 4.2,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 0
+     },
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 1
+     },
+     {
+      "x": 0.75,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 4
+     }
+    ],
+    "nhan": "Các bạn mèo chạy dọc hàng rào"
+   },
+   "phan": "Tình huống",
+   "viec": "Các bạn mèo chạy dọc hàng rào",
+   "mau": "Đám đông",
+   "dai": 1.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.7,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 1
+     },
+     {
+      "x": 0.65,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 2
+     }
+    ],
+    "nhan": "Toàn cảnh nông trại cối xay gió"
+   },
+   "phan": "Tình huống",
+   "viec": "Toàn cảnh nông trại cối xay gió",
+   "mau": "Đám đông",
+   "dai": 2.6,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 2
+     }
+    ],
+    "nhan": "Mèo Hồng ngửi hoa trong vườn"
+   },
+   "phan": "Tình huống",
+   "viec": "Mèo Hồng ngửi hoa trong vườn",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cuoi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Mèo Hồng ngạc nhiên rồi cười"
+   },
+   "phan": "Cao trào",
+   "viec": "Mèo Hồng ngạc nhiên rồi cười",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.5,
+   "bc": "que",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 0
+     }
+    ],
+    "nhan": "Vườn hoa có Mèo Xanh Lá và đàn ong"
+   },
+   "phan": "Cao trào",
+   "viec": "Vườn hoa có Mèo Xanh Lá và đàn ong",
+   "mau": "Đám đông",
+   "dai": 3.8,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đàn ong bay quanh gốc cây"
+   },
+   "phan": "Cao trào",
+   "viec": "Đàn ong bay quanh gốc cây",
+   "mau": "Đám đông",
+   "dai": 2.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "giat",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mèo Xanh Lá giật mình bỏ chạy"
+   },
+   "phan": "Cao trào",
+   "viec": "Mèo Xanh Lá giật mình bỏ chạy",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đàn ong bay về tổ trên cây"
+   },
+   "phan": "Cao trào",
+   "viec": "Đàn ong bay về tổ trên cây",
+   "mau": "Đám đông",
+   "dai": 1.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.35,
+      "y": 0.35,
+      "s": 0.6
+     },
+     {
+      "id": "sao",
+      "x": 0.6,
+      "y": 0.35,
+      "s": 0.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mèo Xanh Lá chơi đùa cùng bầy ong"
+   },
+   "phan": "Vườn hoa",
+   "viec": "Mèo Xanh Lá chơi đùa cùng bầy ong",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.4,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 3
+     },
+     {
+      "x": 0.65,
+      "mat": "ngac",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 4
+     }
+    ],
+    "nhan": "Hai bạn mèo đi dạo, lộ cây bắt mồi"
+   },
+   "phan": "Vườn hoa",
+   "viec": "Hai bạn mèo đi dạo, lộ cây bắt mồi",
+   "mau": "Hai người đối thoại",
+   "dai": 5,
+   "bc": "que",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     },
+     {
+      "x": 0.75,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 3
+     }
+    ],
+    "nhan": "Cây bắt ruồi khổng lồ sau hàng rào"
+   },
+   "phan": "Vườn hoa",
+   "viec": "Cây bắt ruồi khổng lồ sau hàng rào",
+   "mau": "Phóng to chi tiết",
+   "dai": 3,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "sat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 3
+     },
+     {
+      "x": 0.65,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 4
+     }
+    ],
+    "nhan": "Hai bạn mèo đi ngang tán lá lớn"
+   },
+   "phan": "Cao trào",
+   "viec": "Hai bạn mèo đi ngang tán lá lớn",
+   "mau": "Hai người đối thoại",
+   "dai": 2.6,
+   "bc": "que",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "soc",
+      "tay": "giang",
+      "h": 1,
+      "vao": "trai",
+      "dt": "chay",
+      "vai": 4
+     },
+     {
+      "x": 0.6,
+      "mat": "so",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 3
+     }
+    ],
+    "nhan": "Cây bắt mồi đớp trúng Mèo Tím"
+   },
+   "phan": "Cao trào",
+   "viec": "Cây bắt mồi đớp trúng Mèo Tím",
+   "mau": "Cảnh báo",
+   "dai": 5,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "lo",
+      "tay": "day",
+      "h": 1,
+      "vao": "san",
+      "dt": "day",
+      "vai": 4
+     },
+     {
+      "x": 0.6,
+      "mat": "met",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 3
+     }
+    ],
+    "nhan": "Mèo Cam kéo bạn thoát khỏi cây"
+   },
+   "phan": "Cao trào",
+   "viec": "Mèo Cam kéo bạn thoát khỏi cây",
+   "mau": "Hai người đối thoại",
+   "dai": 8,
+   "bc": "que",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cây bắt mồi khép miệng nhai"
+   },
+   "phan": "Cao trào",
+   "viec": "Cây bắt mồi khép miệng nhai",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.8,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.65,
+      "y": 0.35,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "gio",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Mèo Xanh Dương chèo thuyền trên ao"
+   },
+   "phan": "Ao sen",
+   "viec": "Mèo Xanh Dương chèo thuyền trên ao",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.8,
+   "bc": "ai-ben-song-co-thuyen-go",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "gio",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cá vàng nhảy quanh thuyền"
+   },
+   "phan": "Ao sen",
+   "viec": "Cá vàng nhảy quanh thuyền",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.8,
+   "bc": "ai-ben-song-co-thuyen-go",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cận Mèo Xanh Dương ngạc nhiên"
+   },
+   "phan": "Ao sen",
+   "viec": "Cận Mèo Xanh Dương ngạc nhiên",
+   "mau": "Cận mặt phản ứng",
+   "dai": 3.8,
+   "bc": "ai-ben-song-co-thuyen-go",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "di",
+      "vai": 1
+     },
+     {
+      "x": 0.6,
+      "mat": "vui",
+      "tay": "vay",
+      "h": -1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 4
+     },
+     {
+      "x": 0.85,
+      "mat": "vui",
+      "tay": "vay",
+      "h": -1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Chèo thuyền vào bến gặp các bạn"
+   },
+   "phan": "Kết",
+   "viec": "Chèo thuyền vào bến gặp các bạn",
+   "mau": "Đám đông",
+   "dai": 6.3,
+   "bc": "ai-ben-song-co-thuyen-go",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.5,
+      "y": 0.3,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "trai",
+      "dt": "nhunnhay",
+      "vai": 0
+     },
+     {
+      "x": 0.45,
+      "mat": "cuoi",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 2
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "nhay",
+      "vai": 1
+     }
+    ],
+    "nhan": "Các bạn mèo vui cùng bóng bay"
+   },
+   "phan": "Kết",
+   "viec": "Các bạn mèo vui cùng bóng bay",
+   "mau": "Cảnh kết",
+   "dai": 4.1,
+   "bc": "que",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "gio",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 2
+     },
+     {
+      "x": 0.7,
+      "mat": "ngac",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 3
+     }
+    ],
+    "nhan": "Mèo Hồng và Mèo Tím cầm bóng bay"
+   },
+   "phan": "Bay lên trời",
+   "viec": "Mèo Hồng và Mèo Tím cầm bóng bay",
+   "mau": "Hai người đối thoại",
+   "dai": 1.5,
+   "bc": "nui",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "vui",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhay",
+      "vai": 2
+     },
+     {
+      "x": 0.6,
+      "mat": "cuoi",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 4
+     },
+     {
+      "x": 0.85,
+      "mat": "vui",
+      "tay": "gio",
+      "h": -1,
+      "vao": "phai",
+      "dt": "chay",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cả nhóm leo vào giỏ bóng bay"
+   },
+   "phan": "Bay lên trời",
+   "viec": "Cả nhóm leo vào giỏ bóng bay",
+   "mau": "Đám đông",
+   "dai": 5.1,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.35,
+      "y": 0.5,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Giỏ bóng bay cất cánh qua cầu vồng"
+   },
+   "phan": "Bay lên trời",
+   "viec": "Giỏ bóng bay cất cánh qua cầu vồng",
+   "mau": "Một ngày của nhân vật",
+   "dai": 5.1,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.5,
+      "y": 0.62,
+      "s": 1.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 3
+     },
+     {
+      "x": 0.8,
+      "mat": "haha",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "cuoirung",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bốn bạn mèo vui vẻ trong giỏ"
+   },
+   "phan": "Bay lên trời",
+   "viec": "Bốn bạn mèo vui vẻ trong giỏ",
+   "mau": "Đám đông",
+   "dai": 3.8,
+   "bc": "nui",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.4,
+      "y": 0.45,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "nhan": "Giỏ bóng bay lướt giữa mây"
+   },
+   "phan": "Bay lên trời",
+   "viec": "Giỏ bóng bay lướt giữa mây",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.1,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.5,
+      "y": 0.6,
+      "s": 1.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "vui",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 4
+     },
+     {
+      "x": 0.78,
+      "mat": "haha",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Các bạn mèo ăn bánh trong giỏ"
+   },
+   "phan": "Bay lên trời",
+   "viec": "Các bạn mèo ăn bánh trong giỏ",
+   "mau": "Đám đông",
+   "dai": 2.7,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.35,
+      "y": 0.4,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Giỏ bóng bay bay trên mặt biển"
+   },
+   "phan": "Vượt biển",
+   "viec": "Giỏ bóng bay bay trên mặt biển",
+   "mau": "Một ngày của nhân vật",
+   "dai": 4.1,
+   "bc": "bien",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.4,
+      "y": 0.35,
+      "s": 0.7
+     }
+    ],
+    "nv": [],
+    "nhan": "Từ bầu trời lặn xuống rạn san hô"
+   },
+   "phan": "Vượt biển",
+   "viec": "Từ bầu trời lặn xuống rạn san hô",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 11.4,
+   "bc": "bien",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Mèo Hồng tròn mắt trong tàu"
+   },
+   "phan": "Dưới đáy biển",
+   "viec": "Mèo Hồng tròn mắt trong tàu",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.2,
+   "bc": "khoangtau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mèo Xanh Lá cười tít mắt"
+   },
+   "phan": "Dưới đáy biển",
+   "viec": "Mèo Xanh Lá cười tít mắt",
+   "mau": "Cận mặt phản ứng",
+   "dai": 1.6,
+   "bc": "khoangtau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nguong",
+      "vai": 4
+     },
+     {
+      "x": 0.7,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Mèo Cam và Mèo Hồng ngắm biển"
+   },
+   "phan": "Dưới đáy biển",
+   "viec": "Mèo Cam và Mèo Hồng ngắm biển",
+   "mau": "Hai người đối thoại",
+   "dai": 1.5,
+   "bc": "khoangtau",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đàn cá và tàu bay giữa san hô"
+   },
+   "phan": "Dưới đáy biển",
+   "viec": "Đàn cá và tàu bay giữa san hô",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 10.1,
+   "bc": "bien",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.5,
+      "y": 0.35,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 0
+     },
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 2
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "day",
+      "h": -1,
+      "vao": "san",
+      "dt": "go",
+      "vai": 1
+     }
+    ],
+    "nhan": "Đĩa bay dưới đáy biển, mèo thổi bóng"
+   },
+   "phan": "Mở đoạn",
+   "viec": "Đĩa bay dưới đáy biển, mèo thổi bóng",
+   "mau": "Đám đông",
+   "dai": 10.2,
+   "bc": "bien",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     },
+     {
+      "x": 0.7,
+      "mat": "ngac",
+      "tay": "hong",
+      "h": -1,
+      "vao": "san",
+      "dt": "go",
+      "vai": 3
+     }
+    ],
+    "nhan": "Hai mèo hồng và bóng bay tím"
+   },
+   "phan": "Mở đoạn",
+   "viec": "Hai mèo hồng và bóng bay tím",
+   "mau": "Hai người đối thoại",
+   "dai": 1.5,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "vui",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhay",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 4
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "hong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "di",
+      "vai": 1
+     }
+    ],
+    "nhan": "Các mèo chui vào giỏ bóng bay"
+   },
+   "phan": "Mở đoạn",
+   "viec": "Các mèo chui vào giỏ bóng bay",
+   "mau": "Đám đông",
+   "dai": 5.1,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.35,
+      "y": 0.55,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 2
+     },
+     {
+      "x": 0.55,
+      "mat": "cuoi",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 3
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Giỏ bóng bay cất cánh bên cầu vồng"
+   },
+   "phan": "Điệp khúc",
+   "viec": "Giỏ bóng bay cất cánh bên cầu vồng",
+   "mau": "Đám đông",
+   "dai": 5.1,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.5,
+      "y": 0.62,
+      "s": 1.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 3
+     },
+     {
+      "x": 0.8,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "lac",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ba mèo ngồi trong giỏ bay"
+   },
+   "phan": "Điệp khúc",
+   "viec": "Ba mèo ngồi trong giỏ bay",
+   "mau": "Cận mặt phản ứng",
+   "dai": 3.8,
+   "bc": "nui",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.45,
+      "y": 0.5,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 2
+     },
+     {
+      "x": 0.6,
+      "mat": "cuoi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 4
+     }
+    ],
+    "nhan": "Giỏ bóng bay lướt qua đồi xanh"
+   },
+   "phan": "Điệp khúc",
+   "viec": "Giỏ bóng bay lướt qua đồi xanh",
+   "mau": "Đám đông",
+   "dai": 5.1,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.5,
+      "y": 0.62,
+      "s": 1.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "vui",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "cuoi",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 4
+     },
+     {
+      "x": 0.78,
+      "mat": "vui",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "cuoi",
+      "vai": 3
+     }
+    ],
+    "nhan": "Các mèo ăn bánh trong giỏ"
+   },
+   "phan": "Điệp khúc",
+   "viec": "Các mèo ăn bánh trong giỏ",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.7,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.4,
+      "y": 0.45,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 4
+     },
+     {
+      "x": 0.6,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bay qua mặt biển xanh"
+   },
+   "phan": "Điệp khúc",
+   "viec": "Bay qua mặt biển xanh",
+   "mau": "Đám đông",
+   "dai": 4.1,
+   "bc": "bien",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "gio",
+      "x": 0.45,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "vui",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhay",
+      "vai": 1
+     },
+     {
+      "x": 0.7,
+      "mat": "ngac",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "nhay",
+      "vai": 2
+     }
+    ],
+    "nhan": "Các mèo nhảy khỏi giỏ bay"
+   },
+   "phan": "Điệp khúc",
+   "viec": "Các mèo nhảy khỏi giỏ bay",
+   "mau": "Đám đông",
+   "dai": 5.1,
+   "bc": "nui",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "haha",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 1
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 4
+     }
+    ],
+    "nhan": "Mèo nhảy múa quanh hồ nước"
+   },
+   "phan": "Kết",
+   "viec": "Mèo nhảy múa quanh hồ nước",
+   "mau": "Đám đông",
+   "dai": 5.6,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mèo Xanh Lá trong vườn hoa"
+   },
+   "phan": "Kết",
+   "viec": "Mèo Xanh Lá trong vườn hoa",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.8,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đàn ong bay bên cây lớn"
+   },
+   "phan": "Kết",
+   "viec": "Đàn ong bay bên cây lớn",
+   "mau": "Đám đông",
+   "dai": 2.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mèo Xanh Lá hát bên vườn hoa"
+   },
+   "phan": "Kết",
+   "viec": "Mèo Xanh Lá hát bên vườn hoa",
+   "mau": "Một người dẫn chuyện",
+   "dai": 2.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đàn ong bay về tổ trên cây"
+   },
+   "phan": "Kết",
+   "viec": "Đàn ong bay về tổ trên cây",
+   "mau": "Đám đông",
+   "dai": 1.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhingiat",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mèo Xanh Lá đứng dậy giữa đàn ong"
+   },
+   "phan": "Kết",
+   "viec": "Mèo Xanh Lá đứng dậy giữa đàn ong",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.4,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 2
+     },
+     {
+      "x": 0.5,
+      "mat": "haha",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "quay",
+      "vai": 1
+     },
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "nhunnhay",
+      "vai": 4
+     }
+    ],
+    "nhan": "Bốn bạn mèo nhảy múa trên sân khấu"
+   },
+   "phan": "Kết",
+   "viec": "Bốn bạn mèo nhảy múa trên sân khấu",
+   "mau": "Cảnh kết",
+   "dai": 3.1,
+   "bc": "sankhau",
+   "cam": "Xoay quanh nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 3,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Vì Sao Lại Thế | MV Hoạt Hình Nhạc Thiếu Nhi Vui Nhộn Meo Meo",
+  "url": "https://www.youtube.com/watch?v=NLYw6Cy_77U",
+  "tacGia": "Meo Meo",
+  "tao": 1798344305828
+ },
+ "ghiChu": "Mô phỏng render 3D đồ chơi: không viền, tô khối bóng mềm có highlight, màu bão hòa rất cao. Bối cảnh: cỏ xanh vàng chanh, hàng rào gỗ xanh ngọc #37B84C, đường đất nâu, cầu vồng, cây tròn bông, nước ao xanh lam #387896 phản chiếu. Nhân vật là mèo hình chóp tam giác, mắt to tròn xanh ngọc có tròng trắng lớn, tai mèo nhọn, vằn sọc đậm hơn màu thân, chân tay que nâu mảnh. Tiêu đề chữ tròn mập nhiều mà"
+}

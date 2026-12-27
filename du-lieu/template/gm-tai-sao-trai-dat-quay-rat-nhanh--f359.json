@@ -1,0 +1,2312 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 20,
+  "dung": [
+   "Nền trắng trơn chiếm chủ đạo; mascot chim vàng #F3E17C viền đen dày ~4px hơi run tay, má đỏ cam tròn, mỏ cam, nơ bướm xanh dương, bụng trắng có xoắn"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Ủa Tại Sao – Trái Đất quay nhanh mà không cảm thấy",
+ "mo": "60 cảnh, 449 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "tocNoi": 1.26,
+ "tuy": {
+  "day": 4,
+  "rung": 0.15,
+  "to": "bong",
+  "kieuNet": "dam",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#0D0D11",
+  "t1": "#FFFFFF",
+  "t2": "#877B77",
+  "dat": "#A09C9E",
+  "go": "#877B77",
+  "n1": "#F3E17C",
+  "n2": "#E8574F",
+  "sang": "#FFFFFF",
+  "baoHoa": 1,
+  "doSang": 1.06,
+  "chu1": "#0F172A",
+  "chu2": "#FFFFFF",
+  "nhan": "#F3E17C",
+  "font": "baloo",
+  "kieuTD": "bong",
+  "phuDe": "cau"
+ },
+ "vai": [
+  {
+   "quan": "#F3E17C",
+   "da": "#F3E17C",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.3,
+   "cao": 0.8,
+   "mauPk": "#F3E17C",
+   "co": "no",
+   "mauCo": "#2F6FD6",
+   "mo": "Chú chim vàng tròn mũm mĩm, chỏm lông dựng trên đầu, mắt to tròn viền đen, má hồng đỏ, mỏ cam, nơ bướm xanh dương, bụng trắng có hình xoắn vàng; hay chỉ tay giải thích.",
+   "dauHieu": [
+    "Chỏm lông dựng trên đầu",
+    "Nơ bướm cổ xanh dương",
+    "Thân vàng má đỏ tròn"
+   ],
+   "ten": "Chim Vàng Ủa",
+   "vaiTro": "Người dẫn chuyện mascot",
+   "nhom": "dan",
+   "ao": "#F3E17C",
+   "toc": "#F3E17C",
+   "kieu": "dung",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.42,
+      "mat": "ngac",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "quay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bạn đang quay ngay lúc này"
+   },
+   "phan": "Mở đầu",
+   "viec": "Bạn đang quay ngay lúc này",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 5.2,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.38,
+      "mat": "chiu",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "quay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Không phải quay trong phòng"
+   },
+   "phan": "Mở đầu",
+   "viec": "Không phải quay trong phòng",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.8,
+   "bc": "nha",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.5,
+      "y": 0.4,
+      "s": 1.6
+     },
+     {
+      "id": "dt",
+      "x": 0.45,
+      "y": 0.6,
+      "s": 0.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.38,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Tưởng như mọi thứ yên ổn"
+   },
+   "phan": "Mở đầu",
+   "viec": "Tưởng như mọi thứ yên ổn",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tốc độ hơn 1.600 km/h",
+    "muc": [
+     {
+      "t": "Bạn đang di chuyển",
+      "v": "1.600 km/h"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Tốc độ hơn 1.600 km/h",
+   "mau": "Số liệu lớn",
+   "dai": 5.4,
+   "bc": "quydao",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.45,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Xem TV: 1.600 km/h từ lúc sinh ra"
+   },
+   "phan": "Tình huống",
+   "viec": "Xem TV: 1.600 km/h từ lúc sinh ra",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.6,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "ngo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 0
+     }
+    ],
+    "nhan": "Cưỡi trên vòng xoay khổng lồ"
+   },
+   "phan": "Tình huống",
+   "viec": "Cưỡi trên vòng xoay khổng lồ",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 8,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "hoi",
+      "x": 0.6,
+      "y": 0.35,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Sao mình chẳng cảm thấy gì?",
+    "muc": [
+     {
+      "t": "Não",
+      "v": "Tôi không thể xử l"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Sao mình chẳng cảm thấy gì?",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 4.7,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ngồi xuống nghe kể lý do"
+   },
+   "phan": "Tình huống",
+   "viec": "Ngồi xuống nghe kể lý do",
+   "mau": "Một người dẫn chuyện",
+   "dai": 8.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.45,
+      "s": 1.1
+     }
+    ],
+    "nv": [],
+    "nhan": "Trái Đất có thực sự quay?"
+   },
+   "phan": "Giải mã",
+   "viec": "Trái Đất có thực sự quay?",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 12.8,
+   "bc": "quydao",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "dongho",
+      "x": 0.2,
+      "y": 0.4,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "vui",
+      "tay": "chi",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mỗi 24 tiếng một vòng"
+   },
+   "phan": "Giải mã",
+   "viec": "Mỗi 24 tiếng một vòng",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 10.2,
+   "bc": "quydao",
+   "cam": "Xoay quanh nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "so",
+      "tay": "bit",
+      "h": 1,
+      "vao": "san",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Xích đạo 1.670 km/h",
+    "muc": [
+     {
+      "t": "Equator",
+      "v": "1.670 km/h"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Xích đạo 1.670 km/h",
+   "mau": "Số liệu lớn",
+   "dai": 10.4,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Trên 1.200 km/h, nhanh hơn đạn",
+    "muc": [
+     {
+      "t": "Tốc độ",
+      "v": "1.200 km/h"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Trên 1.200 km/h, nhanh hơn đạn",
+   "mau": "Số liệu lớn",
+   "dai": 9.1,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "cam": "so",
+      "vai": 0
+     }
+    ],
+    "nhan": "Vẫn chẳng cảm thấy gì"
+   },
+   "phan": "Tình huống",
+   "viec": "Vẫn chẳng cảm thấy gì",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "hoi",
+      "x": 0.7,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghingo",
+      "tay": "chong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Vì sao không cảm thấy gì?"
+   },
+   "phan": "Giải mã",
+   "viec": "Vì sao không cảm thấy gì?",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 14.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "phai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.82,
+      "mat": "vui",
+      "tay": "buong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ngồi trên tàu chạy êm",
+    "muc": [
+     {
+      "t": "Không lắc"
+     },
+     {
+      "t": "Không phanh gấp"
+     },
+     {
+      "t": "Không quẹo cua"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Ngồi trên tàu chạy êm",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 8.1,
+   "bc": "khoangtau",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chính là do quán tính"
+   },
+   "phan": "Giải mã",
+   "viec": "Chính là do quán tính",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 11.1,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "vutruot",
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Định luật I Newton"
+   },
+   "phan": "Giải mã",
+   "viec": "Định luật I Newton",
+   "mau": "Trích dẫn",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Vật chuyển động sẽ tiếp tục"
+   },
+   "phan": "Giải mã",
+   "viec": "Vật chuyển động sẽ tiếp tục",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 9.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "conlac",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cùng quay với Trái Đất"
+   },
+   "phan": "Giải mã",
+   "viec": "Cùng quay với Trái Đất",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 4.8,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.45,
+      "s": 1.3
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Tàu vũ trụ khổng lồ"
+   },
+   "phan": "Giải mã",
+   "viec": "Tàu vũ trụ khổng lồ",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.2,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghi",
+      "tay": "giang",
+      "h": -1,
+      "vao": "phai",
+      "dt": "nhay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Rồi bạn tự hỏi"
+   },
+   "phan": "Giải mã",
+   "viec": "Rồi bạn tự hỏi",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 6.9,
+   "bc": "ruong",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "1.600 km/h thì gió ở đâu?",
+    "muc": [
+     {
+      "t": "Tốc độ",
+      "v": "1.600 km/h"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "1.600 km/h thì gió ở đâu?",
+   "mau": "Số liệu lớn",
+   "dai": 15.3,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "ngac",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Kéo theo bầu khí quyển"
+   },
+   "phan": "Cao trào",
+   "viec": "Kéo theo bầu khí quyển",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 6.8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Một khối thống nhất"
+   },
+   "phan": "Cao trào",
+   "viec": "Một khối thống nhất",
+   "mau": "Một người dẫn chuyện",
+   "dai": 12.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 0
+     }
+    ],
+    "nhan": "Trôi giữa vũ trụ không gió"
+   },
+   "phan": "Giải mã",
+   "viec": "Trôi giữa vũ trụ không gió",
+   "mau": "Một người dẫn chuyện",
+   "dai": 9.3,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.75,
+      "mat": "vui",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Không khí trôi cùng bạn"
+   },
+   "phan": "Giải mã",
+   "viec": "Không khí trôi cùng bạn",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Muốn tóc bay thì bật quạt"
+   },
+   "phan": "Giải mã",
+   "viec": "Muốn tóc bay thì bật quạt",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 8.7,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trái Đất ngừng quay"
+   },
+   "phan": "Cao trào",
+   "viec": "Trái Đất ngừng quay",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 5.3,
+   "bc": "quydao",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [
+     {
+      "id": "xe",
+      "x": 0.5,
+      "y": 0.5,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.85,
+      "mat": "soc",
+      "tay": "buong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "run",
+      "vai": 0
+     }
+    ],
+    "nhan": "Quán tính 1.600 km/h",
+    "muc": [
+     {
+      "t": "Tốc độ văng",
+      "v": "1.600 km/h"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Quán tính 1.600 km/h",
+   "mau": "Số liệu lớn",
+   "dai": 10.1,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "chiu",
+      "tay": "khoanh",
+      "h": -1,
+      "vao": "phai",
+      "dt": "tho",
+      "vai": 0
+     }
+    ],
+    "nhan": "Cả hành tinh phanh gấp",
+    "muc": [
+     {
+      "t": "Tòa nhà",
+      "v": "sụp đổ"
+     },
+     {
+      "t": "Biển",
+      "v": "tràn vào đất liền"
+     },
+     {
+      "t": "Xe, người, cây",
+      "v": "bay lộn nhau"
+     }
+    ]
+   },
+   "phan": "Cao trào",
+   "viec": "Cả hành tinh phanh gấp",
+   "mau": "Hậu quả bằng số",
+   "dai": 10.4,
+   "bc": "studio",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.6,
+      "y": 0.45,
+      "s": 1.3
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Trái Đất đang chậm lại"
+   },
+   "phan": "Tình huống",
+   "viec": "Trái Đất đang chậm lại",
+   "mau": "Một người dẫn chuyện",
+   "dai": 4.9,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghi",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "trai",
+      "dt": "nhun",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thủ phạm: lực thủy triều"
+   },
+   "phan": "Tình huống",
+   "viec": "Thủ phạm: lực thủy triều",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.2,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.45,
+      "s": 1.3
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "ngac",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mặt Trăng níu Trái Đất"
+   },
+   "phan": "Tình huống",
+   "viec": "Mặt Trăng níu Trái Đất",
+   "mau": "Một người dẫn chuyện",
+   "dai": 9.7,
+   "bc": "nha",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.82,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Mỗi thế kỷ thêm 1,7 mili-giây",
+    "muc": [
+     {
+      "t": "Một ngày dài thêm",
+      "v": "1,7 mili-giây"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Mỗi thế kỷ thêm 1,7 mili-giây",
+   "mau": "Số liệu lớn",
+   "dai": 10.1,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.55,
+      "y": 0.5,
+      "s": 0.8
+     },
+     {
+      "id": "dongho",
+      "x": 0.75,
+      "y": 0.4,
+      "s": 0.8
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Vẫn phải dậy đúng giờ"
+   },
+   "phan": "Tình huống",
+   "viec": "Vẫn phải dậy đúng giờ",
+   "mau": "Một người dẫn chuyện",
+   "dai": 10.5,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "sang",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vì Trái Đất quá to"
+   },
+   "phan": "Giải mã",
+   "viec": "Vì Trái Đất quá to",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 4.7,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "vong"
+    },
+    "dv": [
+     {
+      "id": "dongho",
+      "x": 0.78,
+      "y": 0.4,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "chiu",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "quay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Đĩa xoay nhỏ và hành tinh khổng lồ"
+   },
+   "phan": "Vì sao không cảm thấy",
+   "viec": "Đĩa xoay nhỏ và hành tinh khổng lồ",
+   "mau": "Một người dẫn chuyện",
+   "dai": 8.5,
+   "bc": "nha",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "ngac",
+      "tay": "chi",
+      "h": 1,
+      "vao": "trai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Cơ thể chẳng buồn để ý – máy giặt"
+   },
+   "phan": "Vì sao không cảm thấy",
+   "viec": "Cơ thể chẳng buồn để ý – máy giặt",
+   "mau": "So sánh kích thước",
+   "dai": 5.1,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Trái Đất chỉ 0,0007 vòng mỗi phút",
+    "muc": [
+     {
+      "t": "Máy giặt",
+      "v": "1000 vòng/phút"
+     },
+     {
+      "t": "Trái Đất",
+      "v": "0,0007 vòng/phút"
+     }
+    ]
+   },
+   "phan": "Vì sao không cảm thấy",
+   "viec": "Trái Đất chỉ 0,0007 vòng mỗi phút",
+   "mau": "Số liệu lớn",
+   "dai": 6.6,
+   "bc": "quydao",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "chiu",
+      "tay": "xoe",
+      "h": -1,
+      "vao": "phai",
+      "dt": "nhun",
+      "vai": 0
+     }
+    ],
+    "nhan": "Não lười, thăng bằng thờ ơ"
+   },
+   "phan": "Vì sao không cảm thấy",
+   "viec": "Não lười, thăng bằng thờ ơ",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 9.7,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bang",
+      "x": 0.7,
+      "y": 0.45,
+      "s": 1.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "noi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 0
+     }
+    ],
+    "vat": "bang",
+    "nhan": "Giới thiệu hệ tiền đình"
+   },
+   "phan": "Tai trong",
+   "viec": "Giới thiệu hệ tiền đình",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.1,
+   "bc": "lop",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chỉ báo động khi đổi đột ngột",
+    "muc": [
+     {
+      "t": "Utricle",
+      "v": "Soan nang"
+     },
+     {
+      "t": "Ống bán khuyên",
+      "v": "3 ống"
+     },
+     {
+      "t": "Cochlea",
+      "v": "Ốc tai"
+     }
+    ]
+   },
+   "phan": "Tai trong",
+   "viec": "Chỉ báo động khi đổi đột ngột",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "tia",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.5,
+      "y": 0.35,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Tăng tốc, giảm tốc, rẽ gấp"
+   },
+   "phan": "Tai trong",
+   "viec": "Tăng tốc, giảm tốc, rẽ gấp",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.4,
+   "bc": "nha",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "phai",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.85,
+      "mat": "nghingo",
+      "tay": "buong",
+      "h": -1,
+      "vao": "phai",
+      "dt": "tho",
+      "vai": 0
+     }
+    ],
+    "nhan": "Ờ, không có gì đặc biệt. Cho qua",
+    "muc": [
+     {
+      "t": "Ờ, không có gì đặc biệt. Cho qua."
+     }
+    ]
+   },
+   "phan": "Bằng chứng",
+   "viec": "Ờ, không có gì đặc biệt. Cho qua",
+   "mau": "Trích dẫn",
+   "dai": 7.5,
+   "bc": "quydao",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": 1,
+      "vao": "trai",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thứ nhất: con lắc Foucault"
+   },
+   "phan": "Bằng chứng",
+   "viec": "Thứ nhất: con lắc Foucault",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 7.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bang",
+      "x": 0.68,
+      "y": 0.42,
+      "s": 1.6
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "noi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 0
+     }
+    ],
+    "vat": "bang",
+    "nhan": "Hướng đung đưa thay đổi"
+   },
+   "phan": "Bằng chứng",
+   "viec": "Hướng đung đưa thay đổi",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5,
+   "bc": "lop",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghingo",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "2. Hiệu ứng Coriolis"
+   },
+   "phan": "Bằng chứng",
+   "viec": "2. Hiệu ứng Coriolis",
+   "mau": "Thẻ chương",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bão xoáy và nước bồn cầu"
+   },
+   "phan": "Bằng chứng",
+   "viec": "Bão xoáy và nước bồn cầu",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.6,
+   "bc": "quydao",
+   "cam": "Xoay quanh nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ảnh chụp từ vũ trụ, từ vệ tinh"
+   },
+   "phan": "Bằng chứng",
+   "viec": "Ảnh chụp từ vũ trụ, từ vệ tinh",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 5.1,
+   "bc": "quydao",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.6,
+      "y": 0.35,
+      "s": 1.3
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "ngac",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 0
+     }
+    ],
+    "nhan": "Chim Vàng xem Trái Đất quay trên TV"
+   },
+   "phan": "Bằng chứng",
+   "viec": "Chim Vàng xem Trái Đất quay trên TV",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghiem",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Không phải niềm tin, là bằng chứng"
+   },
+   "phan": "Kết luận",
+   "viec": "Không phải niềm tin, là bằng chứng",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.3,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "dt",
+      "x": 0.8,
+      "y": 0.5,
+      "s": 1.4
+     }
+    ],
+    "nv": [],
+    "nhan": "Quay đều, quay nhẹ như vũ công"
+   },
+   "phan": "Kết luận",
+   "viec": "Quay đều, quay nhẹ như vũ công",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 11.6,
+   "bc": "pho",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghingo",
+      "tay": "khoanh",
+      "h": -1,
+      "vao": "phai",
+      "dt": "tho",
+      "vai": 0
+     }
+    ],
+    "nhan": "Không ai cảm nhận được gì cả"
+   },
+   "phan": "Kết luận",
+   "viec": "Không ai cảm nhận được gì cả",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.1,
+   "bc": "rung",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "hoanghon",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.45,
+      "s": 1.3
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "vui",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Một phần của vũ trụ khổng lồ"
+   },
+   "phan": "Kết luận",
+   "viec": "Một phần của vũ trụ khổng lồ",
+   "mau": "Một ngày của nhân vật",
+   "dai": 5.4,
+   "bc": "nha",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thế giới không xoay quanh bạn đâu"
+   },
+   "phan": "Kết luận",
+   "viec": "Thế giới không xoay quanh bạn đâu",
+   "mau": "Phản bác",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "tien",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "nhun",
+      "vai": 0
+     }
+    ],
+    "nhan": "Thực ra là có đấy – 1.600 km/h",
+    "muc": [
+     {
+      "t": "Bạn đang bay",
+      "v": "hơn 1.600 km/h"
+     }
+    ]
+   },
+   "phan": "Kết luận",
+   "viec": "Thực ra là có đấy – 1.600 km/h",
+   "mau": "Số liệu lớn",
+   "dai": 8.7,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Comment bên dưới nhé"
+   },
+   "phan": "Kết",
+   "viec": "Comment bên dưới nhé",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "vui",
+      "tay": "chitroi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Đăng ký kênh Ủa Tại Sao"
+   },
+   "phan": "Kết",
+   "viec": "Đăng ký kênh Ủa Tại Sao",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "cuoi",
+      "tay": "chitroi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 0
+     }
+    ],
+    "nhan": "Bật chuông thông báo"
+   },
+   "phan": "Kết",
+   "viec": "Bật chuông thông báo",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "haha",
+      "tay": "vay",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 0
+     }
+    ],
+    "nhan": "Xin chào và hẹn gặp lại"
+   },
+   "phan": "Kết",
+   "viec": "Xin chào và hẹn gặp lại",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Tại sao TRÁI ĐẤT QUAY RẤT NHANH nhưng chúng ta KHÔNG CẢM NHẬN ĐƯỢC?",
+  "url": "https://www.youtube.com/watch?v=W_bOv4PjlMg",
+  "tacGia": "Ủa Tại Sao",
+  "tao": 1798342853462
+ },
+ "ghiChu": "Nền trắng trơn chiếm chủ đạo; mascot chim vàng #F3E17C viền đen dày ~4px hơi run tay, má đỏ cam tròn, mỏ cam, nơ bướm xanh dương, bụng trắng có xoắn vàng. Mascot thường ló từ cạnh dưới khung, chỉ tay, biểu cảm mắt lườm/tròn xoe. Chữ số liệu đen đậm sans tròn (ví dụ '1.200 km/h'). Xen cảnh video thật: Trái Đất từ quỹ đạo tím-vàng, quả địa cầu hologram tím neon, ảnh thật đặt trong khung viền đen vẽ "
+}

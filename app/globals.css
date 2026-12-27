@@ -767,3 +767,45 @@ input[type=text],input[type=number],input[type=search],input:not([type]),select,
 .yt-colors i{height:20px;flex:1;border-radius:5px}.yt-chapters button{font-size:11px;padding:5px 9px}
 .yt-library summary,.yt-library a{cursor:pointer;color:var(--lam);font-weight:700}.yt-info details input{margin:6px 0}
 @container(max-width:780px){.yt-body{grid-template-columns:1fr}.yt-player{position:static}.yt-list{display:flex;overflow:auto;padding-bottom:6px}.yt-list button{flex:0 0 150px}}
+
+/* ---- Giải mã Video Sâu (80–90%) & 5 Gói tài sản ---- */
+.gms-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.gms-box{background:var(--mat);border:2px solid var(--vien);border-radius:16px;padding:14px;min-width:0}
+.gms-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gms-row input{flex:1;min-width:260px}
+.gms-opts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.gms-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.gms-prog{margin-top:12px;padding:10px 12px;background:#FFF8E7;border:1.5px solid var(--cam);border-radius:12px}
+.gms-prog-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.gms-bar{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden}
+.gms-bar.nho{height:6px;margin-top:4px}
+.gms-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cam),#16A34A);transition:width .3s ease}
+.gms-log{display:flex;flex-direction:column;gap:2px;margin-top:6px;color:#475569}
+.gms-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.gms-item{display:flex;align-items:center;gap:6px;background:var(--mat);border:2px solid var(--vien);border-radius:12px;padding:8px 10px}
+.gms-item.chon{border-color:var(--muc);background:#FFF1C9;box-shadow:2px 3px 0 var(--muc)}
+.gms-item>button:first-child{flex:1;background:none;border:none;text-align:left;cursor:pointer;min-width:0;padding:0}
+.gms-item-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.gms-badge{font:700 12px/1.4 monospace;padding:2px 7px;border-radius:99px;color:#fff}
+.gms-badge.tot{background:#16A34A}.gms-badge.vua{background:#D97706}
+.gms-score-main{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gms-ring{width:76px;height:76px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;flex-shrink:0}
+.gms-ring.tot{background:#16A34A}.gms-ring.vua{background:#D97706}
+.gms-ring strong{font-size:22px;line-height:1.1}.gms-ring small{font-size:10px;opacity:.9}
+.gms-score-info{flex:1;min-width:220px}.gms-score-info h2{margin:0 0 4px;font-size:19px}.gms-score-info p{margin:6px 0 0;font-size:13px}
+.gms-score-cta{display:flex;gap:8px;flex-wrap:wrap}
+.gms-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.gms-metric{font-size:12px}.gms-metric span{display:flex;justify-content:space-between}
+.gms-sbs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gms-col{min-width:0}.gms-col-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.gms-screen{position:relative;aspect-ratio:16/9;background:#0F172A;border-radius:11px;overflow:hidden}
+.gms-screen img,.gms-screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gms-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.gms-pack{background:var(--mat);border:2px solid var(--vien);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.gms-pack-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gms-pack-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.gms-nv{display:grid;justify-items:center;padding:4px;border:1px solid var(--vien);border-radius:8px;background:#fff;width:76px;text-align:center}
+.gms-nv b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68px}
+.gms-nv small{font-size:10px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68px}
+.gms-tags{display:flex;gap:5px;flex-wrap:wrap}
+@media(max-width:860px){.gms-sbs,.gms-metrics{grid-template-columns:1fr}}

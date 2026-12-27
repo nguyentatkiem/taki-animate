@@ -2,6 +2,7 @@
 import type { TPhim } from '../schema';
 import { urlAnh } from '../anh-that';
 import { urlKhungClip } from '../flow';
+import { napNenAnhHD } from './studio-nv';
 
 const kho = new Map<string, HTMLImageElement | 'loi'>();
 let khiCo: (() => void) | null = null;
@@ -24,6 +25,7 @@ export async function napAnh(p: TPhim) {
   await Promise.all(anhCuaPhim(p).map(tep => new Promise<void>(xong => { layAnh(tep); const a = kho.get(tep); if (!a || a === 'loi' || (a.complete && a.naturalWidth)) return xong(); a.addEventListener('load', () => xong(), { once: true }); a.addEventListener('error', () => { kho.set(tep, 'loi'); xong(); }, { once: true }); })));
   // Clip Flow: nạp đủ mọi khung trước khi quay, để khung nào cũng có hình.
   await Promise.all(p.canh.flatMap(c => (c.clip ? Array.from({ length: c.clip.so }, (_, f) => [c.clip!.ma, f] as const) : [])).map(([ma, f]) => new Promise<void>(xong => { layKhungClip(ma, f); const a = kho.get(`clip:${ma}:${f}`); if (!a || a === 'loi' || (a.complete && a.naturalWidth)) return xong(); a.addEventListener('load', () => xong(), { once: true }); a.addEventListener('error', () => xong(), { once: true }); })));
+  await napNenAnhHD(p);
 }
 /** Vẽ ảnh phủ kín ô (cắt bớt phần thừa, giữ tỷ lệ), trượt nhẹ theo tiến độ cảnh để ảnh tĩnh không đứng im. */
 export function veAnhPhu(ctx: CanvasRenderingContext2D, a: HTMLImageElement, x: number, y: number, w: number, h: number, lt: number | null) {

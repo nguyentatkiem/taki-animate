@@ -2,7 +2,7 @@
 // Hình trong kho không chứa màu nét hay độ dày nét, hai thứ đó do gói phong cách quyết định lúc vẽ.
 export interface Nut { tag: string; a: Record<string, string>; st: Record<string, string>; lop: string[]; con: Nut[] }
 /** bien: hàm lọc màu của gói phong cách và giờ trong cảnh. rung: độ run tay 0 đến 1. to: kiểu tô. */
-export interface KieuVe { net: string; day: number; mau: Record<string, string>; chiNet?: boolean; khongVien?: boolean; bien?: (h: string) => string; rung?: number; to?: 'phang' | 'bong' | 'loang'; kn?: string }
+export interface KieuVe { net: string; day: number; mau: Record<string, string>; chiNet?: boolean; khongVien?: boolean; bien?: (h: string) => string; rung?: number; to?: 'phang' | 'bong' | 'loang'; kn?: string; studio?: boolean }
 /** Số ngẫu nhiên cố định theo thứ tự hình, để nét run giống nhau ở mọi khung và mọi lần xuất. */
 export const ngau = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const duLon = (n: Nut) => (n.tag === 'circle' ? soDo(n.a.r) >= 5 : n.tag === 'rect' ? soDo(n.a.width) >= 7 && soDo(n.a.height) >= 7 : n.tag === 'ellipse' ? soDo(n.a.ry) >= 4 : true);
@@ -90,6 +90,20 @@ export function veNut(ctx: CanvasRenderingContext2D, ds: Nut[], kv: KieuVe, dem 
       const LAP: Record<string, ['gach' | 'cham' | 'luoi' | 'sap', number]> = { chi: ['gach', 0.22], cham: ['cham', 0.16], luoi: ['luoi', 0.2], sap: ['sap', 0.5] };
       if (LAP[kn] && !ko && duLon(n)) { const pt = mauLap(ctx, LAP[kn][0]); if (pt) { ctx.save(); ctx.globalAlpha *= LAP[kn][1]; ctx.fillStyle = pt; ctx.fill(p); ctx.restore(); } } // gạch bóng bút chì, chấm in lưới
       if (kv.to === 'bong' && !ko && duLon(n)) { ctx.save(); ctx.clip(p); ctx.translate(-1.1, -1.3); ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.lineWidth = 4.4; ctx.stroke(p); ctx.restore(); } // một lớp bóng ở mép dưới phải
+      if (kv.studio && !ko && !chi && duLon(n)) {
+        // Graphics 2.0 Studio Cel-Shading: ánh sáng viền trên-trái ấm + bóng đổ khối dưới-phải sắc nét
+        ctx.save();
+        ctx.clip(p);
+        ctx.translate(1.2, 1.4);
+        ctx.strokeStyle = 'rgba(255,252,235,.26)';
+        ctx.lineWidth = 3.2;
+        ctx.stroke(p);
+        ctx.translate(-2.8, -3.0);
+        ctx.strokeStyle = 'rgba(15,23,42,.22)';
+        ctx.lineWidth = 5.6;
+        ctx.stroke(p);
+        ctx.restore();
+      }
     }
     if (net && day > 0 && kn !== 'tron' && !chi) {
       // Chất nét riêng của từng gói: vẽ nét theo cách khác nhau, không chỉ đổi màu và độ dày.

@@ -10,6 +10,7 @@ import type { TPhim } from '@/lib/schema';
 import { tongGiayTpl, type TTemplate } from '@/lib/template';
 import KhoYouTube from './KhoYouTube';
 import KhoHinhDong from './KhoHinhDong';
+import ManGiaiMaSau from './ManGiaiMaSau';
 import { so, type Tin } from './ui';
 
 type Luu = { ma: string; tpl: TTemplate };
@@ -27,7 +28,7 @@ const GOI_Y_REPO: { url: string; gp: string; duoc: boolean; mo: string }[] = [
 ];
 
 export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { layPhim: () => TPhim; nhan: (p: TPhim) => void; noi: (t: Tin) => void; baoLoi: (s: string) => void; canh: number; datCanh: (i: number) => void; sua: (l: TLenh[]) => boolean; moDung: (i: number) => void; font: number }) {
-  const [tab, datTab] = useState<'hinh' | 'khung' | 'youtube'>('youtube');
+  const [tab, datTab] = useState<'giaima' | 'hinh' | 'khung' | 'youtube'>('giaima');
   const [ds, datDs] = useState<Luu[]>([]), [chon, datChon] = useState(''), [cho, datCho] = useState(''), [keo, datKeo] = useState(false), [deTai, datDeTai] = useState(''), [url, datUrl] = useState(''), [kqRepo, datKqRepo] = useState<{ repo: string; giayPhep: string; duoc: boolean; lyDo: string; them: { ten: string }[]; boQua: string[] } | null>(null), [loc, datLoc] = useState('tat');
   const tepRef = useRef<HTMLInputElement>(null);
   const tai = useCallback((ma?: string) => fetch('/api/template').then(r => r.json()).then(d => { const x: Luu[] = d.ds ?? []; datDs(x); datChon(c => ma ?? (x.some(y => y.ma === c) ? c : x[0]?.ma ?? '')); }).catch(() => baoLoi('Không đọc được kho template')), [baoLoi]);
@@ -66,10 +67,12 @@ export default function ManTemplate({ layPhim, nhan, noi, baoLoi, ...hd }: { lay
 
   const hien = ds.filter(x => loc === 'tat' || x.tpl.nguon.loai === loc);
   const doiTab = <div className="tabkho" role="tablist">
+    <button role="tab" aria-selected={tab === 'giaima'} className={tab === 'giaima' ? 'chon' : ''} onClick={() => datTab('giaima')}><b>Giải mã Video Sâu</b><small>Dán YouTube · tái dựng 80–90% · đóng 5 gói</small></button>
     <button role="tab" aria-selected={tab === 'youtube'} className={tab === 'youtube' ? 'chon' : ''} onClick={() => datTab('youtube')}><b>YouTube · {bo.length} bộ mẫu</b><small>Nhân vật, phong cách và bản dựng</small></button>
     <button role="tab" aria-selected={tab === 'hinh'} className={tab === 'hinh' ? 'chon' : ''} onClick={() => datTab('hinh')}><b>Hình động mẫu</b><small>{Object.keys(HINH_DONG).length} hình, thêm thẳng vào phim đang mở</small></button>
     <button role="tab" aria-selected={tab === 'khung'} className={tab === 'khung' ? 'chon' : ''} onClick={() => datTab('khung')}><b>Khung phim</b><small>{ds.length} khung cả tập, kéo phim vào để giải mã thêm</small></button>
   </div>;
+  if (tab === 'giaima') return <section className="mkenh mtpl">{doiTab}<ManGiaiMaSau layPhim={layPhim} nhan={nhan} noi={noi} baoLoi={baoLoi} /></section>;
   if (tab === 'youtube') return <section className="mkenh mtpl">{doiTab}
     <KhoYouTube ds={ds} chon={chon} doi={datChon} khoa={!!cho} actions={ngan => <>
       <div className="yt-controls">

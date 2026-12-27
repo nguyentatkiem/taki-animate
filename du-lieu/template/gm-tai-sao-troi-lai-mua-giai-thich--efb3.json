@@ -1,0 +1,1944 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 20,
+  "dung": [
+   "Video gốc là ảnh/phim tả thực (stock và AI), không phải hoạt hình 2D, nên engine tái dựng bằng không khí và màu sắc. Tông chủ đạo là xám bạc mưa (#8"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Tại Sao Trời Lại Mưa? Mưa, Sấm Sét Và Hiểm Họa Mưa Giông",
+ "mo": "60 cảnh, 303 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "toisang",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "suynghi",
+ "tocNoi": 1.23,
+ "tuy": {
+  "day": 1,
+  "rung": 0.05,
+  "to": "bong",
+  "kieuNet": "manh",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#13171B",
+  "t1": "#8D8E90",
+  "t2": "#666769",
+  "dat": "#494D4D",
+  "go": "#714903",
+  "n1": "#606E92",
+  "n2": "#E8B820",
+  "sang": "#B1B8C3",
+  "baoHoa": 0.95,
+  "doSang": 0.95,
+  "chu1": "#FFFFFF",
+  "chu2": "#0F172A",
+  "nhan": "#FFD23F",
+  "font": "montserrat",
+  "kieuTD": "bong",
+  "phuDe": "cau"
+ },
+ "vai": [
+  {
+   "quan": "#2C3139",
+   "da": "#F1C9A5",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 0.95,
+   "cao": 1,
+   "mauPk": "#606E92",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Nữ dẫn chuyện giọng trong, nói nhanh và rõ ràng. Cô không xuất hiện trên hình, chỉ kể bằng giọng xuyên suốt video.",
+   "dauHieu": [
+    "Tóc đen ngang vai",
+    "Áo xanh lam xám"
+   ],
+   "ten": "Người dẫn chuyện",
+   "vaiTro": "Giọng kể giải thích kiến thức",
+   "nhom": "dan",
+   "ao": "#606E92",
+   "toc": "#1A1A1A",
+   "kieu": "ngang",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#E8B820",
+   "da": "#E0B48C",
+   "pk": "khantrum",
+   "rau": 0,
+   "dang": 1.1,
+   "cao": 1,
+   "mauPk": "#E2B21E",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Người mặc bộ áo mưa vàng trùm kín đầu, có dải phản quang trắng bạc và chữ đen sau lưng. Người này đứng quay lưng giữa ngã tư ngập nước mưa.",
+   "dauHieu": [
+    "Áo mưa vàng trùm đầu",
+    "Dải phản quang trắng"
+   ],
+   "ten": "Người mặc áo mưa vàng",
+   "vaiTro": "Tình nguyện viên đứng giữa ngã tư mưa",
+   "nhom": "phu",
+   "ao": "#E8B820",
+   "toc": "#1A1A1A",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#13171B",
+   "da": "#2C3139",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "mauPk": "#13171B",
+   "co": "khong",
+   "mauCo": "#13171B",
+   "mo": "Những bóng người đen đứng nép dưới mái hiên vỉa hè ướt, có người cầm ô, nhìn ra con phố mưa trắng xóa.",
+   "dauHieu": [
+    "Bóng đen toàn thân",
+    "Áo tối màu"
+   ],
+   "ten": "Người trú mưa",
+   "vaiTro": "Nhóm người đứng dưới mái hiên",
+   "nhom": "phu",
+   "ao": "#13171B",
+   "toc": "#13171B",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 2
+     }
+    ],
+    "nhan": "Phố mưa dưới mái hiên"
+   },
+   "phan": "Mở đầu",
+   "viec": "Phố mưa dưới mái hiên",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 7.7,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sấm chớp xé mây giông"
+   },
+   "phan": "Mở đầu",
+   "viec": "Sấm chớp xé mây giông",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Người áo mưa vàng giữa ngã tư"
+   },
+   "phan": "Mở đầu",
+   "viec": "Người áo mưa vàng giữa ngã tư",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 9,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "di",
+      "vai": 2
+     }
+    ],
+    "nhan": "Phần 1: Dòng ô dưới mưa"
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Phần 1: Dòng ô dưới mưa",
+   "mau": "Thẻ chương",
+   "dai": 6.4,
+   "bc": "pho",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "nghi",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 2
+     }
+    ],
+    "nhan": "Người đi ô qua phố mưa"
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Người đi ô qua phố mưa",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Nắng làm nước sông biển bốc hơi",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "chiếu nắng"
+     },
+     {
+      "t": "Sông, hồ, biển",
+      "v": "bốc hơi"
+     }
+    ]
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Nắng làm nước sông biển bốc hơi",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.7,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tang",
+      "x": 0.45,
+      "y": 0.35,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Hơi nước bốc lên trời",
+    "muc": [
+     {
+      "t": "Hơi nước",
+      "v": "nhẹ hơn không khí"
+     }
+    ]
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Hơi nước bốc lên trời",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hơi nước vô hình trên bầu trời"
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Hơi nước vô hình trên bầu trời",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hatsong",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hơi nước ngưng tụ thành giọt",
+    "muc": [
+     {
+      "t": "Không khí lạnh",
+      "v": "hơi nước → giọt nư"
+     }
+    ]
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Hơi nước ngưng tụ thành giọt",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Giọt nước kết thành mây"
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Giọt nước kết thành mây",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [
+     {
+      "id": "giam",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Trọng lực kéo mưa rơi xuống",
+    "muc": [
+     {
+      "t": "Giọt nặng",
+      "v": "trọng lực kéo xuốn"
+     }
+    ]
+   },
+   "phan": "Tại sao trời lại mưa?",
+   "viec": "Trọng lực kéo mưa rơi xuống",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.5,
+   "bc": "que",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Phần 2: Người áo mưa vàng"
+   },
+   "phan": "Cơ chế hình thành cơn mưa",
+   "viec": "Phần 2: Người áo mưa vàng",
+   "mau": "Thẻ chương",
+   "dai": 4.7,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Giai đoạn 1: Bốc hơi và hình thành mây",
+    "muc": [
+     {
+      "t": "Bốc hơi",
+      "v": "Mặt trời đốt nóng "
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Giai đoạn 1: Bốc hơi và hình thành mây",
+   "mau": "Thẻ chương",
+   "dai": 4.7,
+   "bc": "bien",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "bandonhiet",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tang",
+      "x": 0.55,
+      "y": 0.4,
+      "s": 1.2
+     }
+    ],
+    "nv": [],
+    "nhan": "Hơi nước bốc lên thành cột",
+    "muc": [
+     {
+      "t": "Nhiệt độ tăng",
+      "v": "Bốc hơi nhanh"
+     },
+     {
+      "t": "Gặp lạnh",
+      "v": "Ngưng tụ"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Hơi nước bốc lên thành cột",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.7,
+   "bc": "bien",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hatsong",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hạt nước ngưng tụ thành mây"
+   },
+   "phan": "Giải mã",
+   "viec": "Hạt nước ngưng tụ thành mây",
+   "mau": "Phóng to chi tiết",
+   "dai": 1.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "hatsong",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "vat": "kinhlup",
+    "nhan": "Giai đoạn 2: Mây phát triển"
+   },
+   "phan": "Giải mã",
+   "viec": "Giai đoạn 2: Mây phát triển",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mây tích cao, giọt nước hợp lại",
+    "muc": [
+     {
+      "t": "Va chạm",
+      "v": "Giọt nước gặp nhau"
+     },
+     {
+      "t": "Hợp lại",
+      "v": "Nặng hơn"
+     },
+     {
+      "t": "Giai đoạn 3",
+      "v": "Mưa rơi"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Mây tích cao, giọt nước hợp lại",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 9.8,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "buoc",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "giam",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.1
+     }
+    ],
+    "nv": [],
+    "nhan": "Mưa, mưa đá và tuyết rơi",
+    "muc": [
+     {
+      "t": "Mưa",
+      "v": "Nhiệt độ thường"
+     },
+     {
+      "t": "Mưa đá / tuyết",
+      "v": "Nhiệt độ thấp"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Mưa, mưa đá và tuyết rơi",
+   "mau": "Trước và sau",
+   "dai": 7.7,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Cánh đồng tuyết"
+   },
+   "phan": "Giải mã",
+   "viec": "Cánh đồng tuyết",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.5,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "tang",
+      "x": 0.6,
+      "y": 0.45,
+      "s": 1.3
+     }
+    ],
+    "nv": [],
+    "nhan": "Giai đoạn 4: Gió thổi vào núi"
+   },
+   "phan": "Giải mã",
+   "viec": "Giai đoạn 4: Gió thổi vào núi",
+   "mau": "Bản đồ có đường đi",
+   "dai": 2.2,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "bando",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mưa sườn núi, khô sườn khuất",
+    "muc": [
+     {
+      "t": "Gần núi"
+     },
+     {
+      "t": "Gần biển"
+     },
+     {
+      "t": "Gió mùa mạnh"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Mưa sườn núi, khô sườn khuất",
+   "mau": "Bản đồ có đường đi",
+   "dai": 9.2,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Phần 3: Vì sao mưa kèm sấm chớp"
+   },
+   "phan": "Sấm chớp",
+   "viec": "Phần 3: Vì sao mưa kèm sấm chớp",
+   "mau": "Thẻ chương",
+   "dai": 2.3,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Tia chớp xé trời đêm"
+   },
+   "phan": "Sấm chớp",
+   "viec": "Tia chớp xé trời đêm",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 1.5,
+   "bc": "pho",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chớp sáng trước, sấm rền sau"
+   },
+   "phan": "Sấm chớp",
+   "viec": "Chớp sáng trước, sấm rền sau",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 3.2,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Tia sét đánh xuống tòa nhà ban đêm"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Tia sét đánh xuống tòa nhà ban đêm",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 7.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Giọt nước và băng va chạm trong mây",
+    "muc": [
+     {
+      "t": "Phần trên",
+      "v": "Điện tích dương"
+     },
+     {
+      "t": "Phần dưới",
+      "v": "Điện tích âm"
+     }
+    ]
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Giọt nước và băng va chạm trong mây",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 2.6,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sơ đồ điện tích trong mây giông",
+    "muc": [
+     {
+      "t": "Trên",
+      "v": "Dương (+)"
+     },
+     {
+      "t": "Dưới",
+      "v": "Âm (−)"
+     }
+    ]
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Sơ đồ điện tích trong mây giông",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 2.4,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "tia",
+    "dv": [],
+    "nv": [],
+    "nhan": "Dòng phóng điện xé toạc bầu trời"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Dòng phóng điện xé toạc bầu trời",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 4.9,
+   "bc": "studio",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chớp lóe giữa các tầng mây"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Chớp lóe giữa các tầng mây",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 8.4,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ánh chớp xanh lóe sáng"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Ánh chớp xanh lóe sáng",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chớp trên mây rồi phố đêm yên ắng"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Chớp trên mây rồi phố đêm yên ắng",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sét giăng sau lâu đài tối"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Sét giăng sau lâu đài tối",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 4.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thấy chớp trước, nghe sấm sau"
+   },
+   "phan": "Sấm và chớp",
+   "viec": "Thấy chớp trước, nghe sấm sau",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 3.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Phần 4 – Sấm sét"
+   },
+   "phan": "Phần 4: Sấm sét",
+   "viec": "Phần 4 – Sấm sét",
+   "mau": "Thẻ chương",
+   "dai": 1.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mây giông cuộn xoáy dữ dội"
+   },
+   "phan": "Phần 4: Sấm sét",
+   "viec": "Mây giông cuộn xoáy dữ dội",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 5.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chớp – Lightning phóng điện giữa mây"
+   },
+   "phan": "Phần 4: Sấm sét",
+   "viec": "Chớp – Lightning phóng điện giữa mây",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tia sét giáng xuống cạnh ngôi nhà"
+   },
+   "phan": "Sấm sét",
+   "viec": "Tia sét giáng xuống cạnh ngôi nhà",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.6,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.8,
+      "y": 0.5,
+      "s": 1.3
+     }
+    ],
+    "nv": [],
+    "nhan": "Cây nổ tung, nhà bốc cháy"
+   },
+   "phan": "Sấm sét",
+   "viec": "Cây nổ tung, nhà bốc cháy",
+   "mau": "Hậu quả bằng số",
+   "dai": 8.1,
+   "bc": "que",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thành phố dưới mây dông"
+   },
+   "phan": "Sấm sét",
+   "viec": "Thành phố dưới mây dông",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.8,
+   "bc": "song",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ba dạng sét: sét trong mây",
+    "muc": [
+     {
+      "t": "1",
+      "v": "Sét trong mây"
+     },
+     {
+      "t": "2",
+      "v": "Sét mây – mặt đất"
+     },
+     {
+      "t": "3",
+      "v": "Sét đất – mây"
+     }
+    ]
+   },
+   "phan": "Sấm sét",
+   "viec": "Ba dạng sét: sét trong mây",
+   "mau": "Danh sách đánh số",
+   "dai": 5,
+   "bc": "song",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mây dông cuồn cuộn"
+   },
+   "phan": "Sấm sét",
+   "viec": "Mây dông cuồn cuộn",
+   "mau": "Cảnh báo",
+   "dai": 3.7,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đám mây phóng sét xuống đất"
+   },
+   "phan": "Sấm sét",
+   "viec": "Đám mây phóng sét xuống đất",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 5.1,
+   "bc": "ruong",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sét đánh xuống thành phố ven sông"
+   },
+   "phan": "Sấm sét",
+   "viec": "Sét đánh xuống thành phố ven sông",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.1,
+   "bc": "song",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "sat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "lo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Phần 5: Phố ướt mưa"
+   },
+   "phan": "Hiểm nguy khi mưa",
+   "viec": "Phần 5: Phố ướt mưa",
+   "mau": "Thẻ chương",
+   "dai": 8.4,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.85,
+      "y": 0.55,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "1. Sấm sét đánh"
+   },
+   "phan": "Hiểm nguy khi mưa",
+   "viec": "1. Sấm sét đánh",
+   "mau": "Cảnh báo",
+   "dai": 5.9,
+   "bc": "que",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.85,
+      "y": 0.55,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Sét giáng sát ngôi nhà"
+   },
+   "phan": "Hiểm nguy khi mưa",
+   "viec": "Sét giáng sát ngôi nhà",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.6,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "ai-ngoi-nha",
+      "x": 0.8,
+      "y": 0.5,
+      "s": 1.2
+     }
+    ],
+    "nv": [],
+    "nhan": "Cây trúng sét, nhà bốc cháy"
+   },
+   "phan": "Hiểm nguy khi mưa",
+   "viec": "Cây trúng sét, nhà bốc cháy",
+   "mau": "Hậu quả bằng số",
+   "dai": 3.3,
+   "bc": "que",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "2. Ngập úng và lũ quét"
+   },
+   "phan": "Hiểm nguy khi mưa",
+   "viec": "2. Ngập úng và lũ quét",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.7,
+   "bc": "que",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "satlat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mưa lớn gây ngập úng đường phố"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Mưa lớn gây ngập úng đường phố",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 4.7,
+   "bc": "song",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Nước lũ dâng tràn thành phố"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Nước lũ dâng tràn thành phố",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 3.8,
+   "bc": "song",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "sat",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Cứu hộ giữa dòng nước lũ"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Cứu hộ giữa dòng nước lũ",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 2.6,
+   "bc": "song",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "satlat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Tắc đường trơn trượt dưới mưa"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Tắc đường trơn trượt dưới mưa",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 9.2,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cây bật gốc đổ ngang đường"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Cây bật gốc đổ ngang đường",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 4.7,
+   "bc": "pho",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khung biển quảng cáo đổ sập"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Khung biển quảng cáo đổ sập",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 2.1,
+   "bc": "pho",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Biển sập và cảm lạnh hô hấp"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Biển sập và cảm lạnh hô hấp",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 9.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mối nguy về điện"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Mối nguy về điện",
+   "mau": "Cảnh báo",
+   "dai": 6.3,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "sat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Phố đêm mưa phản chiếu đèn"
+   },
+   "phan": "Hiểm họa mưa giông",
+   "viec": "Phố đêm mưa phản chiếu đèn",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 4.8,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "satlat",
+    "nen": "toi",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thành phố giông bão về đêm"
+   },
+   "phan": "Kết",
+   "viec": "Thành phố giông bão về đêm",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 10,
+   "bc": "pho",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mưa tưới mát cây cối"
+   },
+   "phan": "Kết",
+   "viec": "Mưa tưới mát cây cối",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 8.3,
+   "bc": "rung",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "sat",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Người trú mưa dưới mái hiên"
+   },
+   "phan": "Kết",
+   "viec": "Người trú mưa dưới mái hiên",
+   "mau": "Cảnh kết",
+   "dai": 7.1,
+   "bc": "pho",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Tại Sao Trời Lại Mưa? Giải Thích Hiện Tượng Mưa, Sấm Sét Và Những Nguy Hiểm Khi Trời Mưa",
+  "url": "https://www.youtube.com/watch?v=HrTl7JB4L4A",
+  "tacGia": "1000 Câu Hỏi Vì Sao",
+  "tao": 1798343042454
+ },
+ "ghiChu": "Video gốc là ảnh/phim tả thực (stock và AI), không phải hoạt hình 2D, nên engine tái dựng bằng không khí và màu sắc. Tông chủ đạo là xám bạc mưa (#8D8E90, #666769), mặt đường ướt đen (#13171B, #2C3139) và trời giông xanh tím (#37496F, #606E92). Tia sét dùng quầng sáng trắng tím, còn điểm nhấn ấm duy nhất là áo mưa vàng và logo cam ở góc trái trên. Tô loang có gradient sương mưa, nét mảnh gần như v"
+}

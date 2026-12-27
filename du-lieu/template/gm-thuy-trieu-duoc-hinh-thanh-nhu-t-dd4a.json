@@ -1,0 +1,2437 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 20,
+  "dung": [
+   "Whiteboard animation: nền trắng ~90% thời lượng, bàn tay thật cầm bút dạ đen vẽ nét viền xanh lá/đen rồi đổ màu phẳng. Icon phẳng không bóng: trái đ"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Thuỷ triều được hình thành như thế nào? – Tri Thức Nhân Loại",
+ "mo": "60 cảnh, 324 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "phang",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "nhe",
+ "tocNoi": 1.11,
+ "tuy": {
+  "day": 2,
+  "rung": 0.15,
+  "to": "bong",
+  "kieuNet": "tron",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#1B2433",
+  "t1": "#FFFFFF",
+  "t2": "#EEEDE5",
+  "dat": "#F5F6F3",
+  "go": "#C8893A",
+  "n1": "#D9434F",
+  "n2": "#C8893A",
+  "sang": "#FFFFFF",
+  "baoHoa": 1.05,
+  "doSang": 1.15,
+  "chu1": "#1B2433",
+  "chu2": "#FFFFFF",
+  "nhan": "#D9434F",
+  "font": "lora",
+  "kieuTD": "hop",
+  "phuDe": "cau"
+ },
+ "vai": [
+  {
+   "quan": "#1B2433",
+   "da": "#F2C9A8",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 0.95,
+   "cao": 1,
+   "mauPk": "#2F6DB5",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Nữ dẫn chuyện giọng điềm đạm, rõ ràng, chỉ xuất hiện qua lời thoại và bàn tay cầm bút dạ đen vẽ minh họa trên bảng trắng.",
+   "dauHieu": [
+    "Tóc ngang vai màu nâu đen",
+    "Áo xanh dương logo kênh"
+   ],
+   "ten": "Người dẫn chuyện",
+   "vaiTro": "Giọng nữ thuyết minh giải thích kiến thức khoa học",
+   "nhom": "dan",
+   "ao": "#2F6DB5",
+   "toc": "#2B1E16",
+   "kieu": "ngang",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#1B2433",
+   "da": "#F2C9A8",
+   "pk": "cavat",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1.1,
+   "mauPk": "#EAD257",
+   "co": "khong",
+   "mauCo": "#FFFFFF",
+   "mo": "Nhân vật phẳng tối giản mặc vest đen sơ mi trắng, xuất hiện một phần phía sau thẻ tiêu đề trên nền vàng ở intro.",
+   "dauHieu": [
+    "Áo vest đen",
+    "Cà vạt",
+    "Tóc chải gọn sát đầu"
+   ],
+   "ten": "Người đàn ông áo vest",
+   "vaiTro": "Nhân vật minh họa ở màn mở đầu, đứng sau thẻ tiêu đề",
+   "nhom": "phu",
+   "ao": "#1B2433",
+   "toc": "#2B1E16",
+   "kieu": "sat",
+   "phuc": "vest"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "hoi",
+      "x": 0.75,
+      "y": 0.45,
+      "s": 0.8
+     },
+     {
+      "id": "den",
+      "x": 0.18,
+      "y": 0.5,
+      "s": 0.9
+     },
+     {
+      "id": "dongho",
+      "x": 0.9,
+      "y": 0.55,
+      "s": 0.7
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghi",
+      "tay": "chi",
+      "h": -1,
+      "vao": "phai",
+      "dt": "gat",
+      "vai": 1
+     }
+    ],
+    "nhan": "Thủy triều hình thành như thế nào?"
+   },
+   "phan": "Mở đầu",
+   "viec": "Thủy triều hình thành như thế nào?",
+   "mau": "Thẻ tiêu đề",
+   "dai": 6.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bãi biển - nghĩa Hán-Việt của thủy",
+    "muc": [
+     {
+      "t": "Thủy",
+      "v": "nước"
+     },
+     {
+      "t": "Triều",
+      "v": "mực nước cao hoặc "
+     }
+    ]
+   },
+   "phan": "Giải nghĩa",
+   "viec": "Bãi biển - nghĩa Hán-Việt của thủy",
+   "mau": "Trích dẫn",
+   "dai": 5.5,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "trich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.15,
+      "y": 0.62,
+      "s": 0.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Mực nước hạ thấp rồi dâng cao",
+    "muc": [
+     {
+      "t": "Mực nước hạ thấp",
+      "v": "thấp"
+     },
+     {
+      "t": "Mực nước dâng cao",
+      "v": "cao"
+     }
+    ]
+   },
+   "phan": "Giải nghĩa",
+   "viec": "Mực nước hạ thấp rồi dâng cao",
+   "mau": "Trước và sau",
+   "dai": 5.5,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.18,
+      "y": 0.62,
+      "s": 0.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Nước dâng hạ theo chu kỳ",
+    "muc": [
+     {
+      "t": "Mực nước dâng cao",
+      "v": "cao"
+     },
+     {
+      "t": "Mực nước hạ thấp",
+      "v": "thấp"
+     }
+    ]
+   },
+   "phan": "Giải nghĩa",
+   "viec": "Nước dâng hạ theo chu kỳ",
+   "mau": "Trước và sau",
+   "dai": 5.5,
+   "bc": "bien",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.18,
+      "y": 0.62,
+      "s": 0.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Thủy triều lên xuống liên tục",
+    "muc": [
+     {
+      "t": "Mực nước dâng cao",
+      "v": "cao"
+     },
+     {
+      "t": "Mực nước hạ thấp",
+      "v": "thấp"
+     }
+    ]
+   },
+   "phan": "Giải nghĩa",
+   "viec": "Thủy triều lên xuống liên tục",
+   "mau": "Trước và sau",
+   "dai": 5.5,
+   "bc": "bien",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mặt trời, Trái đất, Mặt trăng xuất hiện",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "1"
+     },
+     {
+      "t": "Trái đất",
+      "v": "2"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "3"
+     }
+    ]
+   },
+   "phan": "Ba thiên thể",
+   "viec": "Mặt trời, Trái đất, Mặt trăng xuất hiện",
+   "mau": "Ba lý do",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cả ba đều có lực hấp dẫn",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "lực hấp dẫn"
+     },
+     {
+      "t": "Trái đất",
+      "v": "lực hấp dẫn"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "lực hấp dẫn"
+     }
+    ]
+   },
+   "phan": "Ba thiên thể",
+   "viec": "Cả ba đều có lực hấp dẫn",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "tutruong",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thiên thể càng to, hút càng mạnh",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "lớn nhất"
+     },
+     {
+      "t": "Trái đất",
+      "v": "vừa"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "nhỏ"
+     }
+    ]
+   },
+   "phan": "Ba thiên thể",
+   "viec": "Thiên thể càng to, hút càng mạnh",
+   "mau": "So sánh kích thước",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trái đất hút các vật thể",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "hút"
+     },
+     {
+      "t": "Trái đất",
+      "v": "hút"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Trái đất hút các vật thể",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "tutruong",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vật thể rơi xuống mặt đất",
+    "muc": [
+     {
+      "t": "Trái đất",
+      "v": "kéo vật rơi"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "hút"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Vật thể rơi xuống mặt đất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "tutruong",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Gắn kết thành hệ mặt trời",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "hút"
+     },
+     {
+      "t": "Trái đất",
+      "v": "hút"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "hút"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Gắn kết thành hệ mặt trời",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "tutruong",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Không có lực hấp dẫn thì sao?",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "liên kết"
+     },
+     {
+      "t": "Trái đất",
+      "v": "liên kết"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "liên kết"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Không có lực hấp dẫn thì sao?",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "tutruong",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Lực hấp dẫn giữ các hành tinh",
+    "muc": [
+     {
+      "t": "Hệ mặt trời",
+      "v": "quỹ đạo"
+     },
+     {
+      "t": "Mặt trời",
+      "v": "giữ Trái Đất"
+     },
+     {
+      "t": "Trái đất",
+      "v": "bị hút"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "bị hút"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Lực hấp dẫn giữ các hành tinh",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 4,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Giữ Mặt Trăng trên quỹ đạo",
+    "muc": [
+     {
+      "t": "Mặt trời",
+      "v": "giữ Trái Đất"
+     },
+     {
+      "t": "Trái đất",
+      "v": "giữ Mặt Trăng"
+     },
+     {
+      "t": "Thủy triều",
+      "v": "nguyên nhân chính"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Giữ Mặt Trăng trên quỹ đạo",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mặt Trăng nhỏ hơn Trái Đất",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "nhỏ hơn Trái Đất"
+     },
+     {
+      "t": "Kết quả",
+      "v": "Mặt Trăng quay qua"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Mặt Trăng nhỏ hơn Trái Đất",
+   "mau": "So sánh kích thước",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trái Đất nhỏ hơn Mặt Trời",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "quay quanh Trái Đấ"
+     },
+     {
+      "t": "Trái đất",
+      "v": "nhỏ hơn Mặt Trời"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Trái Đất nhỏ hơn Mặt Trời",
+   "mau": "So sánh kích thước",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trái Đất quay quanh Mặt Trời",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "quay quanh Trái Đấ"
+     },
+     {
+      "t": "Trái đất",
+      "v": "quay quanh Mặt Trờ"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Trái Đất quay quanh Mặt Trời",
+   "mau": "So sánh kích thước",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thiên thể lớn hút thiên thể nhỏ",
+    "muc": [
+     {
+      "t": "Thiên thể lớn",
+      "v": "tạo lực hấp dẫn"
+     },
+     {
+      "t": "Thiên thể nhỏ",
+      "v": "quay quanh"
+     }
+    ]
+   },
+   "phan": "Lực hấp dẫn",
+   "viec": "Thiên thể lớn hút thiên thể nhỏ",
+   "mau": "So sánh kích thước",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "sosanh",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tưởng tượng đây là Trái Đất",
+    "muc": [
+     {
+      "t": "Trái đất",
+      "v": "vẽ tay"
+     },
+     {
+      "t": "Mặt trăng",
+      "v": "ở trên"
+     }
+    ]
+   },
+   "phan": "Thủy triều",
+   "viec": "Tưởng tượng đây là Trái Đất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 3.1,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "chuyen": "Trượt ngang",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mặt Trăng ngay trên Trái Đất",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "ở trên"
+     },
+     {
+      "t": "Trái đất",
+      "v": "ở dưới"
+     },
+     {
+      "t": "Lực hấp dẫn",
+      "v": "hai chiều"
+     }
+    ]
+   },
+   "phan": "Thủy triều",
+   "viec": "Mặt Trăng ngay trên Trái Đất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Kéo mọi thứ về phía nó",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "kéo xuống"
+     },
+     {
+      "t": "Trái đất",
+      "v": "kéo lên"
+     },
+     {
+      "t": "Nước",
+      "v": "bị tác động"
+     }
+    ]
+   },
+   "phan": "Thủy triều",
+   "viec": "Kéo mọi thứ về phía nó",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Nước đại dương là chất lỏng",
+    "muc": [
+     {
+      "t": "Nước",
+      "v": "chất lỏng"
+     },
+     {
+      "t": "Chất lỏng",
+      "v": "di chuyển dễ dàng"
+     }
+    ]
+   },
+   "phan": "Thủy triều",
+   "viec": "Nước đại dương là chất lỏng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trái Đất tự quay một vòng",
+    "muc": [
+     {
+      "t": "Trái đất",
+      "v": "tự quay 1 vòng"
+     },
+     {
+      "t": "Ngày",
+      "v": "đêm"
+     }
+    ]
+   },
+   "phan": "Thủy triều",
+   "viec": "Trái Đất tự quay một vòng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "motngay",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mỗi nơi một lần hướng về Mặt Trăng",
+    "muc": [
+     {
+      "t": "Mỗi vị trí",
+      "v": "1 lần/ngày"
+     },
+     {
+      "t": "Hướng về",
+      "v": "Mặt Trăng"
+     }
+    ]
+   },
+   "phan": "Thủy triều",
+   "viec": "Mỗi nơi một lần hướng về Mặt Trăng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "motngay",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mặt trăng hút Trái đất, ngày và đêm",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "trên"
+     },
+     {
+      "t": "Lực hấp dẫn",
+      "v": "mũi tên đỏ hai chi"
+     },
+     {
+      "t": "Trái đất",
+      "v": "dưới"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Mặt trăng hút Trái đất, ngày và đêm",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Viết nhãn lực hấp dẫn của mặt trăng",
+    "muc": [
+     {
+      "t": "Mặt trăng",
+      "v": "trên"
+     },
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "mũi tên đỏ hướng l"
+     },
+     {
+      "t": "Trái đất",
+      "v": "dưới"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Viết nhãn lực hấp dẫn của mặt trăng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trái đất phình ra phía mặt trăng",
+    "muc": [
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "kéo nước lên"
+     },
+     {
+      "t": "Trái đất",
+      "v": "phình về phía mặt "
+     },
+     {
+      "t": "Thủy triều",
+      "v": "đang viết"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Trái đất phình ra phía mặt trăng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Miền nước lớn thứ nhất",
+    "muc": [
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "mũi tên đỏ nhấp nh"
+     },
+     {
+      "t": "Thủy triều",
+      "v": "miền nước lớn thứ "
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Miền nước lớn thứ nhất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Miền nước lớn thứ hai ở phía đối diện",
+    "muc": [
+     {
+      "t": "Thủy triều",
+      "v": "miền nước lớn thứ "
+     },
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "mũi tên nhấp nháy"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Miền nước lớn thứ hai ở phía đối diện",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Do lực ly tâm tạo ra",
+    "muc": [
+     {
+      "t": "Thủy triều",
+      "v": "miền nước lớn thứ "
+     },
+     {
+      "t": "Thủy triều",
+      "v": "miền nước lớn thứ "
+     },
+     {
+      "t": "Do lực ly tâm tạo ra",
+      "v": "mũi tên cam"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Do lực ly tâm tạo ra",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Lực ly tâm làm đối trọng",
+    "muc": [
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "phía trên"
+     },
+     {
+      "t": "Miền nước lớn thứ nhất",
+      "v": "hướng mặt trăng"
+     },
+     {
+      "t": "Miền nước lớn thứ hai",
+      "v": "phía đối diện"
+     },
+     {
+      "t": "Do lực ly tâm tạo ra",
+      "v": "mũi tên cam"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Lực ly tâm làm đối trọng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 4,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hãy tưởng tượng trọng lực",
+    "muc": [
+     {
+      "t": "Do lực ly tâm tạo ra",
+      "v": "mũi tên xuống"
+     },
+     {
+      "t": "Hãy tưởng tượng trọng lực như...",
+      "v": "đang viết"
+     }
+    ]
+   },
+   "phan": "Lực ly tâm",
+   "viec": "Hãy tưởng tượng trọng lực",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trọng lực như sợi dây kéo",
+    "muc": [
+     {
+      "t": "Trọng lực",
+      "v": "sợi dây kéo về tâm"
+     },
+     {
+      "t": "Lực ly tâm",
+      "v": "phản lực của lực h"
+     }
+    ]
+   },
+   "phan": "Lực ly tâm",
+   "viec": "Trọng lực như sợi dây kéo",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "xe",
+      "x": 0.85,
+      "y": 0.55,
+      "s": 0.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Vật chuyển động theo đường cong",
+    "muc": [
+     {
+      "t": "Lực ly tâm",
+      "v": "phản lực của lực h"
+     },
+     {
+      "t": "Ví dụ",
+      "v": "xe ô tô đổi hướng,"
+     },
+     {
+      "t": "Vòng tròn",
+      "v": "đang vẽ"
+     }
+    ]
+   },
+   "phan": "Lực ly tâm",
+   "viec": "Vật chuyển động theo đường cong",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hướng quay và lực ly tâm",
+    "muc": [
+     {
+      "t": "Hướng quay",
+      "v": "mũi tên vòng tròn"
+     },
+     {
+      "t": "Lực ly tâm",
+      "v": "mũi tên vàng hướng"
+     },
+     {
+      "t": "Thủy triều",
+      "v": "hai phía đối diện"
+     }
+    ]
+   },
+   "phan": "Tóm lại",
+   "viec": "Hướng quay và lực ly tâm",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hai phía thủy triều cao",
+    "muc": [
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "Thủy triều cao phí"
+     },
+     {
+      "t": "Do lực ly tâm tạo ra",
+      "v": "Thủy triều cao phí"
+     },
+     {
+      "t": "Thuỷ triều",
+      "v": "mũi tên nâu bên ph"
+     }
+    ]
+   },
+   "phan": "Tóm lại",
+   "viec": "Hai phía thủy triều cao",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sơ đồ thủy triều cao và thấp",
+    "muc": [
+     {
+      "t": "Lực hấp dẫn của mặt trăng",
+      "v": "Thuỷ triều cao"
+     },
+     {
+      "t": "Hai bên vuông góc",
+      "v": "Thuỷ triều thấp"
+     },
+     {
+      "t": "Do lực ly tâm tạo ra",
+      "v": "Thuỷ triều cao"
+     },
+     {
+      "t": "Hướng quay",
+      "v": "Lực ly tâm"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Sơ đồ thủy triều cao và thấp",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 7.8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 4,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vẽ Trái Đất",
+    "muc": [
+     {
+      "t": "Trái Đất"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Vẽ Trái Đất",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Lật trang giấy",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thêm Mặt Trăng",
+    "muc": [
+     {
+      "t": "Trái Đất"
+     },
+     {
+      "t": "Mặt Trăng"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Thêm Mặt Trăng",
+   "mau": "So sánh kích thước",
+   "dai": 3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.8,
+      "y": 0.45,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Vẽ Mặt Trời thẳng hàng",
+    "muc": [
+     {
+      "t": "Trái Đất"
+     },
+     {
+      "t": "Mặt Trăng"
+     },
+     {
+      "t": "Mặt Trời"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Vẽ Mặt Trời thẳng hàng",
+   "mau": "So sánh kích thước",
+   "dai": 6.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Lực hấp dẫn Mặt Trăng",
+    "muc": [
+     {
+      "t": "Trái Đất → Mặt Trăng",
+      "v": "Lực hấp dẫn"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Lực hấp dẫn Mặt Trăng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thêm lực Mặt Trời",
+    "muc": [
+     {
+      "t": "Mặt Trăng",
+      "v": "Lực hấp dẫn"
+     },
+     {
+      "t": "Mặt Trời",
+      "v": "Lực hấp dẫn"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Thêm lực Mặt Trời",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Hai lực cộng dồn",
+    "muc": [
+     {
+      "t": "Mặt Trăng + Mặt Trời",
+      "v": "Thủy triều cao hơn"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Hai lực cộng dồn",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Viết chú thích lực Mặt Trời",
+    "muc": [
+     {
+      "t": "Lực thủy triều mặt trời",
+      "v": "tăng cường cho"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Viết chú thích lực Mặt Trời",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trăng mới và trăng tròn",
+    "muc": [
+     {
+      "t": "Lực thủy triều mặt trời",
+      "v": "tăng cường cho lực"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Trăng mới và trăng tròn",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Nước phình ra – triều cường",
+    "muc": [
+     {
+      "t": "Lực thủy triều mặt trời",
+      "v": "tăng cường cho lực"
+     },
+     {
+      "t": "Triều cường",
+      "v": "Spring tide"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Nước phình ra – triều cường",
+   "mau": "Phóng to chi tiết",
+   "dai": 6,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mũi tên lực và xóa bảng",
+    "muc": [
+     {
+      "t": "Mũi tên lực",
+      "v": "Mặt Trời → Mặt Tră"
+     },
+     {
+      "t": "Triều cường",
+      "v": "Spring tide"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Mũi tên lực và xóa bảng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 7.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vẽ lại Trái Đất – Mặt Trăng",
+    "muc": [
+     {
+      "t": "Trái Đất"
+     },
+     {
+      "t": "Mặt Trăng"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Vẽ lại Trái Đất – Mặt Trăng",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Lật trang giấy",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vẽ Mặt Trời cạnh Trái Đất",
+    "muc": [
+     {
+      "t": "Trái Đất",
+      "v": "giữa"
+     },
+     {
+      "t": "Mặt Trăng",
+      "v": "phía dưới"
+     },
+     {
+      "t": "Mặt Trời",
+      "v": "bên phải"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Vẽ Mặt Trời cạnh Trái Đất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 2.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Kẻ đường nối Trái Đất – Mặt Trời",
+    "muc": [
+     {
+      "t": "Trái Đất → Mặt Trời",
+      "v": "ngang"
+     },
+     {
+      "t": "Trái Đất → Mặt Trăng",
+      "v": "dọc"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Kẻ đường nối Trái Đất – Mặt Trời",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 3.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mũi tên lực và chú thích triều kém",
+    "muc": [
+     {
+      "t": "Lực Mặt Trời",
+      "v": "ngang"
+     },
+     {
+      "t": "Lực Mặt Trăng",
+      "v": "dọc"
+     },
+     {
+      "t": "Kết quả",
+      "v": "triệt tiêu một phầ"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Mũi tên lực và chú thích triều kém",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Định nghĩa triều kém hoàn chỉnh",
+    "muc": [
+     {
+      "t": "Khi",
+      "v": "trăng thượng huyền"
+     },
+     {
+      "t": "Mặt Trời – Mặt Trăng",
+      "v": "vuông góc 90°"
+     },
+     {
+      "t": "Biên độ triều",
+      "v": "tối thiểu"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Định nghĩa triều kém hoàn chỉnh",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sơ đồ Trái Đất – Mặt Trời mới",
+    "muc": [
+     {
+      "t": "Trái Đất",
+      "v": "trái"
+     },
+     {
+      "t": "Mặt Trời",
+      "v": "phải"
+     },
+     {
+      "t": "Trăng mới",
+      "v": "ở giữa"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Sơ đồ Trái Đất – Mặt Trời mới",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Các pha trăng quanh Trái Đất",
+    "muc": [
+     {
+      "t": "Trăng mới",
+      "v": "phía Mặt Trời"
+     },
+     {
+      "t": "Trăng thượng tuần",
+      "v": "phía trên"
+     },
+     {
+      "t": "Trăng rằm",
+      "v": "phía đối diện"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Các pha trăng quanh Trái Đất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Trăng hạ tuần và triều cường",
+    "muc": [
+     {
+      "t": "Trăng hạ tuần",
+      "v": "phía dưới"
+     },
+     {
+      "t": "Triều cường",
+      "v": "hướng Mặt Trời"
+     },
+     {
+      "t": "Triều kém",
+      "v": "hướng vuông góc"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Trăng hạ tuần và triều cường",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Sơ đồ chu kỳ thủy triều đầy đủ",
+    "muc": [
+     {
+      "t": "Trăng mới / Trăng rằm",
+      "v": "Triều cường"
+     },
+     {
+      "t": "Thượng tuần / Hạ tuần",
+      "v": "Triều kém"
+     },
+     {
+      "t": "Chu kỳ ngày",
+      "v": "24h50"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Sơ đồ chu kỳ thủy triều đầy đủ",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tim",
+      "x": 0.42,
+      "y": 0.6,
+      "s": 0.8
+     },
+     {
+      "id": "sao",
+      "x": 0.58,
+      "y": 0.6,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Cảm ơn – Like Share Follow"
+   },
+   "phan": "Kết",
+   "viec": "Cảm ơn – Like Share Follow",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tim",
+      "x": 0.42,
+      "y": 0.6,
+      "s": 0.8
+     },
+     {
+      "id": "sao",
+      "x": 0.58,
+      "y": 0.6,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Nhấn thích và đăng ký"
+   },
+   "phan": "Kết",
+   "viec": "Nhấn thích và đăng ký",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tim",
+      "x": 0.42,
+      "y": 0.6,
+      "s": 0.8
+     },
+     {
+      "id": "sao",
+      "x": 0.58,
+      "y": 0.6,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Màn hình kết giữ hình"
+   },
+   "phan": "Kết",
+   "viec": "Màn hình kết giữ hình",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tim",
+      "x": 0.42,
+      "y": 0.6,
+      "s": 0.8
+     },
+     {
+      "id": "sao",
+      "x": 0.58,
+      "y": 0.6,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Màn hình kết cuối phim"
+   },
+   "phan": "Kết",
+   "viec": "Màn hình kết cuối phim",
+   "mau": "Cảnh kết",
+   "dai": 5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Thuỷ triều được hình thành như thế nào? | Giải thích về thuỷ triều | Tri thức nhân loại",
+  "url": "https://www.youtube.com/watch?v=05MfF6_5Ppo",
+  "tacGia": "Tri Thức Nhân Loại",
+  "tao": 1798342809161
+ },
+ "ghiChu": "Whiteboard animation: nền trắng ~90% thời lượng, bàn tay thật cầm bút dạ đen vẽ nét viền xanh lá/đen rồi đổ màu phẳng. Icon phẳng không bóng: trái đất xanh dương #4FA3D9 lục địa xanh lá #3E9B3A, mặt trăng xám #9A9A9A, mặt trời cam #F0A020 viền tia vàng #F5D63A, nam châm đỏ #D9434F. Một số hình vẽ line-art đen trắng nét dày (mặt trăng, quả địa cầu, khung tranh). Chữ serif (Lora): nhãn đỏ #D9434F ch"
+}

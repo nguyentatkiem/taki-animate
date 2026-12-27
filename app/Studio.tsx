@@ -32,6 +32,7 @@ import { phongCachCua } from '@/lib/phongcach';
 import { TimAnh } from './TimAnh';
 import { napKhoVeKhach } from './KhoDoVat';
 import { khiCoAnh } from '@/lib/engine/anh';
+import { khiCoStudioAnh } from '@/lib/engine/studio-nv';
 import { apMau, MAU_CANH } from '@/lib/mau-canh';
 import { TEN_HINH } from '@/lib/schema';
 import { chuKyTron, trangTieng } from '@/lib/tieng';
@@ -145,7 +146,7 @@ export default function Studio() {
   }, [phim, t, phat, canh, chon, phuDe, luoi, anToan, W, H, man, font]);
   useEffect(() => { chat.current?.scrollTo(0, 1e9); }, [tin, cho, moAgent, dangNoi]);
   // Chữ trên canvas chỉ vẽ đúng font khi font đã nạp xong: nạp hết 5 font rồi vẽ lại.
-  useEffect(() => { khiCoAnh(() => datFont(f => f + 1)); return () => khiCoAnh(null); }, []);
+  useEffect(() => { khiCoAnh(() => datFont(f => f + 1)); const huy = khiCoStudioAnh(() => datFont(f => f + 1)); return () => { khiCoAnh(null); huy(); }; }, []);
   useEffect(() => { Promise.all(Object.values(HO_FONT).flatMap(f => [400, 700, 800].map(d => document.fonts.load(`${d} 20px ${f}`, 'Tiếng Việt ắ').catch(() => null)))).then(() => datFont(1)); }, []);
 
   const c = phim?.canh[canh], diemHet = useMemo(() => (phim ? soat(phim) : []), [phim]), diem = useMemo(() => (man === 'pc' ? diemHet.filter(d => d.loai === 'pc') : man === 'mau' ? diemHet.filter(d => d.loai === 'bc') : man === 'at' ? diemHet.filter(d => d.loai === 'tieng') : diemHet), [diemHet, man]), doanGiong = useMemo(() => (phim ? soatDoan(phim.dienVien) : []), [phim]);

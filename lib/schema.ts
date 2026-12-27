@@ -18,6 +18,38 @@ export const TuyBien = z.object({
   xam: z.number().min(0).max(1), nau: z.number().min(0).max(1), baoHoa: z.number().min(0).max(2), doSang: z.number().min(0.5).max(1.5),
   chu1: mau6, chu2: mau6, nhan: mau6, font: trong(HO_FONT, 'font chữ'), kieuTD: trong(TEN_KIEU_TD, 'kiểu tiêu đề'), phuDe: trong(TEN_PHU_DE, 'kiểu phụ đề'),
 }).partial().strict();
+export const TEN_CHAT_LUONG: Record<string, string> = {
+  nhanh: 'Nhanh (Vector cơ bản)',
+  studio: 'Studio 2D (Ánh sáng · Xóa phông · Khẩu hình)',
+  cutout: 'Điện ảnh Lai (Nền HD · Cutout · Compositor)',
+  tranhAI: 'Tranh AI Studio (95+ · Z-Image Turbo)',
+};
+export const TEN_AVATAR_STYLE: Record<string, string> = {
+  khong: 'Mặc định xưởng',
+  'open-peeps': 'Open Peeps (Minh họa họa sĩ)',
+  lorelei: 'Lorelei (Anime nét mảnh)',
+  notionists: 'Notionists (Biên tập hiện đại)',
+  micah: 'Micah (Hoạt hình phẳng Studio)',
+  adventurer: 'Adventurer (Hoạt hình sinh động)',
+  cutout: 'Cutout HD (Ảnh tách nền)',
+};
+export const TEN_HAT: Record<string, string> = {
+  tu: 'Tự động theo bối cảnh',
+  khong: 'Tắt hạt',
+  bui: 'Bụi nắng',
+  mua: 'Mưa rơi',
+  la: 'Lá bay',
+  lua: 'Tia lửa',
+  tuyet: 'Tuyết rơi',
+  dom: 'Đom đóm',
+};
+export const AnhSang = z.object({
+  xoaPhong: z.boolean().optional(),
+  tiaNang: z.boolean().optional(),
+  vignette: z.boolean().optional(),
+  phatSang: z.boolean().optional(),
+  hat: z.enum(['tu', 'khong', 'bui', 'mua', 'la', 'lua', 'tuyet', 'dom']).optional(),
+});
 export const DienVien = z.object({
   id: ma, ten: z.string().min(1).max(40), vai: z.string().max(80).default(''), nhom: z.string().default('Cửa hàng'),
   ao: mau, quan: mau.optional(), toc: mau.optional(), da: mau.optional(),
@@ -25,6 +57,8 @@ export const DienVien = z.object({
   rau: z.union([z.number(), z.boolean()]).optional(), dang: z.number().min(0.7).max(1.4).optional(), cao: z.number().min(0.5).max(1.3).optional(),
   diem: z.number().optional(), giong: z.string().optional(),
   phuc: trong(TEN_PHUC, 'trang phục').optional(), mauPk: mau.optional(), co: trong(TEN_CO, 'đồ đeo cổ').optional(), mauCo: mau.optional(), mo: z.string().max(200).optional(), dauHieu: z.array(z.string().min(1).max(40)).max(3).optional(),
+  avatarStyle: z.enum(['khong', 'open-peeps', 'lorelei', 'notionists', 'micah', 'adventurer', 'cutout']).optional(),
+  cutout: z.string().regex(/^[a-z0-9_-]+\.png$/).optional(),
   bang: z.object({ giong: z.number().min(0).max(4), dauHieu: z.number().min(0).max(2), hinh: z.number().min(0).max(2), ro: z.number().min(0).max(2), nhanXet: z.string().max(300).default(''), nguon: z.string().max(40).default('') }).optional(),
 });
 export const VaiTrongCanh = z.object({
@@ -35,7 +69,7 @@ export const DoVatTrongCanh = z.object({ id: trong(KHO.doVat, 'đồ vật'), x:
 /** Chữ trên hình. td: tiêu đề, nh: nhãn, cg: chú thích có mũi tên chỉ vào đồ vật (vat = thứ tự đồ vật trong cảnh, phu = dòng nhỏ). */
 export const Chu = z.object({ k: z.enum(['td', 'nh', 'cg']), t: z.string().min(1).max(60), phu: z.string().max(50).optional(), vat: z.number().int().min(0).max(5).optional() });
 /** Một câu đã lồng tiếng: khóa của tệp tiếng, giây bắt đầu trong cảnh, độ dài, đường bao âm lượng (mỗi chữ số là một nấc 0 đến 9, 20 nấc mỗi giây). */
-export const Tieng = z.object({ k: z.string().regex(/^[0-9a-f]{16}$/), bd: z.number().min(0).max(40), dai: z.number().min(0.05).max(40), bien: z.string().regex(/^[0-9]*$/).max(900), tu: z.array(z.number().min(0).max(40)).max(80).optional() });
+export const Tieng = z.object({ k: z.string().regex(/^[0-9a-f]{16}$/), bd: z.number().min(0).max(40), dai: z.number().min(0.05).max(40), bien: z.string().regex(/^[0-9]*$/).max(900), tu: z.array(z.number().min(0).max(40)).max(80).optional(), viseme: z.array(z.tuple([z.number(), z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'X'])])).max(400).optional() });
 export const TEN_HINH: Record<string, string> = { the: 'Thẻ chữ lớn', so: 'Số liệu lớn', ds: 'Bảng xếp hạng', liet: 'Danh sách', lai: 'Bảng lãi lỗ', moc: 'Dòng thời gian', buoc: 'Sơ đồ các bước', pheu: 'Phễu', trich: 'Trích dẫn', sosanh: 'Trước và sau', chuthich: 'Chú thích đánh số', thao: 'Tháo rời bộ phận', lup: 'Phóng to chi tiết', bando: 'Bản đồ có đường đi', anhto: 'Ảnh thật toàn màn', dong: 'Đám đông', chat: 'Khung tin nhắn', hd: 'Hình động' };
 /** Hình thông tin của cảnh. muc: các mục (t = chữ, v = số hoặc mốc). vat: đồ vật được chú thích. dong: đám đông vẽ theo diễn viên nv. */
 /** Ảnh thật đã tải về: tên tệp trong du-lieu/anh, trang gốc để ghi công, cụm tìm (tiếng Anh tìm Wikimedia tốt hơn). */
@@ -65,6 +99,10 @@ export const Canh = z.object({
   dong: z.array(z.object({ k: trong(TIENG_DONG, 'tiếng động'), t: z.number().min(0).max(40) })).max(8).optional(),
   /** Đổi nhạc nền bắt đầu từ cảnh này (chuyển mềm 1 giây). Chuỗi rỗng là tắt nhạc từ cảnh này. */
   nhac: z.string().refine(v => v === '' || v in NHAC, { error: 'nhạc nền không có trong kho' }).optional(),
+  /** Graphics 2.0: ảnh nền HD minh họa (du-lieu/do-hoa/<ten>), cờ tranh AI toàn cảnh (không đè nhân vật SVG) và hiệu ứng Lottie FX. */
+  nenAnh: z.string().regex(/^[a-z0-9_-]+\.(jpg|png|webp)$/).optional(),
+  tranhAI: z.boolean().optional(),
+  lottie: z.string().max(40).optional(),
 });
 export const Phim = z.object({
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
@@ -73,6 +111,9 @@ export const Phim = z.object({
   tocNoi: z.number().min(0.8).max(1.5).optional(), nhac: trong(NHAC, 'nhạc nền').optional(), amNhac: z.number().min(0).max(1).optional(), tiengDong: z.number().min(0).max(1).optional(), dongCo: trong(TEN_DONG_CO, 'động cơ giọng').optional(), vieneu: z.record(z.string(), z.string()).refine(r => Object.entries(r).every(([k, v]) => k in GIONG && v in VIENEU), 'giọng VieNeu không có trong danh sách').optional(), ngon: z.enum(['vi', 'en', 'ja', 'es', 'fr', 'ko', 'zh']).optional(), sau: z.number().min(0).max(1).optional(), dienTuDong: z.boolean().optional(), /** Dàn hình phim dài: tự cắt cỡ cảnh trong cảnh, tay chuyển mềm, có người qua lại phía sau. */ danHinh: z.boolean().optional(), nhacTheoDoan: z.boolean().optional(), nhanTuKhoa: z.boolean().optional(), moMo: z.boolean().optional(), the3d: z.boolean().optional(), ghiChu: z.string().max(4000).optional(),
   /** Từ điển cách đọc: viết thế nào thì đọc thế nào khi lồng tiếng (tên riêng, chữ viết tắt). Lấy từ tuyến nhân vật hoặc sửa tay. */
   docTen: z.record(z.string().min(1).max(40), z.string().min(1).max(80)).optional(),
+  /** Graphics 2.0: chế độ dựng đồ họa (nhanh | studio | cutout | tranhAI) và cấu hình ánh sáng/hậu kỳ điện ảnh. */
+  chatLuong: z.enum(['nhanh', 'studio', 'cutout', 'tranhAI']).optional(),
+  anhSang: AnhSang.optional(),
   dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(400),
 }).superRefine((p, ctx) => {
   const co = new Set(p.dienVien.map(d => d.id));

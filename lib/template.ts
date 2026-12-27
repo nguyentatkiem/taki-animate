@@ -127,7 +127,7 @@ export function khungTuTemplate(t: TTemplate, doan?: TDienVien[]): KetQuaKiem {
       td: g.td ? 'Nhãn cần điền' : undefined, muc: muc(c.mau, c.soMuc) };
     const moi = dungCanh(goc, tho, i, c.bc ?? 'studio'); moi.dai = c.dai; if (c.cam) moi.cam = c.cam; if (c.chuyen) moi.chuyen = c.chuyen; if (c.gio) moi.gio = c.gio as never; return danLai(moi, c, dv);
   });
-  return kiemPhim({ ten: `${t.ten} (khung)`.slice(0, 120), kho: t.kho, goi: t.goi, kieuNV: t.kieuNV, cachKe: t.cachKe, ...(t.nhac ? { nhac: t.nhac } : {}), ...(t.tocNoi ? { tocNoi: t.tocNoi } : {}), ...(t.tuy ? { tuy: t.tuy } : {}), dienVien: dv, canh });
+  return kiemPhim({ ten: `${t.ten} (khung)`.slice(0, 120), kho: t.kho, goi: t.goi, kieuNV: t.kieuNV, cachKe: t.cachKe, ...(t.kieuNV === 'hiendai' ? { chatLuong: 'studio' as const, sau: 0.45 } : {}), ...(t.nhac ? { nhac: t.nhac } : {}), ...(t.tocNoi ? { tocNoi: t.tocNoi } : {}), ...(t.tuy ? { tuy: t.tuy } : {}), dienVien: dv, canh });
 }
 
 /** Đổi template thành công thức để agent Biên kịch viết phim mới theo đúng khung: các phần là nhịp, danh sách cảnh là luật. */

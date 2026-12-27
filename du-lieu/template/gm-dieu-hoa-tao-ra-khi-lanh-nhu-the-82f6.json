@@ -1,0 +1,2486 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 20,
+  "dung": [
+   "Phong cách whiteboard animation: nền xám trắng #E6E6E6 có hạt giấy nhẹ, bàn tay thật cầm bút dạ xám vẽ dần từng nét mảnh đen. Nhân vật nét phác viền"
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Điều hòa tạo ra khí lạnh như thế nào? - Whiteboard giải thích",
+ "mo": "60 cảnh, 344 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "chi",
+ "kieuNV": "hiendai",
+ "cachKe": "kienthuc",
+ "nhac": "vui",
+ "tocNoi": 1.29,
+ "tuy": {
+  "day": 1.5,
+  "rung": 0.25,
+  "to": "bong",
+  "kieuNet": "manh",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#1B2433",
+  "t1": "#E6E6E6",
+  "t2": "#E2E2E2",
+  "dat": "#E4E4E4",
+  "go": "#876548",
+  "n1": "#E2562B",
+  "n2": "#4A8FC9",
+  "sang": "#F2F2F2",
+  "baoHoa": 0.95,
+  "doSang": 1.15,
+  "chu1": "#E2562B",
+  "chu2": "#FFFFFF",
+  "nhan": "#E2562B",
+  "font": "montserrat",
+  "kieuTD": "gach",
+  "phuDe": "nhan"
+ },
+ "vai": [
+  {
+   "quan": "#2C3E5C",
+   "da": "#D9A07A",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Giọng dẫn không lộ mặt, chỉ thấy bàn tay cầm bút dạ xám vẽ trên bảng trắng; giọng trẻ, nói nhanh, hay chêm câu đùa.",
+   "dauHieu": [
+    "tóc ngắn đen",
+    "áo thường xám đậm"
+   ],
+   "ten": "Người dẫn chuyện",
+   "vaiTro": "Giọng kể giải thích, nhịp nhanh, hài hước",
+   "nhom": "dan",
+   "ao": "#3A3A3A",
+   "toc": "#2B2B2B",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#FFFFFF",
+   "da": "#FFFFFF",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1.1,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Người đàn ông vẽ nét đen mảnh, không tô màu, tóc ngắn, áo thun trơn, một tay chống hông, tay kia xòe ra như đang hỏi.",
+   "dauHieu": [
+    "tóc ngắn",
+    "áo thường trắng chỉ có nét viền"
+   ],
+   "ten": "Anh chàng nét phác",
+   "vaiTro": "Nhân vật minh họa đặt câu hỏi về công nghệ Inverter",
+   "nhom": "minhhoa",
+   "ao": "#FFFFFF",
+   "toc": "#FFFFFF",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#3E5F8A",
+   "da": "#E2A77E",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1.05,
+   "cao": 1.05,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Thanh niên tô màu phẳng: tóc nâu ngắn, áo thun đen, quần jean xanh, đứng giải thích trong phần Inverter của bảng tổng kết.",
+   "dauHieu": [
+    "tóc ngắn nâu",
+    "áo thường màu đen",
+    "quần jean xanh"
+   ],
+   "ten": "Anh áo đen",
+   "vaiTro": "Nhân vật tô màu minh họa người dùng điều hòa",
+   "nhom": "minhhoa",
+   "ao": "#1E1E1E",
+   "toc": "#8A4B22",
+   "kieu": "ngan",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "bang",
+      "x": 0.5,
+      "y": 0.45,
+      "s": 1.2
+     }
+    ],
+    "nv": [],
+    "nhan": "Bàn tay phác cặp kính râm"
+   },
+   "phan": "Mở đầu",
+   "viec": "Bàn tay phác cặp kính râm",
+   "mau": "Thẻ tiêu đề",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "hd",
+   "hd": "banve",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.25,
+      "y": 0.35,
+      "s": 1.6
+     }
+    ],
+    "nv": [],
+    "nhan": "Mặt trời đeo kính trượt lên góc"
+   },
+   "phan": "Mở đầu",
+   "viec": "Mặt trời đeo kính trượt lên góc",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 3.3,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.2,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "hoi",
+      "x": 0.6,
+      "y": 0.3,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "nhan": "Năm nào cũng nóng kỷ lục"
+   },
+   "phan": "Mở đầu",
+   "viec": "Năm nào cũng nóng kỷ lục",
+   "mau": "Câu hỏi mở đầu",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.2,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "pc",
+      "x": 0.25,
+      "y": 0.62,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Vẽ chiếc điều hòa 21°C"
+   },
+   "phan": "Mở đầu",
+   "viec": "Vẽ chiếc điều hòa 21°C",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.2,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "pc",
+      "x": 0.25,
+      "y": 0.62,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Phác anh chàng ôm đầu thắc mắc"
+   },
+   "phan": "Tình huống",
+   "viec": "Phác anh chàng ôm đầu thắc mắc",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 5.7,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.2,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "pc",
+      "x": 0.25,
+      "y": 0.62,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tô màu và bong bóng câu hỏi",
+    "muc": [
+     {
+      "t": "Tại sao..."
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Tô màu và bong bóng câu hỏi",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 8.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "sao",
+      "x": 0.2,
+      "y": 0.35,
+      "s": 1.2
+     },
+     {
+      "id": "pc",
+      "x": 0.25,
+      "y": 0.62,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.82,
+      "mat": "nghi",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tại sao điều hòa có thể làm lạnh?",
+    "muc": [
+     {
+      "t": "Tại sao điều hòa có thể làm lạnh?"
+     }
+    ]
+   },
+   "phan": "Tình huống",
+   "viec": "Tại sao điều hòa có thể làm lạnh?",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 2.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.35,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Mũi tên dẫn vào cấu tạo"
+   },
+   "phan": "Cấu tạo",
+   "viec": "Mũi tên dẫn vào cấu tạo",
+   "mau": "Thẻ chương",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "pc",
+      "x": 0.65,
+      "y": 0.35,
+      "s": 1
+     }
+    ],
+    "nv": [],
+    "nhan": "Cấu tạo của điều hòa - Bên ngoài",
+    "muc": [
+     {
+      "t": "* BÊN NGOÀI"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Cấu tạo của điều hòa - Bên ngoài",
+   "mau": "Thẻ chương",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cục nóng xuất hiện",
+    "muc": [
+     {
+      "t": "* BÊN NGOÀI"
+     },
+     {
+      "t": "- Cục nóng",
+      "v": "ảnh dàn nóng"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Cục nóng xuất hiện",
+   "mau": "Tháo rời bộ phận",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cục lạnh lắp trong phòng",
+    "muc": [
+     {
+      "t": "- Cục nóng",
+      "v": "lắp ngoài trời"
+     },
+     {
+      "t": "- Cục lạnh",
+      "v": "lắp trong phòng"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Cục lạnh lắp trong phòng",
+   "mau": "Tháo rời bộ phận",
+   "dai": 5.8,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mẹo troll: nhét cả hai vào phòng",
+    "muc": [
+     {
+      "t": "- Cục nóng"
+     },
+     {
+      "t": "- Cục lạnh"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Mẹo troll: nhét cả hai vào phòng",
+   "mau": "Tháo rời bộ phận",
+   "dai": 8.1,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bộ phận quan trọng nhất: ống đồng",
+    "muc": [
+     {
+      "t": "Bên ngoài",
+      "v": "Cục nóng"
+     },
+     {
+      "t": "Bên trong",
+      "v": "Cục lạnh"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Bộ phận quan trọng nhất: ống đồng",
+   "mau": "Tháo rời bộ phận",
+   "dai": 3.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "thao",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ống đồng chứa ga lỏng và khí",
+    "muc": [
+     {
+      "t": "Ống nóng",
+      "v": "Đỏ"
+     },
+     {
+      "t": "Ống lạnh",
+      "v": "Xanh"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Ống đồng chứa ga lỏng và khí",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.1,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Vẽ vòng tuần hoàn ga",
+    "muc": [
+     {
+      "t": "Từ",
+      "v": "Cục nóng"
+     },
+     {
+      "t": "Đến",
+      "v": "Cục lạnh"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Vẽ vòng tuần hoàn ga",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.1,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tuần hoàn như máu cơ thể",
+    "muc": [
+     {
+      "t": "Trên",
+      "v": "Cục nóng"
+     },
+     {
+      "t": "Dưới",
+      "v": "Cục lạnh"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Tuần hoàn như máu cơ thể",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.1,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ống đồng bẻ gấp khúc",
+    "muc": [
+     {
+      "t": "Dàn nóng",
+      "v": "Gấp khúc"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Ống đồng bẻ gấp khúc",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Gấp khúc tăng tiết diện",
+    "muc": [
+     {
+      "t": "Dàn nóng",
+      "v": "Tăng tiết diện"
+     }
+    ]
+   },
+   "phan": "Cấu tạo",
+   "viec": "Gấp khúc tăng tiết diện",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Van tiết lưu và máy nén",
+    "muc": [
+     {
+      "t": "1",
+      "v": "Van tiết lưu"
+     },
+     {
+      "t": "2",
+      "v": "Máy nén"
+     }
+    ]
+   },
+   "phan": "Hai bộ phận làm lạnh",
+   "viec": "Van tiết lưu và máy nén",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 6.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tiêu đề: Van tiết lưu"
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Tiêu đề: Van tiết lưu",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.4,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Van giúp làm lạnh ga"
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Van giúp làm lạnh ga",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.5,
+   "bc": "studio",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "lup",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ga bay hơi cực mạnh",
+    "muc": [
+     {
+      "t": "Tính chất ga",
+      "v": "Bay hơi cực mạnh"
+     }
+    ]
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Ga bay hơi cực mạnh",
+   "mau": "Phóng to chi tiết",
+   "dai": 3.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ví dụ cái bật lửa",
+    "muc": [
+     {
+      "t": "Ví dụ",
+      "v": "Bật lửa ga"
+     }
+    ]
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Ví dụ cái bật lửa",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Ga bật lửa bay hơi sạch",
+    "muc": [
+     {
+      "t": "Bật lửa vỡ",
+      "v": "Ga bay hơi hết"
+     }
+    ]
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Ga bật lửa bay hơi sạch",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Van tiết lưu: bay hơi cực mạnh",
+    "muc": [
+     {
+      "t": "Bay hơi cực mạnh",
+      "v": "↓"
+     },
+     {
+      "t": "Thu nhiệt lớn"
+     }
+    ]
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Van tiết lưu: bay hơi cực mạnh",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thu nhiệt lớn tạo ra sự lạnh",
+    "muc": [
+     {
+      "t": "Bay hơi cực mạnh",
+      "v": "↓"
+     },
+     {
+      "t": "Thu nhiệt lớn",
+      "v": "↓"
+     },
+     {
+      "t": "Tạo ra sự lạnh"
+     }
+    ]
+   },
+   "phan": "Van tiết lưu",
+   "viec": "Thu nhiệt lớn tạo ra sự lạnh",
+   "mau": "Hình cắt lớp đánh số",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Phóng vào bật lửa, hiện bình ga mini"
+   },
+   "phan": "Ví dụ bình ga mini",
+   "viec": "Phóng vào bật lửa, hiện bình ga mini",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Gas áp suất cao: thể lỏng",
+    "muc": [
+     {
+      "t": "Gas áp suất cao",
+      "v": "Thể lỏng"
+     }
+    ]
+   },
+   "phan": "Ví dụ bình ga mini",
+   "viec": "Gas áp suất cao: thể lỏng",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Đốt: gas thoát dần, áp suất giảm",
+    "muc": [
+     {
+      "t": "Gas áp suất cao",
+      "v": "Thể lỏng"
+     },
+     {
+      "t": "Đốt → Gas thoát dần",
+      "v": "Áp suất giảm"
+     },
+     {
+      "t": "=> 1 Phần gas",
+      "v": "Bay hơi"
+     }
+    ]
+   },
+   "phan": "Ví dụ bình ga mini",
+   "viec": "Đốt: gas thoát dần, áp suất giảm",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Một phần gas bay hơi, hút nhiệt",
+    "muc": [
+     {
+      "t": "Gas áp suất cao",
+      "v": "Thể lỏng"
+     },
+     {
+      "t": "Đốt → Gas thoát dần",
+      "v": "Áp suất giảm"
+     },
+     {
+      "t": "=> 1 Phần gas",
+      "v": "Bay hơi"
+     },
+     {
+      "t": "=> Hút nhiệt",
+      "v": "xung quanh"
+     }
+    ]
+   },
+   "phan": "Ví dụ bình ga mini",
+   "viec": "Một phần gas bay hơi, hút nhiệt",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 4,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "laplanh"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Hút nhiệt → LẠNH, cốc đọng nước",
+    "muc": [
+     {
+      "t": "=> 1 Phần gas",
+      "v": "Bay hơi"
+     },
+     {
+      "t": "=> Hút nhiệt xung quanh",
+      "v": "LẠNH"
+     }
+    ]
+   },
+   "phan": "Ví dụ bình ga mini",
+   "viec": "Hút nhiệt → LẠNH, cốc đọng nước",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 7.3,
+   "bc": "studio",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chat",
+   "soMuc": 2,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Quay lại với van tiết lưu",
+    "muc": [
+     {
+      "t": "Gas lỏng",
+      "v": "Áp suất cao"
+     }
+    ]
+   },
+   "phan": "Quay lại van tiết lưu",
+   "viec": "Quay lại với van tiết lưu",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.9,
+   "bc": "studio",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 1,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Gas lỏng áp cao → gas khí áp thấp",
+    "muc": [
+     {
+      "t": "Gas lỏng",
+      "v": "Áp suất cao"
+     },
+     {
+      "t": "Gas khí",
+      "v": "Áp suất thấp"
+     }
+    ]
+   },
+   "phan": "Quay lại van tiết lưu",
+   "viec": "Gas lỏng áp cao → gas khí áp thấp",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.6,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "NÓNG chuyển thành LẠNH",
+    "muc": [
+     {
+      "t": "NÓNG",
+      "v": "Gas lỏng - Áp suất"
+     },
+     {
+      "t": "LẠNH",
+      "v": "Gas khí - Áp suất "
+     }
+    ]
+   },
+   "phan": "Quay lại van tiết lưu",
+   "viec": "NÓNG chuyển thành LẠNH",
+   "mau": "Trước và sau",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khí lạnh chạy qua dàn lạnh",
+    "muc": [
+     {
+      "t": "Van tiết lưu",
+      "v": "→"
+     },
+     {
+      "t": "Ống đồng",
+      "v": "→"
+     },
+     {
+      "t": "Dàn lạnh"
+     }
+    ]
+   },
+   "phan": "Dàn lạnh",
+   "viec": "Khí lạnh chạy qua dàn lạnh",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 6.2,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Quạt thổi khí lạnh vào phòng",
+    "muc": [
+     {
+      "t": "Quạt gió",
+      "v": "thổi"
+     },
+     {
+      "t": "Dàn lạnh",
+      "v": "→ phòng"
+     },
+     {
+      "t": "Máy nén",
+      "v": "↑"
+     }
+    ]
+   },
+   "phan": "Dàn lạnh",
+   "viec": "Quạt thổi khí lạnh vào phòng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 7.2,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 3,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tang",
+      "x": 0.35,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "nhan": "Vẽ mũi tên từ máy nén",
+    "muc": [
+     {
+      "t": "Ống nóng",
+      "v": "áp suất cao"
+     },
+     {
+      "t": "Ống lạnh",
+      "v": "áp suất thấp"
+     }
+    ]
+   },
+   "phan": "Máy nén",
+   "viec": "Vẽ mũi tên từ máy nén",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 2.7,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "tang",
+      "x": 0.35,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghi",
+      "tay": "so",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Anh chàng ngồi suy nghĩ cạnh máy nén"
+   },
+   "phan": "Máy nén",
+   "viec": "Anh chàng ngồi suy nghĩ cạnh máy nén",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 11,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "tang",
+      "x": 0.35,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghi",
+      "tay": "so",
+      "h": -1,
+      "vao": "san",
+      "dt": "ngoi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Nhãn MÁY NÉN"
+   },
+   "phan": "Máy nén",
+   "viec": "Nhãn MÁY NÉN",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.7,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.5,
+      "y": 0.3,
+      "s": 0.7
+     }
+    ],
+    "nv": [],
+    "nhan": "Ga nóng chạy qua cục nóng",
+    "muc": [
+     {
+      "t": "Máy nén",
+      "v": "nén ga nóng"
+     },
+     {
+      "t": "Cục nóng",
+      "v": "quạt thổi nhiệt ra"
+     },
+     {
+      "t": "Dàn lạnh",
+      "v": "thổi gió lạnh"
+     }
+    ]
+   },
+   "phan": "Chu trình",
+   "viec": "Ga nóng chạy qua cục nóng",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 7.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 3,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.5,
+      "y": 0.3,
+      "s": 0.7
+     }
+    ],
+    "nv": [],
+    "nhan": "Vẽ mũi tên tuần hoàn",
+    "muc": [
+     {
+      "t": "Van tiết lưu",
+      "v": "bay hơi, hạ nhiệt"
+     },
+     {
+      "t": "Dàn lạnh",
+      "v": "thổi khí lạnh vào "
+     }
+    ]
+   },
+   "phan": "Chu trình",
+   "viec": "Vẽ mũi tên tuần hoàn",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 10.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "chuthich",
+   "soMuc": 2,
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.78,
+      "mat": "nghingo",
+      "tay": "so",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Anh chàng thắc mắc về nước"
+   },
+   "phan": "Nước điều hòa",
+   "viec": "Anh chàng thắc mắc về nước",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 7.9,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Bong bóng: Nước gì vậy?"
+   },
+   "phan": "Nước điều hòa",
+   "viec": "Bong bóng: Nước gì vậy?",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 7.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "giam",
+      "x": 0.2,
+      "y": 0.6,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.78,
+      "mat": "nghi",
+      "tay": "so",
+      "h": -1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Mũi tên chỉ xuống dàn lạnh"
+   },
+   "phan": "Nước điều hòa",
+   "viec": "Mũi tên chỉ xuống dàn lạnh",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "giam",
+      "x": 0.12,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "nhan": "Hơi nước ngưng tụ trên ống"
+   },
+   "phan": "Nước điều hòa",
+   "viec": "Hơi nước ngưng tụ trên ống",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "giam",
+      "x": 0.12,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [],
+    "nhan": "Nước này rất mát"
+   },
+   "phan": "Nước điều hòa",
+   "viec": "Nước này rất mát",
+   "mau": "Ảnh thật dán kẹp",
+   "dai": 4.9,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "anhto",
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Câu hỏi CÔNG NGHỆ INVERTER?",
+    "muc": [
+     {
+      "t": "Van tiết lưu",
+      "v": "tạo ra sự lạnh"
+     },
+     {
+      "t": "Máy nén",
+      "v": "nén gas lên áp suấ"
+     }
+    ]
+   },
+   "phan": "Inverter",
+   "viec": "Câu hỏi CÔNG NGHỆ INVERTER?",
+   "mau": "Thẻ chương",
+   "dai": 4.9,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghi",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Anh áo đen hỏi về tiết kiệm điện"
+   },
+   "phan": "Inverter",
+   "viec": "Anh áo đen hỏi về tiết kiệm điện",
+   "mau": "Một người dẫn chuyện",
+   "dai": 8.9,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "gag": {
+     "k": "hoi"
+    },
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.42,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "nghi",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Máy nén mới là thủ phạm tốn điện"
+   },
+   "phan": "Giải mã",
+   "viec": "Máy nén mới là thủ phạm tốn điện",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.42,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "nghi",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Inverter can thiệp vào máy nén",
+    "muc": [
+     {
+      "t": "Không Inverter:"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Inverter can thiệp vào máy nén",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 1,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.42,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "nghi",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Điều hòa thường: chạy tối đa",
+    "muc": [
+     {
+      "t": "Hoạt động tối đa"
+     },
+     {
+      "t": "Ngắt…"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Điều hòa thường: chạy tối đa",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.42,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "nghi",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Đạt 25 độ thì ngắt hẳn",
+    "muc": [
+     {
+      "t": "Hoạt động tối đa"
+     },
+     {
+      "t": "Ngắt hẳn khi đạt yêu cầu"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Đạt 25 độ thì ngắt hẳn",
+   "mau": "Một người dẫn chuyện",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.42,
+      "y": 0.35,
+      "s": 0.9
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.15,
+      "mat": "lo",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Vòng lặp tắt – bật hết công suất",
+    "muc": [
+     {
+      "t": "Dừng hẳn"
+     },
+     {
+      "t": "Phòng nóng lên"
+     },
+     {
+      "t": "Khởi động lại"
+     },
+     {
+      "t": "Chạy hết công suất"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Vòng lặp tắt – bật hết công suất",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 4,
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "gag": {
+     "k": "tienbay"
+    },
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.12,
+      "y": 0.3,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Không Inverter = LÃNG PHÍ ĐIỆN",
+    "muc": [
+     {
+      "t": "Hoạt động tối đa"
+     },
+     {
+      "t": "Ngắt hẳn khi đạt yêu cầu",
+      "v": "=> LÃNG PHÍ ĐIỆN"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Không Inverter = LÃNG PHÍ ĐIỆN",
+   "mau": "Hậu quả bằng số",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.12,
+      "y": 0.3,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Có Inverter: bộ cảm biến điều chỉnh",
+    "muc": [
+     {
+      "t": "Không Inverter",
+      "v": "LÃNG PHÍ ĐIỆN"
+     },
+     {
+      "t": "CÓ Inverter",
+      "v": "Cảm biến điều chỉn"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Có Inverter: bộ cảm biến điều chỉnh",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.12,
+      "y": 0.3,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Chạy chậm vừa đủ, mạnh khi cần",
+    "muc": [
+     {
+      "t": "Không Inverter",
+      "v": "LÃNG PHÍ ĐIỆN"
+     },
+     {
+      "t": "CÓ Inverter",
+      "v": "=> Không lãng phí"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Chạy chậm vừa đủ, mạnh khi cần",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "banhrang",
+      "x": 0.12,
+      "y": 0.3,
+      "s": 0.8
+     },
+     {
+      "id": "dung2",
+      "x": 0.85,
+      "y": 0.6,
+      "s": 1.3
+     }
+    ],
+    "nv": [],
+    "nhan": "Like cho Inverter tiết kiệm",
+    "muc": [
+     {
+      "t": "Không Inverter",
+      "v": "LÃNG PHÍ ĐIỆN"
+     },
+     {
+      "t": "CÓ Inverter",
+      "v": "Không lãng phí"
+     }
+    ]
+   },
+   "phan": "Giải mã",
+   "viec": "Like cho Inverter tiết kiệm",
+   "mau": "Sai lầm và cách đúng",
+   "dai": 5.3,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "vui",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Lùi xem toàn bảng – ôn chu trình gas",
+    "muc": [
+     {
+      "t": "Gas lỏng - Áp suất cao",
+      "v": "NÓNG"
+     },
+     {
+      "t": "Gas khí - Áp suất thấp",
+      "v": "LẠNH"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Lùi xem toàn bảng – ôn chu trình gas",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 4.5,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ôn lại vòng làm lạnh của điều hòa",
+    "muc": [
+     {
+      "t": "Van tiết lưu",
+      "v": "Bay hơi cực mạnh"
+     },
+     {
+      "t": "Thu nhiệt lớn",
+      "v": "Tạo ra sự lạnh"
+     },
+     {
+      "t": "Dàn lạnh"
+     },
+     {
+      "t": "Máy nén",
+      "v": "Dàn nóng"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Ôn lại vòng làm lạnh của điều hòa",
+   "mau": "Sơ đồ dòng chảy",
+   "dai": 2.5,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Trượt ngang",
+   "gio": "trongnha",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "dong",
+   "soMuc": 4,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "camera",
+      "x": 0.15,
+      "y": 0.55,
+      "s": 1
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "vui",
+      "tay": "xoe",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Toàn bảng tổng kết & lời chào"
+   },
+   "phan": "Kết",
+   "viec": "Toàn bảng tổng kết & lời chào",
+   "mau": "Cảnh kết",
+   "dai": 12.2,
+   "bc": "studio",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "trongnha",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Điều hòa tạo ra khí lạnh như thế nào? - Giải thích siêu đơn giản 😍",
+  "url": "https://www.youtube.com/watch?v=5Cw6NLqhz0I",
+  "tacGia": "KIẾN THỨC THÚ VỊ Official",
+  "tao": 1798342517052
+ },
+ "ghiChu": "Phong cách whiteboard animation: nền xám trắng #E6E6E6 có hạt giấy nhẹ, bàn tay thật cầm bút dạ xám vẽ dần từng nét mảnh đen. Nhân vật nét phác viền đen không tô màu hoặc tô phẳng đơn giản. Đồ vật thường là ảnh thật cắt dán (điều hòa Samsung/Panasonic, bật lửa vàng cam) đặt cạnh hình vẽ tay. Ống dẫn tô phẳng xanh dương (lạnh) và cam đồng (nóng), mũi tên xanh. Tiêu đề in hoa đậm màu cam đỏ, dòng ph"
+}

@@ -1,0 +1,3810 @@
+{
+ "banDayDu": {
+  "ngan": "video-sau",
+  "bia": 35,
+  "dung": [
+   "Tranh concept kỹ thuật số đơn sắc gần đen trắng, nét cọ mực loang, khói bụi dày và hạt tuyết hoặc tro trắng bay khắp khung (bokeh). Nền chủ yếu đen "
+  ]
+ },
+ "phienBan": 1,
+ "ten": "Lý Thường Kiệt đại chiến Ung Châu Thành – Phần 2",
+ "mo": "106 cảnh, 572 giây, khổ 16:9 · Giải mã sâu",
+ "the": [
+  "YouTube",
+  "Giải mã sâu"
+ ],
+ "kho": "16:9",
+ "goi": "muctau",
+ "kieuNV": "hiendai",
+ "cachKe": "taihien",
+ "nhac": "hungtrang",
+ "tocNoi": 0.85,
+ "tuy": {
+  "day": 3,
+  "rung": 0.45,
+  "to": "bong",
+  "kieuNet": "mucnho",
+  "giay": "khong",
+  "bong": "cung",
+  "net": "#000000",
+  "t1": "#414141",
+  "t2": "#6A6A6A",
+  "dat": "#1D1D1E",
+  "go": "#3A2E26",
+  "n1": "#3E0308",
+  "n2": "#B0121B",
+  "sang": "#BCB6B7",
+  "baoHoa": 0.6,
+  "doSang": 0.85,
+  "chu1": "#FFFFFF",
+  "chu2": "#000000",
+  "nhan": "#C8102E",
+  "font": "lora",
+  "kieuTD": "nghethuat",
+  "phuDe": "cau"
+ },
+ "vai": [
+  {
+   "quan": "#111111",
+   "da": "#BFA89A",
+   "pk": "khong",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Giọng nam trầm kể chậm, không xuất hiện trên hình.",
+   "dauHieu": [
+    "Áo tối màu",
+    "Tóc chải gọn"
+   ],
+   "ten": "Người dẫn chuyện",
+   "vaiTro": "Người kể chuyện lịch sử",
+   "nhom": "dan",
+   "ao": "#1D1D1E",
+   "toc": "#1A1A1A",
+   "kieu": "sat",
+   "phuc": "thuong"
+  },
+  {
+   "quan": "#2A2A2A",
+   "da": "#B8A496",
+   "pk": "khong",
+   "rau": 2,
+   "dang": 1.3,
+   "cao": 1.25,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Đại tướng cưỡi chiến mã đen, tóc dài rối tung bay trong gió, mặc giáp trụ xám sắt, tay cầm đại đao kéo lê mặt đất, khí thế uy dũng.",
+   "dauHieu": [
+    "Tóc dài rối bù bay gió",
+    "Giáp sắt xám",
+    "Râu dài"
+   ],
+   "ten": "Lý Thường Kiệt",
+   "vaiTro": "Đại tướng nhà Lý, chủ soái vây thành Ung Châu",
+   "nhom": "daiviet",
+   "ao": "#6A6A6A",
+   "toc": "#0D0D0D",
+   "kieu": "roi",
+   "phuc": "giap"
+  },
+  {
+   "quan": "#1D1D1E",
+   "da": "#C2AE9F",
+   "pk": "khong",
+   "rau": 2,
+   "dang": 1.1,
+   "cao": 1.1,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Thành chủ trung niên, búi tó, râu dài, mặc giáp phủ chiến bào đỏ sẫm. Gương mặt căng thẳng nhưng kiên cường, đứng chỉ huy trên mặt thành.",
+   "dauHieu": [
+    "Búi tó",
+    "Chiến bào đỏ sẫm",
+    "Râu dài"
+   ],
+   "ten": "Tô Giám",
+   "vaiTro": "Thành chủ Ung Châu nhà Tống, quyết tử thủ",
+   "nhom": "tong",
+   "ao": "#3E0308",
+   "toc": "#2B2B2B",
+   "kieu": "butoc",
+   "phuc": "giap"
+  },
+  {
+   "quan": "#1D1D1E",
+   "da": "#A89586",
+   "pk": "khong",
+   "rau": 1,
+   "dang": 1,
+   "cao": 1.05,
+   "mauPk": "#000000",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Tướng nhà Tống bại trận. Thủ cấp bị Lý Thường Kiệt cầm diễu trước thành để uy hiếp quân giữ thành.",
+   "dauHieu": [
+    "Búi tó",
+    "Ria mép",
+    "Giáp xám"
+   ],
+   "ten": "Trương Thủ Tiết",
+   "vaiTro": "Tướng Tống tử trận",
+   "nhom": "tong",
+   "ao": "#414141",
+   "toc": "#141414",
+   "kieu": "butoc",
+   "phuc": "giap"
+  },
+  {
+   "quan": "#1A1A1A",
+   "da": "#B5A193",
+   "pk": "mutru",
+   "rau": 0,
+   "dang": 0.95,
+   "cao": 1,
+   "mauPk": "#4A4A4A",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Lính cung thủ đứng dày trên mặt thành, đội mũ trụ sắt, bắn tên tới tấp xuống quân Việt.",
+   "dauHieu": [
+    "Mũ trụ sắt",
+    "Giáp tối màu"
+   ],
+   "ten": "Cung thủ Ung Châu",
+   "vaiTro": "Lính Tống giữ thành",
+   "nhom": "tong",
+   "ao": "#2E2E2E",
+   "toc": "#111111",
+   "kieu": "butoc",
+   "phuc": "giap"
+  },
+  {
+   "quan": "#1D1D1E",
+   "da": "#A88F7E",
+   "pk": "non",
+   "rau": 0,
+   "dang": 1,
+   "cao": 1,
+   "mauPk": "#6A6A6A",
+   "co": "khong",
+   "mauCo": "#000000",
+   "mo": "Binh sĩ nhà Lý và quân các động, cầm giáo dài, vác thang công thành, xông lên giữa khói bụi.",
+   "dauHieu": [
+    "Nón lá",
+    "Áo vải tối",
+    "Búi tó"
+   ],
+   "ten": "Quân Đại Việt",
+   "vaiTro": "Binh sĩ nhà Lý công thành",
+   "nhom": "daiviet",
+   "ao": "#3A3A3A",
+   "toc": "#0F0F0F",
+   "kieu": "butoc",
+   "phuc": "thuong"
+  }
+ ],
+ "canh": [
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Logo Việt Sử Kiêu Hùng trên nền đen"
+   },
+   "phan": "Mở đầu",
+   "viec": "Logo Việt Sử Kiêu Hùng trên nền đen",
+   "mau": "Thẻ tiêu đề",
+   "dai": 5.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [
+     {
+      "id": "ai-coc-go-vat-nhon",
+      "x": 0.45,
+      "y": 0.6,
+      "s": 0.8
+     }
+    ],
+    "nv": [],
+    "nhan": "Từ hang tối nhìn ra non nước"
+   },
+   "phan": "Mở đầu",
+   "viec": "Từ hang tối nhìn ra non nước",
+   "mau": "Phóng to chi tiết",
+   "dai": 5.4,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mực loang",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [
+     {
+      "id": "ai-coc-go-vat-nhon",
+      "x": 0.65,
+      "y": 0.55,
+      "s": 1.4
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.8,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Bóng người bên hồ dưới gốc cây cổ thụ"
+   },
+   "phan": "Mở đầu",
+   "viec": "Bóng người bên hồ dưới gốc cây cổ thụ",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 5.4,
+   "bc": "song",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Núi non mờ sương trong tuyết rơi"
+   },
+   "phan": "Mở đầu",
+   "viec": "Núi non mờ sương trong tuyết rơi",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 5.4,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Đồng hoang, đạo quân hiện nơi chân trời"
+   },
+   "phan": "Tình huống",
+   "viec": "Đồng hoang, đạo quân hiện nơi chân trời",
+   "mau": "Đám đông",
+   "dai": 5.4,
+   "bc": "ruong",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mực loang",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Nét mực vẽ ấn ký"
+   },
+   "phan": "Tình huống",
+   "viec": "Nét mực vẽ ấn ký",
+   "mau": "Phóng to chi tiết",
+   "dai": 1.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Mực loang",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Đạo quân dàn hàng trên đồng tuyết"
+   },
+   "phan": "Tình huống",
+   "viec": "Đạo quân dàn hàng trên đồng tuyết",
+   "mau": "Đám đông",
+   "dai": 4,
+   "bc": "ruong",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khiên mặt quỷ và ngà voi chiến"
+   },
+   "phan": "Cao trào",
+   "viec": "Khiên mặt quỷ và ngà voi chiến",
+   "mau": "Phóng to chi tiết",
+   "dai": 6.4,
+   "bc": "ruong",
+   "cam": "Lia ngang trái",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Tướng cưỡi voi chiến tiến bước"
+   },
+   "phan": "Cao trào",
+   "viec": "Tướng cưỡi voi chiến tiến bước",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "ruong",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.7,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Voi chiến và rừng giáo dàn trận"
+   },
+   "phan": "Cao trào",
+   "viec": "Voi chiến và rừng giáo dàn trận",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "ruong",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "satlat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": 1,
+      "vao": "trai",
+      "dt": "chay",
+      "vai": 1
+     },
+     {
+      "x": 0.75,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Rừng giáo và kỵ binh xông tuyết"
+   },
+   "phan": "Cao trào",
+   "viec": "Rừng giáo và kỵ binh xông tuyết",
+   "mau": "Đám đông",
+   "dai": 4.4,
+   "bc": "ruong",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 1
+     },
+     {
+      "x": 0.3,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Lý Thường Kiệt phi ngựa dẫn quân"
+   },
+   "phan": "Cao trào",
+   "viec": "Lý Thường Kiệt phi ngựa dẫn quân",
+   "mau": "Đám đông",
+   "dai": 4.5,
+   "bc": "ruong",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "di",
+      "vai": 1
+     },
+     {
+      "x": 0.2,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Lý Thường Kiệt phi ngựa giữa tuyết"
+   },
+   "phan": "Mở đầu",
+   "viec": "Lý Thường Kiệt phi ngựa giữa tuyết",
+   "mau": "Đám đông",
+   "dai": 4.4,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "tuc",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Quân Lý dừng trước cổng Ung Châu"
+   },
+   "phan": "Mở đầu",
+   "viec": "Quân Lý dừng trước cổng Ung Châu",
+   "mau": "Đám đông",
+   "dai": 11.5,
+   "bc": "thanhco",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    5
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Thẻ tiêu đề Đại Chiến Ung Châu Thành"
+   },
+   "phan": "Mở đầu",
+   "viec": "Thẻ tiêu đề Đại Chiến Ung Châu Thành",
+   "mau": "Thẻ tiêu đề",
+   "dai": 6.1,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.7,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Cờ Ung Châu tan vào thành trì"
+   },
+   "phan": "Tình huống",
+   "viec": "Cờ Ung Châu tan vào thành trì",
+   "mau": "Thẻ chương",
+   "dai": 6.1,
+   "bc": "thanhco",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mực loang",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "trai",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Chân dung Tô Giám trên mặt thành"
+   },
+   "phan": "Tình huống",
+   "viec": "Chân dung Tô Giám trên mặt thành",
+   "mau": "Cận mặt phản ứng",
+   "dai": 6.1,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "tuc",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "dam",
+      "vai": 2
+     },
+     {
+      "x": 0.7,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "phai",
+      "dt": "di",
+      "vai": 4
+     }
+    ],
+    "nhan": "Tô Giám vung đao giữa quân Tống"
+   },
+   "phan": "Tình huống",
+   "viec": "Tô Giám vung đao giữa quân Tống",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "trai",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tô Giám quyết tử thủ"
+   },
+   "phan": "Tình huống",
+   "viec": "Tô Giám quyết tử thủ",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 3
+     }
+    ],
+    "nhan": "Thủ cấp Trương Thủ Tiết"
+   },
+   "phan": "Cao trào",
+   "viec": "Thủ cấp Trương Thủ Tiết",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.9,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 1
+     },
+     {
+      "x": 0.3,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 3
+     }
+    ],
+    "nhan": "Lý Thường Kiệt xách thủ cấp"
+   },
+   "phan": "Cao trào",
+   "viec": "Lý Thường Kiệt xách thủ cấp",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.9,
+   "bc": "thanhco",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 1
+     },
+     {
+      "x": 0.3,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 3
+     }
+    ],
+    "nhan": "Màn diễu thành sỉ nhục"
+   },
+   "phan": "Cao trào",
+   "viec": "Màn diễu thành sỉ nhục",
+   "mau": "Đám đông",
+   "dai": 4.9,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "than"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "tuc",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tô Giám ra lệnh xả tiễn"
+   },
+   "phan": "Cao trào",
+   "viec": "Tô Giám ra lệnh xả tiễn",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2.2,
+   "bc": "thanhco",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 4
+     }
+    ],
+    "nhan": "Rừng giáo mác trên thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Rừng giáo mác trên thành",
+   "mau": "Đám đông",
+   "dai": 3.7,
+   "bc": "thanhco",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "tia",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.75,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": -1,
+      "vao": "san",
+      "dt": "dam",
+      "vai": 4
+     }
+    ],
+    "nhan": "Mưa tên từ mặt thành Ung Châu"
+   },
+   "phan": "Công thành",
+   "viec": "Mưa tên từ mặt thành Ung Châu",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Lia ngang trái",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "sat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "gat",
+      "vai": 1
+     }
+    ],
+    "nhan": "Đại đao gạt phăng mũi tên"
+   },
+   "phan": "Công thành",
+   "viec": "Đại đao gạt phăng mũi tên",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.1,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "trai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "noi",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "chay",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lý Thường Kiệt quất ngựa về trận"
+   },
+   "phan": "Công thành",
+   "viec": "Lý Thường Kiệt quất ngựa về trận",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.5,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0,
+    1
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Chim ưng bay trên biển quân"
+   },
+   "phan": "Vây thành",
+   "viec": "Chim ưng bay trên biển quân",
+   "mau": "Đám đông",
+   "dai": 6.2,
+   "bc": "nui",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "80.000 quân Việt vây thành",
+    "muc": [
+     {
+      "t": "Quân số",
+      "v": "80.000+"
+     }
+    ]
+   },
+   "phan": "Vây thành",
+   "viec": "80.000 quân Việt vây thành",
+   "mau": "Số liệu lớn",
+   "dai": 6.2,
+   "bc": "nui",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 1,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Rừng giáo của quân nhà Lý"
+   },
+   "phan": "Vây thành",
+   "viec": "Rừng giáo của quân nhà Lý",
+   "mau": "Đám đông",
+   "dai": 2.5,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "phai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "noi",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Kỵ binh tung vó xung trận"
+   },
+   "phan": "Vây thành",
+   "viec": "Kỵ binh tung vó xung trận",
+   "mau": "Đám đông",
+   "dai": 3.8,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Tượng binh và cổng thành Ung Châu"
+   },
+   "phan": "Vây thành",
+   "viec": "Tượng binh và cổng thành Ung Châu",
+   "mau": "Đám đông",
+   "dai": 4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     },
+     {
+      "x": 0.75,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Hai hàng giáo vây kín lối thành"
+   },
+   "phan": "Vây thành",
+   "viec": "Hai hàng giáo vây kín lối thành",
+   "mau": "Đám đông",
+   "dai": 7.1,
+   "bc": "thanhco",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "phai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": 1,
+      "vao": "phai",
+      "dt": "chidap",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lý Thường Kiệt bên giàn máy bắn đá"
+   },
+   "phan": "Pháo kích",
+   "viec": "Lý Thường Kiệt bên giàn máy bắn đá",
+   "mau": "Một người dẫn chuyện",
+   "dai": 3.3,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "phai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "noi",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 1
+     },
+     {
+      "x": 0.72,
+      "mat": "nghiem",
+      "tay": "day",
+      "h": -1,
+      "vao": "san",
+      "dt": "day",
+      "vai": 5
+     }
+    ],
+    "nhan": "Giàn máy bắn đá nả vào thành"
+   },
+   "phan": "Pháo kích",
+   "viec": "Giàn máy bắn đá nả vào thành",
+   "mau": "Một người dẫn chuyện",
+   "dai": 6.5,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "tia",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Đá nổ tung, Ung Châu hỗn loạn"
+   },
+   "phan": "Pháo kích",
+   "viec": "Đá nổ tung, Ung Châu hỗn loạn",
+   "mau": "Đám đông",
+   "dai": 1.8,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Vỡ kính",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Đạn pháo nổ tung trên tường thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Đạn pháo nổ tung trên tường thành",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 1.5,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "so",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 4
+     }
+    ],
+    "nhan": "Lính Tống bị hất văng giữa gạch đá"
+   },
+   "phan": "Cao trào",
+   "viec": "Lính Tống bị hất văng giữa gạch đá",
+   "mau": "Đám đông",
+   "dai": 4.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "dv": [
+     {
+      "id": "co",
+      "x": 0.15,
+      "y": 0.35,
+      "s": 1.2
+     }
+    ],
+    "nv": [
+     {
+      "x": 0.68,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 2
+     },
+     {
+      "x": 0.25,
+      "mat": "lo",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     }
+    ],
+    "nhan": "Tô Giám hô hào giữ thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Tô Giám hô hào giữ thành",
+   "mau": "Đám đông",
+   "dai": 10,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "mohoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "chidap",
+      "vai": 2
+     }
+    ],
+    "nhan": "Thành Ung Châu kiên cố trước pháo kích"
+   },
+   "phan": "Cao trào",
+   "viec": "Thành Ung Châu kiên cố trước pháo kích",
+   "mau": "Cận mặt phản ứng",
+   "dai": 10.9,
+   "bc": "thanhco",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.48,
+      "mat": "nghiem",
+      "tay": "hong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lý Thường Kiệt trước đại quân"
+   },
+   "phan": "Cao trào",
+   "viec": "Lý Thường Kiệt trước đại quân",
+   "mau": "Đám đông",
+   "dai": 2.5,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.48,
+      "mat": "tuc",
+      "tay": "chi",
+      "h": 1,
+      "vao": "san",
+      "dt": "noi",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lệnh bắc thang công thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Lệnh bắc thang công thành",
+   "mau": "Cận mặt phản ứng",
+   "dai": 2,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "tuc",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Thang dựng lên giữa rừng giáo"
+   },
+   "phan": "Cao trào",
+   "viec": "Thang dựng lên giữa rừng giáo",
+   "mau": "Đám đông",
+   "dai": 1.8,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    1
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "tuc",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Quân Đại Việt ào lên công thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Quân Đại Việt ào lên công thành",
+   "mau": "Đám đông",
+   "dai": 1.7,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.45,
+      "mat": "tuc",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Vạn quân dựng thang vào tường thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Vạn quân dựng thang vào tường thành",
+   "mau": "Đám đông",
+   "dai": 4.5,
+   "bc": "thanhco",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "so",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 5
+     }
+    ],
+    "nhan": "Leo thang lên thành quá cao"
+   },
+   "phan": "Cao trào",
+   "viec": "Leo thang lên thành quá cao",
+   "mau": "Đám đông",
+   "dai": 4.5,
+   "bc": "thanhco",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.4,
+      "mat": "so",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 5
+     }
+    ],
+    "nhan": "Lính rơi khỏi thang bị đốt cháy"
+   },
+   "phan": "Cao trào",
+   "viec": "Lính rơi khỏi thang bị đốt cháy",
+   "mau": "Đám đông",
+   "dai": 4.5,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "so",
+      "tay": "giang",
+      "h": -1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 5
+     },
+     {
+      "x": 0.75,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     }
+    ],
+    "nhan": "Thang đổ, chuyển sang phương án ba"
+   },
+   "phan": "Cao trào",
+   "viec": "Thang đổ, chuyển sang phương án ba",
+   "mau": "Đám đông",
+   "dai": 3.8,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "nghiem",
+      "tay": "chi",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tô Giám đứng trên thành ra lệnh"
+   },
+   "phan": "Hầm lửa Ung Châu",
+   "viec": "Tô Giám đứng trên thành ra lệnh",
+   "mau": "Một người dẫn chuyện",
+   "dai": 7.6,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "so",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 5
+     }
+    ],
+    "nhan": "Lửa bùng nổ dưới chân thành"
+   },
+   "phan": "Hầm lửa Ung Châu",
+   "viec": "Lửa bùng nổ dưới chân thành",
+   "mau": "Đám đông",
+   "dai": 4.1,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.75,
+      "mat": "so",
+      "tay": "cao",
+      "h": -1,
+      "vao": "phai",
+      "dt": "chay",
+      "vai": 5
+     }
+    ],
+    "nhan": "Quân Việt bị thiêu dưới thang"
+   },
+   "phan": "Hầm lửa Ung Châu",
+   "viec": "Quân Việt bị thiêu dưới thang",
+   "mau": "Đám đông",
+   "dai": 5.3,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "tuc",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lý Thường Kiệt điên tiết"
+   },
+   "phan": "Hỏa công",
+   "viec": "Lý Thường Kiệt điên tiết",
+   "mau": "Cận mặt phản ứng",
+   "dai": 5.3,
+   "bc": "thanhco",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ánh mắt quyết đoán của chủ soái"
+   },
+   "phan": "Hỏa công",
+   "viec": "Ánh mắt quyết đoán của chủ soái",
+   "mau": "Cận mặt phản ứng",
+   "dai": 5.3,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Hàng cung thủ Đại Việt giương cung"
+   },
+   "phan": "Hỏa công",
+   "viec": "Hàng cung thủ Đại Việt giương cung",
+   "mau": "Đám đông",
+   "dai": 3.1,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.7,
+      "mat": "so",
+      "tay": "cao",
+      "h": -1,
+      "vao": "san",
+      "dt": "nga",
+      "vai": 4
+     }
+    ],
+    "nhan": "Trong thành cháy rực chết như rạ"
+   },
+   "phan": "Hỏa công",
+   "viec": "Trong thành cháy rực chết như rạ",
+   "mau": "Đám đông",
+   "dai": 5,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Nỏ Thần Tý xuất trận"
+   },
+   "phan": "Nỏ Thần Tý",
+   "viec": "Nỏ Thần Tý xuất trận",
+   "mau": "Phóng to chi tiết",
+   "dai": 2.7,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "tia",
+    "dv": [],
+    "nv": [],
+    "nhan": "Mưa tên xé màn đêm"
+   },
+   "phan": "Nỏ Thần Tý",
+   "viec": "Mưa tên xé màn đêm",
+   "mau": "Phóng to chi tiết",
+   "dai": 3,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.7,
+      "mat": "nghiem",
+      "tay": "day",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 4
+     }
+    ],
+    "nhan": "Cung thủ Tống lên dây nỏ thép"
+   },
+   "phan": "Nỏ Thần Tý",
+   "viec": "Cung thủ Tống lên dây nỏ thép",
+   "mau": "Phóng to chi tiết",
+   "dai": 4.3,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     },
+     {
+      "x": 0.72,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Hai kỳ thủ trên bàn cờ Ung Châu"
+   },
+   "phan": "Ván cờ Ung Châu",
+   "viec": "Hai kỳ thủ trên bàn cờ Ung Châu",
+   "mau": "Hai phe tranh luận",
+   "dai": 9.9,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Hàng khiên giáo ăn miếng trả miếng"
+   },
+   "phan": "Ván cờ Ung Châu",
+   "viec": "Hàng khiên giáo ăn miếng trả miếng",
+   "mau": "Đám đông",
+   "dai": 5.6,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "satlat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     },
+     {
+      "x": 0.7,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Quân Đại Việt áp sát thành"
+   },
+   "phan": "Vây thành",
+   "viec": "Quân Đại Việt áp sát thành",
+   "mau": "Đám đông",
+   "dai": 5.6,
+   "bc": "thanhco",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "satlat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     },
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Thành Ung Châu hiện trong khói"
+   },
+   "phan": "Vây thành",
+   "viec": "Thành Ung Châu hiện trong khói",
+   "mau": "Đám đông",
+   "dai": 5.6,
+   "bc": "thanhco",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "mua"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Sấm chớp trên tường thành"
+   },
+   "phan": "Vây thành",
+   "viec": "Sấm chớp trên tường thành",
+   "mau": "Đám đông",
+   "dai": 5.6,
+   "bc": "thanhco",
+   "cam": "Trượt chiều sâu",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Màn đen ngắt quãng"
+   },
+   "phan": "Vây thành",
+   "viec": "Màn đen ngắt quãng",
+   "mau": "Thẻ chương",
+   "dai": 5.5,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Đại tướng trước ba quân"
+   },
+   "phan": "Vây thành",
+   "viec": "Đại tướng trước ba quân",
+   "mau": "Đám đông",
+   "dai": 5.5,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mực loang",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "noi",
+      "tay": "giang",
+      "h": 1,
+      "vao": "trai",
+      "dt": "vay",
+      "vai": 5
+     },
+     {
+      "x": 0.75,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Binh sĩ giơ tay hò reo"
+   },
+   "phan": "Vây thành",
+   "viec": "Binh sĩ giơ tay hò reo",
+   "mau": "Đám đông",
+   "dai": 5.5,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "noi",
+      "tay": "giang",
+      "h": 1,
+      "vao": "san",
+      "dt": "vay",
+      "vai": 5
+     },
+     {
+      "x": 0.75,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Khí thế quân Đại Việt dâng cao"
+   },
+   "phan": "Vây thành",
+   "viec": "Khí thế quân Đại Việt dâng cao",
+   "mau": "Đám đông",
+   "dai": 5.5,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Cận mặt Lý Thường Kiệt"
+   },
+   "phan": "Vây thành",
+   "viec": "Cận mặt Lý Thường Kiệt",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.8,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.55,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Ánh mắt chủ soái"
+   },
+   "phan": "Vây thành",
+   "viec": "Ánh mắt chủ soái",
+   "mau": "Cận mặt phản ứng",
+   "dai": 4.8,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "nghiem",
+      "tay": "day",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     },
+     {
+      "x": 0.7,
+      "mat": "nghiem",
+      "tay": "day",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Cung thủ giương cung bắn chất cháy"
+   },
+   "phan": "Hỏa công",
+   "viec": "Cung thủ giương cung bắn chất cháy",
+   "mau": "Đám đông",
+   "dai": 4.8,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mực loang",
+   "gio": "dem",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "nghiem",
+      "tay": "day",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 5
+     }
+    ],
+    "nhan": "Tên lửa lao vào thành"
+   },
+   "phan": "Hỏa công",
+   "viec": "Tên lửa lao vào thành",
+   "mau": "Đám đông",
+   "dai": 5.7,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "satlat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Mái thành chìm trong biển lửa"
+   },
+   "phan": "Hỏa công",
+   "viec": "Mái thành chìm trong biển lửa",
+   "mau": "Đám đông",
+   "dai": 5.7,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.35,
+      "mat": "nghiem",
+      "tay": "om",
+      "h": 1,
+      "vao": "san",
+      "dt": "cui",
+      "vai": 5
+     }
+    ],
+    "nhan": "Quân Lý đắp đất dưới chân thành"
+   },
+   "phan": "Công thành",
+   "viec": "Quân Lý đắp đất dưới chân thành",
+   "mau": "Đám đông",
+   "dai": 5.7,
+   "bc": "thanhco",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "trai",
+      "dt": "vuot",
+      "vai": 5
+     }
+    ],
+    "nhan": "Quân Lý men tường thành leo lên"
+   },
+   "phan": "Công thành",
+   "viec": "Quân Lý men tường thành leo lên",
+   "mau": "Đám đông",
+   "dai": 5.7,
+   "bc": "thanhco",
+   "cam": "Lia ngang phải",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "tia",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "noi",
+      "tay": "day",
+      "h": 1,
+      "vao": "trai",
+      "dt": "dam",
+      "vai": 5
+     },
+     {
+      "x": 0.65,
+      "mat": "tuc",
+      "tay": "chi",
+      "h": -1,
+      "vao": "phai",
+      "dt": "dam",
+      "vai": 4
+     }
+    ],
+    "nhan": "Giáp lá cà trên mặt thành"
+   },
+   "phan": "Cao trào",
+   "viec": "Giáp lá cà trên mặt thành",
+   "mau": "Đám đông",
+   "dai": 5.6,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Mực loang",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "tia",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.25,
+      "mat": "noi",
+      "tay": "day",
+      "h": 1,
+      "vao": "trai",
+      "dt": "dam",
+      "vai": 3
+     },
+     {
+      "x": 0.7,
+      "mat": "noi",
+      "tay": "chi",
+      "h": -1,
+      "vao": "phai",
+      "dt": "giat",
+      "vai": 5
+     }
+    ],
+    "nhan": "Lưỡi giáo xuyên tuyến phòng thủ"
+   },
+   "phan": "Cao trào",
+   "viec": "Lưỡi giáo xuyên tuyến phòng thủ",
+   "mau": "Đám đông",
+   "dai": 3.4,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Mực loang",
+   "gio": "ngay",
+   "soNguoi": 2,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "phai",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.62,
+      "mat": "nghiem",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tô Giám cầm đao tử thủ"
+   },
+   "phan": "Cao trào",
+   "viec": "Tô Giám cầm đao tử thủ",
+   "mau": "Cận mặt phản ứng",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "phai",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "buon",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Tô Giám cay đắng thở dài"
+   },
+   "phan": "Cao trào",
+   "viec": "Tô Giám cay đắng thở dài",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 6.5,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0,
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "phai",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.6,
+      "mat": "nghiem",
+      "tay": "om",
+      "h": -1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 2
+     }
+    ],
+    "nhan": "Thà chết không rơi vào tay giặc"
+   },
+   "phan": "Cao trào",
+   "viec": "Thà chết không rơi vào tay giặc",
+   "mau": "Độc thoại suy nghĩ",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    2
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "di",
+      "vai": 2
+     }
+    ],
+    "nhan": "Lặng lẽ cầm đao về dinh"
+   },
+   "phan": "Bi kịch",
+   "viec": "Lặng lẽ cầm đao về dinh",
+   "mau": "Một ngày của nhân vật",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mực loang",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "trung",
+    "goc": "lat",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.3,
+      "mat": "nghiem",
+      "tay": "cao",
+      "h": 1,
+      "vao": "san",
+      "dt": "dam",
+      "vai": 2
+     }
+    ],
+    "nhan": "Vung đao rồi tự thiêu"
+   },
+   "phan": "Bi kịch",
+   "viec": "Vung đao rồi tự thiêu",
+   "mau": "Bên trong ít ai thấy",
+   "dai": 6.4,
+   "bc": "cungdien",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [],
+    "nhan": "Lửa đỏ trùm cổng Ung Châu"
+   },
+   "phan": "Hạ thành",
+   "viec": "Lửa đỏ trùm cổng Ung Châu",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "gag": {
+     "k": "khoi"
+    },
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "noi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Lý Thường Kiệt nổi trận lôi đình"
+   },
+   "phan": "Hạ thành",
+   "viec": "Lý Thường Kiệt nổi trận lôi đình",
+   "mau": "Cận mặt phản ứng",
+   "dai": 6.5,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mực loang",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "can",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.5,
+      "mat": "noi",
+      "tay": "buong",
+      "h": 1,
+      "vao": "san",
+      "dt": "tho",
+      "vai": 1
+     }
+    ],
+    "nhan": "Gương mặt chủ soái trong biển lửa"
+   },
+   "phan": "Hạ thành",
+   "viec": "Gương mặt chủ soái trong biển lửa",
+   "mau": "Cận mặt phản ứng",
+   "dai": 3.8,
+   "bc": "thanhco",
+   "cam": "Zoom nhanh vào mặt",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Ngọn giáo cắm trên gò trong khói đỏ"
+   },
+   "phan": "Thảm kịch Ung Châu",
+   "viec": "Ngọn giáo cắm trên gò trong khói đỏ",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.8,
+   "bc": "thanhco",
+   "cam": "Rung khung",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Cả thành Ung Châu chìm trong máu lửa"
+   },
+   "phan": "Thảm kịch Ung Châu",
+   "viec": "Cả thành Ung Châu chìm trong máu lửa",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Những gò đất dọc chân thành",
+    "muc": [
+     {
+      "t": "Mỗi đống",
+      "v": "100"
+     },
+     {
+      "t": "Tổng số đống",
+      "v": "~580"
+     }
+    ]
+   },
+   "phan": "Thảm kịch Ung Châu",
+   "viec": "Những gò đất dọc chân thành",
+   "mau": "Số liệu lớn",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "so",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khói đỏ phủ tàn tích Ung Châu"
+   },
+   "phan": "Hành quân lên Bắc",
+   "viec": "Khói đỏ phủ tàn tích Ung Châu",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tướng giữ Tân Châu bỏ thành mà chạy"
+   },
+   "phan": "Hành quân lên Bắc",
+   "viec": "Tướng giữ Tân Châu bỏ thành mà chạy",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "hoanghon",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Khói lửa tan, núi tuyết hiện ra"
+   },
+   "phan": "Hành quân lên Bắc",
+   "viec": "Khói lửa tan, núi tuyết hiện ra",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "met",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Đoàn quân mỏi mệt dưới chân núi tuyết"
+   },
+   "phan": "Thu quân",
+   "viec": "Đoàn quân mỏi mệt dưới chân núi tuyết",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Lia ngang phải",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "dv": [],
+    "nv": [
+     {
+      "x": 0.2,
+      "mat": "nghiem",
+      "tay": "buong",
+      "h": 1,
+      "vao": "trai",
+      "dt": "di",
+      "vai": 5
+     }
+    ],
+    "nhan": "Rút về Đại Việt cùng đoàn tù binh"
+   },
+   "phan": "Thu quân",
+   "viec": "Rút về Đại Việt cùng đoàn tù binh",
+   "mau": "Đám đông",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Đẩy vào chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 1,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chiến trường tan hoang, cờ rách tung bay"
+   },
+   "phan": "Hệ quả",
+   "viec": "Chiến trường tan hoang, cờ rách tung bay",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Rung nhẹ",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Nhà Tống quyết tâm trả thù"
+   },
+   "phan": "Hệ quả",
+   "viec": "Nhà Tống quyết tâm trả thù",
+   "mau": "Ảnh thật toàn màn",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Tiền đề cho trận Như Nguyệt"
+   },
+   "phan": "Kết",
+   "viec": "Tiền đề cho trận Như Nguyệt",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Lý Thường Kiệt lại chiến thắng"
+   },
+   "phan": "Kết",
+   "viec": "Lý Thường Kiệt lại chiến thắng",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "nui",
+   "cam": "Lùi ra chậm",
+   "chuyen": "Cắt thẳng",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "chu": []
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Sản xuất & Kịch bản",
+    "muc": [
+     {
+      "t": "Sản xuất",
+      "v": "Trần Tuấn"
+     },
+     {
+      "t": "Kịch bản",
+      "v": "Phạm Vĩnh Lộc"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Sản xuất & Kịch bản",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Đạo diễn hình ảnh",
+    "muc": [
+     {
+      "t": "Kịch bản",
+      "v": "Phạm Vĩnh Lộc"
+     },
+     {
+      "t": "Đạo diễn hình ảnh",
+      "v": "Lê Vũ Quang"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Đạo diễn hình ảnh",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Minh họa",
+    "muc": [
+     {
+      "t": "Lê Vũ Quang"
+     },
+     {
+      "t": "Harrix Winter"
+     },
+     {
+      "t": "Nguyễn Hoàng Thạch Thảo"
+     },
+     {
+      "t": "Nguyễn Trường An"
+     },
+     {
+      "t": "Thoại Vi"
+     },
+     {
+      "t": "Vương Trang"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Minh họa",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 6,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Lồng tiếng",
+    "muc": [
+     {
+      "t": "Đạo diễn lồng tiếng",
+      "v": "Đạt Phi"
+     },
+     {
+      "t": "Đạt Phi"
+     },
+     {
+      "t": "Vân Ngà"
+     },
+     {
+      "t": "Đức Bình"
+     },
+     {
+      "t": "Hòa Bình"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Lồng tiếng",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 5,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Âm thanh & Âm nhạc",
+    "muc": [
+     {
+      "t": "Âm Thanh",
+      "v": "Hòa Bình"
+     },
+     {
+      "t": "Âm nhạc",
+      "v": "Epic music VN"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Âm thanh & Âm nhạc",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 2,
+   "chu": [
+    "nh",
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Diễn họa",
+    "muc": [
+     {
+      "t": "Nguyễn Bá Nhuận"
+     },
+     {
+      "t": "Hita Nguyen"
+     },
+     {
+      "t": "Kỷ Thế Vinh"
+     },
+     {
+      "t": "Nguyên Phan"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Diễn họa",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 4,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Phụ đề",
+    "muc": [
+     {
+      "t": "Tôn Long Khánh - Trần Minh Trung",
+      "v": "Anh"
+     },
+     {
+      "t": "Chi Nguyễn - Minh Đăng",
+      "v": "Trung"
+     },
+     {
+      "t": "Thanh Huyền",
+      "v": "Hàn"
+     },
+     {
+      "t": "Khanh Nguyen - Khánh Nữ - P.A.N"
+     },
+     {
+      "t": "Võ Đào - Nguyễn Thị Thanh Uyên",
+      "v": "Tây Ban Nha"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Phụ đề",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 5,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "lat",
+    "dv": [],
+    "nv": [],
+    "nhan": "Danh đề: Cảm ơn Âm Chè",
+    "muc": [
+     {
+      "t": "AM - Bảo Sơn - Hồ Thanh Duy Đức"
+     },
+     {
+      "t": "Hồ Thị Thanh Nga - Quế Hương"
+     },
+     {
+      "t": "Phương Duyên - Tiến Mạnh"
+     },
+     {
+      "t": "Nhím - Huyền Vy - Trúc Linh"
+     },
+     {
+      "t": "Nấm - Kiu - Bống - Zozo"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Danh đề: Cảm ơn Âm Chè",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "thanhco",
+   "cam": "Đứng yên",
+   "chuyen": "Mờ dần",
+   "gio": "ngay",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "ds",
+   "soMuc": 5,
+   "chu": [
+    "nh"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Chiến trường tắt dần sang đối tác",
+    "muc": [
+     {
+      "t": "EMVN"
+     },
+     {
+      "t": "iD esign"
+     },
+     {
+      "t": "movesk"
+     },
+     {
+      "t": "rgb"
+     },
+     {
+      "t": "CiroPost"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Chiến trường tắt dần sang đối tác",
+   "mau": "Thẻ nguồn",
+   "dai": 6.4,
+   "bc": "studio",
+   "cam": "Đứng yên",
+   "chuyen": "Cắt thẳng",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "liet",
+   "soMuc": 5,
+   "chu": [
+    "td"
+   ]
+  },
+  {
+   "dan": {
+    "co": "toan",
+    "goc": "chinh",
+    "nen": "toi",
+    "dv": [],
+    "nv": [],
+    "nhan": "Gây quỹ tại vietsukieuhung.com",
+    "muc": [
+     {
+      "t": "vietsukieuhung.com"
+     }
+    ]
+   },
+   "phan": "Kết",
+   "viec": "Gây quỹ tại vietsukieuhung.com",
+   "mau": "Cảnh kết",
+   "dai": 6.4,
+   "bc": "studio",
+   "cam": "Lia ngang phải",
+   "chuyen": "Mờ dần",
+   "gio": "dem",
+   "soNguoi": 0,
+   "nguoiNoi": [
+    0
+   ],
+   "hinh": "the",
+   "soMuc": 1,
+   "chu": [
+    "nh",
+    "td"
+   ]
+  }
+ ],
+ "nguon": {
+  "loai": "video",
+  "ten": "Lý Thường Kiệt đại chiến Ung Châu Thành – Phần 2 | Việt Sử Kiêu Hùng",
+  "url": "https://www.youtube.com/watch?v=TQehUlbyp3o",
+  "tacGia": "Đuốc Mồi",
+  "tao": 1798343812758
+ },
+ "ghiChu": "Tranh concept kỹ thuật số đơn sắc gần đen trắng, nét cọ mực loang, khói bụi dày và hạt tuyết hoặc tro trắng bay khắp khung (bokeh). Nền chủ yếu đen #000000 đến xám #414141, vùng sáng xám tro #BCB6B7. Màu nhấn duy nhất là đỏ máu sẫm #3E0308 phủ toàn cảnh ở các đoạn chém giết hoặc hồi tưởng, logo và dấu triện tròn đỏ. Nhân vật tả thực dáng cao, tỉ lệ người thật, gương mặt dữ dội. Cảnh dùng ken burns"
+}

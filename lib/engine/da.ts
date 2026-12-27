@@ -3,6 +3,7 @@
 import { KHO, MAU_CO } from '../kho';
 import type { TDienVien } from '../schema';
 import { VE_DEO } from './deo';
+import { VE_HIEN_DAI } from './hien-dai';
 import type { Diem, KhauHinh, Khop, TiLe } from './xuong';
 
 /** lac: góc đung đưa (độ) của tóc dài và vạt váy, do động tác tạo ra. */
@@ -146,3 +147,4 @@ Object.assign(KIEU_NV, {
 });
 
 Object.defineProperty(KIEU_NV, 'deo', { enumerable: true, get: () => VE_DEO }); // da.ts và deo.ts gọi nhau: lấy muộn để thứ tự nạp không làm mất kiểu này
+Object.defineProperty(KIEU_NV, 'hiendai', { enumerable: true, get: () => VE_HIEN_DAI });
