@@ -37,7 +37,7 @@ export const laMaNV = (s: unknown): s is string => typeof s === 'string' && /^[a
 const gon = (s: unknown, n2: number) => String(s ?? '').replace(/[|\n\r;[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n2);
 /** Nhân vật từ giao diện gửi lên: bỏ ký tự làm hỏng khuôn kịch bản, thiếu tên hay mã thì bỏ. */
 export function docNV(x: unknown): NhanVat | null {
-  const o = (x ?? {}) as Partial<NhanVat>, ten = gon(o.ten, 30); return laMaNV(o.ma) && o.ma !== 'dan' && ten ? { ma: o.ma, ten, vai: gon(o.vai, 70), hinh: gon(o.hinh, 260), nhom: 'cuatoi' } : null;
+  const o = (x ?? {}) as Partial<NhanVat>, ten = gon(o.ten, 30); return laMaNV(o.ma) && o.ma !== 'dan' && ten ? { ma: o.ma, ten, vai: gon(o.vai, 70), hinh: gon(o.hinh, 420), nhom: 'cuatoi' } : null;
 }
 export const dongVai = (v: NhanVat, ma = v.ma, ten = v.ten) => `VAI ${ma} | ${ten} | ${v.vai} | ${v.hinh}`;
 /** Đoàn vai của phim. Thể loại gọi người xem là "bạn" thì người đầu tiên thành Bạn. */

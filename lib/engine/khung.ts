@@ -24,6 +24,7 @@ import { layAnh, layKhungClip, veAnhPhu } from './anh';
 import { soKhungClip } from '../flow';
 import { veThe3D } from './the-gioi-3d';
 import { veCanh3 } from '../ba-chieu/phim';
+import { DAI_CHUYEN_KIEU } from '../ba-chieu/thoai';
 import { datHinhTam } from '../ba-chieu/do-vat';
 import { hauKyKhungStudio, hauKyNenStudio } from './compositor';
 import { layAvatarStudio, layNenAnhHD, veKhauHinh, visemeTai } from './studio-nv';
@@ -403,6 +404,7 @@ export function lopChuyen(kieu: string, k: number): [Lop, Lop] {
   if (kieu === 'Quét tròn') return [{}, { tron: e * 1.05 }];
   if (kieu === 'Lật trang giấy') return [{}, { cheo: e }];
   if (LO[kieu]) return [{}, { lo: [LO[kieu], e] }];
+  if (kieu in DAI_CHUYEN_KIEU) return [{}, { alpha: k < 0.5 ? 0 : 1 }];
   return [{}, {}];
 }
 /** Vẽ khung hình tại giây t của cả phim, kể cả đoạn chuyển giữa hai cảnh. */
@@ -415,11 +417,25 @@ export function veKhung(ctx: Ctx, p: TPhim, t: number, W: number, H: number, o: 
   if (m > 0.001) { ctx.save(); ctx.globalAlpha = Math.min(1, m); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   return kq;
 }
+const daiChuyen = (p: TPhim, kieu: string) => DAI_CHUYEN_KIEU[kieu] ?? (p.baChieu && kieu === 'Mờ dần' ? 0.6 : DAI_CHUYEN);
+let tamChuyen: HTMLCanvasElement | null = null;
+/** Chuyển mềm: nửa đầu là cảnh cũ tăng tốc rời đi, nửa sau cảnh mới hãm lại, chỗ giao nhau nhòe nhất nên mắt không thấy vết cắt. */
+function veChuyenMem(ctx: Ctx, kieu: string, k: number, W: number, H: number, ve: (c: Ctx, sau: boolean) => Hop[]): Hop[] {
+  const sau = k >= 0.5, q = sau ? (1 - k) * 2 : k * 2, e = q * q * q; /* q là độ gần chỗ giao nhau, 1 là đúng giữa */
+  if (kieu === 'Nháy sáng' || kieu === 'Tối dần') { const h = ve(ctx, sau); ctx.save(); ctx.globalAlpha = Math.min(1, q * q * (kieu === 'Tối dần' ? 1.05 : 1)); ctx.fillStyle = kieu === 'Tối dần' ? '#07060c' : '#fff6e2'; ctx.fillRect(0, 0, W, H); ctx.restore(); return h; }
+  if (!tamChuyen) tamChuyen = document.createElement('canvas'); if (tamChuyen.width !== W || tamChuyen.height !== H) { tamChuyen.width = W; tamChuyen.height = H; }
+  const h = ve(tamChuyen.getContext('2d')!, sau), n = Math.max(1, Math.round(1 + 13 * q * q)); ctx.save();
+  for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) - 0.5 : 0; ctx.globalAlpha = 1 / (i + 1);
+    if (kieu === 'Lia nhanh') { const x = ((sau ? 1 : -1) * 0.62 * e + u * 0.34 * q * q) * W; ctx.drawImage(tamChuyen, x, 0); ctx.save(); ctx.translate(x + (x > 0 ? 0 : 2 * W), 0); ctx.scale(-1, 1); ctx.drawImage(tamChuyen, 0, 0); ctx.restore(); }
+    else { const z = (sau ? 1 + 0.3 * e : 1 + 0.75 * e) * (1 + Math.abs(u) * 0.28 * q * q); ctx.drawImage(tamChuyen, (W - W * z) / 2, (H - H * z) * 0.45, W * z, H * z); } }
+  ctx.restore(); return h;
+}
 function veKhungTho(ctx: Ctx, p: TPhim, t: number, W: number, H: number, o: TuyChon): { canh: number; hop: Hop[] } {
   const st = trangThai(p, t), kieu = st.i > 0 ? chuyenCua(p, st.i) : 'Cắt thẳng';
-  if (!o.dong || kieu === 'Cắt thẳng' || st.lt >= DAI_CHUYEN) return { canh: st.i, hop: veCanh(ctx, p, p.canh[st.i], st.lt, st.cau, W, H, o) };
-  const truoc = p.canh[st.i - 1], [a, b] = lopChuyen(kieu, st.lt / DAI_CHUYEN);
+  if (!o.dong || kieu === 'Cắt thẳng' || st.lt >= daiChuyen(p, kieu)) return { canh: st.i, hop: veCanh(ctx, p, p.canh[st.i], st.lt, st.cau, W, H, o) };
+  const truoc = p.canh[st.i - 1], k = st.lt / daiChuyen(p, kieu), het = truoc.dai + (p.baChieu ? st.lt : 0), [a, b] = lopChuyen(kieu, k); /* phim 3D: cảnh cũ vẫn diễn tiếp trong lúc chuyển */
   ctx.clearRect(0, 0, W, H);
-  veCanh(ctx, p, truoc, truoc.dai, Math.max(0, truoc.loi.length - 1), W, H, { ...o, phuDe: false, lop: a });
+  if (kieu in DAI_CHUYEN_KIEU) return { canh: st.i, hop: veChuyenMem(ctx, kieu, k, W, H, (c, sau) => (sau ? veCanh(c, p, p.canh[st.i], st.lt, st.cau, W, H, o) : veCanh(c, p, truoc, het, Math.max(0, truoc.loi.length - 1), W, H, { ...o, phuDe: false }))) };
+  veCanh(ctx, p, truoc, het, Math.max(0, truoc.loi.length - 1), W, H, { ...o, phuDe: false, lop: a });
   return { canh: st.i, hop: veCanh(ctx, p, p.canh[st.i], st.lt, st.cau, W, H, { ...o, lop: b }) };
 }

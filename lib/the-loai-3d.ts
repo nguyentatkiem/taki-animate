@@ -85,5 +85,5 @@ export const NHOM_CHAT: Record<string, { ten: string; chat: string[] }> = { ve: 
 export const TEN_DANG: Record<'nguoi' | 'tron', { ten: string; mo: string }> = { nguoi: { ten: 'Dáng người thường', mo: 'Có màu da, nét mặt rõ' }, tron: { ten: 'Đầu tròn trắng', mo: 'Người nhỏ, ai cũng thấy mình trong đó' } };
 
 /** Cổ tích lỡ dùng nơi hiện đại thì máy đổi sang nơi ngày xưa cùng công dụng, khỏi tốn một vòng sửa. */
-const XUA: Record<string, string> = { phongngu: 'nhatranh', phongkhach: 'nhatranh', bep: 'nhatranh', phongtro: 'nhatranh', cho: 'choxua', shop: 'choxua', sieuthi: 'choxua', quan: 'choxua', viahe: 'choxua', pho: 'lang', congvien: 'gieng', cauc: 'gieng' };
+const XUA: Record<string, string> = { phongngu: 'nhatranh', phongkhach: 'nhatranh', bep: 'nhatranh', phongtro: 'nhatranh', cho: 'choxua', shop: 'choxua', shopao: 'choxua', sieuthi: 'choxua', quan: 'choxua', viahe: 'choxua', pho: 'lang', congvien: 'gieng', cauc: 'gieng' };
 export const xuaHoa = (kb: string, theLoai?: string) => (theLoai !== 'cotich' ? kb : kb.replace(/^(\s*CẢNH\s+)([a-z0-9]+)/gimu, (m, a: string, bc: string) => (Object.hasOwn(XUA, bc.toLowerCase()) ? a + XUA[bc.toLowerCase()] : m)));

@@ -13,6 +13,8 @@ export interface Kho {
   mayQuay: string[]; chuyenCanh: string[]; mauCanh: string[];
 }
 export const KHO = khoJson as unknown as Kho;
+/** Bốn kiểu chuyển mềm: hai cảnh cùng chạy tiếp trong lúc chuyển, không đứng hình. */
+KHO.chuyenCanh.push(...['Lia nhanh', 'Phóng qua', 'Nháy sáng', 'Tối dần'].filter(x => !KHO.chuyenCanh.includes(x)));
 export const TEN_VAO: Record<string, string> = { san: 'Đứng sẵn', trai: 'Đi vào từ trái', phai: 'Đi vào từ phải' };
 export const TEN_DT: Record<string, string> = { tho: 'Đứng thở', noi: 'Nói', gat: 'Gật đầu', lac: 'Lắc đầu', vay: 'Vẫy tay', di: 'Đi tại chỗ', chay: 'Chạy tại chỗ', nhay: 'Nhảy', quay: 'Quay người', ngoi: 'Ngồi', cui: 'Cúi chào', giat: 'Giật mình', nhingiat: 'Cúi nhìn rồi giật mình', nhun: 'Nhún vai', nga: 'Ngã', cuoi: 'Cưỡi ngựa', dam: 'Đấm tay giận', run: 'Run sợ', ru: 'Rũ người buồn', cuoirung: 'Rung vai cười', trungvat: 'Bị vật rơi trúng', be: 'Bê vật nặng', go: 'Gõ máy', demtien: 'Đếm tiền', dapban: 'Đập bàn', chidap: 'Chỉ dứt khoát', nguong: 'Ghé nhìn', ngabat: 'Bật ngửa', vuot: 'Vuốt mồ hôi', nhunnhay: 'Nhún nhảy', day: 'Đẩy vật nặng', goidt: 'Gọi điện' };
 export const TEN_KIEU_NV: Record<string, string> = { chibi: 'Chibi đầy đặn', anime: 'Anime viền đậm', que: 'Người que', giay: 'Cắt giấy dán', phang: 'Phẳng tối giản',
@@ -70,7 +72,8 @@ Object.assign(KHO.toc, {
   bong: ['', '<path d="M22 40 Q16 4 46 1 Q74 -1 80 20 Q82 30 79 40 Q70 26 50 26 Q32 28 22 40Z" fill="{T}"/>'],
   cup: ['<path d="M18 46 Q15 12 50 12 Q85 12 82 46 L82 68 Q85 81 71 80 Q50 84 29 80 Q15 81 18 68Z" fill="{T}"/>', '<path d="M21 46 Q20 14 52 14 Q80 15 79 44 Q66 26 44 30 Q30 34 21 46Z" fill="{T}"/>'],
 });
-Object.assign(KHO.tenToc, { lech: 'Mái lệch một bên', bob: 'Bob mái bằng', duoithap: 'Đuôi ngựa thấp', buithap: 'Búi thấp sau gáy', haibui: 'Hai búi tròn', xoandai: 'Xoăn dài', vuot: 'Vuốt ngược', mohican: 'Mào gà', bimmot: 'Bím một bên', undercut: 'Undercut', huicua: 'Húi cua', hime: 'Dài mái bằng', song: 'Dài gợn sóng', reungoi: 'Rẽ ngôi giữa', tem: 'Tóc tém', bong: 'Bồng cao', cup: 'Ngang vai uốn cụp' });
+Object.assign(KHO.tenToc, { lech: 'Mái lệch một bên', bob: 'Bob mái bằng', duoithap: 'Đuôi ngựa thấp', buithap: 'Búi thấp sau gáy', haibui: 'Hai búi tròn', xoandai: 'Xoăn dài', vuot: 'Vuốt ngược', mohican: 'Mào gà', bimmot: 'Bím một bên', undercut: 'Undercut', huicua: 'Húi cua', hime: 'Dài mái bằng', song: 'Dài gợn sóng', reungoi: 'Rẽ ngôi giữa', tem: 'Tóc tém', bong: 'Bồng cao', cup: 'Ngang vai uốn cụp', fade: 'Cạo fade, đỉnh vuốt dựng' });
+KHO.toc.fade = ['', '<path d="M19 56 Q16 38 23 28 L29 30 Q24 42 25 58Z M81 56 Q84 38 77 28 L71 30 Q76 42 75 58Z" fill="{T}" opacity=".3"/><path d="M22 34 Q20 26 25 22 L75 22 Q80 26 78 34 L74 30 L26 30Z" fill="{T}" opacity=".65"/><path d="M24 30 Q22 12 34 7 Q40 3 47 6 Q54 0 61 4 Q72 2 77 12 Q80 20 76 30 Q50 22 24 30Z" fill="{T}"/>'];
 Object.assign(KHO.phuKien, {
   kinhram: '<rect x="29" y="44" width="19" height="12" rx="4" fill="#111827"/><rect x="52" y="44" width="19" height="12" rx="4" fill="#111827"/><path d="M48 48h4 M29 47 L20 45 M71 47 L80 45" fill="none"/>',
   kinhvuong: '<rect x="30" y="43" width="17" height="13" rx="2" fill="rgba(255,255,255,.55)"/><rect x="53" y="43" width="17" height="13" rx="2" fill="rgba(255,255,255,.55)"/><path d="M47 48h6" fill="none"/>',
@@ -82,7 +85,8 @@ Object.assign(KHO.phuKien, {
   mudaubep: '<rect x="26" y="22" width="48" height="16" rx="2" fill="#fff"/><circle cx="34" cy="14" r="12" fill="#fff"/><circle cx="50" cy="8" r="14" fill="#fff"/><circle cx="66" cy="14" r="12" fill="#fff"/>',
   mutotnghiep: '<path d="M24 34 L24 22 Q50 16 76 22 L76 34Z" fill="#111827"/><path d="M6 18 L50 4 L94 18 L50 30Z" fill="#111827"/><path d="M84 15 L86 34" fill="none"/><circle cx="86" cy="36" r="3" fill="#F59E0B"/>',
 });
-Object.assign(KHO.tenPhuKien, { kinhram: 'Kính râm', kinhvuong: 'Kính gọng vuông', bangdo: 'Băng đô', hoacai: 'Kẹp hoa', khautrang: 'Khẩu trang', mulen: 'Mũ len', mubaohiem: 'Mũ bảo hộ', mudaubep: 'Mũ đầu bếp', mutotnghiep: 'Mũ tốt nghiệp' });
+Object.assign(KHO.tenPhuKien, { kinhram: 'Kính râm', kinhvuong: 'Kính gọng vuông', bangdo: 'Băng đô', hoacai: 'Kẹp hoa', khautrang: 'Khẩu trang', mulen: 'Mũ len', mubaohiem: 'Mũ bảo hộ', mudaubep: 'Mũ đầu bếp', mutotnghiep: 'Mũ tốt nghiệp', mic: 'Mic đeo tai' });
+KHO.phuKien.mic = '<path d="M21 50 Q20 74 40 74" fill="none" stroke="#22252b" stroke-width="2.4"/><circle cx="41" cy="74" r="3" fill="#22252b"/>';
 /** Đồ đeo ở cổ, vẽ trên ngực dưới cằm, đi cùng mũ hay khăn được. */
 export const TEN_CO: Record<string, string> = { khong: 'Không', hat: 'Chuỗi hạt', coren: 'Cổ áo trắng cao', khanco: 'Khăn quàng cổ', no: 'Nơ cổ' };
 export const MAU_CO: Record<string, string> = { hat: '#D8472F', coren: '#F5F1E6', khanco: '#2563EB', no: '#DC2626' };

@@ -21,6 +21,8 @@ export default function MayQuayDai() {
       await Promise.all(Object.values(HO_FONT).flatMap(f => [400, 700, 800].map(d => document.fonts.load(`${d} 20px ${f}`, 'Tiếng Việt ắ').catch(() => null)))); await document.fonts.ready; await napAnh(p);
       const ve = (co: number) => { const [W, H] = coXuat(p, co), c = document.createElement('canvas'); c.width = W; c.height = H; return { W, H, c, x: c.getContext('2d')! }; };
       w.chup = async (ds: { i: number; ten: string }[]) => { const { W, H, c, x } = ve(360); for (const [k, o] of ds.entries()) { veKhung(x, p, batDau(p, o.i) + p.canh[o.i].dai * (p.baChieu ? 0.35 : 0.75), W, H, { dong: true, phuDe: goc !== '/api/phim-3d', khongMo: true }); await gui(`${goc}?viec=anh&id=${id}&ten=${o.ten}`, chupKhung(c, 'image/jpeg', 0.82)); tien((k + 1) / ds.length, `Chụp ảnh cảnh ${k + 1} trên ${ds.length}`); } return ds.length; };
+      // Soi một khung bất kỳ khi sửa engine: trả thẳng ảnh, không ghi vào kho.
+      w.motKhung = (t: number, co = 720, chat?: string) => { const { W, H, c, x } = ve(co); veKhung(x, chat ? { ...p, chat3: chat as TPhim['chat3'] } : p, t, W, H, { dong: true, phuDe: true }); return c.toDataURL('image/jpeg', 0.92); };
       w.soat = () => soatHinhKH(p, ...(coXuat(p, 360) as [number, number]));
       w.quayDoan = async ({ tu, den, ten }: { tu: number; den: number; ten: string }) => {
         const FPS = 30, { W, H, c, x } = ve(1080), f0 = Math.round(batDau(p, tu) * FPS), f1 = Math.round(batDau(p, den) * FPS), cuoi = p.canh.reduce((a, z) => a + z.dai, 0) - 0.001, mo = await gui(`/api/xuat?viec=mo&rong=${W}&cao=${H}&fps=${FPS}`); let lo: Blob[] = [];

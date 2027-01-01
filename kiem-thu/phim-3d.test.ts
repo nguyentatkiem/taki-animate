@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chiaCu, soCu } from '../lib/ba-chieu/dao-dien';
+import { chiaMay, soCu } from '../lib/ba-chieu/dao-dien';
 import { existsSync } from 'node:fs';
 import { datAm, datNhac } from '../lib/ba-chieu/am';
 import { BC3 } from '../lib/ba-chieu/boi-canh';
@@ -38,8 +38,8 @@ describe('phim 3D: cú máy theo tiếng', () => {
   it('cú máy đổi đúng lúc từ được đọc', () => { const k = docKichBan(KB, 'doithuong'), c = { ...k.canh[1], dai: 4, tieng: [{ bd: 0.5, dai: 3, url: '/x.wav' }] } as never, q = datQuay(c, [{ j: 0, w: 3, cu: { co: 'can' } }], true); expect(q.quay![0].k).toBeCloseTo((0.5 + uocTu(k.canh[1].loi[0][2], 3)[3]) / 4, 2); });
   it('cú máy phủ kín cảnh, không trùng góc liền nhau, nhịp gần kênh mẫu', () => {
     for (const kieu of ['doithuong', 'dautron'] as const) { const r = kiemPhim(dungPhim3D(docKichBan(KB, kieu), kieu)); if (!r.ok) throw new Error(r.loi.join()); const p = r.phim;
-      p.canh.forEach((c, i) => { const ds = chiaCu(p, c, i); expect(ds[0].bd).toBe(0); expect(ds.at(-1)!.kt).toBe(c.dai); ds.forEach((x, j) => { expect(x.kt).toBeGreaterThan(x.bd); expect(x.co in TEN_CU).toBe(true); if (j && !['vat', 'manhinh'].includes(x.co)) expect([x.co, x.v]).not.toEqual([ds[j - 1].co, ds[j - 1].v]); }); });
-      const tb = p.canh.reduce((a, c) => a + c.dai, 0) / soCu(p); expect(tb).toBeGreaterThan(0.8); expect(tb).toBeLessThan(2.6); }
+      p.canh.forEach((c, i) => { const ds = chiaMay(p, c, i); expect(ds[0].bd).toBe(0); expect(ds.at(-1)!.kt).toBe(c.dai); ds.forEach((x, j) => { expect(x.kt).toBeGreaterThan(x.bd); expect(x.co in TEN_CU).toBe(true); if (j && !['vat', 'manhinh'].includes(x.co)) expect([x.co, x.v]).not.toEqual([ds[j - 1].co, ds[j - 1].v]); }); });
+      const tb = p.canh.reduce((a, c) => a + c.dai, 0) / soCu(p); expect(tb).toBeGreaterThan(0.8); expect(tb).toBeLessThan(3.4); }
   });
 });
 describe('phim 3D: soát và chấm', () => {

@@ -61,3 +61,17 @@ export function bamXuong(vt: Float32Array, doan: [number, V3, V3, number][]): { 
   }
   return { chi, tl };
 }
+/** San trọng số giữa các đỉnh kề nhau: chỗ nách, khuỷu gập đều ra chứ không gãy thành nếp nhọn. */
+export function lamMem(l: Luoi, q: { chi: Uint16Array; tl: Float32Array }, lan: number): { chi: Uint16Array; tl: Float32Array } {
+  const n = l.vt.length / 3, m = Math.max(...q.chi) + 1; let a = new Float32Array(n * m), b = new Float32Array(n * m); const dem = new Float32Array(n);
+  for (let i = 0; i < n * 4; i++) a[(i >> 2) * m + q.chi[i]] += q.tl[i];
+  for (let t = 0; t < l.mat.length; t += 3) for (let k = 0; k < 3; k++) { dem[l.mat[t + k]]++; }
+  for (let v = 0; v < lan; v++) {
+    b.fill(0); for (let t = 0; t < l.mat.length; t += 3) for (let k = 0; k < 3; k++) { const x = l.mat[t + k] * m, y = l.mat[t + ((k + 1) % 3)] * m; for (let j = 0; j < m; j++) b[x + j] += a[y + j]; }
+    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) b[i * m + j] = dem[i] ? a[i * m + j] * 0.35 + (b[i * m + j] / dem[i]) * 0.65 : a[i * m + j];
+    [a, b] = [b, a];
+  }
+  const chi = new Uint16Array(n * 4), tl = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) { const w = Array.from({ length: m }, (_, j) => [j, a[i * m + j]] as const).sort((x, y) => y[1] - x[1]).slice(0, 4), s = w.reduce((x, y) => x + y[1], 0) || 1; w.forEach(([k, v], j) => { chi[i * 4 + j] = k; tl[i * 4 + j] = v / s; }); }
+  return { chi, tl };
+}

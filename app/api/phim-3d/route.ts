@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { bia3D, cham3D, chiTiet3D, docAnhNV, docPhim3D, doiChat3D, dsNV, dung3D, kiem3D, lay3D, luuNV, maHopLe3D, nvCuaPhim, suaKB3D, tao3D, THU_MUC_3D, tiep3D, tomTat3D, vietLai3D, xoa3D, xoaNV, xuat3D, xuatDA3D } from '@/lib/may-chu/phim-3d';
 import { KIEU_3D, type Kieu3D } from '@/lib/phim-3d';
 import { TEN_CHAT3 } from '@/lib/ba-chieu/ten';
+import { dsGiongRieng } from '@/lib/may-chu/giong';
 import { dongDoan } from '@/lib/may-chu/xuat';
 
 export const maxDuration = 600;
@@ -15,6 +16,7 @@ export async function GET(req: Request) {
   const q = new URL(req.url).searchParams, id = q.get('id');
   try {
     const nv = q.get('nv'); if (nv && !id) return new Response(new Uint8Array(await docAnhNV(nv)), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'no-cache' } });
+    if (q.get('giong')) return NextResponse.json({ giong: await dsGiongRieng() });
     if (!id) return NextResponse.json({ ds: tomTat3D(), nv: await dsNV() });
     if (!maHopLe3D(id)) return loi('Mã không hợp lệ');
     if (q.get('doan')) return NextResponse.json({ nv: nvCuaPhim(id) });

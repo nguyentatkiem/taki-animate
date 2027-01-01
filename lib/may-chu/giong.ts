@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { AM_NEN, cauDoc, chuDoc, chuKyTron, doanNhac, doanAmNen, dsTiengDong, TIENG_DONG, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocCua, trangTieng, xepCau } from '../tieng';
+import { AM_NEN, cauDoc, chuDoc, chuKyTron, doanNhac, doanAmNen, dsTiengDong, TIENG_DONG, VIENEU, dongCoCua, GIONG, giongDoc, khoaTieng, tachGiong, NHAC, NHIP_BIEN, AM_NHAC_MAC_DINH, tocLoi, toLoi, trangTieng, xepCau } from '../tieng';
 import { tongGiay, type TPhim } from '../schema';
 import type { TLenh } from '../ops';
 
@@ -36,6 +36,15 @@ const VIENEU_URL = () => (process.env.TAKI_VIENEU_URL || 'http://127.0.0.1:8124'
 const VIENEU_THU_MUC = () => process.env.TAKI_VIENEU_THU_MUC || path.join(os.homedir(), 'projects', 'VieNeu-TTS');
 const ngu = (ms: number) => new Promise(r => setTimeout(r, ms));
 async function vieneuSong(): Promise<boolean> { try { const r = await fetch(VIENEU_URL() + '/v1/voices', { signal: AbortSignal.timeout(1500) }); return r.ok; } catch { return false; } }
+// ---- Giọng nhân bản của chính người dùng: mỗi giọng là một tệp "Tên giọng.wav" dài 3 đến 10 giây. Thư mục này không đưa lên GitHub. ----
+export const THU_MUC_GIONG = path.join(process.cwd(), 'du-lieu', 'giong-rieng');
+export async function dsGiongRieng(): Promise<string[]> { try { return (await fs.readdir(THU_MUC_GIONG)).filter(f => f.endsWith('.wav') && !f.startsWith('.')).map(f => f.slice(0, -4).normalize('NFC')).sort(); } catch { return []; } }
+/** Máy chủ VieNeu chỉ giữ giọng riêng trong bộ nhớ: khởi động lại là mất, nên gặp giọng lạ thì nạp lại từ tệp mẫu. */
+async function napGiongRieng(ten: string): Promise<void> {
+  const tep = (await fs.readdir(THU_MUC_GIONG).catch(() => [] as string[])).find(f => f.normalize('NFC') === `${ten.normalize('NFC')}.wav`); if (!tep) throw new Error(`Chưa có giọng "${ten}". Đặt tệp mẫu vào du-lieu/giong-rieng/${ten}.wav`);
+  const f = new FormData(); f.set('name', ten); f.set('denoise', 'false'); f.set('file', new Blob([new Uint8Array(await fs.readFile(path.join(THU_MUC_GIONG, tep)))], { type: 'audio/wav' }), 'mau.wav');
+  const r = await fetch(VIENEU_URL() + '/v1/voices', { method: 'POST', body: f, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error(`Không nạp được giọng "${ten}": ${(await r.text()).slice(0, 160)}`);
+}
 let dangBat: Promise<void> | null = null;
 /** Bật máy chủ VieNeu chạy nền (tách khỏi Next, tắt Next không tắt nó). Nạp model mất khoảng 15 giây. */
 export function batVieNeu(): Promise<void> {
@@ -59,11 +68,12 @@ const DONG_CO: Record<string, DongCo> = {
     async sanSang() { if (await vieneuSong()) return null; try { await fs.access(path.join(VIENEU_THU_MUC(), '.venv', 'bin', 'python')); return null; } catch { return `chưa cài VieNeu-TTS ở ${VIENEU_THU_MUC()}`; } },
     async doc(loi, tepRa, ngon = 'vi', ten) {
       if (ngon !== 'vi' && ngon !== 'en') throw new Error('VieNeu chỉ đọc tiếng Việt và tiếng Anh: phim tiếng khác hãy chọn giọng của máy Mac');
-      await batVieNeu();
+      await batVieNeu(); const rieng = !!ten && (await dsGiongRieng()).includes(ten.normalize('NFC')); let daNap = false;
       // Máy chủ chạy trên CPU chỉ đọc một câu một lúc: bận (429) thì chờ rồi gửi lại.
       for (let lan = 0; lan < 40; lan++) {
-        const r = await fetch(VIENEU_URL() + '/v1/audio/speech', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: 'vieneu-v3-turbo', voice: ten ?? 'Ngọc Linh', input: loi, response_format: 'wav', sample_rate: 24000 }), signal: AbortSignal.timeout(120000) });
+        const r = await fetch(VIENEU_URL() + '/v1/audio/speech', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: 'vieneu-v3-turbo', voice: ten ?? 'Ngọc Linh', input: loi, response_format: 'wav', sample_rate: 24000, ...(rieng ? { repetition_penalty: 1.1 } : {}) }), signal: AbortSignal.timeout(120000) });
         if (r.status === 429) { await ngu(Math.max(500, Number(r.headers.get('retry-after') ?? 1) * 1000)); continue; }
+        if (r.status === 400 && ten && !daNap && !(ten in VIENEU)) { daNap = true; await napGiongRieng(ten); continue; }
         if (!r.ok) throw new Error(`VieNeu trả lỗi ${r.status}: ${(await r.text()).slice(0, 160)}`);
         await fs.writeFile(tepRa, Buffer.from(await r.arrayBuffer())); return;
       }
@@ -138,10 +148,10 @@ export function docCau(dongCo: string, giong: string, toc: number, cau: string, 
 /** Lồng tiếng các cảnh (bỏ trống chi = mọi cảnh chưa đủ tiếng). Trả về lệnh sửa: ghi tiếng vào cảnh và đặt lại độ dài cảnh theo tiếng thật. */
 export async function longTieng(p: TPhim, chi?: number[]): Promise<{ lenh: TLenh[]; soCau: number; soMoi: number; soCanh: number }> {
   const tr = trangTieng(p), ds = (chi ?? p.canh.map((_, i) => i)).filter(i => p.canh[i]?.loi.length && (chi ? true : tr[i] !== 'du'));
-  const dc = dongCoCua(p), toc = tocCua(p), lenh: TLenh[] = []; let soCau = 0, soMoi = 0;
+  const dc = dongCoCua(p), lenh: TLenh[] = []; let soCau = 0, soMoi = 0;
   for (const i of ds) {
     const c = p.canh[i], kq: CauTieng[] = [];
-    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongDoc(p, d), toc, cauDoc(p, l[2]), p.ngon ?? 'vi')); }
+    for (const l of c.loi) { const d = p.dienVien.find(x => x.id === l[0]) ?? p.dienVien[0]; kq.push(await docCau(dc, giongDoc(p, d), tocLoi(p, l), cauDoc(p, l[2]), p.ngon ?? 'vi')); }
     const { bd, daiCanh } = xepCau(kq.map(x => x.dai));
     lenh.push({ op: 'dat', duong: `canh.${i}.tieng`, giaTri: kq.map((x, j) => ({ k: x.k, bd: bd[j], dai: x.dai, bien: x.bien })) }, { op: 'dat', duong: `canh.${i}.dai`, giaTri: Math.min(40, daiCanh) });
     soCau += kq.length; soMoi += kq.filter(x => x.moi).length;
@@ -198,7 +208,7 @@ export function tronTieng(p: TPhim): Promise<BanTron> {
     const tong = tongGiay(p), tr = trangTieng(p), day = new Int16Array(Math.ceil(tong * TAN_SO)); let a = 0, coGiong = false;
     for (let i = 0; i < p.canh.length; i++) { const c = p.canh[i];
       // Cảnh có clip Flow có tiếng thì dùng tiếng của clip, bỏ giọng đọc máy.
-      if (tr[i] === 'du' && !c.clip?.tieng) for (const t of c.tieng!) { const m = await docMau(path.join(THU_MUC_TIENG, t.k + '.wav')).catch(() => null); if (!m) continue; coGiong = true; const tu = Math.round((a + t.bd) * TAN_SO); for (let j = 0; j < m.length && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } }
+      if (tr[i] === 'du' && !c.clip?.tieng) for (const [q, t] of c.tieng!.entries()) { const m = await docMau(path.join(THU_MUC_TIENG, t.k + '.wav')).catch(() => null); if (!m) continue; coGiong = true; const tu = Math.round((a + t.bd) * TAN_SO), to = toLoi(p, c.loi[q]); for (let j = 0; j < m.length && tu + j < day.length; j++) { const v = day[tu + j] + m[j] * to; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } }
       // Clip Flow có tiếng (giọng @Tôi): trộn như giọng, để nhạc nền tự lùi khi clip nói.
       if (c.clip?.tieng) { const m = await docMau(path.join(process.cwd(), 'du-lieu', 'clip', c.clip.ma, 'tieng.wav')).catch(() => null); if (m) { coGiong = true; const tu = Math.round(a * TAN_SO), het = Math.min(m.length, Math.round(c.dai * TAN_SO)); for (let j = 0; j < het && tu + j < day.length; j++) { const v = day[tu + j] + m[j]; day[tu + j] = v > 32767 ? 32767 : v < -32768 ? -32768 : v; } } }
       a += c.dai; }

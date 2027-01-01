@@ -293,11 +293,35 @@ Nhãn viết "NGÀY 30" thì hiện tờ lịch lật tới ngày 30. Nhãn có 
 
 ### Kho dùng được
 
-- 35 bối cảnh: mở "Chọn bối cảnh" để xem ảnh và chọn. Không chọn thì AI tự chọn.
+- 40 bối cảnh, có Shop quần áo và Lớp đào tạo AI: mở "Chọn bối cảnh" để xem ảnh và chọn. Không chọn thì AI tự chọn.
 - Khuôn mặt, mắt, dáng người, râu: máy tự chia để các vai không giống nhau. Muốn chỉ định thì tả trong mô tả vai.
-- 10 trang phục: áo dài, blouse trắng, đồng phục học sinh, áo bà ba, hoodie, đồ bảo hộ, đồ ngủ, đồ thể thao, quần yếm, vest. Ghi trong mô tả vai là máy hiểu.
-- 56 đồ vật và con vật: nhắc tên trong lời là hiện ra, ví dụ "con mèo", "bó hoa", "hợp đồng".
+- 11 trang phục: áo polo dài tay, áo dài, blouse trắng, đồng phục học sinh, áo bà ba, hoodie, đồ bảo hộ, đồ ngủ, đồ thể thao, quần yếm, vest. Ghi trong mô tả vai là máy hiểu.
+- 57 đồ vật và con vật: nhắc tên trong lời là hiện ra, ví dụ "con mèo", "bó hoa", "hợp đồng".
 - 15 hiệu ứng và 8 kiểu trời, 14 bài nhạc, 12 tiếng động hoạt hình mới: máy tự đặt theo cảm xúc.
+
+### Hội thoại, diễn xuất và chuyển cảnh
+
+Áp dụng cho phim Đời thường và Đầu tròn, không tốn thêm token. Phim Khoa học giữ nhịp cũ.
+
+- **Nhịp thoại theo cảm xúc.** Câu gắt đáp gần như tức thì, câu buồn ngập ngừng, sau dấu ba chấm có khoảng lặng. Giọng đọc nhanh chậm, to nhỏ theo chữ ghi trong ngoặc.
+- **Ghi cả việc đang làm.** Thêm sau dấu phẩy: `lan (tức, tiến lại): Ba lần rồi đấy!`. Máy hiểu: bước vào, bỏ đi, tiến lại, lùi lại, quay lưng, vỗ vai, bắt tay, đưa cho. Bắt tay và đưa đồ thì người kia tự đáp lại.
+- **Người nghe cũng diễn.** Mắt và đầu chuyển sang người đang nói, gật khi dứt câu, giữ dáng tới động tác sau chứ không bật về đứng thẳng.
+- **Máy quay trôi liền.** Nhiều cú được nối bằng máy lướt hoặc lia thay vì cắt.
+- **Chuyển cảnh tự chọn:** đổi chỗ thì Lia nhanh hoặc Phóng qua, sang hôm khác thì Mờ dần, sang đêm thì Tối dần, nhớ lại chuyện cũ thì Nháy sáng. Cùng chỗ, cùng lúc thì cắt thẳng.
+
+**Hình của nhân vật và bối cảnh** cũng tự có, không cần bật: tóc có sợi và vòng bóng, da ửng ấm ở ranh sáng tối, áo có nếp, tròng mắt có màu. Ban ngày trong nhà có bóng khung cửa và cành lá hắt lên tường sau lưng nhân vật. Cây có tán lá thật.
+
+**Tạo hình từng người** khác nhau sẵn: 8 khuôn mặt, 6 kiểu mũi, khoảng cách mắt, cỡ mắt, bề rộng miệng, màu tròng. Tóc ngắn, undercut, vuốt ngược, mái lệch, tóc dựng, tóc tém dựng từ từng lọn riêng; tóc dài rẽ ngôi hở trán; tóc dài và tóc bob trễ sau đầu rồi lắc theo. Muốn chọn tay thì ghi trong dòng vai, ví dụ `tóc=vuot, khuôn=dai, mắt=motmi`.
+
+**Làm nhân vật giống một người thật** (chính bạn, hoặc người đã đồng ý). Mở "Nhân vật", bấm "Tạo nhân vật", chọn kiểu tóc, khuôn mặt, mắt, kính, màu áo, màu quần. Muốn sát hơn nữa thì thêm mục `nét` trong dòng vai, mỗi số từ 0 đến 200, 100 là mức thường: `nét=xa:115/to:90/mieng:105/mui:2`. Các mã theo phần trăm: `xa` khoảng cách mắt, `to` cỡ mắt, `cao` mắt cao thấp, `mieng` bề rộng miệng, `moi` độ hồng môi, `rau` bóng râu cạo, `tai` độ vểnh tai, `than` bề ngang người. Các mã chọn kiểu: `mui` 0 đến 6, `may` 0 đến 2, `con` màu tròng 0 đến 2, `dam` nốt ruồi 0 đến 3, `dh` đồng hồ 0 hoặc 1. Riêng `ha` hạ mũi và miệng, thử từ 10 đến 30. Lưu một lần, đổi trang phục và phụ kiện là ra nghề khác mà mặt vẫn giữ nguyên. Kính đeo được cùng lúc với mũ.
+
+**Giọng riêng cho nhân vật.** Đặt một tệp ghi âm sạch dài 3 đến 10 giây vào `du-lieu/giong-rieng/`, tên tệp là tên giọng, ví dụ `Giọng của tôi.wav`. Mở "Sửa nhân vật", chọn ở ô "Giọng đọc". Trong kịch bản thì ghi `giọng=Giọng của tôi` ở dòng VAI. Chỉ dùng giọng của chính bạn hoặc người đã đồng ý. Tệp giọng không đưa lên GitHub.
+
+**Cảnh đông người:** thêm chữ `dong` sau tên bối cảnh, ví dụ `CẢNH shopao ngay dong | hanh; ly`.
+
+**Bàn tay và dáng đứng** cũng tự khác nhau: mỗi người giữ một trong năm dáng chờ (thả lỏng, một tay chống hông, hai tay nắm trước bụng, hai tay sau lưng, vịn khuỷu tay) suốt phim. Lúc nói mà kịch bản không ghi tay, phần mềm tự đổi cử chỉ theo nhịp. Ghi động tác tay trong ngoặc, ví dụ `hung (tức, khoanh tay)`, thì phần mềm làm đúng theo đó.
+
+Phim đã làm trước đây: bấm xuất lại là có diễn xuất, máy quay và khoảng nghỉ mới. Muốn có cả chuyển cảnh và giọng theo cảm xúc thì lưu lại kịch bản để dựng lại; máy sẽ đọc lại các câu đổi tốc độ.
 
 ### Muốn tự đặt cú máy
 
@@ -497,3 +521,30 @@ Phần mềm không tự đăng lên mạng xã hội. Bạn tải video, chép 
 - `OPENAI_API_KEY=` khóa ChatGPT, dùng khi cả hai cách trên đều không gọi được.
 
 Không dán khóa vào chat hay vào mã. Sau khi sửa `.env`, tắt và bật lại `npm run dev`. Màn Cài đặt, tab AI, ghi rõ lượt nào chạy bằng nguồn nào.
+
+## Ánh sáng và máy quay tự theo câu chuyện
+
+Phim 3D tự làm bốn việc sau, không tốn thêm token:
+
+- Nét mặt buồn, sợ, tức thì nền tối và lạnh dần; vui thì sáng và ấm lên. Ba chất hình Truyện tranh, Giấy cắt và Neon giữ bảng màu riêng.
+- Cú cận đồ vật đặt món đồ ngay trong bối cảnh của cảnh, người mờ phía sau.
+- Sang nơi mới, máy chèn một nhịp ngắn thấy trọn nơi chốn. Muốn tự đặt thì ghi `[noi an vui]`.
+- Câu buồn được giữ máy lâu hơn câu thường.
+
+## Đèn theo giờ
+
+Ghi giờ ở dòng CẢNH (`ngay`, `sang`, `hoanghon`, `dem`) là phim tự đổi cả bộ đèn, không tốn token:
+
+- Sáng: nắng thấp, trong và hơi vàng. Ngày: sáng đều, màu trung tính.
+- Chiều: nắng cam xiên thấp, bóng ngả tím; ngoài trời thì nắng ở sau lưng người.
+- Đêm trong nhà: phòng tối xanh, đèn vàng rọi vào người. Đêm ngoài trời: trăng sau lưng, cửa sổ sáng đèn.
+
+Muốn phim bớt đều màu, hãy cho câu chuyện đi qua ít nhất hai giờ khác nhau. Ba chất hình Truyện tranh, Giấy cắt và Neon giữ cách chiếu riêng. Bộ số nằm ở `lib/ba-chieu/den.ts`.
+
+## Màu bối cảnh
+
+Nền bối cảnh giữ màu trầm để người và đồ vật nổi lên. Gỗ, đất, kem được tự làm dịu (`lib/ba-chieu/mau-nen.ts`); mỗi phòng có một sắc tường nhạt riêng: quán kem, bếp xanh trời, phòng khách xanh ngọc, tiệm quần áo tím nhạt. Khi thêm bối cảnh mới, cứ ghi màu bình thường, máy tự làm dịu. Màu nhấn thật tươi như bảng hiệu vàng, kệ cam thì giữ nguyên.
+
+## Nhịp máy
+
+Mỗi cú máy giữ khoảng 2 giây, lúc buồn giữ lâu hơn. Trong lúc đó nhân vật vẫn đổi nét mặt và tay đúng lời. Máy cắt ngay khi có đồ vật cận, màn hình điện thoại, tin sốc, hoặc cận mặt lúc buồn. Ba giây đầu phim vẫn cắt nhanh để giữ người xem. Bạn không phải ghi gì thêm trong kịch bản. Muốn chỉnh, sửa `GIU` và `TRAN` trong `lib/ba-chieu/dao-dien.ts`.

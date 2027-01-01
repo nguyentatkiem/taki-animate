@@ -2,7 +2,9 @@
 import { nhacHinhKH } from '../loi-hinh';
 import { existsSync, promises as fs, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { BAN_VE_3D, TEN_CHAT3 } from '../ba-chieu/ten';
+import { TEN_CHAT3 } from '../ba-chieu/ten';
+import { dauBoVe } from './ban-ve';
+import { xepThoai } from '../ba-chieu/thoai';
 import { goiAI, rutJson } from '../ai';
 import { apVa, boCu, tuVanXuoi } from '../ba-chieu/tu-dong';
 import { docNV, ghepDoan as chepVai, ghepDoanVan, laMaNV, vaiPhim, type NhanVat } from '../nhan-vat-3d';
@@ -74,7 +76,7 @@ async function dung(d: DuAn3D): Promise<TPhim> {
   await buoc(d, 2, 'Dựng nhân vật, bối cảnh, cú máy'); const kb = doc(d), co = await dsDongCo(), dongCo = co.find(x => x.ma === 'vieneu')?.sanSang ? 'vieneu' : undefined, k = kiemPhim(dungPhim3D(kb, d.kieu, { kho: d.kho, phuDe: d.phuDe, dongCo, chat: d.chat, dang: d.dang, theLoai: d.theLoai, vai: d.vai })); if (!k.ok) throw new Error('Không dựng được phim: ' + k.loi.slice(0, 3).join('; '));
   d.dai = Math.round(tongGiay(k.phim)); d.soCu = soCu3D(k.phim); d.mp4 = undefined; await fs.mkdir(thuMuc(d.id), { recursive: true }); await ghiPhim(d.id, k.phim); await chup(d, k.phim); await soatHinh(d, k.phim); return k.phim;
 }
-const tenAnh = (p: TPhim, i: number) => { const { tieng: _t, dai: _d, quay: _q, nhac: _n, dong: _o, ...c } = p.canh[i]; void _t; void _d; void _q; void _n; void _o; const kh = p.kh ? p.canh.slice(0, i + 1).map(x => x.kh?.map(e => [e.lenh, e.n, e.s])) : null; return `${bam([BAN_VE_3D, chungCua(p), kh ? { ...c, kh } : c, i])}.jpg`; };
+const tenAnh = (p: TPhim, i: number) => { const { tieng: _t, dai: _d, quay: _q, nhac: _n, dong: _o, ...c } = p.canh[i]; void _t; void _d; void _q; void _n; void _o; const kh = p.kh ? p.canh.slice(0, i + 1).map(x => x.kh?.map(e => [e.lenh, e.n, e.s])) : null; return `${bam([dauBoVe(), chungCua(p), kh ? { ...c, kh } : c, i])}.jpg`; };
 async function chup(d: DuAn3D, p: TPhim) {
   const dir = path.join(thuMuc(d.id), 'anh'); await fs.mkdir(dir, { recursive: true }); const thieu = p.canh.map((_, i) => ({ i, ten: tenAnh(p, i) })).filter(x => !existsSync(path.join(dir, x.ten)));
   if (thieu.length) await moTrang(d.id, t => t.evaluate(x => (window as unknown as { chup: (x: unknown) => Promise<unknown> }).chup(x), thieu), (_k, chu) => { d.chu = chu; }, 'phim-3d');
@@ -97,12 +99,13 @@ async function tieng(d: DuAn3D, p0: TPhim): Promise<TPhim> {
   await buoc(d, 3, 'Đang lồng tiếng trên máy, không tốn token'); let p = p0; const kb = docKichBan(d.kb, d.kieu);
   for (let i = 0; i < p.canh.length; i += 4) { await buoc(d, 3, `Lồng tiếng cảnh ${i + 1} trên ${p.canh.length}`); const kq = apLenh(p, (await longTieng(p, [0, 1, 2, 3].map(x => i + x).filter(x => p.canh[x]?.loi.length))).lenh); if (!kq.ok) throw new Error('Ghi tiếng lỗi: ' + kq.loi.join('; ')); p = kq.phim; }
   // Có tiếng thật thì đặt lại cú máy đúng lúc từ được đọc.
+  if (d.kieu !== 'khoahoc') p = { ...p, canh: xepThoai(p.canh) };
   p = { ...p, canh: amThanh3D(p.canh.map((c, i) => datQuay(c, kb.cue[i] ?? [], true)), d.kieu, d.theLoai) }; d.dai = Math.round(tongGiay(p)); d.soCu = soCu3D(p); ghi(d, `Lồng xong, phim dài ${d.dai} giây, ${d.soCu} cú máy`); await ghiPhim(d.id, p); await soatHinh(d, p); /* có tiếng thật thì giờ giấc đổi, ảnh cảnh cũng chụp lại */ await chup(d, p); return p;
 }
 /** Phần của cảnh ảnh hưởng tới hình: đổi nhạc hay tiếng động thì không phải quay lại. */
 const hinhThoi = (c: TPhim['canh'][number]) => { const { nhac: _n, dong: _d, amNen: _a, ...r } = c; void _n; void _d; void _a; return r; };
 async function xuat(d: DuAn3D, p: TPhim) {
-  const dir = path.join(thuMuc(d.id), 'doan'), chung = bam([BAN_VE_3D, chungCua(p), 1]), dich = tongGiay(p) / Math.max(3, Math.round(tongGiay(p) / 25)), doan: { tu: number; den: number; ten: string; k: number }[] = []; let tu = 0, g = 0;
+  const dir = path.join(thuMuc(d.id), 'doan'), chung = bam([dauBoVe(), chungCua(p), 1]), dich = tongGiay(p) / Math.max(3, Math.round(tongGiay(p) / 25)), doan: { tu: number; den: number; ten: string; k: number }[] = []; let tu = 0, g = 0;
   p.canh.forEach((c, i) => { g += c.dai; if (g >= dich || i === p.canh.length - 1) { doan.push({ tu, den: i + 1, k: 0, ten: `${bam([chung, p.canh.slice(tu, i + 1).map(hinhThoi), p.canh[tu - 1] ? hinhThoi(p.canh[tu - 1]) : null, tu, ...(p.kh ? p.canh.slice(0, tu).map(x => [x.kh, x.dai]) : [])])}.mp4` }); tu = i + 1; g = 0; } });
   const can = doan.filter(x => !existsSync(path.join(dir, x.ten))), cho = [...can]; await buoc(d, 4, `Quay ${can.length} đoạn`); let loi: Error | null = null;
   await Promise.all([0, 1, 2].slice(0, can.length).map(async () => { while (cho.length && !loi && !G.huy.has(d.id)) { const x = cho.shift()!; try { await moTrang(d.id, t => t.evaluate(o => (window as unknown as { quayDoan: (x: unknown) => Promise<unknown> }).quayDoan(o), { tu: x.tu, den: x.den, ten: x.ten }), k => { x.k = k; d.chu = `Đang quay, xong ${Math.round((can.reduce((a, z) => a + z.k, 0) / can.length) * 100)}%`; }, 'phim-3d'); x.k = 1; } catch (e) { loi = e as Error; } } })); if (loi) throw loi;
@@ -111,7 +114,7 @@ async function xuat(d: DuAn3D, p: TPhim) {
 /** Bản điện ảnh: Blender dựng từng khung, trang máy quay phủ chữ rồi nén, tiếng dùng lại bản đã lồng. Khung đã dựng được giữ tới khi ghép xong. */
 async function xuatDA(d: DuAn3D, p: TPhim) {
   const ban = lapDienAnh(p); if (ban.thieu.length) throw new Error(`Bản điện ảnh chưa có: ${ban.thieu.join(', ')}`);
-  const bo = bam([ban, await maCongCu(), 1080]), khung = path.join(thuMuc(d.id), 'khung', bo), ten = `${bam([bo, BAN_VE_3D, chungCua(p), p.canh.map(hinhThoi)])}.mp4`, doan = path.join(thuMuc(d.id), 'doan', ten), t0 = Date.now(), tong = Math.round(ban.giay * ban.fps);
+  const bo = bam([ban, await maCongCu(), 1080]), khung = path.join(thuMuc(d.id), 'khung', bo), ten = `${bam([bo, dauBoVe(), chungCua(p), p.canh.map(hinhThoi)])}.mp4`, doan = path.join(thuMuc(d.id), 'doan', ten), t0 = Date.now(), tong = Math.round(ban.giay * ban.fps);
   if (!existsSync(doan)) {
     await buoc(d, 4, 'Blender đang nặn cảnh'); const moi = await dungKhung(ban, khung, () => G.huy.has(d.id), (x, tg) => { d.chu = `Blender dựng khung ${x} trên ${tg}` + (x > 40 ? `, còn khoảng ${Math.max(1, Math.round(((Date.now() - t0) / x) * (tg - x) / 60000))} phút` : ''); }); huy(d);
     if (moi) ghi(d, `Blender dựng ${moi} khung trong ${Math.round((Date.now() - t0) / 60000)} phút`);

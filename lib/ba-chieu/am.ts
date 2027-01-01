@@ -21,7 +21,7 @@ export function datAm(ds: TCanh[]): TCanh[] {
   const lan = new Map<string, number>(); let t = 0, gan = -9, bcTruoc = '';
   return ds.map((c, i) => {
     const dong: { k: string; t: number }[] = [], them = (k: string | undefined, x: number, cach = 7) => { const g = t + x; if (!k || dong.length >= 6 || x > c.dai - 0.25 || g - (lan.get(k) ?? -99) < cach || g - gan < 0.9) return; lan.set(k, g); gan = g; dong.push({ k, t: Math.round(x * 100) / 100 }); };
-    if (i > 0 && c.bc3 !== bcTruoc) them('whoosh_soft', 0, 9); bcTruoc = c.bc3 ?? '';
+    if (i > 0 && c.chuyen === 'Nháy sáng') them('chime_soft', 0, 9); else if (i > 0 && c.bc3 !== bcTruoc && c.chuyen !== 'Tối dần') them('whoosh_soft', 0, c.chuyen === 'Lia nhanh' || c.chuyen === 'Phóng qua' ? 4 : 9); bcTruoc = c.bc3 ?? '';
     for (const q of c.quay ?? []) { const x = Math.max(0.02, q.k * c.dai); if (q.hu) them(DONG_HU[q.hu], x); if (q.co === 'vat') them(DONG_VAT[q.vat ?? ''], x + 0.05); else if (q.co === 'manhinh') them('pop_soft', x + 0.05, 5); else if (q.dt) them(DONG_DT[q.dt], x + 0.05, 10); }
     t += c.dai; return { ...c, dong };
   });

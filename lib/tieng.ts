@@ -4,6 +4,7 @@ import { MOC_ROI, TIENG_GAG } from './engine/canh-dien';
 import type { TCanh, TDienVien, TPhim } from './schema';
 import { cachKeCua } from './phongcach';
 import { apDocTen } from './doc-ten';
+import { tocCau, toCau } from './ba-chieu/thoai';
 
 /** Hồ sơ giọng. cao = lệch cao độ tính theo nửa cung so với giọng gốc của động cơ, toc = hệ số nhân thêm vào tốc độ nói của phim. */
 export interface HoSoGiong { ten: string; mo: string; gioi: 'nu' | 'nam' | 'tre'; cao: number; toc: number }
@@ -50,7 +51,7 @@ export const VIENEU: Record<string, { mo: string; gioi: 'nam' | 'nu'; vung: stri
 /** Giọng VieNeu mặc định cho từng vai giọng: ưu tiên giọng Bắc. Trẻ con dùng giọng nữ rồi nâng cao độ. */
 export const VIENEU_MAC_DINH: Record<string, string> = { dan: 'Hải Đăng', ke: 'Ngọc Linh', nutre: 'Trúc Ly', nugia: 'Ngọc Huyền', namtre: 'Quốc Tuấn', namtram: 'Thiện Minh', namgia: 'Thanh Bình', trecon: 'Quỳnh Anh' };
 /** Mã giọng thật đưa cho động cơ: VieNeu là "vai:tên giọng" để đổi giọng gán cho vai thì tiếng cũ tự hết hạn. */
-export const giongDoc = (p: TPhim, d: TDienVien) => { const g = giongCua(d); return dongCoCua(p) === 'vieneu' ? `${g}:${p.vieneu?.[g] ?? VIENEU_MAC_DINH[g]}` : g; };
+export const giongDoc = (p: TPhim, d: TDienVien) => { const g = giongCua(d); return dongCoCua(p) === 'vieneu' ? `${g}:${d.tenGiong ?? p.vieneu?.[g] ?? VIENEU_MAC_DINH[g]}` : g; };
 /** Tách mã giọng thành vai giọng và tên giọng của động cơ. */
 export const tachGiong = (g: string): [string, string | undefined] => { const i = g.indexOf(':'); return i < 0 ? [g, undefined] : [g.slice(0, i), g.slice(i + 1)]; };
 export const NHAC: Record<string, { ten: string; tep: string; bai: string }> = {
@@ -86,6 +87,9 @@ export function giongCua(d: TDienVien): string {
   return 'ke';
 }
 export const tocCua = (p: TPhim) => p.tocNoi ?? TOC_MAC_DINH;
+/** Tốc độ của riêng một câu: phim bật đọc theo cảm xúc thì câu vội nhanh hơn, câu buồn chậm lại. */
+export const tocLoi = (p: TPhim, l: TCanh['loi'][number]) => (p.docCam ? Math.round(tocCua(p) * tocCau(l) * 100) / 100 : tocCua(p));
+export const toLoi = (p: TPhim, l: TCanh['loi'][number] | undefined) => (p.docCam && l ? toCau(l) : 1);
 export const dongCoCua = (p: TPhim) => p.dongCo ?? 'may';
 export const chuDoc = (cau: string) => cau.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 
@@ -97,7 +101,7 @@ export const khoaTieng = (dongCo: string, giong: string, toc: number, cau: strin
  * để giọng dừng nửa nhịp rồi mới nói từ khóa: người nghe kịp chú ý vào chữ quan trọng.
  */
 export const cauDoc = (p: TPhim, cau: string) => apDocTen(p.nhanTuKhoa ? cau.replace(/(\p{L})\s+\*(?=[^*\s][^*]*\*)/gu, '$1, *') : cau, p.docTen);
-export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongDoc(p, d), tocCua(p), cauDoc(p, c.loi[j][2])); };
+export const khoaCua = (p: TPhim, c: TCanh, j: number) => { const d = p.dienVien.find(x => x.id === c.loi[j][0]) ?? p.dienVien[0]; return khoaTieng(p.ngon && p.ngon !== 'vi' ? `${dongCoCua(p)}:${p.ngon}` : dongCoCua(p), giongDoc(p, d), tocLoi(p, c.loi[j]), cauDoc(p, c.loi[j][2])); };
 
 export type TrangTieng = 'khong' | 'chua' | 'cu' | 'du';
 const nhoTrang = new WeakMap<TPhim, TrangTieng[]>();
@@ -221,7 +225,7 @@ export function doanNhac(p: TPhim): DoanNhac[] {
 }
 export function chuKyTron(p: TPhim): string {
   const tr = trangTieng(p); let a = 0; const m: string[] = [JSON.stringify(doanNhac(p)), String(p.amNhac ?? AM_NHAC_MAC_DINH), JSON.stringify(dsTiengDong(p)), JSON.stringify(doanAmNen(p))];
-  p.canh.forEach((c, i) => { if (tr[i] === 'du') c.tieng!.forEach(t => m.push(`${t.k}@${(a + t.bd).toFixed(2)}`)); if (c.clip?.tieng) m.push(`clip:${c.clip.ma}@${a.toFixed(2)}`); a += c.dai; }); m.push(a.toFixed(2));
+  p.canh.forEach((c, i) => { if (tr[i] === 'du') c.tieng!.forEach((t, j) => m.push(`${t.k}@${(a + t.bd).toFixed(2)}${toLoi(p, c.loi[j]) !== 1 ? `*${toLoi(p, c.loi[j])}` : ''}`)); if (c.clip?.tieng) m.push(`clip:${c.clip.ma}@${a.toFixed(2)}`); a += c.dai; }); m.push(a.toFixed(2));
   const s = m.join(','); return bam(s, 2166136261) + bam(s, 374761393);
 }
 /** Tự phân giọng: người có lời tả thì theo lời tả, hai người cùng một cảnh không được trùng giọng. Trả về mã diễn viên -> mã giọng cho những người cần đổi. */
