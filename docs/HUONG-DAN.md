@@ -153,10 +153,14 @@ Bấm "Làm phim mới" là thấy ba thẻ. Bấm thẻ nào thì bảng chọn
 
 **3. Nhân vật** có 28 người dựng sẵn, chia 5 nhóm. Chọn tối đa 4 người, phim khoa học tối đa 2; người đầu tiên là vai chính. Không chọn thì AI tự nghĩ. Bấm một câu gợi ý thì đoàn vai hợp với câu đó tự vào.
 
+![Chọn nhân vật 3D](anh/27-phim-3d-nhan-vat.jpg)
+
 - "Tạo nhân vật": tự nặn, hình đổi ngay theo từng lựa chọn. Lưu xong nằm ở nhóm "Của tôi".
 - "Lấy nhân vật từ phim đã làm": lấy đúng người trong phim cũ sang phim mới.
 
 ### Tìm phim đã làm
+
+![Thư viện phim 3D](anh/28-phim-3d-thu-vien.jpg)
 
 Mở màn là thấy ngay các phim, mỗi phim có ảnh bìa và trạng thái: Đang làm, Dừng giữa chừng, Chờ bạn xem, Đã xuất, Điện ảnh. Lọc theo ba nhóm lớn ở hàng trên, chọn một nhóm thì hiện thêm hàng lọc theo thể loại. Ô tìm gõ không dấu cũng được.
 
@@ -299,6 +303,8 @@ Nhãn viết "NGÀY 30" thì hiện tờ lịch lật tới ngày 30. Nhãn có 
 - 57 đồ vật và con vật: nhắc tên trong lời là hiện ra, ví dụ "con mèo", "bó hoa", "hợp đồng".
 - 15 hiệu ứng và 8 kiểu trời, 14 bài nhạc, 12 tiếng động hoạt hình mới: máy tự đặt theo cảm xúc.
 
+![Chọn bối cảnh 3D](anh/29-phim-3d-noi.jpg)
+
 ### Hội thoại, diễn xuất và chuyển cảnh
 
 Áp dụng cho phim Đời thường và Đầu tròn, không tốn thêm token. Phim Khoa học giữ nhịp cũ.
@@ -353,13 +359,13 @@ Mỗi kênh là một khuôn mẫu: phong cách, kiểu vẽ, công thức phim,
 
 ### Kho mẫu
 
-Màn này có hai phần: **Hình động mẫu** để thêm vào phim đang mở, và **Khung phim** để làm tập mới.
+Màn này có bốn ô ở đầu trang: **Giải mã Video Sâu**, **YouTube**, **Hình động mẫu** để thêm vào phim đang mở, và **Khung phim** để làm tập mới. Dưới đây là cách dùng hai ô sau.
 
 #### Hình động mẫu
 
 ![Kho hình động mẫu](anh/25-kho-hinh-dong.jpg)
 
-Có 127 hình vẽ bằng mã: ẩn dụ, con số, biểu đồ, chữ, thời gian, trước và sau, vật thể, nền chuyển động, diễn bằng nhân vật.
+Có 133 hình vẽ bằng mã: ẩn dụ, con số, biểu đồ, chữ, thời gian, trước và sau, vật thể, nền chuyển động, diễn bằng nhân vật.
 
 1. Lọc theo nhóm hoặc gõ tìm ("cân", "đồng hồ", "tuyết"). Rê chuột vào hình để xem chạy. Chọn khổ 9:16, 16:9 hoặc 1:1 để xem trước.
 2. Bấm một hình, sửa chữ và số trong hình ở cột phải. Tích "Có người dẫn đứng cạnh hình" nếu muốn có nhân vật.

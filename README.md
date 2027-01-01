@@ -8,6 +8,7 @@ Phần mềm làm phim hoạt hình giải thích bằng code và AI agent. Mọ
 |---|---|
 | ![Phim đang làm](docs/anh/01-dieu-phoi-ai.jpg) | ![Dựng phim](docs/anh/05-phong-dung.jpg) |
 | ![Chọn nét mặt bằng hình](docs/anh/21-chon-net-mat.jpg) | ![Nhờ đạo diễn](docs/anh/24-nho-dao-dien.jpg) |
+| ![Phim 3D](docs/anh/26-phim-3d.jpg) | ![Chọn nhân vật 3D](docs/anh/27-phim-3d-nhan-vat.jpg) |
 | ![Diễn viên](docs/anh/07-dien-vien.jpg) | ![Tiếng](docs/anh/10-phong-thu.jpg) |
 
 Hướng dẫn sử dụng từng màn kèm ảnh: [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
