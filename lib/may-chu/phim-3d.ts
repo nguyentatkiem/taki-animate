@@ -50,12 +50,12 @@ const sachKB = (s: string) => { const i = s.search(/^\s*TÊN\s*:/imu); return (i
 /** Đoàn vai đã chọn luôn thắng: AI có viết lại dòng VAI của họ thì máy chép đè. */
 const doan = (d: DuAn3D, kb: string) => (d.kieu === 'khoahoc' ? kb : xuaHoa(chepVai(kb, d.vai), d.theLoai));
 async function viet(d: DuAn3D) {
-  const truoc = d.noi ? lay3D(d.noi).kb : undefined; await buoc(d, 0, 'Biên kịch đang viết'); d.kb = danDung(doan(d, sachKB(await ai(d, 'viet', heViet3D(d.kieu, d.giay, d.theLoai), nhacViet3D({ doan: d.vai, theLoai: d.theLoai, kieu: d.kieu, deTai: d.deTai, giay: d.giay, vai: [nhacNhom(d.nhom, d.ghim), d.kieu === 'khoahoc' ? nhacCum(d.deTai, d.ghim) : '', d.them].filter(Boolean).join('. ') || undefined, treo: d.treo, truoc: truoc && boCu(truoc) })))), d.kieu); await soat(d);
+  const truoc = d.noi ? lay3D(d.noi).kb : undefined; await buoc(d, 0, 'Biên kịch đang viết'); d.kb = danDung(doan(d, sachKB(await ai(d, 'viet', heViet3D(d.kieu, d.giay, d.theLoai, { deTai: d.deTai, nhom: d.nhom, ghim: d.ghim }), nhacViet3D({ doan: d.vai, theLoai: d.theLoai, kieu: d.kieu, deTai: d.deTai, giay: d.giay, vai: [nhacNhom(d.nhom, d.ghim), d.kieu === 'khoahoc' ? nhacCum(d.deTai, d.ghim) : '', d.them].filter(Boolean).join('. ') || undefined, treo: d.treo, truoc: truoc && boCu(truoc) })))), d.kieu); await soat(d);
 }
 const doc = (d: DuAn3D) => { const kb = docKichBan(d.kb, d.kieu); d.ten = kb.ten; d.caption = kb.caption; const kiem = kb.kiem?.length ? kb.kiem : undefined; if (kiem?.join() !== d.kiem?.join()) d.nguon = undefined; d.kiem = kiem; d.loiMay = soat3D(kb, d.kieu, d.giay, d.treo, d.theLoai).filter(x => d.luot || !/^(lời dài|thiếu màn hình)/.test(x)); const nhac = kb.ban ? nhacHinhKH({ ban: kb.ban, canh: kb.canh }) : []; d.nhacHinh = nhac.length ? nhac : undefined; return kb; };
 /** Sửa vá: AI chỉ trả dòng đổi, máy chép vào rồi tự dàn dựng lại dòng đó. */
 async function sua(d: DuAn3D, loi: string[]) {
-  const r = apVa(boCu(d.kb), sachVa(await ai(d, 'viet', heViet3D(d.kieu, d.giay, d.theLoai), nhacSua3D(d.kb, loi)))); if (!r.so) throw new Error('Biên kịch không trả về dòng sửa nào');
+  const r = apVa(boCu(d.kb), sachVa(await ai(d, 'viet', heViet3D(d.kieu, d.giay, d.theLoai, { deTai: d.deTai, nhom: d.nhom, ghim: d.ghim, kb: d.kb }), nhacSua3D(d.kb, loi)))); if (!r.so) throw new Error('Biên kịch không trả về dòng sửa nào');
   // Dòng không đổi thì giữ nguyên cú máy cũ (kể cả cú người dùng đặt tay), dòng mới để máy dàn dựng.
   const cu = new Map(d.kb.split('\n').map(x => [boCu(x).trim(), x])); d.kb = danDung(doan(d, r.kb.split('\n').map(x => cu.get(x.trim()) ?? x).join('\n')), d.kieu); ghi(d, `Biên kịch sửa ${r.so} dòng`);
 }

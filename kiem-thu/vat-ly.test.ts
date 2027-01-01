@@ -5,10 +5,11 @@ import { DANG_KH } from '../lib/ba-chieu/mo-hinh';
 import { dongGio } from '../lib/khoa-hoc';
 import { cumHop } from '../lib/khoa-hoc-nhom';
 import { docKichBan } from '../lib/phim-3d';
-import { buocSong, CHIET_SUAT, chuKy, daRoi, daTruot, doDan, epThuyLuc, G, giaTocTruot, gocDoc, gocLac, khucXa, lucBay, MA_SAT, phanXa, quaLangKinh, rongRoc, tayDon } from '../lib/vat-ly';
+import { buocSong, CHIET_SUAT, chuKy, daRoi, daTruot, doDan, epThuyLuc, G, giaTocTruot, gocDoc, gocLac, khucXa, lucBay, lucXoay, MA_SAT, phanXa, quaLangKinh, rongRoc, tayDon } from '../lib/vat-ly';
 
 describe('công thức vật lý', () => {
   it('đòn bẩy: kê giữa thì bằng nhau, kê sát vật còn một phần tư', () => { const a = tayDon(0), b = tayDon(1); expect(lucBay(a.vat, a.tay)).toBe(1); expect(lucBay(b.vat, b.tay)).toBeCloseTo(0.25); });
+  it('cờ lê, cánh cửa: cầm sát trục thì lực gấp bốn, sức xoay không đổi', () => { for (const k of [0, 0.3, 1]) { const x = lucXoay(k); expect(x.tay * x.luc).toBeCloseTo(1); } expect(lucXoay(1).luc).toBeCloseTo(4); });
   it('ròng rọc và máy ép: lợi về lực bao nhiêu thiệt về đường đi bấy nhiêu', () => { const r = rongRoc(2, 1.5); expect(r.luc * r.day).toBeCloseTo(1.5); const e = epThuyLuc(1, 2, 0.8); expect(e.lan).toBe(4); expect(e.dang * e.lan).toBeCloseTo(0.8); });
   it('mặt dốc: thoải thì nằm im, quá góc ma sát mới trượt, càng dốc càng nhanh', () => {
     expect(daTruot(gocDoc(0.3), 9, 3)).toBe(0); expect(giaTocTruot(Math.atan(MA_SAT) - 0.001)).toBe(0); expect(giaTocTruot(Math.atan(MA_SAT) + 0.01)).toBeGreaterThan(0);
@@ -26,8 +27,8 @@ describe('người tác động vào đồ vật', () => {
   const doc = (l: string) => docKichBan(`TÊN: x\nNỀN: ban\nVẬT an | nguoi | -1,0\nVẬT hop1 | hop | 1,0\ndan: Xem nào. | ${l}`, 'khoahoc');
   it('sáu động tác đều hiểu, máy quay thấy cả người lẫn món', () => { for (const d of Object.keys(TAC_DONG)) { const k = doc(`lam an ${d} hop1`); expect(k.loi, d).toEqual([]); expect(dongGio({ canh: k.canh, kh: k.ban } as Parameters<typeof dongGio>[0]).doan[0].ids, d).toEqual(['an', 'hop1']); expect(DANG_KH.has(d === 'day' ? 'day3' : d), d).toBe(true); } });
   it('gọi món chưa khai, hay bắt đồ vật cầm đồ vật, thì báo', () => { expect(doc('lam an nang khongco').loi.join()).toContain('khongco'); expect(doc('lam hop1 nang an').loi.join()).toContain('chỉ dùng cho người'); });
-  it('tám cụm đều tự tính chuyển động, có lời dặn, đề tài nào gọi đúng cụm nấy', () => {
-    expect(Object.keys(CUM_VL)).toHaveLength(8); for (const k of Object.keys(CUM_VL)) expect(CUM_LAM[k], k).toBeTruthy(); expect(CUM_BAN.has('conlac')).toBe(true);
+  it('mười cụm đều tự tính chuyển động, có lời dặn, đề tài nào gọi đúng cụm nấy', () => {
+    expect(Object.keys(CUM_VL)).toHaveLength(10); for (const k of Object.keys(CUM_VL)) expect(CUM_LAM[k], k).toBeTruthy(); expect(CUM_BAN.has('conlac')).toBe(true);
     for (const [c, k] of [['Vì sao xích đu tự chậm lại', 'conlac'], ['Vì sao có cầu vồng', 'quanghoc'], ['Vì sao tiếng còi đổi giọng', 'songam'], ['Xà beng bẩy đá thế nào', 'donbay']]) expect(cumHop(c), c).toContain(k);
   });
 });

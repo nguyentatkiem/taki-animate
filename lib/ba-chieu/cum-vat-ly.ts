@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { Bo } from './do-vat';
 import type { LyKH, Moc } from './mo-hinh';
-import { CHIET_SUAT, daTruot, doDan, epThuyLuc, gocDoc, gocLac, gonSong, lucBay, MA_SAT, nhunLoXo, quaLangKinh, rongRoc, tayDon } from '../vat-ly';
+import { CHIET_SUAT, daTruot, doDan, epThuyLuc, gocDoc, gocLac, gonSong, lucBay, lucXoay, MA_SAT, nhunLoXo, quaLangKinh, rongRoc, tayDon } from '../vat-ly';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const PI = Math.PI, kep = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), muot = (x: number) => { const k = kep(x); return k * k * (3 - 2 * k); };
 const kim = '#AEB6C2', dam = '#39414F', go = '#B9783F', DO = '#E0312E', LUC = '#2FA86A', VANG = '#F2B705';
@@ -18,6 +18,21 @@ function thanhNoi(b: Bo, r: number, v: any) { const m = b.them(new T.CylinderGeo
 const nhip = (s: LyKH, vong = 3.2) => { const u = (q: number) => 0.5 - 0.5 * Math.cos((2 * PI * Math.max(0, q)) / vong); return s.tuNhap === null ? s.day : s.tuTat === null ? u(s.t - s.tuNhap) : u(s.tuTat - s.tuNhap) + (s.day - u(s.tuTat - s.tuNhap)) * muot((s.t - s.tuTat) / 0.8); };
 
 export const CUM_VL: Record<string, Dung> = {
+  // day: chỗ cầm từ đầu cán (0) về sát con ốc (1), mũi tên dài ra đúng theo tay đòn ngắn lại. nhap: ấn cán xuống cho ốc quay.
+  cole: (b, w, h, d, c) => {
+    const { phan, p } = phanCua(b), oc = p('conoc'), ca = p('can'), lt = p('luctay'), de = p('tam'), r = Math.min(w * 0.13, h * 0.17), x0 = -w * 0.33, y0 = h * 0.42, L = w * 0.72, nam: [number, number, number] = [PI / 2, 0, 0];
+    de.h(r * 3.6, h * 0.8, d * 0.25, '#D7A86E', x0, 0.02, -d * 0.36); const g1 = new T.Group(), g2 = new T.Group(); for (const [g, q] of [[g1, oc], [g2, ca]] as const) { g.position.set(x0, y0, 0); q.g.add(g); }
+    const o = new Bo(); o.t(r * 0.72, r * 0.72, d * 0.5, '#F2B705', 0, 0, 0, nam, 6); o.t(r * 0.34, r * 0.34, d * 0.56, '#9A7408', 0, 0, 0, nam); g1.add(o.g);
+    const q = new Bo(), M = d * 0.3; for (const [a, x, y] of [[0.5, 0.28, 0.98], [-0.5, 0.28, -0.98]]) q.h(r * 1.9, r * 0.5, M, c, x * r, y * r - r * 0.25, 0, [0, 0, a * 0.25]); q.h(r * 0.62, r * 2.1, M, c, -r * 0.0 + r * 1.12, -r * 1.05, 0); q.h(L - r * 1.2, r * 0.62, M * 0.8, c, r * 1.2 + (L - r * 1.2) / 2, -r * 0.31, 0); q.t(r * 0.5, r * 0.5, M * 0.9, c, L, 0, 0, nam); q.t(r * 0.24, r * 0.24, M, dam, L, 0, 0, nam); const tay = q.h(r * 1.1, r * 0.8, M * 1.15, LUC, 0, -r * 0.4, 0); g2.add(q.g); const t1 = tenLuc(lt, LUC);
+    return { phan, day0: 0, ly: s => { const { tay: k, luc } = lucXoay(s.day), g = 0.3 - 0.62 * nhip({ ...s, day: 0 }), R = (L - r * 0.3) * k; g1.rotation.z = g2.rotation.z = g; tay.position.x = R; const F = h * 0.15 * luc; t1(x0 + Math.cos(g) * R - Math.sin(g) * (r * 0.45 + F), y0 + Math.sin(g) * R + Math.cos(g) * (r * 0.45 + F), d * 0.1, g - PI / 2, F); } };
+  },
+  // day: chỗ đẩy từ tay nắm (0) về sát bản lề (1). nhap: cửa mở ra khép vào quanh bản lề bên trái.
+  canhcua: (b, w, h, d, c) => {
+    const { phan, p } = phanCua(b), kh = p('khungcua'), ca = p('canh'), bl = p('banle'), tn = p('taynam'), lt = p('luctay'), Wc = w * 0.7, Hc = h * 0.9, x0 = -Wc / 2, D = d * 0.08;
+    kh.h(w * 0.12, h, d * 0.2, '#EFE3CC', x0 - w * 0.06, 0, -D); kh.h(w * 0.12, h, d * 0.2, '#EFE3CC', -x0 + w * 0.06, 0, -D); kh.h(Wc + w * 0.24, h * 0.07, d * 0.2, '#EFE3CC', 0, Hc + h * 0.03, -D); kh.h(w * 1.1, h * 0.02, d, '#C9B79A');
+    const xoay = [ca, bl, tn, lt].map(q => { const g = new T.Group(); g.position.set(x0, 0, 0); q.g.add(g); return g; }), q1 = new Bo(), q2 = new Bo(), q3 = new Bo(), q4 = new Bo(); q1.h(Wc * 0.98, Hc - h * 0.03, D, c, Wc / 2, h * 0.025, 0); for (const y of [0.1, 0.53]) q1.h(Wc * 0.66, Hc * 0.36, D * 1.3, '#A8703A', Wc / 2, Hc * y, 0); for (const y of [0.18, 0.5, 0.82]) q2.t(0.045, 0.045, h * 0.09, '#F2B705', 0, Hc * y, D * 0.9); q3.c(0.075, '#F2B705', Wc * 0.9, Hc * 0.5, D * 1.6); q3.t(0.03, 0.03, D * 2, dam, Wc * 0.9, Hc * 0.5, D * 0.8, [PI / 2, 0, 0]); const mui = new T.Group(); mui.rotation.x = -PI / 2; q4.g.add(mui); const qm = new Bo(); mui.add(qm.g); const t1 = tenLuc(qm, LUC); [q1, q2, q3, q4].forEach((q, i) => xoay[i].add(q.g));
+    return { phan, day0: 0, ly: s => { const { tay: k, luc } = lucXoay(s.day), g = 0.95 * nhip({ ...s, day: 0 }), F = d * 0.3 * luc; for (const x of xoay) x.rotation.y = g; mui.position.set(Wc * 0.9 * k, Hc * 0.5, D + 0.14 + F); t1(0, 0, 0, PI / 2, F); } };
+  },
   // day: điểm tựa từ giữa thanh (0) dời về sát tảng đá (1). nhap: ấn đầu kia xuống rồi nhả. Mũi tên tay dài ngắn theo đúng tỉ lệ hai tay đòn.
   donbay: (b, w, h, d, c) => {
     const { phan, p } = phanCua(b), th = p('thanh'), dt = p('diemtua'), da = p('tangda'), lt = p('luctay'), sn = p('sucnang'), L = w * 0.84, x0 = -L / 2, yT = h * 0.15, day = h * 0.045, r = Math.min(h * 0.2, w * 0.1);
@@ -45,8 +60,8 @@ export const CUM_VL: Record<string, Dung> = {
   // day: dây treo ngắn (0) tới dài (1), dây dài thì lắc chậm. nhap: kéo lệch rồi thả, lắc tắt dần.
   conlac: (b, w, h, d, c) => {
     const { phan, p } = phanCua(b), gi = p('gia'), dt = p('daytreo'), qu = p('quanang'), cu = p('cunglac'), yT = h * 0.93; gi.h(w * 0.94, h * 0.05, d * 0.3, '#8A5A3A', 0, yT); for (const x of [-1, 1]) { gi.h(w * 0.04, yT, d * 0.24, '#A8703A', x * w * 0.45); gi.h(w * 0.08, h * 0.04, d, '#8A5A3A', x * w * 0.45); } gi.c(0.05, dam, 0, yT, d * 0.16);
-    const lac = new T.Group(), l2 = new T.Group(), R = Math.min(0.17, h * 0.075); const day = dt.t(0.016, 0.016, 1, '#F4E3C1', 0, 0, 0); lac.add(day); dt.g.add(lac); const qua = qu.c(R, c, 0, 0, 0); l2.add(qua); qu.g.add(l2); for (const g of [lac, l2]) g.position.set(0, yT, d * 0.16); const cham = [...Array(17)].map(() => cu.c(0.022, VANG, 0, 0, 0)), BIEN = 0.6, daiDay = (k: number) => h * (0.3 + 0.5 * kep(k));
-    return { phan, day0: 0.6, ly: s => { const Ld = daiDay(s.day), bd = s.tuNhap === null ? null : Math.max(s.tuNhap, s.tuDay === null ? -9 : s.tuDay + 1.4); let g = 0; if (bd !== null) { const q = s.t - bd; /* kéo lệch sang trong 0,5 giây rồi thả */ g = q < 0 ? BIEN * muot((q + 0.5) / 0.5) : gocLac(Ld, q, BIEN); if (s.tuTat !== null) g *= 1 - muot((s.t - s.tuTat) / 1.2); } lac.rotation.z = l2.rotation.z = g; day.scale.y = Ld; day.position.y = -Ld / 2; qua.position.y = -Ld; cham.forEach((m, i) => { const a = (i / 16 - 0.5) * 2 * BIEN; m.position.set(Math.sin(a) * Ld, yT - Math.cos(a) * Ld, d * 0.16 - R * 1.1); }); } };
+    const lac = new T.Group(), l2 = new T.Group(), R = Math.min(0.17, h * 0.075); const day = dt.t(0.016, 0.016, 1, '#F4E3C1', 0, 0, 0); lac.add(day); dt.g.add(lac); const qua = qu.c(R, c, 0, 0, 0); l2.add(qua); qu.g.add(l2); for (const g of [lac, l2]) g.position.set(0, yT, d * 0.16); const cham = [...Array(17)].map(() => cu.c(0.022, VANG, 0, 0, 0)), /* dây dài nhất gấp đúng bốn lần dây ngắn nhất, nên nhịp chậm đúng hai lần */ daiDay = (k: number) => h * (0.2 + 0.6 * kep(k)), /* dây dài thì kéo lệch ít hơn, khỏi đập vào chân giá */ bienDo = (L: number) => Math.min(0.6, Math.asin(Math.min(1, (w * 0.38) / L)));
+    return { phan, day0: 0.6, ly: s => { const Ld = daiDay(s.day), BIEN = bienDo(Ld), bd = s.tuNhap === null ? null : Math.max(s.tuNhap, s.tuDay === null ? -9 : s.tuDay + 1.4); let g = 0; if (bd !== null) { const q = s.t - bd; /* kéo lệch sang trong 0,5 giây rồi thả */ g = q < 0 ? BIEN * muot((q + 0.5) / 0.5) : gocLac(Ld, q, BIEN); if (s.tuTat !== null) g *= 1 - muot((s.t - s.tuTat) / 1.2); } lac.rotation.z = l2.rotation.z = g; day.scale.y = Ld; day.position.y = -Ld / 2; qua.position.y = -Ld; cham.forEach((m, i) => { const a = (i / 16 - 0.5) * 2 * BIEN; m.position.set(Math.sin(a) * Ld, yT - Math.cos(a) * Ld, d * 0.16 - R * 1.1); }); } };
   },
   // day: sức hút nơi đang đứng so với Trái Đất: 1 Trái Đất, 0.38 Sao Hỏa, 0.17 Mặt Trăng, 0 không trọng lượng. Quả cân không đổi, chỉ số lực kế đổi.
   lucke: (b, w, h, d, c) => {

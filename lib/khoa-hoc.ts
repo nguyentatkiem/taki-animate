@@ -1,7 +1,8 @@
 // Phim khoa học: khuôn kịch bản, đọc kịch bản thành bàn dựng, chia cú máy, máy soát, lời nhắc.
 // Cách kể học từ số đo kênh mẫu ngày 31/12/2026: một mô hình duy nhất, mỗi câu lắp một món, hỏng rồi mới thêm món sau, khoảng 2 giây một cú máy. Đề tài, lời, hình đều tự làm.
-import { BO_PHAN, CUM_LAM, DONG_KH, TAC_DONG, laMon, MON_KH, NEN_KH, NHIET_PHAN, tenMon } from './ba-chieu/ten-khoa-hoc';
+import { BO_PHAN, CUM_DOC, CUM_LAM, DONG_KH, TAC_DONG, laMon, MON_KH, NEN_KH, NHIET_PHAN, tenMon } from './ba-chieu/ten-khoa-hoc';
 import { TEN_VAT_3D_MA } from './ba-chieu/ten';
+import { CHUNG_KH, cumHop, doanNhom, NHOM_KH } from './khoa-hoc-nhom';
 import type { TCanh, TDienVien, TPhim } from './schema';
 import { chuaLoiHinh } from './loi-hinh';
 export interface MonKH { id: string; k: string; cho?: string; co?: [number, number, number]; mau?: string; ten?: string; dv?: Partial<TDienVien> }
@@ -78,14 +79,16 @@ export function dongGio(p: Pick<TPhim, 'canh'>): { viec: ViecKH[]; doan: DoanKH[
   const ra = { viec, doan, dau }; nho.set(p.canh, ra); return ra;
 }
 export interface CuKH { bd: number; kt: number; so: number; ids: string[]; co: string; /** cú này ghé cận đúng bộ phận này của cụm */ phan?: string; d: DoanKH }
+/** Kịch bản bảo nhìn xa, nhìn vừa liền mấy câu thì trên hình vẫn là một khung, nên cú thứ ba máy được đổi hướng. Góc đặc biệt (tren, trai, mat...) thì giữ đúng ý người viết. */
+const RONG_KH = new Set(['xa', 'vua']);
 /** Chống đơn điệu: nói về cụm hình thì xen cú cận đúng bộ phận đang nói tới (theo lệnh, không có thì theo tên trong lời); hết bộ phận mà vẫn cùng một món, cùng một cỡ tới cú thứ ba thì đổi hướng nhìn. */
 function doiCu(ra: CuKH[], vat: MonKH[]) {
-  const dem = new Map<DoanKH, number>(); let can = false, lap = 0;
+  const dem = new Map<DoanKH, number>(); let can = false, lap = 0, doc = 0;
   for (const [i, c] of ra.entries()) { const j = dem.get(c.d) ?? 0; dem.set(c.d, j + 1); const d = c.d, tr = ra[i - 1];
     if (d.phan) c.phan = c.co === 'xa' ? undefined : d.phan;
     else if (!d.goc && c.co !== 'mat') { const loi = d.loi.toLowerCase(), noi = c.ids.flatMap(id => { const k = vat.find(v => v.id === id)?.k ?? ''; return Object.entries(BO_PHAN[k] ?? {}).filter(([p, t]) => !PHAN_RONG.has(p) && loi.includes(t)).sort((a, b) => loi.indexOf(a[1]) - loi.indexOf(b[1])).map(([p]) => `${id} ${p}`); }), ds = [...new Set([...noi, ...d.goi])], so = ra.filter(x => x.d === d).length;
       /* câu nhiều cú: cú đầu thấy cả cụm, các cú sau ghé cận; câu một cú: cứ một câu cận lại một câu rộng */ if (ds.length && (so > 1 ? j > 0 || (ds.length >= so && can === false && i > 0) : !can)) { const [id, ph] = ds[Math.min(ds.length - 1, so > 1 && ds.length < so ? j - 1 : j)].split(' '); c.ids = [id]; c.phan = ph; c.co = 'gan'; } }
-    can = !!c.phan; lap = tr && !c.phan && !tr.phan && !d.goc && c.ids.join() === tr.ids.join() && (c.co === tr.co || BO_PHAN[vat.find(v => v.id === c.ids[0])?.k ?? '']) ? lap + 1 : 0; if (lap >= 2 && c.co !== 'mat') { c.co = i % 2 ? 'trai' : 'phai'; lap = 0; } }
+    const k0 = vat.find(v => v.id === c.ids[0])?.k ?? ''; can = !!c.phan; lap = tr && !c.phan && !tr.phan && (!d.goc || RONG_KH.has(d.goc)) && c.ids.join() === tr.ids.join() && (c.co === tr.co || BO_PHAN[k0]) ? lap + 1 : 0; /* cụm có chiều sâu thì cứ hai cú rộng lại có một cú nhìn dọc theo nó, món to lên gấp rưỡi trong khung đứng */ if (lap >= (d.goc ? 2 : CUM_DOC.has(k0) ? 1 : 2) && c.co !== 'mat') { c.co = CUM_DOC.has(k0) ? (['doctrai', 'tren', 'docphai', 'phai'] as const)[doc++ % 4] : i % 2 ? 'trai' : 'phai'; lap = 0; } }
 }
 /** Mỗi câu một cú máy, câu dài chẻ đôi: nhìn món đang nói tới, rồi lùi ra hoặc ghé vào. */
 const nhoCu = new WeakMap<object, CuKH[]>();
@@ -111,6 +114,8 @@ export function soatMauKH(kb: Pick<KichBanKH, 'ban' | 'canh'>): string[] {
       for (const ph of Object.keys(nh)) { const n = nguoc.has(ph) ? (lien.get(ph) ?? 0) + 1 : 0; lien.set(ph, n); if (n === 3) ra.push(`${cau(l)}: ${BO_PHAN[v.k][ph]} vốn lạnh mà nóng ba câu liền`); } } }
   return ra.slice(0, 6);
 }
+/** Dòng vá của biên kịch hay quên chữ "dan:". Máy vẫn đọc được nhưng giám khảo tưởng là câu không có tiếng nên trừ điểm, tốn thêm một vòng sửa. */
+export function themDan(kb: string): string { let vao = false; return kb.split('\n').map(d0 => { const d = d0.trim(); if (/^dan\b/i.test(d)) { vao = true; return d0; } return vao && /\p{Ll}/u.test(d) && !/^VẬT\s/iu.test(d) && !/^(\p{L}+)\s*(\([^)]*\))?\s*:/u.test(d) && demTiengKH(d.split('|')[0]) >= 3 ? `dan: ${d}` : d0; }).join('\n'); }
 /** Dưới 50 giây thì viết theo khuôn chuyện lạ: vào thẳng việc đang xảy ra, câu cuối nối ngược về câu đầu. */
 export const laNgan = (giay: number) => giay < 50;
 export function soatKH(kb: KichBanKH, giay: number, tiengGiay: number): string[] {
@@ -122,6 +127,14 @@ export function soatKH(kb: KichBanKH, giay: number, tiengGiay: number): string[]
   if (!/vì sao|tại sao|làm sao|bằng cách nào|thế nào|điều gì|\?/i.test(cau.slice(0, 3).join(' '))) ra.push('ba câu mở đầu chưa có câu hỏi'); if (!/\?/.test(cau.slice(-2).join(' '))) ra.push('kết phải hỏi người xem một câu'); if (!kb.kiem.length) ra.push('thiếu dòng KIỂM: những con số, khẳng định cần người kiểm lại'); if (/[—–]/.test(cau.join(' '))) ra.push('lời có gạch ngang dài'); return ra;
 }
 const lietKe = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `${k}=${v}`).join(', ');
+/** Rút từ 23 lượt chấm tám kịch bản vật lý ngày 01/01/2027: những chỗ giám khảo trừ đi trừ lại. */
+const LUAT_LAP = `- Bước sau sinh ra từ cái hỏng của bước trước. Thử xóa một bước: nếu phim vẫn hiểu được thì bước đó là ví dụ thêm, bỏ đi hoặc nói rõ nó chữa cái gì vừa hỏng. Một ví dụ đời thường là đủ.
+- So sánh thì chỉ đổi đúng MỘT yếu tố, các thứ khác giữ nguyên. Con số phải khớp nhau suốt phim và khớp với hình: nói gấp bốn thì mức day cũng gấp bốn.
+- Chỉ nhắc thứ đang có trên hình. Nói hai người, ba người thì khai đủ từng người. Món chưa tới lượt thì an ngay ở câu đầu, sau lệnh hien.
+- Nói cả chiếc xe, ngôi nhà thì khai đúng món đó (oto, xe, nha), đừng lấy một bánh xe thay cho xe. Chi tiết trên bề mặt món khác (rãnh lốp, vết nứt) thì soi hoặc chi vào chính món đó, đừng khai vòng, hộp đặt cạnh để giả làm nó.
+- Ví von phải cùng bản chất, không chỉ giống bề ngoài. Nói quá thì sửa thành đúng mức: "gần như", "khoảng", "khó" thay cho "không thể".
+- Câu áp chót trả lời câu hỏi đầu phim và nhắc lại đúng hình của câu 1. Câu cuối hỏi chuyện cùng cơ chế đó, không mở đề tài mới, không xui làm việc nguy hiểm.
+`;
 const KE_NGAN = `Bạn viết phim 3D rất ngắn kể MỘT chuyện khoa học lạ mà thật, cho người Việt không có chuyên môn. Người dẫn vô hình kể, một người trong hình làm và chịu chuyện đó, gọi là "bạn" hoặc "người này".
 CÁCH KỂ:
 1. Câu 1: chuyện lạ đang xảy ra ngay, có chủ thể và hành động. Không chào, không hỏi, không "bạn có biết". Hình câu 1 đã là người đang làm việc đó.
@@ -138,11 +151,20 @@ CÁCH KỂ:
 4. Gần cuối nhìn lại cả cỗ máy đã đủ món, chạy trọn một vòng. Trả lời đúng câu hỏi đầu phim trong một câu.
 5. Câu cuối hỏi người xem một chuyện họ từng gặp.
 `;
-export function heVietKH(ngan = false): string {
+export interface KhoCan { deTai: string; nhom?: string; ghim?: string[]; /** kịch bản đang sửa: món nào đã dùng thì giữ */ kb?: string }
+/** Chỉ gửi phần kho hợp đề tài: món của nhóm, khối ghép chung, cụm trúng đề tài kèm bộ phận. Không đoán được nhóm thì gửi cả kho. */
+export function khoGon(k?: KhoCan): { mon: string[]; khac: string[]; cum: string[]; cumTron: string[] } {
+  const het = Object.keys(MON_KH), cumHet = Object.keys(BO_PHAN), nhom = k ? (k.nhom && Object.hasOwn(NHOM_KH, k.nhom) ? k.nhom : doanNhom(k.deTai)) : ''; if (!k || !nhom) return { mon: het, khac: [], cum: cumHet, cumTron: [] };
+  const daDung = [...(k.kb ?? '').matchAll(/^\s*VẬT\s+[a-z]\w*\s*\|\s*(\w+)/gimu)].map(m => m[1]), chu = TU.filter(([r]) => r.test(k.deTai)).map(x => x[1]), can = new Set([...cumHop(k.deTai), ...(k.ghim ?? []), ...daDung, ...chu]), trongNhom = NHOM_KH[nhom].mon;
+  const dung = new Set([...CHUNG_KH.mon, ...trongNhom, ...can]), coCum = cumHet.filter(x => can.has(x)), cum = coCum.length ? coCum : cumHet.filter(x => trongNhom.includes(x));
+  return { mon: het.filter(x => dung.has(x) && !(x in BO_PHAN)), khac: het.filter(x => !dung.has(x) && !(x in BO_PHAN)), cum, cumTron: cumHet.filter(x => trongNhom.includes(x) && !cum.includes(x)) };
+}
+export function heVietKH(ngan = false, can?: KhoCan): string {
+  const kho = khoGon(can);
   return `${ngan ? KE_NGAN : KE_LAP}LUẬT:
 - Tiếng Việt miền Bắc, mỗi dòng dan ${ngan ? '5 đến 11' : '5 đến 14'} tiếng, một ý một hình. Lời viết số bằng chữ.
 - Khoa học phải đúng và phổ thông. Không chắc con số thì đừng nêu. Dòng KIỂM liệt kê điều cần người kiểm lại. Đề tài nguy hiểm thì không dạy cách làm, thêm một câu nhắc an toàn.
-- Lỗi hay bị trừ điểm, tránh ngay từ bản đầu: hai câu liền nhau cùng một ý; lệnh ngược với lời (nói chìm mà cho đi lên, nói nặng mà phóng to, dùng tat khi món vẫn còn đó); nói tới bộ phận chưa khai VẬT; kể kết quả trước nguyên nhân.
+${ngan ? '' : LUAT_LAP}- Lỗi hay bị trừ điểm, tránh ngay từ bản đầu: hai câu liền nhau cùng một ý; lệnh ngược với lời (nói chìm mà cho đi lên, nói nặng mà phóng to, dùng tat khi món vẫn còn đó); nói tới bộ phận chưa khai VẬT; kể kết quả trước nguyên nhân.
 - Không hứa thu nhập, không thương hiệu, không người nổi tiếng, không khẳng định chữa bệnh, không gạch ngang dài, không emoji trong lời.
 KHUÔN (mỗi dòng một lệnh, không markdown):
 TÊN: dưới 70 ký tự
@@ -154,19 +176,25 @@ dan: lời | lệnh; lệnh | N: NHÃN NGẮN
 dan: lời | lệnh | S: SỰ CỐ
 Chỗ: "x,y" (x ngang, y là đáy món, 0 là mặt đất hoặc mặt bàn, âm là dưới đất), hoặc theo món đã khai: "trên bom", "trong noi", "phải bom", "trái bom", "dưới nha", thêm lệch được: "trên bom 0.5,0". Ống và dây: "bom > dan". Cỡ, màu, tên bỏ được. Cả mô hình gọn trong x từ -3 đến 3, cao 4. Màu nên khác nhau rõ. Món đặt "trong" món khác thì vỏ ngoài tự trong suốt lúc câu nói tới món bên trong.
 Khai hết VẬT trước dòng dan đầu tiên. Món nào chưa có lệnh hien, roi, moc thì đứng sẵn từ đầu.
-món: ${Object.entries(MON_KH).map(([k, v]) => `${k}=${v.ten}`).join(', ')}
+món: ${kho.mon.map(k => `${k}=${tenMon(k)}`).join(', ')}${kho.khac.length ? `\nmón khác, mã là tên viết không dấu: ${kho.khac.join(', ')}` : ''}
 cụm hình dựng sẵn, một dòng VẬT thay cho cả mô hình ghép; hợp đề tài thì dùng cụm, đừng tự ghép hộp với ống. Thêm mã bộ phận sau mã món để hiện dần, chỉ, soi, nhìn gần, ẩn, làm nóng, lạnh, sáng, rung hay chum riêng nó (hien t nhi; chi t nhi; soi t nhi; nhin t nhi; nong t nhi). Bộ phận của cụm không khai lại thành VẬT riêng. Màu phải đúng kiến thức: dàn nóng luôn nóng, dàn lạnh luôn lạnh. Câu nói về cụm thì máy tự lên sân trống, câu khác tự về nền cũ:
-${Object.entries(BO_PHAN).map(([k, b]) => `${k}: ${lietKe(b)}. ${CUM_LAM[k]}`).join('\n')}
+${kho.cum.map(k => `${k} (${tenMon(k)}): ${lietKe(BO_PHAN[k])}. ${CUM_LAM[k]}`).join('\n')}${kho.cumTron.length ? `\ncụm khác, chỉ gọi cả cụm, không gọi bộ phận: ${kho.cumTron.map(k => `${k}=${tenMon(k)}`).join(', ')}` : ''}
 món nhỏ: ${Object.entries(TEN_VAT_3D_MA).filter(([k]) => !(k in MON_KH)).map(([k, v]) => `${k}=${v}`).join(', ')}
 lệnh (viết: lệnh ma tham số): ${lietKe(DONG_KH)}
 Ví dụ: dan: Bịt đầu lại, khí không có lối ra. | hien nut; nhap bom; cat bom | S: KHÍ BỊ NÉN
 Máy tự lo góc quay, nhạc, tiếng động. Viết luôn kịch bản, bắt đầu bằng dòng TÊN, không nháp, không giải thích.`;
 }
+/** Giám khảo chỉ đọc chữ, không thấy hình. Phim dùng cụm nào thì cho biết cụm đó trông ra sao và tự chạy thế nào, khỏi trừ oan thứ đã có trên hình. */
+export function suThatHinh(kb: string): string {
+  const ds = [...kb.matchAll(/^\s*VẬT\s+([a-z]\w*)\s*\|\s*(\w+)/gimu)].filter(m => m[2] in BO_PHAN).map(m => `- ${m[1]} là ${MON_KH[m[2]].ten}, gồm ${Object.values(BO_PHAN[m[2]]).join(', ')}. ${CUM_LAM[m[2]]}.`);
+  return ds.length ? `HÌNH THẬT CỦA CÁC CỤM (đã dựng sẵn, tự chuyển động đúng công thức, các bộ phận này luôn có trên hình trừ khi bị an):\n${ds.join('\n')}\n` : '';
+}
+export const LENH_CHAM = 'an cất đi, roi rơi xuống, moc mọc lên, day chỉnh mức từ 0 tới 1, luc mũi tên lực, chi nhãn chỉ vào, rung rung lắc, quay xoay, to phóng thu, xoay nghiêng, tat ngừng chạy, nen đổi nơi chốn, nhin máy quay nhìn tới. Lệnh nào có trong kịch bản thì máy đã kiểm là có thật và chạy được, đừng bắt lỗi lệnh';
 export const CHAM_NGAN = `mo: câu 1 vào thẳng chuyện lạ đang xảy ra, không chào không hỏi; chuyen: từng bước nhân quả, có chỗ lật bất ngờ ở nửa sau; hinh: câu nào cũng có việc nhìn thấy được, có nét mặt, có lúc vào bên trong; loi: câu ngắn, nghe một lần là hiểu; that: khoa học đúng, không dọa quá mức, không dạy việc nguy hiểm; ket: câu cuối đọc liền được vào câu 1 thành vòng lặp (bỏ lửng là chủ ý, đừng trừ điểm vì không có câu hỏi)`;
 export const CHAM_KH = `mo: ba câu đầu có nghịch lý ai cũng từng thấy và câu hỏi rõ; chuyen: mỗi món mới sinh ra từ cái hỏng của bước trước, không liệt kê; hinh: câu nào cũng có hình đang xảy ra đúng lời, món dùng đúng nghĩa; loi: người không chuyên nghe một lần là hiểu, có ví von đời thường; that: khoa học đúng, không đơn giản hóa tới mức sai, không dạy việc nguy hiểm; ket: trả lời đúng câu hỏi đầu phim và hỏi người xem`;
 
 // ---------- Bài viết thường, không tốn token ----------
-const TU: [RegExp, string][] = [[/màng nhĩ|vòi nhĩ|trong tai|ù tai/i, 'tai'], [/dạ dày|tiêu hóa/i, 'tieuhoa'], [/võng mạc|thủy tinh thể/i, 'matcat'], [/điều hòa|máy lạnh|cục nóng/i, 'dieuhoa'], [/công tắc|mạch điện/i, 'machdien'], [/cánh máy bay/i, 'canhgio'], [/đòn bẩy|xà beng|bập bênh/i, 'donbay'], [/ròng rọc/i, 'rongroc'], [/mặt dốc|đường đèo|mặt phẳng nghiêng/i, 'matnghieng'], [/con lắc|xích đu|quả lắc/i, 'conlac'], [/lực kế/i, 'lucke'], [/thủy lực|cái kích/i, 'thuyluc'], [/lăng kính|cầu vồng/i, 'quanghoc'], [/sóng âm|tiếng còi|còi xe/i, 'songam'], [/bánh răng/i, 'banhrang'], [/bánh xe|bánh/i, 'banhxe'], [/lò xo/i, 'loxo'], [/pít tông|xi lanh|cái bơm|bơm/i, 'piston'], [/tua ?bin/i, 'tuabin'], [/động cơ|mô ?tơ/i, 'dongco'], [/nam châm/i, 'namcham'], [/cuộn dây/i, 'cuonday'], [/bảng mạch|vi mạch|con chip/i, 'mach'], [/cục pin|viên pin|\bpin\b|ắc quy/i, 'pin'], [/bóng đèn|đèn/i, 'den'], [/\bvan\b/i, 'van'], [/quạt/i, 'quat'], [/nồi/i, 'noi'], [/nhiệt kế|nhiệt độ/i, 'nhietke'], [/áp suất|đồng hồ đo/i, 'dongho'], [/núi lửa|magma|dung nham/i, 'nuilua'], [/ngọn núi|\bnúi\b/i, 'nui'], [/ngọn lửa|\blửa\b/i, 'lua'], [/băng|nước đá/i, 'bang'], [/đám mây|\bmây\b/i, 'may'], [/mặt trời|ánh nắng/i, 'mattroi'], [/trái đất/i, 'traidat'], [/mặt trăng/i, 'mattrang'], [/máy bay/i, 'maybay'], [/tên lửa/i, 'tenlua'], [/vệ tinh/i, 'vetinh'], [/tàu/i, 'tau'], [/tòa nhà|nhà cao tầng/i, 'toanha'], [/ngôi nhà|căn nhà/i, 'nha'], [/cần cẩu/i, 'cancau'], [/cọc/i, 'cot'], [/quả tim|trái tim|\btim\b/i, 'tim'], [/phổi/i, 'phoi'], [/bộ não|\bnão\b/i, 'nao'], [/\bruột\b/i, 'ruot'], [/con mắt|\bmắt\b/i, 'mat'], [/tế bào/i, 'tebao'], [/hồng cầu|\bmáu\b/i, 'hongcau'], [/vi khuẩn|vi trùng/i, 'vikhuan'], [/răng/i, 'rang'], [/bê tông|đống đá|tảng đá/i, 'da'], [/\bcát\b/i, 'hat'], [/nước/i, 'binh'], [/cái cây|\bcây\b/i, 'cay'], [/người/i, 'nguoi']];
+const TU: [RegExp, string][] = [[/màng nhĩ|vòi nhĩ|trong tai|ù tai/i, 'tai'], [/dạ dày|tiêu hóa/i, 'tieuhoa'], [/võng mạc|thủy tinh thể/i, 'matcat'], [/điều hòa|máy lạnh|cục nóng/i, 'dieuhoa'], [/công tắc|mạch điện/i, 'machdien'], [/cánh máy bay/i, 'canhgio'], [/cờ lê|vặn ốc/i, 'cole'], [/tay nắm cửa|bản lề|cánh cửa/i, 'canhcua'], [/đòn bẩy|xà beng|bập bênh/i, 'donbay'], [/ròng rọc/i, 'rongroc'], [/mặt dốc|đường đèo|mặt phẳng nghiêng/i, 'matnghieng'], [/con lắc|xích đu|quả lắc/i, 'conlac'], [/lực kế/i, 'lucke'], [/thủy lực|cái kích/i, 'thuyluc'], [/lăng kính|cầu vồng/i, 'quanghoc'], [/sóng âm|tiếng còi|còi xe/i, 'songam'], [/bánh răng/i, 'banhrang'], [/bánh xe|bánh/i, 'banhxe'], [/lò xo/i, 'loxo'], [/pít tông|xi lanh|cái bơm|bơm/i, 'piston'], [/tua ?bin/i, 'tuabin'], [/động cơ|mô ?tơ/i, 'dongco'], [/nam châm/i, 'namcham'], [/cuộn dây/i, 'cuonday'], [/bảng mạch|vi mạch|con chip/i, 'mach'], [/cục pin|viên pin|\bpin\b|ắc quy/i, 'pin'], [/bóng đèn|đèn/i, 'den'], [/\bvan\b/i, 'van'], [/quạt/i, 'quat'], [/nồi/i, 'noi'], [/nhiệt kế|nhiệt độ/i, 'nhietke'], [/áp suất|đồng hồ đo/i, 'dongho'], [/núi lửa|magma|dung nham/i, 'nuilua'], [/ngọn núi|\bnúi\b/i, 'nui'], [/ngọn lửa|\blửa\b/i, 'lua'], [/băng|nước đá/i, 'bang'], [/đám mây|\bmây\b/i, 'may'], [/mặt trời|ánh nắng/i, 'mattroi'], [/trái đất/i, 'traidat'], [/mặt trăng/i, 'mattrang'], [/máy bay/i, 'maybay'], [/tên lửa/i, 'tenlua'], [/vệ tinh/i, 'vetinh'], [/tàu/i, 'tau'], [/tòa nhà|nhà cao tầng/i, 'toanha'], [/ngôi nhà|căn nhà/i, 'nha'], [/cần cẩu/i, 'cancau'], [/cọc/i, 'cot'], [/quả tim|trái tim|\btim\b/i, 'tim'], [/phổi/i, 'phoi'], [/bộ não|\bnão\b/i, 'nao'], [/\bruột\b/i, 'ruot'], [/con mắt|\bmắt\b/i, 'mat'], [/tế bào/i, 'tebao'], [/hồng cầu|\bmáu\b/i, 'hongcau'], [/vi khuẩn|vi trùng/i, 'vikhuan'], [/răng/i, 'rang'], [/bê tông|đống đá|tảng đá/i, 'da'], [/\bcát\b/i, 'hat'], [/nước/i, 'binh'], [/cái cây|\bcây\b/i, 'cay'], [/người/i, 'nguoi']];
 const VIEC: [RegExp, string][] = [[/nóng|sôi|đun|cháy/i, 'nong'], [/lạnh|nguội|đông lại/i, 'lanh'], [/quay|xoay/i, 'quay'], [/nổ|phun trào|vỡ/i, 'no'], [/bốc hơi|bay hơi|phun|chảy/i, 'chay'], [/rung|lắc/i, 'rung'], [/đập|co lại|nén|bóp/i, 'nhap'], [/sáng lên|phát sáng|sáng/i, 'sang']];
 /** Đoạn giải thích viết thường: máy nhặt danh từ thành món, động từ thành chuyển động. Hình đơn giản hơn bản AI bày. */
 export function tuVanKH(chu: string, ten = ''): string {

@@ -7,6 +7,8 @@ const kep = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const lucBay = (donVat: number, donTay: number) => donVat / donTay;
 /** Điểm tựa dời từ giữa thanh về sát vật khi k đi từ 0 tới 1. Trả về hai tay đòn theo phần của cả thanh. */
 export const tayDon = (k: number) => { const vat = 0.5 - 0.3 * kep(k); return { vat, tay: 1 - vat }; };
+/** Cùng một sức xoay thì cầm càng gần trục càng phải ấn mạnh. k từ 0 (cầm tận đầu) tới 1 (cầm sát trục, còn một phần tư tay đòn). Trả về tay đòn và lực, lấy lúc cầm tận đầu làm 1. */
+export const lucXoay = (k: number) => { const tay = 1 - 0.75 * kep(k); return { tay, luc: 1 / tay }; };
 
 // ---------- Ròng rọc ----------
 /** Ròng rọc động có n nhánh dây đỡ: lực kéo còn một phần n, dây phải kéo dài gấp n. */

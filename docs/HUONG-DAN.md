@@ -180,28 +180,34 @@ Mở màn là thấy ngay các phim, mỗi phim có ảnh bìa và trạng thái
 
 Câu gợi ý ghi "Có sẵn kịch bản, không tốn token" thì bấm là dựng được ngay, không gọi AI. Hiện có 18 câu khoa học và 2 truyện Cổ tích mới. Bấm vào, sửa lời theo ý bạn, rồi dựng; số nhân vật đã đi kèm truyện, đổi người thì chọn lại ở thẻ Nhân vật.
 
-**Cụm hình dựng sẵn.** Mười sáu cụm có bộ phận gọi được bằng tên, AI không phải tự ghép từ khối: tai trong, tiêu hóa, tuần hoàn, mắt cắt đôi, điều hòa, bình đo nước tràn, mạch điện, cánh máy bay trong gió, và tám dụng cụ vật lý ở mục dưới. Muốn chỉ đúng một bộ phận thì viết mã món bạn đặt ở dòng VẬT rồi tới bộ phận, ví dụ `soi tai nhi` là tô sáng màng nhĩ (món `tai`). Bộ phận cũng làm nóng, lạnh, sáng, rung riêng được: `nong dh dannong` chỉ đỏ dàn nóng, các phần khác giữ màu.
+**Cụm hình dựng sẵn.** Mười tám cụm có bộ phận gọi được bằng tên, AI không phải tự ghép từ khối: tai trong, tiêu hóa, tuần hoàn, mắt cắt đôi, điều hòa, bình đo nước tràn, mạch điện, cánh máy bay trong gió, và mười dụng cụ vật lý ở mục dưới. Muốn chỉ đúng một bộ phận thì viết mã món bạn đặt ở dòng VẬT rồi tới bộ phận, ví dụ `soi tai nhi` là tô sáng màng nhĩ (món `tai`). Bộ phận cũng làm nóng, lạnh, sáng, rung riêng được: `nong dh dannong` chỉ đỏ dàn nóng, các phần khác giữ màu.
 
 **Máy tự lo chỗ đứng.** Câu nào nói về cụm thì máy đưa cụm lên sân trống, câu khác tự về phòng hay ngoài trời như cũ. Hành khách khai "trên máy bay" được chuyển vào trong thân; người ở giữa trời hoặc giữa biển được kê bục. Máy soát hình báo thêm hai lỗi: cảnh gần như trống, và người đứng sai chỗ.
 
 **Màu và cú quay.** Nóng, lạnh trên bộ phận của cụm chỉ giữ trong câu đang nói rồi về màu gốc; muốn giữ thì thêm chữ `giu` (`nong dh maynen giu`). Món thường như cái nồi vẫn giữ màu. Máy soát báo khi màu ngược kiến thức, ví dụ làm lạnh dàn nóng. Câu nào gọi tới hoặc nhắc tên một bộ phận thì máy tự xen cú quay cận bộ phận đó.
 
-**Dụng cụ vật lý.** Tám cụm tự chuyển động theo công thức thật, bạn chỉ chỉnh bằng `day` (từ 0 tới 1) và bấm chạy bằng `nhap`.
+**Dụng cụ vật lý.** Mười cụm tự chuyển động theo công thức thật, bạn chỉ chỉnh bằng `day` (từ 0 tới 1) và bấm chạy bằng `nhap`.
 
 | Mã | `day` chỉnh gì | `nhap` |
 |---|---|---|
 | `donbay` | 0 kê giữa, 1 kê sát đá, lực tay còn một phần tư | bẩy lên |
 | `rongroc` | kéo dây; lực còn một nửa, dây đi gấp đôi | kéo lên xuống |
 | `matnghieng` | độ dốc; dưới 0.3 nằm im, 0.5 trượt chậm, 1 lao nhanh | thả trượt lại |
-| `conlac` | chiều dài dây; 0 lắc nhanh, 1 lắc chậm | thả lắc, tắt dần |
+| `conlac` | chiều dài dây; mức 1 dài gấp bốn mức 0 nên mỗi lượt lâu gấp đôi | thả lắc, tắt dần |
 | `lucke` | sức hút; 1 Trái Đất, 0.38 Sao Hỏa, 0.17 Mặt Trăng, 0 không trọng lượng | quả cân nhún |
 | `thuyluc` | ấn pít tông nhỏ; lực lên gấp bốn, đi ngắn bốn lần | bơm nhiều nhịp |
 | `quanghoc` | góc gương; `an x langkinh` thì tia giữ màu trắng | |
 | `songam` | tốc độ xe; gợn sóng dồn phía trước, giãn phía sau | |
+| `cole` | chỗ cầm cờ lê; 0 tận đầu cán ấn nhẹ, 1 sát con ốc phải ấn mạnh gấp bốn | vặn ốc |
+| `canhcua` | chỗ đẩy cửa; 0 ở tay nắm, 1 sát bản lề phải đẩy mạnh gấp bốn | cửa mở ra khép vào |
+
+Thêm hai món đi cùng nhóm này: `duongdeo` (sườn núi có đường đèo, xe tự chạy lên) và `cauvong` (cầu vồng trên trời).
 
 **Người dùng tay với đồ vật.** Viết `lam <người> <động tác> <món>`: `giu` cầm, `nang` cúi nâng lên, `tha` thả rơi, `day` đẩy, `keo` kéo, `ngo` cúi nhìn. Người tự bước tới món. Đẩy, kéo thêm được quãng đường (`lam an day thung 1`), thả thêm được sức hút (`lam an tha bong 0.17` rơi chậm như ở Mặt Trăng). Với cụm hình thì người chỉ làm dáng, cụm không dời chỗ.
 
-Giới hạn: bản Điện ảnh chưa có tám cụm này.
+Người có lệnh `lam` thì đứng ngay cạnh cụm trong khung hình. Ô tô, xe máy tự quay đầu về hướng chạy.
+
+Giới hạn: bản Điện ảnh chưa có mười cụm này.
 
 **Lời khớp hình.** Trong cảnh biển, lời nói một món chìm, lún hay nổi lại mà thiếu lệnh thì máy tự thêm; món nghiêng và món đứng thẳng lại cũng vậy ở mọi cảnh. Câu hỏi, câu giả định, câu phủ định thì máy để yên. Chỗ không chắc (rơi xuống, bay lên, nổ tung) chỉ được nhắc ở mục "Gợi ý cho hình". Mục này cũng nhắc khi phim thiếu người hoặc đứng một cảnh quá 35 giây. Gợi ý không chặn xuất phim và không trừ điểm.
 
@@ -260,7 +266,11 @@ dan: Nên phải có một cái van. | roi vanx | N: VAN XẢ
 
 **Kiểm lại trước khi đăng:** mục này bên phải liệt kê các con số, khẳng định cần tra lại. AI có thể sai kiến thức, giám khảo cũng là AI. Bấm "Tra nguồn các ý này": máy đọc Wikipedia và trang web rồi đối chiếu, mỗi ý kèm đường dẫn. Xanh là có nguồn, đỏ là chưa có nguồn hoặc nguồn nói khác. Tốn khoảng 4 đến 6,5 nghìn token mỗi phim. Đỏ không có nghĩa là sai, nhưng bạn cần tự kiểm trước khi đăng.
 
-**Máy soát hình:** dựng xong là máy tự nhìn lại từng cú, món đang nói tới bị che, quá nhỏ hay nằm dưới chữ thì đổi góc hoặc làm mờ món đứng chắn. Chỗ không cứu được ghi rõ ở giây thứ mấy. Không tốn token.
+**Máy soát hình:** dựng xong là máy tự nhìn lại từng cú, món đang nói tới bị che, quá nhỏ hay nằm dưới chữ thì đổi góc hoặc làm mờ món đứng chắn. Chỗ không cứu được ghi rõ ở giây thứ mấy. Không tốn token. Máy còn báo khi người có lệnh làm mà không hiện trên hình, khi xe chạy xuyên qua người, và khi năm cú liền quay một món cùng một cỡ. Cú thứ ba giống nhau thì máy tự đổi góc.
+
+**Điểm kịch bản không phải điểm hình.** Giám khảo chỉ đọc chữ, được cho biết cụm hình trông ra sao nhưng không nhìn thấy phim. Đo ngày 01/01/2027: một phim 92 điểm vẫn có rãnh lốp vẽ thành cái vòng lơ lửng. Luôn xem lưới ảnh trước khi xuất.
+
+**AI chỉ nhận phần kho hợp đề tài.** Máy đoán nhóm từ đề tài rồi gửi món của nhóm đó, cụm hợp đề tài và món bạn ghim; món khác chỉ gửi mã. Không đoán được nhóm thì gửi cả kho. Nhờ vậy lời dặn ngắn đi khoảng 35 đến 40%, nhưng tổng token mỗi phim chưa giảm rõ vì phần lớn nằm ở chữ AI viết ra và số vòng sửa.
 
 ### Phim khoa học ngắn, dưới 50 giây
 

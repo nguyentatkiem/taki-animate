@@ -5,7 +5,7 @@ export const TEN_VAT_3D_MA: Record<string, string> = { dt: 'điện thoại', ti
 export const TEN_DT3: Record<string, string> = { camdt: 'Cúi xem điện thoại', quy: 'Quỳ một gối', nhac: 'Nhấc tạ đòn từ sàn', tapta: 'Cuốn tạ tay', nuot: 'Nuốt nước bọt', duitai: 'Dụi tai', thotay: 'Thò tay ra ngoài đón gió', xoabung: 'Xoa bụng' };
 export const TEN_KIEU_3D = { doithuong: 'Đời thường 3D', dautron: 'Đầu tròn 3D', khoahoc: 'Khoa học 3D' } as const;
 /** Tăng số này mỗi khi sửa cách vẽ 3D, để ảnh và đoạn phim cũ được quay lại thay vì lấy từ bộ nhớ đệm. */
-export const BAN_VE_3D = 15;
+export const BAN_VE_3D = 16;
 /** Hiệu ứng của một cú máy. Mã bắt đầu bằng x để không trùng nét mặt, tay, đồ vật. */
 export const TEN_HU: Record<string, string> = { xrung: 'Rung máy', xchop: 'Chớp trắng', xtia: 'Tia tốc độ', xthan: 'Dấu chấm than', xhoi: 'Dấu hỏi', xtien: 'Tiền rơi', xtim: 'Tim bay', xgiay: 'Pháo giấy', xsao: 'Lấp lánh', xkhoi: 'Bốc khói vì tức', xtoi: 'Tối sầm', xset: 'Sét đánh', xngu: 'Zzz buồn ngủ', xhoitu: 'Hồi tưởng', xsong: 'Méo mơ màng' };
 /** Trời và không khí của cảnh. */

@@ -283,252 +283,256 @@ dan: Vậy pin không thủng, hạt chở điện bị giữ lại, nên chưa 
 dan: Điện thoại của bạn thường cạn lúc mấy giờ? | an cuc; an am; an duong1; an ion; an ket; an lop2; an nk; hien mach1; day mach1 1; nhin mach1` },
   // Bộ dụng cụ vật lý
   { ten: 'Vì sao thanh xà beng bẩy được tảng đá nặng', giay: 60, kb: `TÊN: Thanh xà beng mảnh thế, sao bẩy nổi tảng đá
-CAPTION: Đẩy không nhúc nhích, nhưng kê đúng một điểm là đá nhấc lên. Cái kéo, cái cờ lê trong nhà bạn cũng dùng mẹo này. #khoahoc #vatly #donbay #giaithich
+CAPTION: Đẩy không nhúc nhích, nhưng kê đúng một điểm là đá nhấc lên. Cái cờ lê, cánh cửa nhà bạn cũng dùng mẹo này. #khoahoc #vatly #donbay #giaithich
 KIỂM: lực nhân tay đòn hai bên bằng nhau khi thanh cân bằng; bỏ qua sức nặng của thanh; tay đòn dài gấp bốn thì lực còn một phần tư nhưng đi xa gấp bốn
 NỀN: congvien
-VẬT an | nguoi | -1.1,0 | 0.9x1.6x0.6 | #F2994A
-VẬT da1 | tangbang | 0.7,0 | 1.5x1.1x1.2 | #8E95A3 | tảng đá
+VẬT an | nguoi | 2.3,0 | 0.9x1.6x0.6 | #F2994A
+VẬT da1 | tangbang | 0.3,0 | 1.5x1.1x1.2 | #8E95A3 | tảng đá
 VẬT be | donbay | 0,0
-VẬT keo | dongho | -0.9,1.2 | 0.9x0.9x0.16 | #FFFFFF | lực tay
-VẬT oc | bulong | 0.8,0.3 | 0.7x1.1x0.7 | #8791A0 | con ốc
-dan: Tảng đá này nặng hơn bạn nhiều lần. | lam an day da1 0.1; cam an met; nhin da1 xa
-dan: Đẩy hết sức, nó vẫn nằm im. | rung da1; nhin an gan | S: KHÔNG NHÚC NHÍCH
-dan: Vậy mà một thanh xà beng lại bẩy nổi nó, vì sao? | cam an nghingo; nhin da1 vua
-dan: Luồn thanh xuống dưới, kê một hòn đá nhỏ làm điểm tựa. | an an; an da1; hien be; nhin be; soi be diemtua | N: ĐIỂM TỰA
-dan: Thử kê ở chính giữa thanh trước đã. | day be 0; nhin be xa
-dan: Hai bên dài bằng nhau, tay phải ấn nặng đúng bằng tảng đá. | chi be luctay nặng bằng đá; soi be luctay; nhin be vua
-dan: Vậy là chưa lợi được gì cả. | nhin be luctay | S: VẪN NẶNG Y NGUYÊN
-dan: Giờ dời điểm tựa về sát tảng đá. | day be 1; soi be diemtua; nhin be xa | N: DỜI ĐIỂM TỰA
-dan: Phần thanh bên tay bạn dài gấp bốn lần bên đá. | soi be thanh; nhin be vua
-dan: Dài gấp bốn thì lực ấn chỉ còn một phần tư. | chi be luctay còn một phần tư; nhin be luctay | N: NHẸ ĐI BỐN LẦN
-dan: Ấn xuống, tảng đá nhấc lên. | nhap be; nhin be xa
-dan: Nghe như được cho không, nhưng có cái giá của nó. | nhin be gan
-dan: Tay bạn đi một quãng dài, đá chỉ nhích một chút. | soi be tangda; nhin be xa
-dan: Được nhẹ bao nhiêu thì phải đi xa bấy nhiêu. | nhin be vua | N: NHẸ THÌ ĐI XA
-dan: Cái cờ lê vặn ốc cũng là một đòn bẩy. | an be; nen ban; an an; an da1; hien oc; quay oc 0.3; nhin oc
-dan: Cán càng dài, vặn càng nhẹ tay. | hien keo; day keo 0.25; nhin keo
-dan: Cầm sát con ốc thì lực phải tăng vọt. | day keo 1; rung oc; nhin keo gan | S: CẦM SÁT LÀ NẶNG
-dan: Tay nắm cửa nằm xa bản lề cũng vì thế. | day keo 0.2; nhin keo vua
-dan: Xa điểm tựa thì nhẹ, gần điểm tựa thì nặng. | an keo; an oc; hien be; day be 1; nhap be; nhin be xa
-dan: Vậy xà beng không thêm sức cho bạn. | nhin be thanh
-dan: Nó đổi quãng đường dài lấy một lực lớn. | nhin be vua
+VẬT co | cole | 0,0
+VẬT cua | canhcua | 0,0
+dan: Tảng đá này nặng gấp ba lần bạn. | lam an day da1 0.1; cam an met; nhin da1 xa
+dan: Bạn đẩy hết sức, nó vẫn nằm im. | rung da1; nhin an gan | S: KHÔNG NHÚC NHÍCH
+dan: Vậy mà luồn một thanh xà beng vào là bẩy nổi, vì sao? | lam an khoanh; cam an nghingo; nhin an xa
+dan: Thanh bẩy cần một chỗ tì, ta kê hòn đá nhỏ làm điểm tựa. | an da1; hien be; soi be diemtua; nhin be | N: ĐIỂM TỰA
+dan: Thử kê ở chính giữa, hai bên dài bằng nhau. | day be 0; soi be thanh; nhin be xa
+dan: Tay bạn phải ấn nặng đúng bằng tảng đá. | lam an day be; cam an met; chi be luctay nặng bằng đá; nhin be xa | S: CHƯA NHẸ HƠN
+dan: Muốn nhẹ hơn thì bên tay phải dài hơn, ta dời điểm tựa về sát đá. | day be 1; soi be diemtua; nhin be diemtua | N: DỜI ĐIỂM TỰA
+dan: Phần thanh bên tay bạn giờ dài gấp bốn bên đá. | soi be thanh; nhin be xa
+dan: Dài gấp bốn thì chỉ cần ấn bằng một phần tư. | chi be luctay một phần tư; nhin be luctay | N: NHẸ ĐI BỐN LẦN
+dan: Bạn ấn xuống, tảng đá nhấc lên thật. | nhap be; lam an day be; cam an vui; nhin be xa
+dan: Như cái bập bênh, ngồi xa thì em bé cũng nhấc được người lớn. | soi be diemtua; nhin be vua
+dan: Nhưng nhìn kỹ, đá chỉ nhích lên một chút. | soi be tangda; nhin be tangda | S: ĐÁ NHÍCH MỘT CHÚT
+dan: Nhẹ đi bốn lần thì tay phải đi xa gấp bốn. | soi be luctay; nhin be xa | N: ĐỔI ĐƯỜNG LẤY SỨC
+dan: Thanh dài thì vướng, gặp con ốc trong góc hẹp thì sao? | an be; an an; hien co; day co 0; nhin co | N: CÁI CỜ LÊ
+dan: Vẫn mẹo ấy, tâm ốc là điểm tựa, cầm tận đầu cán ấn nhẹ là xoay. | nhap co; soi co luctay; nhin co xa
+dan: Cầm sát con ốc thì phải ấn mạnh gấp bốn. | tat co; day co 1; soi co luctay; nhin co luctay | S: NẶNG GẤP BỐN
+dan: Cánh cửa cũng thế, đẩy sát bản lề thì nặng trịch. | an co; hien cua; day cua 1; soi cua luctay; nhin cua | S: ĐẨY SÁT BẢN LỀ
+dan: Nên tay nắm luôn nằm xa bản lề nhất. | day cua 0; nhap cua; soi cua taynam; nhin cua taynam | N: XA THÌ NHẸ
+dan: Vậy thanh mảnh mà bẩy nổi là nhờ chỗ kê, đổi đường dài lấy lực lớn. | an cua; hien be; day be 1; nhap be; nhin be xa
 dan: Trong nhà bạn, còn món nào là đòn bẩy nữa? | an be; nen congvien; hien an; hien da1; cam an vui; lam an xoe; nhin an xa` },
-  { ten: 'Vì sao kéo vật nặng qua ròng rọc lại nhẹ đi', giay: 60, kb: `TÊN: Cũng bao gạch ấy, qua ròng rọc lại nhẹ đi một nửa
-CAPTION: Thêm một bánh xe và một vòng dây, tay bạn chỉ còn kéo nửa sức nặng. Phần còn lại ai đỡ? #khoahoc #vatly #rongroc #giaithich
-KIỂM: ròng rọc động có hai nhánh dây đỡ thì lực kéo còn một nửa, quãng dây dài gấp đôi, chưa tính ma sát và sức nặng ròng rọc; thang máy thường nhẹ nhờ đối trọng, một số loại mắc thêm dây hai nhánh
+  { ten: 'Vì sao kéo vật nặng qua ròng rọc lại nhẹ đi', giay: 60, kb: `TÊN: Cũng thùng gạch ấy, qua ròng rọc lại nhẹ đi một nửa
+CAPTION: Thêm một bánh xe và một vòng dây, tay bạn chỉ còn kéo nửa sức nặng. Nửa kia ai đỡ? #khoahoc #vatly #rongroc #giaithich
+KIỂM: ròng rọc động có hai nhánh dây đỡ thì lực kéo còn một nửa, quãng dây dài gấp đôi, chưa tính ma sát và sức nặng ròng rọc; thang máy thường nhẹ nhờ đối trọng
 NỀN: pho
 VẬT an | nguoi | -1.3,0 | 0.9x1.6x0.6 | #F2994A
-VẬT bao | hop | 0.2,0 | 0.9x0.8x0.8 | #C8643F | thùng gạch
+VẬT bao | hop | 0.1,0 | 0.9x0.8x0.8 | #C8643F | thùng gạch
+VẬT bb | nguoi | 1.5,0 | 0.9x1.6x0.6 | #2F7FD6
 VẬT rr | rongroc | 0,0
-VẬT nhac | toanha | 1.9,0 | 1.4x3.4x1.2 | #E7D3B5 | tòa nhà
-VẬT doi | hop | 0.9,0.6 | 0.6x1x0.5 | #555B66 | đối trọng
-VẬT buong | hop | -0.7,0.6 | 1x1.3x0.9 | #BFD7EA | buồng thang máy
-dan: Thùng gạch này phải đưa lên tầng trên. | nhin bao xa; cam an lo
+VẬT bx | banhxe | -0.3,2.5 | 0.9x0.9x0.3 | #F2B705 | bánh treo
+VẬT buong | khoang | -1.25,0.1 | 1x1.3x0.9 | #BFD7EA | buồng thang máy
+VẬT khach | nguoi | trong buong 0,-0.1 | 0.5x0.95x0.35 | #2FA86A
+VẬT doi | hop | 0.35,1.1 | 0.6x1x0.5 | #555B66 | đối trọng
+VẬT d1 | day | buong > bx
+VẬT d2 | day | bx > doi
+dan: Thùng gạch này phải đưa lên tầng trên. | an bb; an khach; nhin bao xa; cam an lo
 dan: Bê tay thì được vài bước là rã rời. | lam an nang bao; cam an met; nhin an vua | S: NẶNG QUÁ
-dan: Thợ xây lại kéo nó lên nhẹ nhàng, bằng cách nào? | lam an tha bao; cam an nghingo; nhin an xa
-dan: Bí quyết nằm ở hai cái bánh xe và một sợi dây. | an an; an bao; an nhac; hien rr; nhin rr | N: RÒNG RỌC
-dan: Bánh trên gắn chặt vào khung, chỉ để đổi hướng kéo. | soi rr rongtren; nhin rr rongtren
-dan: Nhờ nó bạn được kéo xuống, đỡ phải nhấc lên. | soi rr luckeo; nhin rr xa
-dan: Nhưng chỉ có bánh này thì lực chưa giảm chút nào. | nhin rr rongtren | S: CHƯA NHẸ HƠN
-dan: Bánh dưới mới là chỗ hay, nó đi theo vật. | soi rr rongduoi; nhin rr rongduoi | N: BÁNH ĐI THEO VẬT
-dan: Nhìn kỹ, thùng gạch đang treo trên hai nhánh dây. | soi rr daykeo; nhin rr vua
-dan: Một nhánh buộc vào khung, khung gánh hộ một nửa. | soi rr khung; nhin rr khung
-dan: Nhánh còn lại tới tay bạn, chỉ còn một nửa. | soi rr luckeo; chi rr luckeo còn một nửa; nhin rr luckeo | N: NHẸ MỘT NỬA
-dan: Giống hai người cùng khiêng một cái bàn. | nhin rr vua
-dan: Giờ kéo thử xem. | nhap rr; nhin rr xa
-dan: Dây trôi hai mét, thùng mới lên một mét. | soi rr daykeo; nhin rr xa | N: DÂY ĐI GẤP ĐÔI
-dan: Nhẹ đi một nửa thì phải kéo dài gấp đôi. | nhin rr vua
-dan: Muốn nhẹ nữa thì mắc thêm bánh, thêm nhánh dây. | soi rr rongduoi; nhin rr gan
-dan: Cần cẩu nhấc nổi hàng chục tấn cũng nhờ vậy. | nhin rr xa
-dan: Thang máy còn thêm một mẹo nữa là khối đối trọng. | an rr; hien buong; hien doi; nhin buong xa | N: ĐỐI TRỌNG
-dan: Buồng đi lên thì khối nặng đi xuống, hai bên gần cân nhau. | di buong 0,0.9; di doi 0,-0.6; nhin doi xa
-dan: Máy chỉ phải kéo phần chênh lệch. | luc buong len 0.5; nhin buong vua
-dan: Vậy ròng rọc không làm vật nhẹ đi, chỉ chia sức nặng ra. | an buong; an doi; hien rr; day rr 1; nhin rr xa
-dan: Nếu có bốn nhánh dây cùng đỡ, tay bạn kéo bao nhiêu? | an rr; hien an; hien bao; cam an vui; nhin an xa` },
+dan: Mắc dây qua hai bánh xe thì tay chỉ kéo nửa sức nặng, vì sao? | hien rr; nhap rr; an an; an bao; nhin rr xa | N: RÒNG RỌC
+dan: Gạch không bớt viên nào, vậy nửa kia ai đỡ? | soi rr vatnang; nhin rr vatnang | N: NỬA KIA ĐÂU?
+dan: Xem bánh trên trước, nó gắn chặt vào khung. | tat rr; soi rr rongtren; nhin rr rongtren
+dan: Nó đổi hướng dây, để bạn kéo xuống thay vì nhấc lên. | soi rr luckeo; nhin rr luckeo
+dan: Nhưng chỉ có mình nó thì lực chưa giảm chút nào. | rung rr rongtren; chi rr luckeo vẫn đủ sức nặng; nhin rr xa | S: CHƯA NHẸ HƠN
+dan: Nên phải thêm bánh dưới, bánh này đi theo vật. | soi rr rongduoi; nhin rr rongduoi | N: BÁNH ĐI THEO VẬT
+dan: Nhờ nó, thùng gạch treo trên hai nhánh dây, không phải một. | soi rr daykeo; nhin rr vua
+dan: Một nhánh buộc vào khung, khung đỡ giúp một nửa. | soi rr khung; nhin rr khung | N: KHUNG ĐỠ MỘT NỬA
+dan: Nhánh còn lại tới tay bạn, chỉ còn một nửa. | soi rr luckeo; chi rr luckeo một nửa; nhin rr luckeo | N: TAY KÉO MỘT NỬA
+dan: Giống hai người khiêng chung một thùng, mỗi người chịu một đầu. | an rr; hien an; hien bao; hien bb; lam an ngo bao; lam bb ngo bao; nhin bao xa
+dan: Đổi lại, dây trôi hai mét thì thùng mới lên một mét. | an an; an bao; an bb; hien rr; nhap rr; soi rr daykeo; nhin rr xa | S: DÂY ĐI GẤP ĐÔI
+dan: Nhẹ đi một nửa thì phải kéo dài gấp đôi. | soi rr luckeo; nhin rr luckeo
+dan: Ngoài đời bánh còn cọ trục, nên tay kéo hơn một nửa chút. | soi rr rongtren; chi rr luckeo hơn nửa một chút; nhin rr rongtren
+dan: Thang máy chở cả buồng lẫn người, chia đôi vẫn quá nặng. | an rr; hien bx; hien buong; hien khach; hien d1; hien d2; hien doi; nhin buong xa | S: VẪN QUÁ NẶNG
+dan: Nên nó dùng mẹo khác, treo một khối nặng ở đầu dây kia. | soi doi; nhin doi xa | N: ĐỐI TRỌNG
+dan: Khối nặng đi xuống thì kéo buồng đi lên, máy chỉ lo phần chênh. | di buong 0,0.9; di doi 0,-0.9; quay bx -0.3; nhin buong xa
+dan: Còn thùng gạch lúc đầu, nửa kia do cái khung đỡ giúp bạn. | an buong; an khach; an doi; an bx; an d1; an d2; hien rr; day rr 1; soi rr khung; nhin rr xa
+dan: Nếu có bốn nhánh dây cùng đỡ, tay bạn kéo bao nhiêu? | an rr; hien an; hien bao; cam an vui; lam an xoe; nhin an xa` },
   { ten: 'Vì sao đường đèo phải làm vòng vèo', giay: 60, kb: `TÊN: Sao không làm đường thẳng lên đỉnh đèo cho nhanh
 CAPTION: Đường vòng dài hơn mấy lần mà ai cũng phải đi. Lý do nằm ở độ dốc và một chút ma sát. #khoahoc #vatly #duongdeo #giaithich
-KIỂM: lực kéo vật xuống dốc bằng trọng lượng nhân sin góc dốc; vật tự trượt khi tang góc dốc lớn hơn hệ số ma sát, trong mô hình là 0,3 nên khoảng 17 độ; hệ số của lốp trên đường khô cao hơn nhiều
+KIỂM: lực kéo xuống dốc bằng trọng lượng nhân sin góc dốc, sin bằng độ cao chia chiều dài đường, nên cùng một độ cao mà đường dài gấp ba thì lực còn một phần ba; vật tự trượt khi tang góc dốc lớn hơn hệ số ma sát, trong mô hình là 0,3; lốp trên đường khô bám tốt hơn nhiều
 NỀN: dat
-VẬT nui1 | nui | 1.2,0 | 4.4x3x2.4 | #7D8A78 | ngọn đèo
-VẬT xe1 | oto | -2.6,0 | 1.1x0.6x0.6 | #E8502F | ô tô
+VẬT deo | duongdeo | 0,0 | 3.8x3.4x2.4 | #7FA36B | đèo
+VẬT thang | day | 0.1,0.1,1.45 > 0.1,3.2,0.75 | #E0312E | đường thẳng
+VẬT xe1 | oto | 0,0.69 | 2x1.05x1 | #E8502F | ô tô
+VẬT mat | tam | 0,0.55 | 3.4x0.14x1.3 | #6B7280 | đường dốc
 VẬT doc | matnghieng | 0,0
-VẬT mua | may | -2,2.3 | 1.6x0.7x0.8 | #C9D6E4 | mây mưa
-VẬT an | nguoi | -1.2,0 | 0.9x1.6x0.6 | #F2994A
-dan: Từ chân đèo lên đỉnh, đi thẳng là gần nhất. | nhin nui1 xa
-dan: Vậy mà đường đèo nào cũng vòng vèo. | nhin xe1; di xe1 0.4,0
-dan: Vì sao người ta không làm một đường thẳng cho nhanh? | hien an; cam an nghingo; nhin an gan | N: SAO PHẢI VÒNG?
-dan: Thử với một mặt dốc và một khối hàng. | an an; hien doc; day doc 0.1; nhin doc | N: MẶT DỐC
-dan: Dốc thoải thì khối hàng nằm im. | nhin doc xa
-dan: Có một lực kéo nó xuống dốc. | soi doc keoxuong; nhin doc keoxuong
-dan: Ma sát giữ nó lại, hai bên vừa hòa nhau. | soi doc masat; nhin doc masat | N: MA SÁT GIỮ
-dan: Nâng dốc cao thêm một chút. | day doc 0.5; nhin doc xa
-dan: Lực kéo lớn lên, ma sát hết sức giữ. | soi doc keoxuong; nhin doc vua
-dan: Thế là khối hàng tự trượt. | nhap doc; nhin doc xa | S: BẮT ĐẦU TRƯỢT
-dan: Dốc hơn nữa thì nó lao xuống rất nhanh. | day doc 1; nhin doc xa | S: LAO DỐC
-dan: Xe leo dốc đứng cũng bị kéo lùi như vậy. | an doc; nen dat; nhin xe1; luc xe1 trai 1.2
-dan: Máy phải gồng mạnh, bánh rất dễ trượt. | rung xe1; nhin xe1 gan
-dan: Trời mưa, mặt đường trơn thì càng nguy hiểm. | hien mua; chay mua; nhin mua xa | S: ĐƯỜNG TRƠN
-dan: Cách chữa là giảm độ dốc mà vẫn lên tới đỉnh. | an mua; nhin nui1 xa
-dan: Muốn thế, con đường phải dài ra. | hien doc; day doc 0.1; nhin doc; soi doc matdoc
-dan: Đường dài gấp ba thì lực kéo lùi chỉ còn một phần ba. | soi doc keoxuong; chi doc keoxuong còn một phần ba; nhin doc vua | N: DÀI HƠN, NHẸ HƠN
-dan: Núi hẹp, không đủ chỗ kéo dài, nên đường phải gấp khúc. | an doc; nen dat; nhin nui1 xa
-dan: Giống bạn gấp một sợi dây dài vào túi áo. | nhin nui1 vua
-dan: Lúc xuống dốc, đường thoải cũng giúp phanh đỡ nóng. | nhin xe1; di xe1 -0.3,0
-dan: Vậy đường vòng xa hơn, đổi lại xe lên nhẹ và an toàn. | nhin nui1 xa
-dan: Lần tới dắt xe lên dốc, bạn thử đi chéo xem có nhẹ hơn không? | hien an; cam an vui; lam an vay; nhin an xa` },
+VẬT mua | may | 0,2.3 | 2x0.8x0.9 | #C9D6E4 | mây mưa
+VẬT banh | banhxe | 0,0.1 | 1.6x1.6x0.5 | #4A505C | phanh
+VẬT an | nguoi | 0,0 | 0.9x1.6x0.6 | #F2994A
+dan: Từ chân đèo lên đỉnh, đi thẳng là ngắn nhất. | an xe1; an mat; an banh; an mua; hien thang; nhin deo xa
+dan: Vậy mà đường nào cũng uốn vòng vèo, dài gấp mấy lần. | an thang; day deo 0.5; nhin deo vua
+dan: Vì sao không làm thẳng một mạch cho nhanh? | an deo; hien an; cam an nghingo; nhin an gan | N: SAO PHẢI VÒNG?
+dan: Ta thử với một mặt dốc và một khối hàng. | an an; hien doc; day doc 0.1; nhin doc | N: MẶT DỐC
+dan: Dốc thoải, sức nặng kéo xuống nhưng ma sát giữ lại được. | soi doc masat; nhin doc masat | N: MA SÁT GIỮ
+dan: Dựng dốc cao lên, sức kéo xuống mạnh dần. | day doc 0.28; soi doc keoxuong; nhin doc xa
+dan: Ma sát giữ không nổi, khối hàng tuột xuống. | day doc 0.55; soi doc vat; nhin doc vua | S: TUỘT DỐC
+dan: Xe chạy thẳng lên đỉnh cũng gặp con dốc gắt như thế. | an doc; nen dat; hien mat; hien xe1; xoay mat -24; xoay xe1 -24; luc xe1 phai 1; nhin xe1
+dan: Máy phải gồng lên mới thắng nổi sức kéo lùi. | rung xe1; chi xe1 sức kéo lùi; nhin xe1 gan
+dan: Lốp bám chắc hơn khối hàng, nhưng gặp mưa là dễ tuột theo. | hien mua; chay mua; nhin xe1 xa | S: ĐƯỜNG TRƠN
+dan: Lúc xuống dốc gắt, phanh ghì liên tục nên nóng rực. | an mua; an xe1; an mat; hien banh; quay banh 0.6; nong banh; nhin banh | S: PHANH NÓNG RỰC
+dan: Muốn an toàn thì dốc phải thoải, mà đỉnh đèo vẫn cao chừng ấy. | an banh; hien doc; day doc 0.1; nhin doc xa
+dan: Chỉ còn một cách, cho con đường dài ra. | soi doc matdoc; nhin doc matdoc | N: DÀI RA THÌ THOẢI
+dan: Cùng lên một độ cao, đường dài gấp ba thì sức kéo do dốc còn một phần ba. | chi doc keoxuong một phần ba; nhin doc keoxuong | N: DÀI GẤP BA, NHẸ GẤP BA
+dan: Nhưng sườn núi hẹp, lấy đâu chỗ cho đường dài? | an doc; nen dat; hien deo; day deo 0; nhin deo xa | S: NÚI QUÁ HẸP
+dan: Thế là người ta gấp con đường lại, như gấp một sợi dây. | day deo 0.35; nhin deo gan | N: GẤP ĐƯỜNG LẠI
+dan: Mỗi khúc chỉ hơi dốc, xe lên từ từ mà chắc. | day deo 0.7; nhin deo trai
+dan: Vậy đường vòng tốn thêm cây số, đổi lấy dốc nhẹ cho máy và phanh. | day deo 1; hien thang; nhin deo xa
+dan: Lần tới dắt xe lên dốc, bạn thử đi chéo xem có nhẹ hơn không? | an deo; an thang; hien an; cam an vui; lam an vay; nhin an xa` },
   { ten: 'Vì sao xích đu tự chậm lại dù không ai giữ', giay: 60, kb: `TÊN: Không ai giữ, sao xích đu cứ chậm dần rồi dừng
-CAPTION: Người nặng hay nhẹ thì xích đu vẫn đung đưa cùng một nhịp. Thứ quyết định lại là sợi dây. #khoahoc #vatly #xichdu #giaithich
-KIỂM: chu kỳ con lắc tỉ lệ căn bậc hai chiều dài dây, không phụ thuộc khối lượng khi góc lệch nhỏ; dây dài gấp bốn thì chậm gấp đôi; xích đu dừng vì sức cản không khí và ma sát ở chỗ treo
+CAPTION: Nặng hay nhẹ thì vẫn đung đưa cùng một nhịp. Thứ quyết định lại là sợi dây. #khoahoc #vatly #xichdu #giaithich
+KIỂM: chu kỳ con lắc tỉ lệ căn bậc hai chiều dài dây, không phụ thuộc khối lượng, và gần như không đổi khi góc lắc nhỏ; dây dài gấp bốn thì chậm gấp đôi; xích đu dừng vì sức cản không khí và ma sát ở chỗ treo
 NỀN: congvien
-VẬT an | nguoi | -1.2,0 | 0.9x1.6x0.6 | #F2994A
+VẬT an | nguoi | -2.4,0 | 0.9x1.6x0.6 | #F2994A
 VẬT lac | conlac | 0,0
-VẬT dh | dongho | 0.9,1 | 0.9x0.9x0.16 | #FFFFFF | nhịp lắc
+VẬT go | conlac | -1,0 | 1.9x2.3x0.9 | #D9A55B | quả gỗ
+VẬT sat | conlac | 1,0 | 1.9x2.3x0.9 | #4A505C | quả sắt
+VẬT dh | dongho | 1.95,0.7 | 0.8x0.8x0.16 | #FFFFFF | nhịp lắc
 VẬT gio | khi | 0,0.4 | 2.4x1.4x1 | #BFE3F7 | không khí
-VẬT moc | trunam | 0,1.2 | 1.6x0.4x0.4 | #AEB6C2 | chỗ treo
-dan: Đẩy xích đu một cái rồi buông tay. | hien lac; nhap lac; nhin lac xa
-dan: Nó đung đưa một lúc, rồi chậm dần, rồi dừng hẳn. | nhin lac vua
-dan: Không ai giữ, vậy ai đã làm nó dừng? | an lac; nhin an gan; cam an nghingo | N: AI GIỮ LẠI?
-dan: Thu nhỏ xích đu thành một quả nặng treo trên dây. | nen ban; hien lac; tat lac; day lac 0.6; nhin lac | N: CON LẮC
-dan: Kéo lệch sang một bên rồi thả. | nhap lac; nhin lac xa
-dan: Sức hút Trái Đất kéo nó về chỗ thấp nhất. | luc lac xuong 0.8; nhin lac cunglac
-dan: Tới nơi nó đang chạy nhanh, nên vọt sang bên kia. | nhin lac xa
-dan: Lên cao thì chậm lại, rồi lại bị kéo về. | soi lac quanang; nhin lac vua
-dan: Cứ thế, độ cao đổi ra tốc độ, tốc độ đổi lại độ cao. | nhin lac xa | N: ĐỔI QUA ĐỔI LẠI
-dan: Nếu đổi đủ trăm phần trăm, nó sẽ lắc mãi. | nhin lac cunglac
-dan: Nhưng mỗi lượt đều mất đi một chút. | hien gio; nhin lac xa | S: MẤT DẦN
-dan: Quả nặng phải rẽ không khí mà đi. | soi gio; nhin gio vua
-dan: Chỗ treo thì cọ vào nhau, sinh ra chút nhiệt. | an gio; an lac; hien moc; nong moc; nhin moc | S: CỌ NHAU, NÓNG LÊN
-dan: Mất một chút mỗi vòng, nên lượt sau thấp hơn lượt trước. | an moc; hien lac; nhin lac xa
-dan: Còn nhịp nhanh hay chậm thì do đâu? | hien dh; day dh 0.5; nhin dh vua
-dan: Không phải do người nặng hay nhẹ. | an dh; to lac 1; nhin lac quanang
-dan: Nó nằm ở chiều dài sợi dây. | day lac 0; soi lac daytreo; nhin lac xa | N: DO SỢI DÂY
-dan: Dây ngắn thì lắc nhanh, hối hả. | nhap lac; nhin lac vua
-dan: Dây dài thì lắc thong thả. | day lac 1; nhin lac xa
-dan: Đồng hồ quả lắc ngày xưa giữ nhịp nhờ mẹo này. | hien dh; an lac; quay dh 0.1; nhin dh
-dan: Vậy không khí và chỗ treo đã lấy dần sức của xích đu. | an dh; hien lac; nhin lac xa
-dan: Hai đứa trẻ ngồi chung một xích đu, nhịp có chậm đi không? | an lac; nen congvien; cam an vui; lam an xoe; nhin an xa` },
+VẬT moc | trunam | 0,0.9 | 1.8x0.5x0.5 | #AEB6C2 | chỗ treo
+dan: Đẩy xích đu một cái rồi buông tay. | hien lac; lam an day lac; nhap lac; nhin lac xa
+dan: Nó đung đưa thấp dần, rồi dừng hẳn. | soi lac cunglac; nhin lac cunglac
+dan: Không ai giữ, vậy cái gì làm nó dừng? | an lac; lam an khoanh; cam an nghingo; nhin an gan | N: AI GIỮ LẠI?
+dan: Thu gọn lại, xích đu chỉ là một quả nặng treo trên dây. | nen ban; an an; hien lac; tat lac; day lac 0.6; nhin lac | N: CON LẮC
+dan: Kéo lệch rồi thả, sức hút Trái Đất kéo nó xuống. | nhap lac; luc lac xuong 0.8; nhin lac xa
+dan: Xuống đáy là lúc nhanh nhất, đà ấy đẩy nó vọt sang bên kia. | soi lac quanang; nhin lac cunglac | N: ĐÀ ĐẨY ĐI TIẾP
+dan: Độ cao đổi ra tốc độ, tốc độ lại đổi về độ cao. | nhin lac vua
+dan: Đổi trọn vẹn thì nó đã lắc mãi không dừng. | soi lac cunglac; nhin lac xa
+dan: Nhưng lượt nào nó cũng mất một chút, vì phải rẽ không khí mà đi. | hien gio; soi gio; nhin lac xa | S: MẤT DẦN
+dan: Ở chỗ treo, hai mặt cọ nhau nóng lên, lại mất thêm. | an gio; an lac; hien moc; nong moc; nhin moc | S: CỌ NHAU, NÓNG LÊN
+dan: Mất như vậy nên lượt sau luôn thấp hơn lượt trước. | an moc; hien lac; nhap lac; nhin lac cunglac
+dan: Lắc thấp đi, vậy nhịp có chậm theo không? Gần như không. | hien dh; day dh 0.5; nhin lac xa | S: NHỊP KHÔNG ĐỔI
+dan: Hay nặng nhẹ mới đổi nhịp? Thử quả gỗ với quả sắt. | an dh; an lac; hien go; hien sat; nhin go xa
+dan: Thả cùng lúc, hai quả vẫn đi về cùng một nhịp. | nhap go; nhap sat; nhin sat xa | S: NẶNG NHẸ NHƯ NHAU
+dan: Nặng nhẹ bỏ qua được, giờ thử dây ngắn với dây dài. | day go 0; day sat 1; soi go daytreo; soi sat daytreo; nhin go xa | N: ĐỔI SỢI DÂY
+dan: Dây ngắn hối hả, dây dài thong thả, nhịp nằm ở sợi dây. | nhap go; nhap sat; nhin sat xa | N: DÂY QUYẾT ĐỊNH NHỊP
+dan: Dây dài gấp bốn thì mỗi lượt lâu gấp đôi. | soi sat daytreo; nhin sat daytreo
+dan: Vậy không khí và chỗ cọ xát đã lấy dần sức của xích đu. | an go; an sat; hien lac; nhap lac; nhin lac vua
+dan: Muốn nó lắc mãi, phải có người đẩy bù từng chút. | hien an; lam an day lac; nhin lac xa | N: ĐẨY BÙ
+dan: Đang ngồi mà đứng lên, nhịp xích đu nhanh hay chậm đi? | an lac; nen congvien; cam an vui; lam an xoe; nhin an xa` },
   { ten: 'Vì sao lên Mặt Trăng bạn nhẹ đi sáu lần', giay: 60, kb: `TÊN: Lên Mặt Trăng, chiếc cân báo bạn còn mười cân
 CAPTION: Người vẫn thế, không mất đi gam nào, mà cân chỉ còn một phần sáu. Cái cân đang đo thứ gì vậy? #khoahoc #vatly #mattrang #giaithich
-KIỂM: sức hút bề mặt Mặt Trăng bằng khoảng một phần sáu Trái Đất, Sao Hỏa khoảng 38 phần trăm; khối lượng không đổi, chỉ trọng lượng đổi; 60 cân còn khoảng 10 cân trên cân lò xo
+KIỂM: sức hút bề mặt Mặt Trăng bằng khoảng một phần sáu Trái Đất, Sao Hỏa khoảng 38 phần trăm; khối lượng không đổi, chỉ trọng lượng đổi; 60 cân còn khoảng 10 cân trên cân lò xo; trên trạm vũ trụ vẫn có sức hút, cân chỉ số không vì người và cân cùng rơi
 NỀN: vutru
 VẬT td | traidat | -1.2,0.8 | 2x2x2 | #2F7FD6 | Trái Đất
 VẬT mt | mattrang | 1.3,0.9 | 0.9x0.9x0.9 | #C9C6BE | Mặt Trăng
-VẬT an | nguoi | -1,0 | 0.9x1.6x0.6 | #F2994A
+VẬT an | nguoi | -0.9,0 | 0.9x1.6x0.6 | #F2994A
 VẬT ck | lucke | 0,0
 VẬT bong | cau | 0.3,0 | 0.45x0.45x0.45 | #EF5B8C | quả bóng
-dan: Ở Trái Đất, cân báo bạn sáu mươi cân. | an an; nhin td; chi td 60 cân
+VẬT dat1 | lop | -0.3,-0.4 | 2.8x0.4x1.5 | #C9C6BE | đất Mặt Trăng
+VẬT da1 | tangbang | 2.1,0.3 | 0.8x0.7x0.7 | #8E95A3 | tảng đá
+dan: Ở Trái Đất, cân báo bạn sáu mươi cân. | an an; an bong; nhin td; chi td 60 cân
 dan: Lên Mặt Trăng, vẫn cái cân ấy chỉ còn mười. | nhin mt; chi mt 10 cân | S: MẤT NĂM MƯƠI CÂN?
 dan: Bạn có gầy đi đâu, vậy năm mươi cân biến đi đâu? | nen ban; hien an; cam an nghingo; nhin an gan
-dan: Mở cái cân ra, bên trong chỉ có một lò xo. | an an; hien ck; day ck 1; nhin ck; soi ck loxo | N: LÒ XO
-dan: Treo quả nặng vào, sức hút kéo nó xuống. | soi ck sucnang; nhin ck quacan
-dan: Lò xo giãn ra, kim chạy theo. | nhap ck; nhin ck loxo
-dan: Vậy cân không đếm bạn có bao nhiêu thịt da. | tat ck; nhin ck kim
-dan: Nó đo bạn đang bị kéo mạnh cỡ nào. | soi ck kim; nhin ck vua | N: ĐO SỨC HÚT
-dan: Mang cả bộ này lên Sao Hỏa. | day ck 0.38; nhin ck xa | N: SAO HỎA
-dan: Lò xo co lại, còn hơn một phần ba. | nhin ck loxo; soi ck kim
-dan: Sang Mặt Trăng, nó co thêm nữa. | day ck 0.17; nhin ck xa | N: MẶT TRĂNG
-dan: Quả nặng vẫn y nguyên, không mất mảnh nào. | soi ck quacan; nhin ck quacan
-dan: Mặt Trăng nhỏ và nhẹ hơn Trái Đất rất nhiều, nên hút yếu. | an ck; nen vutru; an an; hien td; hien mt; nhin td xa
-dan: Hút yếu thì đồ vật rơi cũng chậm. | nen ban; hien an; hien bong; lam an giu bong; nhin an vua
-dan: Ở Trái Đất, buông tay là bóng chạm đất ngay. | lam an tha bong; cam an vui; nhin an xa
-dan: Giờ nhặt lên, thử lại như đang ở Mặt Trăng. | lam an nang bong; nhin an xa
-dan: Nó rơi từ từ, như trong phim quay chậm. | lam an tha bong 0.17; cam an ngac; nhin an xa | S: RƠI CHẬM HẲN
-dan: Bạn nhảy lên cũng cao và lâu chạm đất hơn. | lam an nhay; cam an cuoi; nhin an xa
-dan: Nhưng đừng tưởng vật nặng thành vô hại. | nhin an gan; cam an lo
-dan: Tảng đá lao tới ở Mặt Trăng vẫn đau y như ở nhà. | an an; hien bong; an bong; hien ck; nhin ck quacan | S: VẪN ĐAU NHƯ THƯỜNG
-dan: Vậy bạn không gầy đi, chỉ bị kéo nhẹ hơn. | nhin ck xa
-dan: Nếu lơ lửng ngoài vũ trụ, cái cân này sẽ báo bao nhiêu? | day ck 0; nhin ck vua` },
+dan: Lấy chiếc cân treo cho dễ nhìn, bên trong chỉ có một lò xo. | an an; hien ck; day ck 1; nhin ck; soi ck loxo | N: LÒ XO
+dan: Coi quả nặng này là bạn, sức hút đang kéo nó xuống. | soi ck quacan; nhin ck quacan | N: ĐÂY LÀ BẠN
+dan: Bị kéo càng mạnh, lò xo càng giãn, số càng lớn. | nhap ck; soi ck loxo; nhin ck loxo
+dan: Vậy cái cân không đo thịt da, nó đo sức hút lên bạn. | tat ck; soi ck sucnang; nhin ck vua | N: ĐO SỨC HÚT
+dan: Mang nguyên bộ lên Sao Hỏa, hút yếu hơn nên lò xo co lại. | day ck 0.38; nhin ck xa | N: SAO HỎA
+dan: Sang Mặt Trăng, lò xo co thêm, chỉ còn một phần sáu. | day ck 0.17; soi ck kim; nhin ck loxo | S: CÒN MỘT PHẦN SÁU
+dan: Mà quả nặng vẫn y nguyên, không mất mảnh nào. | soi ck quacan; nhin ck quacan
+dan: Chỉ vì Mặt Trăng nhỏ và nhẹ hơn Trái Đất nhiều, nên hút yếu. | an ck; nen vutru; hien td; hien mt; nhin td xa
+dan: Hút yếu thì đồ rơi cũng chậm, thử với quả bóng xem. | nen ban; hien an; hien bong; lam an giu bong; nhin an vua
+dan: Ở Trái Đất, buông tay là bóng chạm đất ngay. | lam an tha bong; nhin an xa
+dan: Giờ đứng trên Mặt Trăng, nhặt bóng lên thả lại. | nen vutru; hien dat1; lam an nang bong; nhin an xa | N: MẶT TRĂNG
+dan: Nó rơi chậm hơn hẳn, lâu gấp hai lần rưỡi. | lam an tha bong 0.17; cam an ngac; nhin an xa | S: RƠI CHẬM HẲN
+dan: Cùng một cú nhún, bị kéo về yếu nên bạn bay cao gấp mấy lần. | an bong; lam an nhay; cam an cuoi; nhin an vua
+dan: Nhưng tảng đá bay tới cùng tốc độ thì vẫn đau y như ở nhà. | an bong; hien da1; di da1 -1.7,0.1; lam an om; cam an so; nhin an xa | S: VẪN ĐAU NHƯ CŨ
+dan: Vì khối lượng của nó không đổi, chỉ sức hút đổi. | soi da1; nhin da1 | N: KHỐI LƯỢNG GIỮ NGUYÊN
+dan: Vậy bạn không gầy đi, bạn chỉ bị kéo nhẹ đi sáu lần. | an an; an bong; an da1; an dat1; nen ban; hien ck; day ck 0.17; nhin ck xa
+dan: Trái Đất sáu mươi, Mặt Trăng mười, còn trên trạm vũ trụ thì mấy? | day ck 0; soi ck kim; nhin ck vua` },
   { ten: 'Vì sao cái kích nhỏ nâng được cả ô tô', giay: 60, kb: `TÊN: Ấn nhẹ một tay, cả chiếc ô tô nhấc lên
-CAPTION: Thứ gánh hộ bạn là một bình dầu. Ấn bên nhỏ, bên to đẩy lên mạnh gấp mấy lần. #khoahoc #vatly #thuyluc #giaithich
+CAPTION: Thứ gánh hộ bạn là một ống dầu. Ấn bên nhỏ, bên to đẩy lên mạnh gấp mấy lần. #khoahoc #vatly #thuyluc #giaithich
 KIỂM: áp suất truyền đi như nhau trong chất lỏng kín, lực bằng áp suất nhân diện tích; mô hình dùng tỉ lệ diện tích bốn lần, kích thật chênh nhiều hơn và có thêm cần bẩy; không chui xuống gầm xe chỉ đỡ bằng kích
 NỀN: pho
 VẬT xe1 | oto | 0.9,0 | 2.2x1.1x1.1 | #3E7BE0 | ô tô
-VẬT an | nguoi | -1.1,0 | 0.9x1.6x0.6 | #F2994A
+VẬT an | nguoi | -2.3,0 | 0.9x1.6x0.6 | #F2994A
 VẬT ep | thuyluc | 0,0
-VẬT bo | binh | -0.9,0 | 1.1x1.7x1.1 | #F2A93B | dầu
-VẬT hoi | piston | 1,0 | 0.8x1.9x0.8 | #E8502F | bơm đầy khí
-dan: Chiếc ô tô này nặng hơn một tấn. | nhin xe1 xa; luc xe1 xuong 1.2
-dan: Dùng tay nhấc thì đừng hòng. | lam an keo xe1 0.1; cam an met; nhin an xa | S: KHÔNG NHÚC NHÍCH
-dan: Vậy sao cái kích bé tí lại nâng được nó? | lam an chi; cam an nghingo; nhin an gan
-dan: Bên trong kích là một bình dầu đậy kín. | an xe1; an an; hien ep; soi ep dau; nhin ep | N: DẦU
-dan: Vì sao lại là dầu mà không phải không khí? | an ep; nen ban; hien bo; hien hoi; nhin bo xa
-dan: Khí thì ép vào là co lại, mất hết sức. | nhap hoi; nhin hoi | S: KHÍ BỊ CO
-dan: Dầu gần như không co, ấn chỗ này là đẩy chỗ kia. | tat hoi; soi bo; nhin bo
-dan: Hai đầu bình là hai pít tông, một nhỏ một to. | an bo; an hoi; hien ep; nhin ep xa | N: HAI PÍT TÔNG
-dan: Ấn nhẹ pít tông nhỏ xuống. | day ep 0.5; soi ep pitnho; nhin ep pitnho
-dan: Dầu bị dồn sang bên kia. | soi ep dau; nhin ep vua
-dan: Nó đẩy đều lên từng chút mặt pít tông to. | soi ep pitlon; nhin ep pitlon
-dan: Bên to rộng gấp bốn, nên lực đẩy lên cũng gấp bốn. | soi ep lucnang; chi ep lucnang gấp bốn lần; nhin ep vua | N: MẠNH GẤP BỐN
-dan: Thế là chiếc xe nhấc lên. | day ep 1; nhin ep xa
-dan: Nhưng để ý xem, hai bên đi không bằng nhau. | nhin ep vua
-dan: Tay ấn xuống bốn phân, xe chỉ lên một phân. | soi ep pitnho; nhin ep xa | S: LÊN CÓ MỘT CHÚT
-dan: Lợi về sức thì thiệt về đường đi. | nhin ep pitlon | N: ĐỔI ĐƯỜNG LẤY SỨC
-dan: Nên thợ phải bơm đi bơm lại nhiều nhịp. | nhap ep; nhin ep xa
-dan: Chân phanh ô tô cũng dùng dầu kiểu này. | nhin ep vua
-dan: Bạn đạp nhẹ, má phanh kẹp rất chặt. | soi ep luctay; nhin ep luctay
-dan: Chỉ cần lọt bọt khí vào dầu là phanh hụt ngay. | rung ep dau; nhin ep dau | S: LỌT BỌT KHÍ
-dan: Vậy cái kích không khỏe hơn bạn, nó gom sức của nhiều nhịp bơm. | nhin ep xa
-dan: Nếu pít tông to rộng gấp một trăm lần, bạn nâng được thứ gì? | an ep; nen pho; hien an; hien xe1; lam an xoe; cam an vui; nhin an xa` },
+VẬT gia | tru | -0.75,0 | 0.34x0.7x0.34 | #F2B705 | giá đỡ
+VẬT hoi | piston | 0,0 | 1x2.2x1 | #E8502F | ống chứa khí
+dan: Chiếc ô tô này nặng hơn một tấn. | luc xe1 xuong 1.2; nhin xe1 xa
+dan: Bạn gồng hết sức, bánh xe vẫn dính mặt đất. | lam an day xe1 0.05; cam an met; nhin an xa | S: KHÔNG NHÚC NHÍCH
+dan: Vậy mà ấn cái kích bằng một tay là xe nhấc lên, vì sao? | lam an khoanh; cam an nghingo; nhin an gan
+dan: Trong kích là hai ống thông nhau, chứa đầy dầu. | an xe1; an an; hien ep; soi ep dau; nhin ep | N: DẦU
+dan: Sao không dùng không khí cho rẻ? | an ep; an an; nen ban; hien hoi; nhin hoi
+dan: Vì khí bị ép là co lại, tay ấn mà xe chẳng lên. | nhap hoi; nhin hoi gan | S: KHÍ BỊ CO
+dan: Dầu gần như không co, ấn bên này thì bên kia phải dâng. | an hoi; hien ep; day ep 0.1; soi ep dau; nhin ep dau | N: DẦU KHÔNG CO
+dan: Bạn ấn pít tông nhỏ, dầu đẩy lên pít tông to. | hien an; lam an day ep; day ep 0.6; nhin ep xa
+dan: Như bóp tuýp kem, dầu đẩy chỗ nào cũng mạnh như nhau. | soi ep pitlon; nhin ep pitlon
+dan: Mặt to rộng gấp bốn, nên lực đẩy lên cũng gấp bốn. | soi ep lucnang; chi ep lucnang gấp bốn lần; nhin ep vua | N: MẠNH GẤP BỐN
+dan: Như có thêm ba người nữa cùng đẩy với bạn. | soi ep vatnang; nhin ep vatnang
+dan: Nhưng tay ấn xuống bốn phân, xe chỉ lên một phân. | day ep 1; soi ep pitnho; nhin ep xa | S: LÊN CÓ MỘT CHÚT
+dan: Muốn nâng mạnh gấp bốn, tay phải ấn xa gấp bốn. | soi ep luctay; nhin ep pitnho | N: ĐỔI ĐƯỜNG LẤY SỨC
+dan: Nên thợ phải bơm nhiều nhịp, mỗi nhịp xe lên một chút. | nhap ep; hien an; lam an day ep; nhin ep xa
+dan: Nhưng dầu mà rò ra một chỗ là kích tụt xuống bất ngờ. | tat ep; rung ep dau; nhin ep dau | S: RÒ DẦU
+dan: Vì thế đừng bao giờ chui xuống gầm khi xe chỉ đỡ bằng kích. | an ep; nen pho; hien xe1; hien gia; hien an; lam an lac; cam an lo; nhin an xa | N: PHẢI KÊ THÊM GIÁ ĐỠ
+dan: Vậy cái kích không tạo thêm sức, nó đổi đường đi dài lấy lực lớn. | an gia; an xe1; an an; hien ep; nhap ep; nhin ep xa
+dan: Nếu muốn mạnh gấp trăm lần, tay bạn phải ấn xuống bao xa? | an ep; nen pho; hien an; hien xe1; lam an xoe; cam an vui; nhin an xa` },
   { ten: 'Vì sao sau mưa có cầu vồng', giay: 60, kb: `TÊN: Nắng màu trắng, vậy bảy màu cầu vồng ở đâu ra
 CAPTION: Không ai tô màu lên trời cả. Bảy màu ấy nằm sẵn trong tia nắng, chỉ chờ một giọt nước. #khoahoc #vatly #cauvong #giaithich
-KIỂM: ánh sáng đỏ bị bẻ ít nhất, tím nhiều nhất; trong giọt nước tia sáng bị bẻ khi vào, dội ở mặt sau, bẻ lần nữa khi ra; cầu vồng chính ở quanh góc 42 độ, luôn ở phía đối diện Mặt Trời; hình lăng kính nới rộng độ tách màu cho dễ thấy
+KIỂM: ánh sáng đỏ bị bẻ ít nhất, tím nhiều nhất; trong giọt nước tia sáng bị bẻ khi vào, dội ở mặt sau, bẻ lần nữa khi ra; đỏ ra ở góc khoảng 42 độ, tím khoảng 40 độ nên đỏ nằm ngoài; cầu vồng luôn ở phía đối diện Mặt Trời; hình lăng kính nới rộng độ tách màu cho dễ thấy
 NỀN: dat
-VẬT mt | mattroi | -1.4,2.4 | 1.2x1.2x1.2 | #FFC52E | Mặt Trời
-VẬT mua | may | 1.1,2.3 | 1.9x0.9x0.9 | #C9D6E4 | mây mưa
-VẬT an | nguoi | 0,0 | 0.9x1.6x0.6 | #F2994A
+VẬT mua | may | 0.9,2.3 | 1.9x0.9x0.9 | #C9D6E4 | mây mưa
+VẬT an | nguoi | -0.9,0 | 0.9x1.6x0.6 | #F2994A
+VẬT cv | cauvong | 0.2,0.2,-2 | 4.6x2.9x0.2
 VẬT qh | quanghoc | 0,0
-VẬT giot | cau | 0,0.6 | 1.7x1.7x1.7 | #8FD3F4 | giọt nước
-dan: Mưa vừa tạnh, nắng hửng lên. | chay mua; nhin mt xa
-dan: Trên trời hiện ra một dải bảy màu. | cam an ngac; lam an chitroi; nhin an vua
-dan: Nắng thì màu trắng, vậy bảy màu ở đâu ra? | cam an nghingo; nhin an gan | N: MÀU Ở ĐÂU RA?
-dan: Thử chiếu một tia sáng trắng trong phòng. | hien qh; an qh langkinh; an qh tiamau; nhin qh | N: TIA SÁNG TRẮNG
-dan: Gặp gương, nó bật ra, góc tới bằng góc đi. | soi qh guong; nhin qh guong
-dan: Bật bao nhiêu lần thì nó vẫn trắng. | nhin qh manchan | S: VẪN TRẮNG
-dan: Giờ chặn đường nó bằng một khối thủy tinh ba cạnh. | hien qh langkinh; nhin qh langkinh | N: LĂNG KÍNH
-dan: Bảy màu hiện ra trên màn. | hien qh tiamau; nhin qh xa
-dan: Thủy tinh không hề nhuộm màu cho ánh sáng. | soi qh langkinh; nhin qh langkinh
-dan: Các màu đã trộn sẵn trong tia trắng từ đầu. | soi qh tiatoi; nhin qh vua
-dan: Vào thủy tinh, ánh sáng đi chậm lại và bị bẻ hướng. | nhin qh langkinh | N: BỊ BẺ HƯỚNG
-dan: Đỏ bị bẻ ít nhất, tím bị bẻ nhiều nhất. | soi qh tiamau; nhin qh tiamau
-dan: Mỗi màu rẽ một hướng, thế là tách nhau ra. | nhin qh xa
-dan: Giống đoàn xe tới ngã rẽ, mỗi chiếc một đường. | nhin qh tiamau
-dan: Ngoài trời làm gì có lăng kính nào. | an qh; nen dat; nhin mua xa | S: KHÔNG CÓ LĂNG KÍNH
-dan: Nhưng có hàng triệu giọt nước còn treo lơ lửng. | an an; hien giot; nhin giot | N: GIỌT NƯỚC
-dan: Nắng chui vào giọt nước, bị bẻ lần thứ nhất. | soi giot; nhin giot vua
-dan: Nó dội vào mặt sau, rồi bẻ thêm lần nữa khi chui ra. | luc giot trai 1; nhin giot gan
-dan: Màu nào ra góc nấy, nên mắt bạn thấy từng dải. | an giot; hien qh; soi qh tiamau; nhin qh vua
-dan: Muốn thấy thì phải quay lưng về phía Mặt Trời. | an qh; hien an; nen dat; nhin an xa
-dan: Vậy cầu vồng là nắng trắng được hàng triệu giọt nước tách ra. | nhin mt xa; chay mua
-dan: Bạn có tự làm được cầu vồng bằng vòi tưới cây không? | cam an vui; lam an xoe; nhin an vua` },
+VẬT giot | cau | 0.5,0.7 | 1.6x1.6x1.6 | #8FD3F4 | giọt nước
+VẬT vao | mui | -1.05,1.95 | 1.2x0.34x0.2 | #FFF3C4 | nắng
+VẬT tia | day | -0.3,2 > 1.24,1.7 > -0.1,0.95 | #FFF3C4
+VẬT ra1 | mui | -0.55,0.3 | 1.2x0.34x0.2 | #E0312E | đỏ
+VẬT ra2 | mui | -0.95,0.75 | 1.2x0.34x0.2 | #8A4FC7 | tím
+VẬT g1 | cau | 1.1,2.3 | 0.5x0.5x0.5 | #E0312E | giọt cao
+VẬT g2 | cau | 1.1,1.5 | 0.5x0.5x0.5 | #8A4FC7 | giọt thấp
+dan: Trời hửng nắng, phía xa mưa còn lất phất. | an giot; an g1; an g2; chay mua; nhin mua xa
+dan: Bỗng hiện ra một dải bảy màu vắt ngang trời. | hien cv; cam an ngac; lam an chitroi; nhin cv xa
+dan: Nắng vốn màu trắng, vậy bảy màu ở đâu ra? | cam an nghingo; nhin an gan | N: MÀU Ở ĐÂU RA?
+dan: Chiếu thử một tia nắng trắng vào cái gương. | an cv; hien qh; an qh langkinh; an qh tiamau; soi qh tiatoi; nhin qh | N: TIA SÁNG TRẮNG
+dan: Nó bật sang hướng khác, mà vẫn trắng nguyên. | soi qh guong; nhin qh guong | S: VẪN TRẮNG
+dan: Gương không tách được màu, ta thử khối thủy tinh ba cạnh. | hien qh langkinh; nhin qh langkinh | N: LĂNG KÍNH
+dan: Lần này, bảy màu hiện ra trên màn. | hien qh tiamau; nhin qh xa
+dan: Vào thủy tinh, ánh sáng chậm lại và bị bẻ hướng. | soi qh langkinh; nhin qh langkinh | N: BỊ BẺ HƯỚNG
+dan: Đỏ bị bẻ ít nhất, tím bị bẻ nhiều nhất, nên tách nhau ra. | soi qh tiamau; nhin qh tiamau
+dan: Như đoàn xe tới ngã rẽ, mỗi chiếc rẽ một góc. | nhin qh vua
+dan: Vậy màu có sẵn trong nắng, thủy tinh chỉ tách ra. | soi qh tiatoi; nhin qh tiatoi
+dan: Nhưng trên trời làm gì có khối thủy tinh nào? | an qh; nen dat; hien mua; chay mua; nhin mua xa | S: KHÔNG CÓ LĂNG KÍNH
+dan: Có hàng triệu giọt mưa đang rơi làm thay việc đó. | an mua; an an; hien giot; nhin giot | N: GIỌT NƯỚC
+dan: Nắng chui vào giọt nước, bị bẻ lần thứ nhất. | hien vao; cat giot; nhin giot xa
+dan: Nó dội ở mặt sau, lúc chui ra lại bị bẻ thêm lần nữa. | cat giot; hien tia; chay tia; hien ra1; xoay ra1 228; hien ra2; xoay ra2 200; nhin giot xa | N: ĐỎ TÍM TÁCH NHAU
+dan: Đỏ và tím ra lệch nhau, nên mỗi giọt chỉ gửi tới mắt bạn một màu. | cat giot; soi ra1; soi ra2; nhin ra1 xa
+dan: Giọt ở cao gửi màu đỏ, giọt ở thấp gửi màu tím. | an giot; an vao; an tia; an ra1; an ra2; hien an; hien g1; hien g2; nhin an xa
+dan: Góp hàng triệu giọt lại, thành dải cong bảy màu. | an g1; an g2; hien cv; lam an chitroi; nhin cv xa | N: GÓP THÀNH CẦU VỒNG
+dan: Muốn thấy, bạn phải quay lưng về phía Mặt Trời. | chi an Mặt Trời ở sau lưng; cam an vui; nhin an vua
+dan: Vậy bảy màu nằm sẵn trong nắng, giọt mưa chỉ tách chúng ra. | hien mua; chay mua; nhin cv xa
+dan: Bạn có tự làm được cầu vồng bằng vòi tưới cây không? | an mua; cam an vui; lam an xoe; nhin an vua` },
   { ten: 'Vì sao còi xe đổi giọng khi chạy qua', giay: 60, kb: `TÊN: Xe vừa lướt qua, sao tiếng còi bỗng trầm xuống
 CAPTION: Tài xế không đổi còi, tai bạn cũng không hỏng. Chính những gợn sóng âm bị dồn lại rồi giãn ra. #khoahoc #vatly #songam #giaithich
-KIỂM: hiệu ứng Doppler, nguồn lại gần thì tần số nghe cao hơn, đi xa thì thấp hơn; âm thanh đi khoảng 340 mét một giây trong không khí; xe 72 cây số một giờ làm tiếng đổi khoảng 6 phần trăm mỗi chiều
+KIỂM: hiệu ứng Doppler, nguồn lại gần thì tần số nghe cao hơn, đi xa thì thấp hơn; âm thanh đi khoảng 340 mét một giây trong không khí; xe 72 cây số một giờ thì từ lúc tới sang lúc đi tần số giảm khoảng một phần chín; máy bắn tốc độ dùng sóng radio hoặc laser
 NỀN: pho
 VẬT xe1 | oto | -1.8,0 | 1.8x0.95x0.9 | #F28C28 | ô tô
-VẬT an | nguoi | 0.9,0 | 0.9x1.6x0.6 | #2F7FD6
-VẬT sa | songam | 0,0
-VẬT lo1 | loa | -0.9,0 | 1x1.5x0.9 | #39414F | cái loa
-VẬT ho | nuoc | 0,-0.4 | 4x0.9x2 | #3F96E0 | mặt hồ
-dan: Chiếc xe bóp còi, chạy vụt qua mặt bạn. | di xe1 1.5,0; nhin xe1 xa
-dan: Lúc tới tiếng còi the thé, lúc đi bỗng trầm hẳn. | di xe1 2,0; lam an nghe; cam an ngac; nhin an xa | S: CÒI ĐỔI GIỌNG
+VẬT an | nguoi | 2.1,0 | 0.9x1.6x0.6 | #2F7FD6
+VẬT sa | songam | -0.3,0 | 3.6x2.3x1
+VẬT bb | nguoi | -2.5,0 | 0.9x1.6x0.6 | #E8502F
+VẬT ho | nuoc | 0,0 | 3.4x0.6x2.2 | #3F96E0 | chậu nước
+VẬT soi1 | cau | 0,0.5 | 0.26x0.26x0.26 | #6B7280 | viên sỏi
+VẬT v1 | vong | 0,0.6 | 0.8x0.05x0.8 | #FFFFFF
+VẬT v2 | vong | 0,0.6 | 1.5x0.05x1.3 | #FFFFFF
+VẬT v3 | vong | 0,0.6 | 2.2x0.05x1.8 | #FFFFFF
+VẬT xe2 | oto | -2.4,0,-1.5 | 1.8x0.95x0.9 | #F28C28 | ô tô
+dan: Chiếc xe bóp còi, chạy vụt qua mặt bạn. | an bb; an an; di xe1 1.8,0; nhin xe1 xa
+dan: Lúc tới tiếng còi the thé, lúc đi bỗng trầm hẳn. | an xe1; hien an; lam an nghe; cam an ngac; nhin an vua | S: CÒI ĐỔI GIỌNG
 dan: Tài xế vẫn bấm một cái còi, vậy vì sao? | cam an nghingo; nhin an gan
-dan: Tiếng còi là những gợn rung lan trong không khí. | an xe1; an an; hien lo1; rung lo1; nhin lo1 | N: SÓNG ÂM
-dan: Giống ném viên sỏi xuống hồ, gợn nước lan thành vòng. | an lo1; nen congvien; hien ho; nhin ho xa
-dan: Xe đứng yên thì các vòng cách đều nhau. | an ho; hien sa; day sa 0; soi sa coi; nhin sa vua
-dan: Đứng phía nào cũng nghe một giọng. | nhin sa xa
-dan: Tai nghe cao hay trầm là do gợn tới dày hay thưa. | soi sa songtruoc; nhin sa vua | N: DÀY THÌ CAO
-dan: Giờ cho xe chạy. | day sa 0.6; nhin sa xa
-dan: Gợn vừa phát ra, xe đã đuổi theo nó. | nhin sa xe
-dan: Gợn sau phát ra gần gợn trước hơn. | soi sa songtruoc; nhin sa vua
-dan: Phía trước xe, các gợn bị dồn sát vào nhau. | day sa 1; chi sa songtruoc dồn lại; nhin sa xa | S: BỊ DỒN LẠI
-dan: Chúng tới tai dồn dập, nên nghe the thé. | soi sa songtruoc; nhin sa vua | N: NGHE CAO
-dan: Phía sau thì ngược lại, xe chạy bỏ gợn mà đi. | soi sa songsau; nhin sa xa
-dan: Gợn giãn thưa ra, nên nghe trầm. | chi sa songsau giãn ra; nhin sa vua | N: NGHE TRẦM
-dan: Lúc xe lướt ngang mặt, bạn đổi từ phía trước ra phía sau. | nhin sa xa
-dan: Nên giọng còi tụt xuống trong nháy mắt. | nhin sa xe | S: TỤT GIỌNG
-dan: Ngồi trong xe thì không thấy gì lạ. | soi sa xe; nhin sa vua
-dan: Vì bạn chạy cùng cái còi, gợn tới vẫn đều. | nhin sa coi
-dan: Máy bắn tốc độ cũng dựa vào chuyện dồn và giãn này. | day sa 0.8; nhin sa xa | N: ĐO TỐC ĐỘ
-dan: Vậy còi không đổi giọng, chỉ có gợn sóng bị dồn rồi giãn. | nhin sa vua
-dan: Lần tới nghe xe cứu thương, bạn đoán được nó đang tới hay đi không? | an sa; nen pho; hien an; cam an vui; lam an nghe; nhin an xa` },
+dan: Còi rung, đẩy không khí thành từng gợn lan ra. | an an; hien sa; day sa 0; rung sa coi; nhin sa coi | N: SÓNG ÂM
+dan: Giống thả viên sỏi vào chậu nước, gợn lan thành vòng. | an sa; nen ban; hien ho; roi soi1; moc v1; moc v2; moc v3; nhin ho tren
+dan: Gợn chạm tới tai thì bạn nghe thấy tiếng. | an ho; an soi1; an v1; an v2; an v3; nen pho; hien sa; hien an; lam an nghe; nhin sa xa
+dan: Gợn tới càng dồn thì tiếng càng cao, tới thưa thì tiếng trầm. | an an; soi sa songtruoc; nhin sa vua | N: DÀY CAO, THƯA TRẦM
+dan: Nhưng còi vẫn rung đều, vậy ai dồn gợn lại? | rung sa coi; nhin sa coi | S: CÒI VẪN RUNG ĐỀU
+dan: Thử xe đứng yên, gợn cách đều, phía nào cũng nghe một giọng. | an an; day sa 0; nhin sa tren
+dan: Giờ cho xe chạy, nó đuổi theo chính gợn vừa phát ra. | day sa 0.6; soi sa xe; nhin sa xe | N: XE ĐUỔI THEO SÓNG
+dan: Phía trước, gợn sau sát gợn trước, bị dồn lại. | day sa 1; soi sa songtruoc; nhin sa songtruoc | S: BỊ DỒN LẠI
+dan: Ai đứng phía trước sẽ nghe the thé. | hien an; lam an nghe; cam an ngac; nhin sa xa | N: NGHE CAO
+dan: Phía sau, xe bỏ gợn mà đi, nên gợn giãn thưa. | an an; soi sa songsau; nhin sa songsau | S: GIÃN THƯA RA
+dan: Ai đứng phía sau sẽ nghe trầm. | hien bb; lam bb nghe; nhin sa xa | N: NGHE TRẦM
+dan: Lúc xe lướt qua, bạn đổi từ phía trước thành phía sau. | nen pho; hien an; hien xe2; an bb; an sa; di xe2 4.2,0; nhin an xa
+dan: Đứng sát lề, bạn nghe giọng còi tụt xuống trong nháy mắt. | cam an ngac; lam an nghe; nhin an gan | S: TỤT GIỌNG
+dan: Xe chạy bảy mươi hai cây số một giờ, giọng tụt khoảng một phần chín. | an an; an xe2; hien sa; day sa 0.7; chi sa xe 72 cây số một giờ; nhin sa xa | N: TỤT MỘT PHẦN CHÍN
+dan: Máy bắn tốc độ bắn sóng radio vào xe, rồi đo sóng dội về dồn bao nhiêu. | soi sa songtruoc; nhin sa phai | N: SÓNG RADIO
+dan: Vậy còi không đổi giọng, chỉ có gợn sóng bị dồn rồi giãn. | day sa 1; nhin sa xa
+dan: Lần tới nghe xe cứu thương, bạn đoán được nó đang tới hay đi không? | an sa; nen pho; hien an; cam an vui; lam an nghe; nhin an vua` },
 ];

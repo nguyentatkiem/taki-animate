@@ -5,7 +5,7 @@ import { soCu } from './ba-chieu/dao-dien';
 import { TEN_BC3_MA, TEN_CU, TEN_DT3, TEN_HU, TEN_CHAT3, TEN_KHUON, TEN_MAT3, TEN_PHUC3, TEN_THAN3, TEN_TROI, TEN_VAT_3D_MA } from './ba-chieu/ten';
 import { boCu, danhSo, datCu, tuVanXuoi } from './ba-chieu/tu-dong';
 import { datAm, datNhac } from './ba-chieu/am';
-import { CHAM_KH, CHAM_NGAN, chiaKH, laNgan, datAmKH, docKichBanKH, heVietKH, soatKH, tuVanKH, type BanKH } from './khoa-hoc';
+import { CHAM_KH, CHAM_NGAN, LENH_CHAM, suThatHinh, chiaKH, laNgan, datAmKH, docKichBanKH, heVietKH, soatKH, themDan, tuVanKH, type BanKH, type KhoCan } from './khoa-hoc';
 import { KHO, TEN_DT } from './kho';
 import { THE_LOAI, theLoaiCua } from './the-loai-3d';
 import { nhacDoan, type NhanVat } from './nhan-vat-3d';
@@ -145,7 +145,7 @@ export function soat3D(kb: KichBan3D, kieu: Kieu3D, giay: number, treo = false, 
   return ra;
 }
 /** Điền dàn dựng cho kịch bản. Truyện viết thường không theo khuôn cũng nhận. */
-export const danDung = (chu: string, kieu: Kieu3D, ten = '') => (kieu === 'khoahoc' ? tuVanKH(chu, ten) : datCu(tuVanXuoi(chu, kieu, ten), kieu as KieuNguoi));
+export const danDung = (chu: string, kieu: Kieu3D, ten = '') => (kieu === 'khoahoc' ? themDan(tuVanKH(chu, ten)) : datCu(tuVanXuoi(chu, kieu, ten), kieu as KieuNguoi));
 export const soCu3D = (p: TPhim) => (p.baChieu === 'khoahoc' ? chiaKH(p).length : soCu(p));
 
 // ---------- Lời nhắc ----------
@@ -166,8 +166,8 @@ const LUAT = `- Tiếng Việt miền Bắc, câu ngắn 4 đến 14 tiếng, n�
 - Chuyện hư cấu, số là số của nhân vật. Kiến thức phải đúng và làm theo được. Con số, mốc thời gian, luật của truyện phải khớp nhau; lật ngược phải có gieo trước.
 - Lỗi hay bị trừ điểm, tránh ngay từ bản đầu: thoại nhắc lại điều lời kể vừa nói; luật hay con số nhắc lại lần sau bị lệch; câu chốt không dính tới chi tiết đầu phim; người xem phải tự đoán vì sao chuyện xảy ra.
 - Mỗi cảnh 1 đến 3 vai, cả phim tối đa 5 vai, ít nhất NOI nơi chốn. Câu nào cũng đẩy chuyện đi tiếp.`;
-export function heViet3D(kieu: Kieu3D, giay = 120, theLoai?: string): string {
-  if (kieu === 'khoahoc') return heVietKH(laNgan(giay));
+export function heViet3D(kieu: Kieu3D, giay = 120, theLoai?: string, can?: KhoCan): string {
+  if (kieu === 'khoahoc') return heVietKH(laNgan(giay), can);
   const ct = THE_LOAI[theLoaiCua({ theLoai, kieu })].ct ?? (kieu === 'doithuong' ? `KIỂU "Đời thường": một người kể chuyện của mình, xưng "mình", quá khứ gần. "dan" là tiếng của vai khai đầu tiên.
 1. Năm giây đầu: nghịch lý cụ thể có con số, kèm một ĐỒ VẬT trớ trêu. Đồ vật này quay lại ít nhất 3 lần và khép phim.
 2. Người thứ hai nói một câu ngắn làm lộ sự thật.
@@ -191,10 +191,10 @@ export const TIEU_CHI_3D: Record<string, { ten: string; toi: number }> = { mo: {
 export const heCham3D = (kieu: Kieu3D, giay = 120, theLoai?: string) => `Bạn là giám khảo khó tính của phim hoạt hình ngắn trên mạng, ${THE_LOAI[theLoai ?? '']?.ct ? `thể loại "${THE_LOAI[theLoai!].ten}". Biên kịch được giao công thức sau, bám đúng tinh thần là được, không trừ điểm vì đổi thứ tự:\n${THE_LOAI[theLoai!].ct}\n` : `kiểu "${KIEU_3D[kieu].ten}": ${KIEU_3D[kieu].mo}.`} Chấm kịch bản theo thang 100, điểm từ 85 trở lên chỉ cho bản đăng được ngay.
 Mỗi dòng có số thứ tự. "dan" là lời kể. Trong [ngoặc vuông] là lệnh máy quay do máy tự đặt, không phải lời đọc: hinh chấm theo việc lời có gọi được hình cụ thể, nơi chốn và việc làm đa dạng, đừng bắt lỗi từng lệnh máy.
 Tiêu chí: ${Object.entries(TIEU_CHI_3D).map(([k, v]) => `${k} (tối đa ${v.toi}): ${v.ten}`).join('; ')}.
-${kieu === 'khoahoc' ? `Với phim khoa học, hiểu tiêu chí như sau: ${laNgan(giay) ? CHAM_NGAN : CHAM_KH}. Sau dấu | là lệnh cho mô hình 3D: hien hiện ra, di di chuyển, nong nóng lên, nhap nhịp lên xuống, chay chất chảy, cat vỏ trong suốt, soi tô sáng, lao máy lao vào bên trong, chum mũi tên chụm vào, dem chất đống, cam nét mặt, lam động tác; N: nhãn, S: sự cố. Kiến thức sai là lỗi nặng nhất: có câu sai thì that không quá 4 điểm.\n` : ''}Nêu tối đa 5 lỗi đáng sửa nhất, mỗi lỗi một câu: số dòng, sai gì, sửa thế nào. Bắt lỗi hứa thu nhập, kiến thức sai, số không khớp, chuyện vô lý trong chính luật của nó.
+${kieu === 'khoahoc' ? `Với phim khoa học, hiểu tiêu chí như sau: ${laNgan(giay) ? CHAM_NGAN : CHAM_KH}. Sau dấu | là lệnh cho mô hình 3D: hien hiện ra, di di chuyển, nong nóng lên, nhap nhịp lên xuống, chay chất chảy, cat vỏ trong suốt, soi tô sáng, lao máy lao vào bên trong, chum mũi tên chụm vào, dem chất đống, cam nét mặt, lam động tác; ${LENH_CHAM}; N: nhãn, S: sự cố. Kiến thức sai là lỗi nặng nhất: có câu sai thì that không quá 4 điểm.\n` : ''}Nêu tối đa 5 lỗi đáng sửa nhất, mỗi lỗi một câu: số dòng, sai gì, sửa thế nào. Bắt lỗi hứa thu nhập, kiến thức sai, số không khớp, chuyện vô lý trong chính luật của nó.
 Trả về đúng một JSON: {"diem":{${Object.keys(TIEU_CHI_3D).map(k => `"${k}":0`).join(',')}},"loi":["dòng 12: ..."]}`;
 /** Giám khảo nhớ góp ý của vòng trước: soát lỗi cũ đã sửa chưa, chỉ thêm lỗi mới khi nặng. Đo 22/12/2026 ở phim dài: chấm không nhớ thì mỗi vòng lại đòi một thứ khác, bản tốt hơn vẫn bị chấm thấp hơn. */
-export const nhacCham3D = (kb: string, cu?: { diem: number; bang?: Record<string, number>; loi: string[] }) => `${cu ? `VÒNG TRƯỚC bản cũ được ${cu.diem} điểm (${JSON.stringify(cu.bang ?? {})}), lỗi đã nêu:\n${cu.loi.map((x, i) => `${i + 1}. ${x}`).join('\n')}\nHãy soát từng lỗi cũ đã sửa chưa: sửa được thì nâng điểm tiêu chí đó, chưa sửa hoặc tệ hơn thì giữ hoặc hạ. Chỉ nêu lỗi mới nếu nó làm bản này chưa đăng được. Chấm thật, không nâng cho đẹp.\nKỊCH BẢN MỚI:\n` : ''}${danhSo(kb)}`;
+export const nhacCham3D = (kb: string, cu?: { diem: number; bang?: Record<string, number>; loi: string[] }) => `${cu ? `VÒNG TRƯỚC bản cũ được ${cu.diem} điểm (${JSON.stringify(cu.bang ?? {})}), lỗi đã nêu:\n${cu.loi.map((x, i) => `${i + 1}. ${x}`).join('\n')}\nHãy soát từng lỗi cũ đã sửa chưa: sửa được thì nâng điểm tiêu chí đó, chưa sửa hoặc tệ hơn thì giữ hoặc hạ. Chỉ nêu lỗi mới nếu nó làm bản này chưa đăng được. Chấm thật, không nâng cho đẹp.\nKỊCH BẢN MỚI:\n` : ''}${suThatHinh(kb)}${danhSo(kb)}`;
 export function tongDiem3D(d: unknown): number { const o = (d ?? {}) as Record<string, unknown>; return Math.round(Object.entries(TIEU_CHI_3D).reduce((a, [k, v]) => a + Math.max(0, Math.min(v.toi, Number(o[k]) || 0)), 0)); }
 /** Sửa vá: chỉ trả về dòng đổi. Đo 31/12/2026: viết lại cả bài tốn 10 đến 24 nghìn token mỗi lượt. */
 export const nhacSua3D = (kb: string, loi: string[]) => `Sửa kịch bản dưới đây theo các lỗi. CHỈ trả về dòng cần đổi, không chép lại dòng giữ nguyên, không giải thích:
