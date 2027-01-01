@@ -49,8 +49,9 @@ function BiaPhim({ x }: { x: PhimLuu }) {
   useEffect(() => { const c = r.current?.getContext('2d'); if (c && p?.canh[0]) veCanh(c, p, p.canh[0], Math.min(1.4, p.canh[0].dai * 0.6), 0, w * 2, h * 2, { phuDe: false }); }, [p, w, h]);
   return <span className="biap"><canvas ref={r} width={w * 2} height={h * 2} /></span>;
 }
-const LAM: { k: 'lam' | 'dai' | 'tpl' | 'trong'; ten: string; mo: string; mau: string; man?: Man }[] = [
+const LAM: { k: 'lam' | 'ba' | 'dai' | 'tpl' | 'trong'; ten: string; mo: string; mau: string; man?: Man }[] = [
   { k: 'lam', ten: 'Phim ngắn', mo: 'Nói một câu, máy làm hết', mau: '#FF9A3D', man: 'motcham' },
+  { k: 'ba', ten: 'Phim 3D', mo: 'Khoa học và kể chuyện 3D', mau: '#FF8FAB', man: 'ba' },
   { k: 'dai', ten: 'Phim dài', mo: '3 đến 15 phút', mau: '#5BC0F8', man: 'dai' },
   { k: 'tpl', ten: 'Theo mẫu', mo: 'YouTube, hình động và khung phim', mau: '#B79CF5', man: 'tpl' },
   { k: 'trong', ten: 'Tự dựng', mo: 'Bắt đầu từ một cảnh trống', mau: '#6FD08C' },

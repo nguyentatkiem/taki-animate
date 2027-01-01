@@ -26,7 +26,7 @@ import { dsTiengDong } from '../tieng';
 import { taiAnh, timAnh, type UngVien } from './anh-that';
 import { ghiCong } from '../anh-that';
 import { napCongThucRieng } from './sao-chep';
-import { timChrome } from './chrome';
+import { THAM_SO_QUAY, timChrome } from './chrome';
 import { veDoVat } from './ve-do-vat';
 import { veBoiCanh } from './ve-boi-canh';
 import { docSkill } from './skill';
@@ -36,7 +36,7 @@ napCongThucRieng(); // công thức sao chép từ video mẫu nằm trên đĩa
 
 export const THU_MUC_DC = path.join(process.cwd(), 'du-lieu', 'day-chuyen');
 /** luot: số lượt của mỗi việc, tăng khi hủy hay chạy lại; tiến trình đang chạy lượt cũ thấy lệch thì tự dừng, không chạy trùng. */
-interface KhoDC { viec: Map<string, Viec>; dangChay: boolean; nap: boolean; hen?: ReturnType<typeof setTimeout>; luot?: Map<string, number> }
+interface KhoDC { viec: Map<string, Viec>; dangChay: boolean; goiLai?: boolean; nap: boolean; hen?: ReturnType<typeof setTimeout>; luot?: Map<string, number> }
 const G: KhoDC = ((globalThis as unknown as { __takiDC?: KhoDC }).__takiDC ??= { viec: new Map(), dangChay: false, nap: false });
 const luotCua = (id: string) => (G.luot ??= new Map()).get(id) ?? 0;
 const sangLuot = (id: string) => (G.luot ??= new Map()).set(id, luotCua(id) + 1);
@@ -103,9 +103,10 @@ export async function lenhViec(id: string, lenh: string, o: { tram?: number; tra
 /** Gọi khi máy chủ khởi động và khi có ai xem dây chuyền: chạy tiếp hàng chờ, kể cả việc đang dở lúc máy chủ tắt. */
 export function kichHang(treMs = 0) { if (G.hen) return; G.hen = setTimeout(() => { G.hen = undefined; chayHang().catch(e => console.error('[dây chuyền]', e)); }, treMs); }
 async function chayHang() {
-  if (G.dangChay) return; G.dangChay = true;
+  // Gọi đúng lúc hàng chờ đang khép lại thì ghi nhớ để chạy thêm một vòng, không để việc nằm chờ mãi.
+  if (G.dangChay) { G.goiLai = true; return; } G.dangChay = true;
   try { for (;;) { const v = dsViec().reverse().find(x => x.tt === 'chay') ?? dsViec().reverse().find(x => x.tt === 'cho'); if (!v) break; await chayViec(v); } }
-  finally { G.dangChay = false; }
+  finally { G.dangChay = false; if (G.goiLai) { G.goiLai = false; kichHang(); } }
 }
 
 class VuotTran extends Error {}
@@ -436,7 +437,7 @@ async function moMayQuay<T>(c: Ctx, viec: (t: import('playwright-core').Page) =>
   if (!exe) throw new Error('Không tìm thấy trình duyệt không giao diện để dựng hình (chrome-headless-shell). Cài bằng: npx playwright install chromium-headless-shell');
   await fs.mkdir(path.join(thuMuc(c.v.id), 'anh'), { recursive: true });
   const { chromium } = await import('playwright-core');
-  const tr = await chromium.launch({ executablePath: exe, headless: true, args: ['--mute-audio', '--hide-scrollbars'] });
+  const tr = await chromium.launch({ executablePath: exe, headless: true, args: THAM_SO_QUAY });
   try {
     const trang = await tr.newPage({ viewport: { width: 800, height: 600 } });
     trang.on('console', m => { const t = m.text(); const g = /^TIEN (\S+) (.*)$/.exec(t); if (g) c.tien(tuK + Number(g[1]) * (denK - tuK), g[2]); else if (m.type() === 'error' && !t.includes('_next/hmr')) c.ghi(`Trình duyệt báo lỗi: ${t.slice(0, 200)}`, 'canh'); });

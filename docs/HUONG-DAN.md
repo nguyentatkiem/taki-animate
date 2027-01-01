@@ -6,7 +6,7 @@ Tài liệu này dành cho người làm phim, không cần biết code. Ảnh c
 
 1. [Bật phần mềm và các nút chính](#1-bật-phần-mềm)
 2. [Làm phim đầu tiên trong 6 bước](#làm-phim-đầu-tiên-trong-6-bước)
-3. [Phim ngắn](#2-cách-nhanh-nhất-phim-ngắn) và [phim dài 3 đến 15 phút](#2b-phim-dài-3-đến-15-phút)
+3. [Phim ngắn](#2-cách-nhanh-nhất-phim-ngắn) , [phim dài 3 đến 15 phút](#2b-phim-dài-3-đến-15-phút) và [phim 3D](#2c-phim-3d-kể-chuyện)
 4. [Làm phim theo dây chuyền, theo kênh, theo kho mẫu](#3-làm-phim-theo-dây-chuyền)
 5. [Sửa phim bằng tay](#4-sửa-phim-bằng-tay)
 6. [Các màn phụ](#5-các-màn-phụ)
@@ -30,7 +30,7 @@ Bên trái là các nút lớn theo đúng thứ tự làm phim. Mỗi nút có 
 | Nút | Tab bên trong |
 |---|---|
 | Nhà | Bốn nút làm phim mới và kệ phim đã có, bấm một phim để mở |
-| Làm phim | Phim ngắn, Phim dài, Kho mẫu, Theo kênh, Phim đang làm |
+| Làm phim | Phim ngắn, Phim 3D, Phim dài, Kho mẫu, Theo kênh, Phim đang làm |
 | Truyện | Lời thoại, Mẫu cảnh |
 | Nhân vật | Diễn viên, Phim nhiều tập, Người thật |
 | Dựng cảnh | Dựng phim, Kiểu hình, Đồ vật bối cảnh |
@@ -130,6 +130,178 @@ Kiểu vẽ "Dẻo biểu cảm" là mặc định của phim dài mới, dựng
 Phim dài làm từ trước: mở phim, chọn "Dẻo biểu cảm" ở ô kiểu vẽ cạnh nút "Mở ở màn Dựng phim", rồi bấm xuất. Phần mềm chỉ dựng lại hình, không gọi AI, không đổi lời và giọng.
 
 Muốn chỉnh tay: bấm "Mở ở màn Dựng phim", chọn cảnh rồi đổi "Cỡ cảnh", "Góc nền", "Nền nhấn", "Hiệu ứng". Màn Dựng phim mở một bản sao, không đổi bản phim dài. Phim dài làm trước bản này: bấm "Lồng tiếng và xuất" là được dàn hình lại.
+
+## 2c. Phim 3D kể chuyện
+
+![Phim 3D](anh/26-phim-3d.jpg)
+
+Nhân vật 3D, cắt hình 1 đến 2 giây một lần, cú máy đổi đúng lúc từ được đọc.
+
+### Ba lựa chọn đầu tiên
+
+Bấm "Làm phim mới" là thấy ba thẻ. Bấm thẻ nào thì bảng chọn của thẻ đó mở ngay bên dưới. Thẻ nào cũng có sẵn giá trị hợp nhất, bỏ qua cũng được.
+
+**1. Thể loại** quyết định cách kể, độ dài, khổ hình, nhạc và cách chấm điểm.
+
+| Nhóm | Thể loại |
+|---|---|
+| Giải thích | Khoa học (chia tiếp 8 nhóm), Mẹo làm được ngay |
+| Kể chuyện đời | Hài đời thường, Gia đình, Chuyện làm ăn, Công sở, Học đường |
+| Tưởng tượng | Sẽ ra sao nếu, Cổ tích mới, Bí ẩn, Viễn tưởng |
+
+**2. Phong cách** gồm 7 chất hình (Nét vẽ, Khối 3D, Ánh đèn), dáng nhân vật (người thường hoặc đầu tròn trắng) và khổ hình. Làm xong phim vẫn đổi được ở ngăn "Phong cách", không tốn token.
+
+**3. Nhân vật** có 28 người dựng sẵn, chia 5 nhóm. Chọn tối đa 4 người, phim khoa học tối đa 2; người đầu tiên là vai chính. Không chọn thì AI tự nghĩ. Bấm một câu gợi ý thì đoàn vai hợp với câu đó tự vào.
+
+- "Tạo nhân vật": tự nặn, hình đổi ngay theo từng lựa chọn. Lưu xong nằm ở nhóm "Của tôi".
+- "Lấy nhân vật từ phim đã làm": lấy đúng người trong phim cũ sang phim mới.
+
+### Tìm phim đã làm
+
+Mở màn là thấy ngay các phim, mỗi phim có ảnh bìa và trạng thái: Đang làm, Dừng giữa chừng, Chờ bạn xem, Đã xuất, Điện ảnh. Lọc theo ba nhóm lớn ở hàng trên, chọn một nhóm thì hiện thêm hàng lọc theo thể loại. Ô tìm gõ không dấu cũng được.
+
+### Phim Khoa học: 8 nhóm
+
+| Nhóm | Có gì | Ví dụ câu hỏi |
+|---|---|---|
+| Cơ thể người | Tim, phổi, ruột, não, mắt, tế bào, răng | Vì sao tim đập cả đời mà không mỏi |
+| Đồ dùng trong nhà | Nồi, bình, nhiệt kế, đồng hồ đo, dàn tản nhiệt | Vì sao nồi áp suất nấu nhanh |
+| Máy móc và điện | Bánh răng, động cơ, nam châm, pin, mạch | Vì sao quay nam châm mà bóng đèn sáng |
+| Lực và dụng cụ | Đòn bẩy, ròng rọc, mặt dốc, con lắc, lực kế, máy ép thủy lực, gương và lăng kính, sóng âm | Vì sao sau mưa có cầu vồng |
+| Nhà cửa, công trình | Nhà, tòa nhà, cọc, cần cẩu, tường, lớp đất | Vì sao nhà cao tầng cần cọc |
+| Đất trời, thời tiết | Núi lửa, mây, nước, băng, cây | Vì sao núi lửa phun trào |
+| Tàu, xe, máy bay | Tàu, máy bay, bánh xe, cánh quạt | Vì sao máy bay nặng trăm tấn mà bay được |
+| Vũ trụ | Trái Đất, Mặt Trăng, vệ tinh, tên lửa | Vì sao Mặt Trăng lúc tròn lúc khuyết |
+
+1. Ở thẻ Thể loại chọn Khoa học, chọn nhóm, rồi bấm một câu gợi ý hoặc gõ câu của bạn. Gõ câu thuộc nhóm khác thì máy tự chuyển nhóm.
+2. Chọn cách kể: "Chuyện ngắn" (30, 45 giây, có người trong hình) hoặc "Lắp dần mô hình" (1 phút đến 2 phút 30 giây). Câu gợi ý đã chọn sẵn cách hợp nhất.
+3. Muốn chắc chắn có thứ gì trên hình thì bấm "Chọn món", tối đa 8 món. Bỏ trống thì AI tự chọn.
+4. Bấm "Viết kịch bản". Phụ đề và lời dặn thêm nằm trong "Tùy chỉnh".
+
+Câu gợi ý ghi "Có sẵn kịch bản, không tốn token" thì bấm là dựng được ngay, không gọi AI. Hiện có 18 câu khoa học và 2 truyện Cổ tích mới. Bấm vào, sửa lời theo ý bạn, rồi dựng; số nhân vật đã đi kèm truyện, đổi người thì chọn lại ở thẻ Nhân vật.
+
+**Cụm hình dựng sẵn.** Mười sáu cụm có bộ phận gọi được bằng tên, AI không phải tự ghép từ khối: tai trong, tiêu hóa, tuần hoàn, mắt cắt đôi, điều hòa, bình đo nước tràn, mạch điện, cánh máy bay trong gió, và tám dụng cụ vật lý ở mục dưới. Muốn chỉ đúng một bộ phận thì viết mã món bạn đặt ở dòng VẬT rồi tới bộ phận, ví dụ `soi tai nhi` là tô sáng màng nhĩ (món `tai`). Bộ phận cũng làm nóng, lạnh, sáng, rung riêng được: `nong dh dannong` chỉ đỏ dàn nóng, các phần khác giữ màu.
+
+**Máy tự lo chỗ đứng.** Câu nào nói về cụm thì máy đưa cụm lên sân trống, câu khác tự về phòng hay ngoài trời như cũ. Hành khách khai "trên máy bay" được chuyển vào trong thân; người ở giữa trời hoặc giữa biển được kê bục. Máy soát hình báo thêm hai lỗi: cảnh gần như trống, và người đứng sai chỗ.
+
+**Màu và cú quay.** Nóng, lạnh trên bộ phận của cụm chỉ giữ trong câu đang nói rồi về màu gốc; muốn giữ thì thêm chữ `giu` (`nong dh maynen giu`). Món thường như cái nồi vẫn giữ màu. Máy soát báo khi màu ngược kiến thức, ví dụ làm lạnh dàn nóng. Câu nào gọi tới hoặc nhắc tên một bộ phận thì máy tự xen cú quay cận bộ phận đó.
+
+**Dụng cụ vật lý.** Tám cụm tự chuyển động theo công thức thật, bạn chỉ chỉnh bằng `day` (từ 0 tới 1) và bấm chạy bằng `nhap`.
+
+| Mã | `day` chỉnh gì | `nhap` |
+|---|---|---|
+| `donbay` | 0 kê giữa, 1 kê sát đá, lực tay còn một phần tư | bẩy lên |
+| `rongroc` | kéo dây; lực còn một nửa, dây đi gấp đôi | kéo lên xuống |
+| `matnghieng` | độ dốc; dưới 0.3 nằm im, 0.5 trượt chậm, 1 lao nhanh | thả trượt lại |
+| `conlac` | chiều dài dây; 0 lắc nhanh, 1 lắc chậm | thả lắc, tắt dần |
+| `lucke` | sức hút; 1 Trái Đất, 0.38 Sao Hỏa, 0.17 Mặt Trăng, 0 không trọng lượng | quả cân nhún |
+| `thuyluc` | ấn pít tông nhỏ; lực lên gấp bốn, đi ngắn bốn lần | bơm nhiều nhịp |
+| `quanghoc` | góc gương; `an x langkinh` thì tia giữ màu trắng | |
+| `songam` | tốc độ xe; gợn sóng dồn phía trước, giãn phía sau | |
+
+**Người dùng tay với đồ vật.** Viết `lam <người> <động tác> <món>`: `giu` cầm, `nang` cúi nâng lên, `tha` thả rơi, `day` đẩy, `keo` kéo, `ngo` cúi nhìn. Người tự bước tới món. Đẩy, kéo thêm được quãng đường (`lam an day thung 1`), thả thêm được sức hút (`lam an tha bong 0.17` rơi chậm như ở Mặt Trăng). Với cụm hình thì người chỉ làm dáng, cụm không dời chỗ.
+
+Giới hạn: bản Điện ảnh chưa có tám cụm này.
+
+**Lời khớp hình.** Trong cảnh biển, lời nói một món chìm, lún hay nổi lại mà thiếu lệnh thì máy tự thêm; món nghiêng và món đứng thẳng lại cũng vậy ở mọi cảnh. Câu hỏi, câu giả định, câu phủ định thì máy để yên. Chỗ không chắc (rơi xuống, bay lên, nổ tung) chỉ được nhắc ở mục "Gợi ý cho hình". Mục này cũng nhắc khi phim thiếu người hoặc đứng một cảnh quá 35 giây. Gợi ý không chặn xuất phim và không trừ điểm.
+
+**Vỏ đặc.** Tàu, nhà, xe, tên lửa chỉ trong suốt ở câu nói tới món bên trong, hoặc 5 giây sau lệnh `cat`. `xoay tau 0` là đứng thẳng lại, `to tau 1` là về cỡ cũ.
+
+**Giữ điểm khi sửa hình.** Sửa lệnh hình mà không đổi lời, nhãn thì điểm cũ được giữ, tính so với đúng bản đã chấm. Đổi quá một phần tư số câu, hoặc bản sửa sinh lỗi mới, thì phải chấm lại. Chưa có điểm hoặc dưới 85 mà xuất thì phim mang nhãn Bản nháp.
+
+### Hai cách làm
+
+**AI viết từ một câu.** Chọn thể loại, gõ đề tài, bấm "Viết kịch bản". AI chỉ viết lời; cú máy, nét mặt, đồ vật, nhạc, tiếng động do máy tự đặt. Giám khảo chấm thang 100, dưới 85 thì AI sửa đúng những dòng bị chê, tối đa 3 lần.
+
+**Tôi có sẵn bài, không tốn token.** Dán truyện viết thường, không cần khuôn. Lời thoại ghi "Tên: câu nói". Máy tự chia cảnh theo nơi chốn và giờ giấc bạn nhắc tới:
+
+```
+Lọ tiền của mẹ
+Tối hôm đó mình ngồi đếm tiền trong cửa hàng.
+Chồng: Tiền đi đâu hết rồi?
+Mình mở sổ ra, chết lặng.
+```
+
+Sau đó xem lưới ảnh rồi bấm "Lồng tiếng và xuất". Bước này chạy trên máy, không gọi AI. Muốn sửa thì mở "Kịch bản" sửa thẳng chữ (không tốn token) hoặc ghi góp ý cho AI. Muốn làm nhiều phần: tích "Đây là phần 1" khi tạo, xong bấm "Việc khác", "Viết phần tiếp".
+
+### Chất hình
+
+Có 7 chất: hoạt hình, đất sét, nhựa bóng, truyện tranh, giấy cắt, neon, điện ảnh khối mềm (bóng mềm, phông xa mờ, hợp phim khoa học ngắn). Chọn lúc tạo phim, hoặc mở phim đã có rồi chọn ở ngăn "Chất hình" bên phải. Đổi chất không tốn token, lời và tiếng giữ nguyên, chỉ cần xuất lại.
+
+### Xuất điện ảnh (phim Khoa học)
+
+Nút "Xuất bản điện ảnh" dựng lại cả phim bằng Blender: da, tóc từng sợi, ánh sáng, nội tạng như phim 3D. Lời, tiếng, phụ đề dùng lại từ bản đã lồng, không tốn token. Bản xuất nhanh vẫn giữ để xem trước.
+
+- Cần cài Blender (bản 5 trở lên) từ blender.org. Máy tự tìm, hoặc đặt biến `BLENDER` trỏ tới tệp chạy.
+- Đo thật trên máy M5 Pro: phim 26 giây dựng 18 phút. Máy bận việc đồ họa khác thì lâu hơn. Bấm Dừng rồi Chạy tiếp thì không mất khung đã dựng.
+- Kho điện ảnh hiện có: 3 nhân vật ngồi phòng họp, phổi và lồng ngực, tai, họng. Khổ dọc, tối đa 45 giây. Phim dùng món khác thì nút mờ đi và ghi rõ còn thiếu món nào.
+
+### Kiểu Khoa học
+
+Cả phim là một mô hình. Mỗi câu lắp thêm một món, hoặc cho nó hỏng rồi sửa. AI chỉ gọi tên món và việc xảy ra; máy tự dựng khối, nối ống, đặt góc quay, gắn nhãn, chọn nhạc.
+
+Ba cách bắt đầu:
+
+1. Để AI viết: gõ câu hỏi "Vì sao...". Cũng qua giám khảo như hai kiểu kia.
+2. Bấm câu gợi ý có ghi "Có sẵn kịch bản", sửa rồi dựng. Không tốn token.
+3. Dán đoạn giải thích viết thường. Không tốn token, hình đơn giản hơn vì máy chỉ nhặt danh từ thành món.
+
+Khuôn kịch bản, sửa tay được:
+
+```
+NỀN: ban
+VẬT noi | noi | 0,0.5 | 1.9x1.5x1.9 | #C9CFD9 | nồi thường
+VẬT vanx | van | trên noi | 0.4x0.5x0.4
+dan: Hơi ép càng lúc càng mạnh. | rung noi; nong noi | S: QUÁ ÁP
+dan: Nên phải có một cái van. | roi vanx | N: VAN XẢ
+```
+
+`N:` là nhãn món mới, `S:` là sự cố, hiện màu đỏ. Hình và tên từng món xem ở "Chọn món" lúc tạo phim.
+
+**Kiểm lại trước khi đăng:** mục này bên phải liệt kê các con số, khẳng định cần tra lại. AI có thể sai kiến thức, giám khảo cũng là AI. Bấm "Tra nguồn các ý này": máy đọc Wikipedia và trang web rồi đối chiếu, mỗi ý kèm đường dẫn. Xanh là có nguồn, đỏ là chưa có nguồn hoặc nguồn nói khác. Tốn khoảng 4 đến 6,5 nghìn token mỗi phim. Đỏ không có nghĩa là sai, nhưng bạn cần tự kiểm trước khi đăng.
+
+**Máy soát hình:** dựng xong là máy tự nhìn lại từng cú, món đang nói tới bị che, quá nhỏ hay nằm dưới chữ thì đổi góc hoặc làm mờ món đứng chắn. Chỗ không cứu được ghi rõ ở giây thứ mấy. Không tốn token.
+
+### Phim khoa học ngắn, dưới 50 giây
+
+Chọn độ dài 30 giây. Khuôn khác bản dài: vào thẳng chuyện lạ, gần như câu nào cũng có người với nét mặt rõ, xen cảnh nhìn vào bên trong, phụ đề 1 đến 3 chữ, câu cuối nối ngược về câu đầu để phim chạy vòng.
+
+Lệnh hay dùng cho khuôn này:
+
+| Lệnh | Hình ra |
+|---|---|
+| `lao phoi` | Máy lao xuyên vào món nằm bên trong người hoặc máy |
+| `soi phoi` | Món đó sáng lên, các món khác tối đi 3 giây |
+| `chum phoi` | Mũi tên vàng đứt nét chụm vào từ mọi phía |
+| `dem hop 30` | Xếp dần thành đống 30 cái để thấy số lượng |
+| `cam ban soc` | Đổi nét mặt: vui, cuoi, lo, buon, khoc, ngac, soc, so, tuc, nghingo, met |
+| `lam ban bung` | Đổi dáng: ôm bụng, `om` ôm đầu, `bit` bịt miệng mũi, `chay`, `nhay`, `nga` |
+| `nhin ban mat` | Cận khuôn mặt |
+| `nen cothe` | Vào hẳn trong cơ thể; món không nhắc tới tự biến đi |
+
+Nhãn viết "NGÀY 30" thì hiện tờ lịch lật tới ngày 30. Nhãn có số từ 10 trở lên thì số chạy tăng dần.
+
+### Kho dùng được
+
+- 35 bối cảnh: mở "Chọn bối cảnh" để xem ảnh và chọn. Không chọn thì AI tự chọn.
+- Khuôn mặt, mắt, dáng người, râu: máy tự chia để các vai không giống nhau. Muốn chỉ định thì tả trong mô tả vai.
+- 10 trang phục: áo dài, blouse trắng, đồng phục học sinh, áo bà ba, hoodie, đồ bảo hộ, đồ ngủ, đồ thể thao, quần yếm, vest. Ghi trong mô tả vai là máy hiểu.
+- 56 đồ vật và con vật: nhắc tên trong lời là hiện ra, ví dụ "con mèo", "bó hoa", "hợp đồng".
+- 15 hiệu ứng và 8 kiểu trời, 14 bài nhạc, 12 tiếng động hoạt hình mới: máy tự đặt theo cảm xúc.
+
+### Muốn tự đặt cú máy
+
+Chữ trong ngoặc vuông là cú máy, đặt ngay trước từ mà hình đổi. Chỗ nào bạn đã ghi thì máy giữ nguyên:
+
+```
+VAI hien | Hiền | nữ 34 tuổi, chủ shop | trang phục=aodai | áo=#EF5B8C
+CẢNH shop dem mua | hien buon buong ngoi lo | NHÃN Cuối tháng | MÀN Còn lại: Hộp=2 triệu; Lãi=900 nghìn
+dan (buồn): [toan] Mình bán bốn mươi đơn một ngày, [vat lo] cuối tháng còn [can hien soc om xthan] chín trăm nghìn.
+```
+
+Hiệu ứng bắt đầu bằng chữ x: xrung, xchop, xtia, xthan, xhoi, xtien, xtim, xgiay, xsao, xkhoi, xtoi, xset, xngu, xhoitu, xsong. Trời ghi sau tên cảnh: mua, giong, tuyet, larung, hoaroi, suong, domdom, nang.
+
+Model viết phim 3D mặc định là Sonnet, đổi ở màn cài đặt AI, mục "Biên kịch phim 3D". Kịch bản dưới 85 điểm vẫn xuất được để xem, tên phim bắt đầu bằng "Bản nháp".
 
 ## 3. Làm phim theo dây chuyền
 

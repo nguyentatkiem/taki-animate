@@ -23,6 +23,8 @@ import { veHinh } from './hinh';
 import { layAnh, layKhungClip, veAnhPhu } from './anh';
 import { soKhungClip } from '../flow';
 import { veThe3D } from './the-gioi-3d';
+import { veCanh3 } from '../ba-chieu/phim';
+import { datHinhTam } from '../ba-chieu/do-vat';
 import { hauKyKhungStudio, hauKyNenStudio } from './compositor';
 import { layAvatarStudio, layNenAnhHD, veKhauHinh, visemeTai } from './studio-nv';
 import { veLottieFX } from './lottie-fx';
@@ -217,6 +219,7 @@ function veBan(ctx: Ctx, kv: KieuVe, x: number, y: number, w: number, day: numbe
   const h = day - y; veManh(ctx, `<path d="M14 7 L8 100 M106 7 L112 100" fill="none" style="stroke:var(--net);stroke-width:5.4px"/><path d="M14 7 L8 100 M106 7 L112 100" fill="none" style="stroke:#E8DCC8;stroke-width:2px"/><rect x="0" y="0" width="120" height="${(100 * 5.4 / h).toFixed(1)}" rx="1.6" fill="#F6EEDD"/>`, { ...kv, day: 1.1, rung: 0 }, x - w / 2, y, w, h, 120, 100);
 }
 /** Vẽ cảnh c của phim vào canvas rộng W cao H (điểm ảnh). lt = giây tính từ đầu cảnh. Trả về các ô bấm được. */
+datHinhTam(id => { const d = KHO.doVat[id]; if (!d || typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = c.height = 256; veVat(c.getContext('2d')!, d, kieuVe(phongCachCua({ goi: 'vien' } as TPhim)), 8, 8, 240, 240); return c; });
 export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W: number, H: number, o: TuyChon = {}): Hop[] {
   const laStudio = p.chatLuong === 'studio' || p.chatLuong === 'cutout' || p.chatLuong === 'tranhAI';
   const tranhAI = !c.clip && (p.chatLuong === 'tranhAI' || c.tranhAI) && c.nenAnh ? layNenAnhHD(c.nenAnh) : null;
@@ -232,6 +235,10 @@ export function veCanh(ctx: Ctx, p: TPhim, c: TCanh, lt: number, cau: number, W:
   else if (o.lop?.lo) duongLo(ctx, o.lop.lo[0], o.lop.lo[1], 0, 0, LW, LH);
   else ctx.rect(0, 0, LW, LH);
   ctx.clip();
+  if (p.baChieu && !c.clip) { // phim 3D: cùng khung giờ, cùng lời, cùng chuyển cảnh với phim 2D, chỉ đổi người vẽ
+    const i3 = Math.max(0, p.canh.indexOf(c)), h3: Hop[] = [], m3 = mocCau(c, lt, coTieng(p, i3)); ctx.save(); ctx.scale(1 / s, 1 / s); const ok3 = veCanh3(ctx, p, c, i3, lt, m3, W, H, { phuDe: o.phuDe, hop: h3 }); ctx.restore();
+    if (ok3) { ctx.restore(); return h3.map(h => ({ k: 'nv' + c.nv.findIndex(n => n.id === h.k), x: h.x / s, y: h.y / s, w: h.w / s, h: h.h / s })); }
+  }
   // Phim dài: mỗi nơi một bảng màu riêng cho nền; người và đồ vật vẫn theo gói phong cách. Gói chỉ có nét (đen trắng) thì giữ nguyên.
   const mn = p.danHinh && !kv.chiNet && !p.tuy?.t1 ? MAU_NOI[c.bc] : undefined, kvN: KieuVe = mn ? { ...kv, mau: { ...kv.mau, t1: mn[0], t2: mn[1], dat: mn[2], go: mn[3], n1: mn[4], n2: mn[5], sang: mn[6] } } : kv;
   ctx.fillStyle = B(kvN.mau.t1); ctx.fillRect(0, 0, LW, LH);

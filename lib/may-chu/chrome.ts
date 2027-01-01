@@ -8,3 +8,5 @@ export function timChrome(): string | undefined {
   try { for (const d of readdirSync(goc).filter(x => x.startsWith('chromium_headless_shell')).sort().reverse()) { for (const s of ['chrome-headless-shell-mac-arm64', 'chrome-headless-shell-mac-x64']) { const f = path.join(goc, d, s, 'chrome-headless-shell'); if (existsSync(f)) return f; } } } catch { /* không có */ }
   return undefined;
 }
+/** Tham số mở trình duyệt để quay phim: tắt tiếng, bật WebGL bằng card hình của máy cho phim 3D. */
+export const THAM_SO_QUAY = ['--mute-audio', '--hide-scrollbars', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'];

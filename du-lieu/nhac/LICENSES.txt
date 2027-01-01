@@ -1,4 +1,4 @@
-Giấy phép các bài nhạc nền đi kèm TAKI Animate. Cả 6 bài đều là CC0 1.0 (thuộc phạm vi công cộng), không bắt buộc ghi công.
+Giấy phép các bài nhạc nền đi kèm TAKI Animate. Cả 14 bài đều là CC0 1.0 (thuộc phạm vi công cộng), không bắt buộc ghi công.
 
 calm__infinite-peace.mp3
   Bài: Infinite Peace — Kevin MacLeod
@@ -35,3 +35,53 @@ upbeat__and-just-like-that.mp3
   Giấy phép: CC0 1.0
   Ghi công: không bắt buộc
   Nguồn: https://web.archive.org/web/20250106221458id_/https://freepd.com/upbeat.php
+
+dramatic__tension.mp3
+  Bài: Tension — Komiku
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://loyaltyfreakmusic.com/music/its-time-for-adventure-vol-2/
+
+emotional__at-the-end-of-hope.mp3
+  Bài: At the end of hope — Emma_MA
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://opengameart.org/content/at-the-end-of-hope
+
+emotional__bittersweet.mp3
+  Bài: Bittersweet — Emma_MA
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://opengameart.org/content/bittersweet
+
+emotional__nostalgic-piano.mp3
+  Bài: Nostalgic Piano — Rafael Krux
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://web.archive.org/web/20241215205646id_/https://freepd.com/romantic.php
+
+inspirational__inspiration.mp3
+  Bài: Inspiration — Rafael Krux
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://web.archive.org/web/20250106221458id_/https://freepd.com/upbeat.php
+
+inspirational__inventing-flight.mp3
+  Bài: Inventing Flight — Bryan Teoh
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://web.archive.org/web/20250106221458id_/https://freepd.com/upbeat.php
+
+news__driving-concern.mp3
+  Bài: Driving Concern — Kevin MacLeod
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://web.archive.org/web/20250108092110id_/https://freepd.com/scoring.php
+
+news__goodnightmare.mp3
+  Bài: Goodnightmare — Kevin MacLeod
+  Giấy phép: CC0 1.0
+  Ghi công: không bắt buộc
+  Nguồn: https://web.archive.org/web/20241217205507id_/https://freepd.com/electronic.php
+
+8 bài sau thêm ngày 31/12/2026, đã cắt còn tối đa 150 giây, chỉnh độ to và nén lại 128 kbps.

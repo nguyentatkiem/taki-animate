@@ -1,8 +1,11 @@
-Giấy phép kho tiếng động trong thư mục này (46 tệp FLAC, mono 24 kHz).
+Giấy phép kho tiếng động trong thư mục này (46 tệp gốc, 12 tệp bổ sung, FLAC, mono 24 kHz).
 
 Nguồn: chọn từ ~/projects/video-tin-nhanh-ai/sfx ngày 15/12/2026, đổi sang mono 24 kHz cho khớp dây chuyền tiếng của TAKI Animate.
 Gốc: AI Video Studio, https://github.com/nguyentatkiem/ai-video-studio (assets/sfx), do máy TỰ TỔNG HỢP 100% bằng script
 scripts/gen_sfx.py (tạo sóng, lọc nhiễu, đường bao), không dùng mẫu thu âm của bên thứ ba.
+
+Bổ sung 31/12/2026: 12 tệp boing, sam, truot_len, truot_xuong, xi_hoi, hoi_ao, ngay_ngu, tinh_ting, man_trap, coi_xe, nuoc_ban, dem_tien,
+tổng hợp bằng công thức sóng âm trên máy (scripts/tong-hop-tieng.py), không dùng mẫu thu âm. Cùng giấy phép MIT dưới đây.
 
 MIT License
 

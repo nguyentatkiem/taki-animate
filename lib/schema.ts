@@ -1,6 +1,8 @@
 // Cấu trúc tệp phim. Mọi thứ đi vào phim (người sửa, AI sửa, tệp nạp) đều phải qua kiemPhim().
 import { HINH_DONG } from './hinh-dong';
 import { z } from 'zod';
+import { TEN_BC3_MA, TEN_CU, TEN_DT3, TEN_VAT_3D_MA, TEN_CHAT3, TEN_KHUON, TEN_MAT3, TEN_THAN3, TEN_HU, TEN_PHUC3, TEN_TROI } from './ba-chieu/ten';
+import { NEN_KH } from './ba-chieu/ten-khoa-hoc';
 import { KHO, TEN_CO, TEN_DT, TEN_KIEU_NV, TEN_PHUC, TEN_VAO } from './kho';
 import { GOC_NEN, TEN_CO_CANH, TEN_GAG, TEN_NEN } from './engine/canh-dien';
 import { AM_NEN, GIONG, NHAC, TEN_DONG_CO, TIENG_DONG, VIENEU } from './tieng';
@@ -56,7 +58,7 @@ export const DienVien = z.object({
   kieu: trong(KHO.toc, 'kiểu tóc').optional(), pk: trong(KHO.tenPhuKien, 'phụ kiện').optional(),
   rau: z.union([z.number(), z.boolean()]).optional(), dang: z.number().min(0.7).max(1.4).optional(), cao: z.number().min(0.5).max(1.3).optional(),
   diem: z.number().optional(), giong: z.string().optional(),
-  phuc: trong(TEN_PHUC, 'trang phục').optional(), mauPk: mau.optional(), co: trong(TEN_CO, 'đồ đeo cổ').optional(), mauCo: mau.optional(), mo: z.string().max(200).optional(), dauHieu: z.array(z.string().min(1).max(40)).max(3).optional(),
+  phuc: trong(TEN_PHUC, 'trang phục').optional(), phuc3: trong(TEN_PHUC3, 'trang phục 3D').optional(), khuon: trong(TEN_KHUON, 'khuôn mặt 3D').optional(), mat3: trong(TEN_MAT3, 'kiểu mắt 3D').optional(), than3: trong(TEN_THAN3, 'dáng người 3D').optional(), nhan: z.number().int().min(0).max(2).optional(), mauPk: mau.optional(), co: trong(TEN_CO, 'đồ đeo cổ').optional(), mauCo: mau.optional(), mo: z.string().max(200).optional(), dauHieu: z.array(z.string().min(1).max(40)).max(3).optional(),
   avatarStyle: z.enum(['khong', 'open-peeps', 'lorelei', 'notionists', 'micah', 'adventurer', 'cutout']).optional(),
   cutout: z.string().regex(/^[a-z0-9_-]+\.png$/).optional(),
   bang: z.object({ giong: z.number().min(0).max(4), dauHieu: z.number().min(0).max(2), hinh: z.number().min(0).max(2), ro: z.number().min(0).max(2), nhanXet: z.string().max(300).default(''), nguon: z.string().max(40).default('') }).optional(),
@@ -64,7 +66,11 @@ export const DienVien = z.object({
 export const VaiTrongCanh = z.object({
   id: ma, x: z.number().min(-0.2).max(1.2), mat: trong(KHO.netMat, 'nét mặt').default('vui'), tay: trong(KHO.tenTay, 'tư thế tay').default('buong'),
   h: z.union([z.literal(1), z.literal(-1)]).default(1), vao: trong(TEN_VAO, 'động tác vào').optional(), dt: trong(TEN_DT, 'động tác').optional(), cam: trong(KHO.doVat, 'đồ vật cầm tay').optional(),
+  /** Phim 3D: màu áo riêng của cảnh này (đổi áo để báo ngày trôi qua), đồ vật khối cầm tay, động tác chỉ có trong phim 3D. */
+  ao: mau.optional(), cam3: trong(TEN_VAT_3D_MA, 'đồ vật 3D').optional(), dt3: trong(TEN_DT3, 'động tác 3D').optional(),
 });
+/** Một cú máy của phim 3D. k: lúc bắt đầu, tính theo phần của cảnh (0 đến 1). v: vai được quay. */
+export const CuMay = z.object({ k: z.number().min(0).max(1), co: trong(TEN_CU, 'cú máy'), v: ma.optional(), mat: trong(KHO.netMat, 'nét mặt').optional(), tay: trong(KHO.tenTay, 'tư thế tay').optional(), dt: z.string().max(12).optional(), vat: trong(TEN_VAT_3D_MA, 'đồ vật 3D').optional(), /** hiệu ứng hình của cú */ hu: trong(TEN_HU, 'hiệu ứng 3D').optional() });
 export const DoVatTrongCanh = z.object({ id: trong(KHO.doVat, 'đồ vật'), x: z.number().min(0).max(1), y: z.number().min(0).max(1), s: z.number().min(0.3).max(2.5).default(1) });
 /** Chữ trên hình. td: tiêu đề, nh: nhãn, cg: chú thích có mũi tên chỉ vào đồ vật (vat = thứ tự đồ vật trong cảnh, phu = dòng nhỏ). */
 export const Chu = z.object({ k: z.enum(['td', 'nh', 'cg']), t: z.string().min(1).max(60), phu: z.string().max(50).optional(), vat: z.number().int().min(0).max(5).optional() });
@@ -103,6 +109,10 @@ export const Canh = z.object({
   nenAnh: z.string().regex(/^[a-z0-9_-]+\.(jpg|png|webp)$/).optional(),
   tranhAI: z.boolean().optional(),
   lottie: z.string().max(40).optional(),
+  /** Phim 3D: bối cảnh khối, danh sách cú máy (bỏ trống thì máy tự cắt theo lời), trời mưa. */
+  /** Phim khoa học: mỗi câu một dòng lệnh cho bàn dựng mô hình. n: nhãn, s: sự cố. */
+  kh: z.array(z.object({ j: z.number().int().min(0).max(5), k: z.number().min(0).max(1), lenh: z.array(z.string().max(80)).max(8), n: z.string().max(40).optional(), s: z.string().max(40).optional() })).max(6).optional(),
+  bc3: trong(TEN_BC3_MA, 'bối cảnh 3D').optional(), quay: z.array(CuMay).max(16).optional(), mua: z.boolean().optional(), troi3: trong(TEN_TROI, 'trời 3D').optional(), dv3: z.array(trong(TEN_VAT_3D_MA, 'đồ vật 3D')).max(4).optional(),
 });
 export const Phim = z.object({
   phienBan: z.literal(1).default(1), ten: z.string().min(1).max(120), kho: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
@@ -112,6 +122,8 @@ export const Phim = z.object({
   /** Từ điển cách đọc: viết thế nào thì đọc thế nào khi lồng tiếng (tên riêng, chữ viết tắt). Lấy từ tuyến nhân vật hoặc sửa tay. */
   docTen: z.record(z.string().min(1).max(40), z.string().min(1).max(80)).optional(),
   /** Graphics 2.0: chế độ dựng đồ họa (nhanh | studio | cutout | tranhAI) và cấu hình ánh sáng/hậu kỳ điện ảnh. */
+  /** Phim 3D tô bóng hoạt hình: doithuong là người đời thường, dautron là người đầu tròn trắng. phuDe3: hiện phụ đề chạy theo lời. */
+  baChieu: z.enum(['doithuong', 'dautron', 'khoahoc']).optional(), /** bàn dựng của phim khoa học: nền và các món */ kh: z.object({ nen: trong(NEN_KH, 'nền khoa học'), vat: z.array(z.object({ id: ma, k: z.string().max(16), cho: z.string().max(80).optional(), co: z.tuple([z.number(), z.number(), z.number()]).optional(), mau: mau.optional(), ten: z.string().max(40).optional(), /** ngoại hình người được chọn, chỉ dùng cho món người */ dv: DienVien.partial().optional() })).max(60) }).optional(), /** chất hình 3D, bỏ trống là hoathinh */ chat3: trong(TEN_CHAT3, 'chất hình 3D').optional(), /** tạo hình nhân vật, bỏ trống là theo cách kể */ dang3: z.enum(['doithuong', 'dautron']).optional(), phuDe3: z.boolean().optional(), /** phim khoa học ngắn dưới một phút: cắt nhanh, phụ đề từng cụm một đến ba chữ */ nhanh3: z.boolean().optional(),
   chatLuong: z.enum(['nhanh', 'studio', 'cutout', 'tranhAI']).optional(),
   anhSang: AnhSang.optional(),
   dienVien: z.array(DienVien).min(1).max(30), canh: z.array(Canh).min(1).max(400),
@@ -128,6 +140,7 @@ export const TEN_NGON: Record<string, string> = { vi: 'Tiếng Việt', en: 'Ti�
 export type TPhim = z.infer<typeof Phim>;
 export type TCanh = z.infer<typeof Canh>;
 export type TDienVien = z.infer<typeof DienVien>;
+export type TCuMay = z.infer<typeof CuMay>;
 export type TVai = z.infer<typeof VaiTrongCanh>;
 
 export type KetQuaKiem = { ok: true; phim: TPhim } | { ok: false; loi: string[] };

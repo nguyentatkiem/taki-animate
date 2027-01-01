@@ -42,3 +42,21 @@ export async function traCuu(cauTim: string[], soTrang = 5, toiDa = 6000): Promi
   ghi.push(`Lấy được ${nguon.length} trang nguồn: ${nguon.map(n => n.mien).join(', ')}`);
   return { nguon, ghi };
 }
+
+// ---------- Nguồn bách khoa, dùng cho soát kiến thức ----------
+const tuKhoa = (s: string) => [...new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x => x.length > 1))];
+/** Chọn những đoạn văn nhắc tới nhiều từ khóa nhất, thay vì lấy đầu trang. */
+export function doanHop(chu: string, khoa: string, toiDa = 900): string {
+  const k = tuKhoa(khoa), ds = chu.split(/\n+/).map(x => x.trim()).filter(x => x.length > 60).map((x, i) => { const t = x.toLowerCase(); return { i, x: x.slice(0, 700), d: k.filter(w => t.includes(w)).length }; }).sort((a, b) => b.d - a.d || a.i - b.i), lay: typeof ds = []; let n = 0;
+  for (const x of ds) { if (!x.d || n >= toiDa) break; lay.push(x); n += x.x.length; } return lay.sort((a, b) => a.i - b.i).map(x => x.x).join('\n').slice(0, toiDa * 1.3);
+}
+/** Gọi bách khoa lần lượt từng lượt; bị báo gọi dồn thì chờ rồi thử lại. */
+let hangBK: Promise<unknown> = Promise.resolve();
+function goiBK(u: string): Promise<Response> { const r = hangBK.then(async () => { let x!: Response; for (let i = 0; i < 4; i++) { x = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'fact-check-client/1.0' } }); if (x.status !== 429 && x.status !== 503) break; await new Promise(k => setTimeout(k, Math.min(15000, (Number(x.headers.get('retry-after')) || 2 * (i + 1)) * 1000))); } return x; }); hangBK = r.then(() => new Promise(k => setTimeout(k, 150)), () => {}); return r; }
+/** Tìm trên Wikipedia tiếng Việt và tiếng Anh qua cổng dữ liệu mở của họ. Chỉ gửi đi từ khóa kiến thức. */
+export async function traBachKhoa(vi: string, en: string): Promise<{ ten: string; url: string; doan: string }[]> {
+  const lay = async (ng: string, q: string, so: number) => { if (!q.trim()) return []; const u = `https://${ng}.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=${so}&gsrsearch=${encodeURIComponent(q.slice(0, 120))}&prop=extracts%7Cinfo&inprop=url&explaintext=1&exlimit=1`; const r = await goiBK(u); if (!r.ok) return [];
+    const p = Object.values(((await r.json()).query?.pages ?? {}) as Record<string, { title: string; fullurl: string; index: number; extract?: string }>).sort((a, b) => a.index - b.index);
+    return (await Promise.all(p.map(async x => { let t = x.extract ?? ''; if (!t) { const e = await goiBK(`https://${ng}.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&titles=${encodeURIComponent(x.title)}`); if (e.ok) t = (Object.values((await e.json()).query?.pages ?? {}) as { extract?: string }[])[0]?.extract ?? ''; } return { ten: `${x.title}, Wikipedia ${ng === 'vi' ? 'tiếng Việt' : 'tiếng Anh'}`, url: x.fullurl, doan: doanHop(t, q) }; }))).filter(x => x.doan.length > 60); };
+  const [a, b] = await Promise.all([lay('en', en, 2).catch(() => []), lay('vi', vi, 1).catch(() => [])]); return [...a, ...b];
+}

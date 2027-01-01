@@ -117,11 +117,13 @@ describe('dây chuyền chạy thật với AI giả lập', () => {
     goi.length = 0; diemKB = 90;
     const v = await dc.themViec({ deTai: 'Bên trong quán cà phê mang đi', ma: 'kinhdoanh60', cheDo: 'b', phim: mau });
     await choDen(v.id, y => y.tt === 'dung');
+    // Máy chủ tắt là vòng chạy cũ mất hẳn: chờ nó khép lại đã, không thì nó đọc phải tệp đang ghi dở ở dưới.
+    const g = (globalThis as unknown as { __takiDC: { viec: Map<string, Viec>; nap: boolean; dangChay: boolean; hen?: unknown } }).__takiDC;
+    for (let i = 0; i < 400 && (g.dangChay || g.hen); i++) await new Promise(r => setTimeout(r, 5)); expect(g.dangChay).toBe(false);
     // Giả lập máy chủ tắt khi trạm 5 đang chạy: ghi trạng thái dở lên đĩa rồi xóa bộ nhớ.
     const dia = JSON.parse(readFileSync(path.join(dc.THU_MUC_DC, v.id, 'viec.json'), 'utf8')) as Viec;
     dia.tt = 'chay'; dia.daDuyet = ['kb']; dia.choDuyet = undefined; dia.tram[4] = { tt: 'chay', soAI: 0, bd: Date.now() };
-    const g = (globalThis as unknown as { __takiDC: { viec: Map<string, Viec>; nap: boolean } }).__takiDC; g.viec.clear(); g.nap = false;
-    await dc.viet(v.id, 'viec.json', dia); goi.length = 0;
+    await dc.viet(v.id, 'viec.json', dia); g.viec.clear(); g.nap = false; goi.length = 0;
     dc.kichHang();
     const x = await choDen(v.id, y => y.tt === 'dung' && y.choDuyet === 'xuat');
     expect(goi).toEqual([]); expect(x.tram.slice(0, 8).map(t => t.tt)).toEqual(['xong', 'xong', 'xong', 'xong', 'xong', 'xong', 'bo', 'xong']);

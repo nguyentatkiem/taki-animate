@@ -12,7 +12,7 @@ import { apLenh } from '../ops';
 import { bangMau, chiaKhung, congTok, demDuyet, docGon, dungPhimDai, khoangChuong, KIEU_DAI, quaCong, soatMay, tokRong, TRAM_DAI, vaCanh, vietGon, type CanhDai, type Chuong, type DuAnDai, type KieuDai } from '../phim-dai';
 import { DienVien, tongGiay, type TDienVien, type TPhim } from '../schema';
 import { modelCua } from './cau-hinh';
-import { timChrome } from './chrome';
+import { THAM_SO_QUAY, timChrome } from './chrome';
 import { dsDongCo, longTieng } from './giong';
 import { traCuu } from './tra-cuu';
 import { napBoiCanh } from './ve-boi-canh';
@@ -211,15 +211,15 @@ async function tramDung(d: DuAnDai) {
   await buoc(d, 4, 'Dựng hình và chụp ảnh từng cảnh'); napKhoVe(); napBoiCanh(); const { kq } = dungPhimDai(d, await docPhim(d.id)); if (!kq.ok) throw new Error('Không dựng được phim: ' + kq.loi.slice(0, 3).join('; '));
   await ghiPhim(d.id, kq.phim); d.dai = Math.round(tongGiay(kq.phim)); await chup(d);
 }
-async function moTrang<T>(id: string, viec: (t: import('playwright-core').Page) => Promise<T>, tien?: (k: number, chu: string) => void): Promise<T> {
-  const exe = timChrome(); if (!exe) throw new Error('Không tìm thấy trình duyệt không giao diện để dựng hình'); const { chromium } = await import('playwright-core'), tr = await chromium.launch({ executablePath: exe, headless: true, args: ['--mute-audio', '--hide-scrollbars'] });
+export async function moTrang<T>(id: string, viec: (t: import('playwright-core').Page) => Promise<T>, tien?: (k: number, chu: string) => void, goc = 'phim-dai'): Promise<T> {
+  const exe = timChrome(); if (!exe) throw new Error('Không tìm thấy trình duyệt không giao diện để dựng hình'); const { chromium } = await import('playwright-core'), tr = await chromium.launch({ executablePath: exe, headless: true, args: THAM_SO_QUAY });
   try { const t = await tr.newPage({ viewport: { width: 800, height: 600 } }); t.on('console', m => { const g = /^TIEN (\S+) (.*)$/.exec(m.text()); if (g) tien?.(Number(g[1]), g[2]); });
-    await t.goto(`http://localhost:${process.env.PORT || 4200}/may-quay-dai?id=${id}`, { timeout: 180000 }); await t.waitForFunction('window.SAN_SANG || window.LOI', null, { timeout: 180000 }); const loi = await t.evaluate('window.LOI'); if (loi) throw new Error(String(loi)); return await viec(t);
+    await t.goto(`http://localhost:${process.env.PORT || 4200}/may-quay-dai?id=${id}&goc=${goc}`, { timeout: 180000 }); await t.waitForFunction('window.SAN_SANG || window.LOI', null, { timeout: 180000 }); const loi = await t.evaluate('window.LOI'); if (loi) throw new Error(String(loi)); return await viec(t);
   } finally { await tr.close().catch(() => {}); }
 }
-const bam = (o: unknown) => createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 16);
+export const bam = (o: unknown) => createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 16);
 /** Chung cho mọi cảnh: phong cách, đoàn vai. Đổi thì mọi ảnh và đoạn phải quay lại. */
-const chungCua = (p: TPhim) => { const { canh: _c, ten: _t, nhac: _n, amNhac: _a, ...con } = p; void _c; void _t; void _n; void _a; return con; };
+export const chungCua = (p: TPhim) => { const { canh: _c, ten: _t, nhac: _n, amNhac: _a, ...con } = p; void _c; void _t; void _n; void _a; return con; };
 /** Tên ảnh theo dấu vân của cảnh: cảnh không đổi thì dùng lại ảnh cũ. */
 export function anhCua(p: TPhim, noi: string[]): Record<string, string> { const chung = bam(chungCua(p)), ra: Record<string, string> = {}; noi.forEach((id, i) => { if (!ra[id]) { const { tieng: _x, dai: _y, ...c } = p.canh[i]; void _x; void _y; ra[id] = `${bam([chung, c])}.jpg`; } }); return ra; }
 async function chup(d: DuAnDai) {

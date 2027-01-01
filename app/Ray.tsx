@@ -1,9 +1,10 @@
 'use client';
 // Thanh nút lớn bên trái: 7 nút theo đúng thứ tự làm một bộ phim, cộng nút Cài đặt. Mỗi nút gom vài màn, chuyển qua lại bằng tab ở đầu trang.
-export type Man = 'nha' | 'motcham' | 'dai' | 'day' | 'kenh' | 'tpl' | 'movie' | 'skill' | 'flow' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
+export type Man = 'nha' | 'motcham' | 'ba' | 'dai' | 'day' | 'kenh' | 'tpl' | 'movie' | 'skill' | 'flow' | 'tuyen' | 'kb' | 'dung' | 'pc' | 'dv' | 'kho' | 'mau' | 'at' | 'nao' | 'xuat';
 export const MUC: Record<Man, { ten: string; mo: string }> = {
   nha: { ten: 'Nhà', mo: 'Làm phim mới hoặc mở phim đã có' },
   motcham: { ten: 'Phim ngắn', mo: 'Nói một câu, chọn một trong 3 phương án, máy làm ra video' },
+  ba: { ten: 'Phim 3D', mo: 'Giải thích khoa học hoặc kể chuyện bằng hình 3D' },
   dai: { ten: 'Phim dài', mo: 'Phim 3 đến 15 phút, bạn duyệt từng cảnh' },
   tpl: { ten: 'Kho mẫu', mo: 'Hình động thêm thẳng vào phim, khung phim để làm tập mới' },
   kenh: { ten: 'Theo kênh', mo: 'Chọn kênh, đưa đề tài, máy làm đúng kiểu của kênh' },
@@ -25,7 +26,7 @@ export const MUC: Record<Man, { ten: string; mo: string }> = {
 export type Nut = 'nha' | 'lam' | 'truyen' | 'nv' | 'canh' | 'tieng' | 'xuat' | 'dat';
 export const NUT: { k: Nut; ten: string; mau: string; man: Man[] }[] = [
   { k: 'nha', ten: 'Nhà', mau: '#5BC0F8', man: ['nha'] },
-  { k: 'lam', ten: 'Làm phim', mau: '#FF9A3D', man: ['motcham', 'dai', 'tpl', 'kenh', 'day'] },
+  { k: 'lam', ten: 'Làm phim', mau: '#FF9A3D', man: ['motcham', 'ba', 'dai', 'tpl', 'kenh', 'day'] },
   { k: 'truyen', ten: 'Truyện', mau: '#FF8FAB', man: ['kb', 'mau'] },
   { k: 'nv', ten: 'Nhân vật', mau: '#6FD08C', man: ['dv', 'tuyen', 'flow'] },
   { k: 'canh', ten: 'Dựng cảnh', mau: '#B79CF5', man: ['dung', 'pc', 'kho'] },
@@ -38,7 +39,7 @@ export const nutCua = (m: Man) => NUT.find(n => n.man.includes(m)) ?? NUT[0];
 export const LA_SUA_PHIM = (m: Man) => ['truyen', 'nv', 'canh', 'tieng', 'xuat'].includes(nutCua(m).k);
 
 /** Hình vẽ của từng nút, nét viền đậm và tô màu như đồ vật trong phim. */
-export function BieuTuong({ k }: { k: Nut | 'dai' | 'tpl' | 'trong' }) {
+export function BieuTuong({ k }: { k: Nut | 'ba' | 'dai' | 'tpl' | 'trong' }) {
   return <svg className="bt" viewBox="0 0 48 48" aria-hidden="true">{{
     nha: <><path d="M10 22v18h28V22" fill="#FFF6DC" /><path d="M5 24 24 7l19 17" fill="#FF7461" /><path d="M20 40V28h8v12Z" fill="#8A5A3B" /></>,
     lam: <><rect x="6" y="19" width="36" height="22" rx="3" fill="#FFFFFF" /><path d="M6 19 4.5 11 39 4l2 8Z" fill="#33415C" /><path d="m13 9 5 7M23 7l5 7" stroke="#FFFFFF" /><path d="m20 25 10 5-10 5Z" fill="#FF9A3D" /></>,
@@ -48,6 +49,7 @@ export function BieuTuong({ k }: { k: Nut | 'dai' | 'tpl' | 'trong' }) {
     tieng: <><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16" fill="none" /><rect x="16" y="4" width="16" height="26" rx="8" fill="#FFD23F" /><path d="M17 13h7M17 20h7" /></>,
     xuat: <><rect x="4" y="9" width="40" height="28" rx="5" fill="#FFFFFF" /><path d="m19 16 13 7-13 7Z" fill="#FF7461" /><path d="M15 43h18" /></>,
     dat: <><path d="m20 5 8 0 1 6 5 2 5-3 5 7-4 4v6l4 4-5 7-5-3-5 2-1 6h-8l-1-6-5-2-5 3-5-7 4-4v-6l-4-4 5-7 5 3 5-2Z" transform="translate(0 -.5)" fill="#DDE5EE" /><circle cx="24" cy="24" r="6" fill="#FFFFFF" /></>,
+    ba: <><path d="M24 5 41 14v20L24 43 7 34V14Z" fill="#FFE3EA" /><path d="M24 24 41 14v20L24 43Z" fill="#FF8FAB" /><path d="M7 14l17 10 17-10M24 24v19" fill="none" /></>,
     dai: <><rect x="3" y="12" width="42" height="24" rx="3" fill="#33415C" /><path d="M9 18h9v12H9ZM20 18h9v12h-9ZM31 18h9v12h-9Z" fill="#FFFFFF" /><path d="M9 15h.1M17 15h.1M25 15h.1M33 15h.1M40 15h.1M9 33h.1M17 33h.1M25 33h.1M33 33h.1M40 33h.1" stroke="#FFFFFF" /></>,
     tpl: <><rect x="14" y="4" width="28" height="30" rx="4" fill="#D9CCFF" /><rect x="6" y="13" width="28" height="30" rx="4" fill="#FFFFFF" /><path d="m16 21 10 7-10 7Z" fill="#B79CF5" /></>,
     trong: <><path d="M8 5h23l9 9v29H8Z" fill="#FFFFFF" /><path d="M31 5v9h9" fill="#D7F3DF" /><path d="M24 20v14M17 27h14" /></>,

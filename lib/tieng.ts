@@ -60,6 +60,14 @@ export const NHAC: Record<string, { ten: string; tep: string; bai: string }> = {
   nhe: { ten: 'Nhẹ nhàng', tep: 'calm__infinite-peace.mp3', bai: 'Infinite Peace, Kevin MacLeod' },
   hungtrang: { ten: 'Hùng tráng', tep: 'dramatic__honor-bound.mp3', bai: 'Honor Bound, Bryan Teoh' },
   suynghi: { ten: 'Suy ngẫm', tep: 'inspirational__adding-the-sun.mp3', bai: 'Adding the Sun, Kevin MacLeod' },
+  cangthang: { ten: 'Căng thẳng', tep: 'dramatic__tension.mp3', bai: 'Tension, Komiku' },
+  gapgap: { ten: 'Gấp gáp', tep: 'news__driving-concern.mp3', bai: 'Driving Concern, Kevin MacLeod' },
+  bian: { ten: 'Bí ẩn', tep: 'news__goodnightmare.mp3', bai: 'Goodnightmare, Kevin MacLeod' },
+  buon: { ten: 'Buồn', tep: 'emotional__at-the-end-of-hope.mp3', bai: 'At the end of hope, Emma_MA' },
+  tinhcam: { ten: 'Tình cảm, tủi thân', tep: 'emotional__bittersweet.mp3', bai: 'Bittersweet, Emma_MA' },
+  hoainiem: { ten: 'Hoài niệm, piano', tep: 'emotional__nostalgic-piano.mp3', bai: 'Nostalgic Piano, Rafael Krux' },
+  phieuluu: { ten: 'Phiêu lưu', tep: 'inspirational__inventing-flight.mp3', bai: 'Inventing Flight, Bryan Teoh' },
+  hanhphuc: { ten: 'Vỡ òa, hy vọng', tep: 'inspirational__inspiration.mp3', bai: 'Inspiration, Rafael Krux' },
 };
 export const TEN_NHAC: Record<string, string> = Object.fromEntries(Object.entries(NHAC).map(([k, v]) => [k, v.ten]));
 export const TOC_MAC_DINH = 1.15, AM_NHAC_MAC_DINH = 0.5, DAU_CANH = 0.3, NGHI_CAU = 0.18, CUOI_CANH = 0.4, NHIP_BIEN = 20;
@@ -132,6 +140,8 @@ export const TIENG_DONG: Record<string, { ten: string; am: number }> = {
   crowd_cheer: { ten: 'Đám đông reo', am: 0.4 }, crowd_ooh: { ten: 'Đám đông ồ', am: 0.4 }, paper: { ten: 'Lật giấy', am: 0.5 }, pen_scribble: { ten: 'Bút viết', am: 0.5 }, typing_1s: { ten: 'Gõ phím', am: 0.4 }, stamp: { ten: 'Đóng dấu', am: 0.5 },
   heartbeat: { ten: 'Tim đập', am: 0.5 }, clock_ticking: { ten: 'Đồng hồ', am: 0.4 }, sparkle_soft: { ten: 'Lấp lánh', am: 0.35 }, wrong_buzzer: { ten: 'Còi sai', am: 0.35 }, correct: { ten: 'Đúng rồi', am: 0.4 },
   footsteps: { ten: 'Bước chân', am: 0.45 }, door_knock: { ten: 'Gõ cửa', am: 0.5 }, phone_ring: { ten: 'Chuông điện thoại', am: 0.35 }, drum_roll: { ten: 'Trống dồn', am: 0.4 },
+  boing: { ten: 'Boing, giật nảy', am: 0.34 }, sam: { ten: 'Sấm', am: 0.6 }, truot_len: { ten: 'Còi trượt lên', am: 0.13 }, truot_xuong: { ten: 'Còi trượt xuống', am: 0.13 }, xi_hoi: { ten: 'Xì hơi vì tức', am: 0.32 }, hoi_ao: { ten: 'Hơi mơ màng', am: 0.25 },
+  ngay_ngu: { ten: 'Tiếng ngáy', am: 0.5 }, tinh_ting: { ten: 'Ting ting điện thoại', am: 0.4 }, man_trap: { ten: 'Chụp ảnh', am: 0.55 }, coi_xe: { ten: 'Còi xe', am: 0.14 }, nuoc_ban: { ten: 'Nước bắn', am: 0.45 }, dem_tien: { ten: 'Đếm tiền', am: 0.7 },
 };
 export const AM_NEN: Record<string, { ten: string; am: number }> = {
   bed_cafe: { ten: 'Quán đông khách', am: 0.5 }, bed_city: { ten: 'Phố', am: 0.5 }, bed_fire: { ten: 'Lửa tí tách', am: 0.5 }, bed_forest: { ten: 'Rừng, chim', am: 0.5 }, bed_night: { ten: 'Đêm, côn trùng', am: 0.5 },

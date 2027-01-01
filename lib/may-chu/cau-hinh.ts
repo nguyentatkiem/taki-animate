@@ -2,11 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const VAI_MODEL = { chung: 'Agent chat và việc nhỏ', viet: 'Biên kịch và viết lớn', cham: 'Giám khảo chấm điểm', nhin: 'Nhìn ảnh, vẽ đồ vật' } as const;
+export const VAI_MODEL = { chung: 'Agent chat và việc nhỏ', viet: 'Biên kịch và viết lớn', cham: 'Giám khảo chấm điểm', nhin: 'Nhìn ảnh, vẽ đồ vật', viet3d: 'Biên kịch phim 3D' } as const;
 export type VaiModel = keyof typeof VAI_MODEL;
 export const MODEL_CHON = ['haiku', 'sonnet', 'opus'] as const;
 const TEP = path.join(process.cwd(), 'du-lieu', 'cau-hinh.json'), NHAT_KY = path.join(process.cwd(), 'du-lieu', 'nhat-ky-ai.jsonl');
-const MAC_DINH: Record<VaiModel, string> = { chung: process.env.TAKI_ANIMATE_MODEL || 'sonnet', viet: process.env.TAKI_MODEL_VIET || 'opus', cham: process.env.TAKI_MODEL_CHAM || 'opus', nhin: 'opus' };
+const MAC_DINH: Record<VaiModel, string> = { chung: process.env.TAKI_ANIMATE_MODEL || 'sonnet', viet: process.env.TAKI_MODEL_VIET || 'opus', cham: process.env.TAKI_MODEL_CHAM || 'opus', nhin: 'opus', viet3d: process.env.TAKI_MODEL_VIET_3D || 'sonnet' };
 
 /** Mức nỗ lực cho từng model: tudong là để model tự liệu; cao hơn thì kỹ hơn nhưng chậm và tốn lượt hơn. */
 export const MUC_NO_LUC = ['tudong', 'low', 'medium', 'high', 'xhigh', 'max'] as const;

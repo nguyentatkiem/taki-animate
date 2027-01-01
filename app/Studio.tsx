@@ -24,6 +24,7 @@ import ManMovie from './ManMovie';
 import ManSkill from './ManSkill';
 import ManFlow from './ManFlow';
 import ManTemplate from './ManTemplate';
+import ManPhim3D from './ManPhim3D';
 import ManPhimDai from './ManPhimDai';
 import { LA_SUA_PHIM, MUC, nutCua, Ray, TabMan, type Man } from './Ray';
 import ManNha, { KHOA, type PhimLuu } from './ManNha';
@@ -217,6 +218,7 @@ export default function Studio() {
       : man === 'kb' ? <ManKichBan phim={phim} sua={l => sua(l)} moCanh={j => { datMan('dung'); moCanh(j); }} nhoAgent={g => gui(g)} />
       : man === 'kho' ? <ManKho phim={phim} canh={canh} sua={l => sua(l)} noi={m => datTin(x => [...x, m])} />
       : man === 'nao' ? <ManNao baoLoi={loi} />
+      : man === 'ba' ? <ManPhim3D nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'dai' ? <ManPhimDai layPhim={() => pr.current ?? phim} nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
       : man === 'tpl' ? <ManTemplate layPhim={() => pr.current ?? phim} nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} canh={canh} datCanh={i => { datCanh(i); datChon(null); }} sua={l => sua(l)} moDung={j => { datMan('dung'); moCanh(j, pr.current ?? phim); }} font={font} />
       : man === 'movie' ? <ManMovie nhan={p => { moMoi(p); datMan('dung'); }} noi={m => datTin(x => [...x, m])} baoLoi={loi} />
